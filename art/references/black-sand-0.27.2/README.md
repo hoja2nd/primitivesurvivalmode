@@ -1,0 +1,3 @@
+# Exact native sand reference
+
+`native-sand-26.3.png` is the original16×16 `assets/minecraft/textures/block/sand.png` extracted byte-for-byte from the locally installed Minecraft26.3 client JAR. It is preserved as the explicit user-requested color-only reference. No coordinates, resolution, shapes or alpha are edited. The six source colors map bijectively to the six black-sand colors in `scripts/pixel_art/black_sand.py` and `art/pixels/black-sand-0.27.2.json`; that manifest stores the source SHA256 and complete output grids. The new powder likewise preserves the existing limestone-powder pixels with a five-color replacement. Existing source and runtime textures remain unchanged.

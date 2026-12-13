@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:sea_pickle",
+  "result": {
+    "id": "primitive_survival:cooked_sea_pickle",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

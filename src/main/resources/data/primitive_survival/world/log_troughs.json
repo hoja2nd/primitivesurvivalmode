@@ -1,0 +1,344 @@
+[
+  {
+    "source": "minecraft:acacia_log",
+    "id": "primitive_survival:acacia_log_trough",
+    "side": "minecraft:block/stripped_acacia_log",
+    "end": "minecraft:block/stripped_acacia_log_top"
+  },
+  {
+    "source": "minecraft:acacia_wood",
+    "id": "primitive_survival:acacia_wood_trough",
+    "side": "minecraft:block/stripped_acacia_log",
+    "end": "minecraft:block/stripped_acacia_log_top"
+  },
+  {
+    "source": "minecraft:birch_log",
+    "id": "primitive_survival:birch_log_trough",
+    "side": "minecraft:block/stripped_birch_log",
+    "end": "minecraft:block/stripped_birch_log_top"
+  },
+  {
+    "source": "minecraft:birch_wood",
+    "id": "primitive_survival:birch_wood_trough",
+    "side": "minecraft:block/stripped_birch_log",
+    "end": "minecraft:block/stripped_birch_log_top"
+  },
+  {
+    "source": "minecraft:cherry_log",
+    "id": "primitive_survival:cherry_log_trough",
+    "side": "minecraft:block/stripped_cherry_log",
+    "end": "minecraft:block/stripped_cherry_log_top"
+  },
+  {
+    "source": "minecraft:cherry_wood",
+    "id": "primitive_survival:cherry_wood_trough",
+    "side": "minecraft:block/stripped_cherry_log",
+    "end": "minecraft:block/stripped_cherry_log_top"
+  },
+  {
+    "source": "minecraft:crimson_hyphae",
+    "id": "primitive_survival:crimson_hyphae_trough",
+    "side": "minecraft:block/stripped_crimson_stem",
+    "end": "minecraft:block/stripped_crimson_stem_top"
+  },
+  {
+    "source": "minecraft:crimson_stem",
+    "id": "primitive_survival:crimson_stem_trough",
+    "side": "minecraft:block/stripped_crimson_stem",
+    "end": "minecraft:block/stripped_crimson_stem_top"
+  },
+  {
+    "source": "minecraft:dark_oak_log",
+    "id": "primitive_survival:dark_oak_log_trough",
+    "side": "minecraft:block/stripped_dark_oak_log",
+    "end": "minecraft:block/stripped_dark_oak_log_top"
+  },
+  {
+    "source": "minecraft:dark_oak_wood",
+    "id": "primitive_survival:dark_oak_wood_trough",
+    "side": "minecraft:block/stripped_dark_oak_log",
+    "end": "minecraft:block/stripped_dark_oak_log_top"
+  },
+  {
+    "source": "minecraft:jungle_log",
+    "id": "primitive_survival:jungle_log_trough",
+    "side": "minecraft:block/stripped_jungle_log",
+    "end": "minecraft:block/stripped_jungle_log_top"
+  },
+  {
+    "source": "minecraft:jungle_wood",
+    "id": "primitive_survival:jungle_wood_trough",
+    "side": "minecraft:block/stripped_jungle_log",
+    "end": "minecraft:block/stripped_jungle_log_top"
+  },
+  {
+    "source": "minecraft:mangrove_log",
+    "id": "primitive_survival:mangrove_log_trough",
+    "side": "minecraft:block/stripped_mangrove_log",
+    "end": "minecraft:block/stripped_mangrove_log_top"
+  },
+  {
+    "source": "minecraft:mangrove_wood",
+    "id": "primitive_survival:mangrove_wood_trough",
+    "side": "minecraft:block/stripped_mangrove_log",
+    "end": "minecraft:block/stripped_mangrove_log_top"
+  },
+  {
+    "source": "minecraft:oak_log",
+    "id": "primitive_survival:oak_log_trough",
+    "side": "minecraft:block/stripped_oak_log",
+    "end": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+    "source": "minecraft:oak_wood",
+    "id": "primitive_survival:oak_wood_trough",
+    "side": "minecraft:block/stripped_oak_log",
+    "end": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+    "source": "minecraft:pale_oak_log",
+    "id": "primitive_survival:pale_oak_log_trough",
+    "side": "minecraft:block/stripped_pale_oak_log",
+    "end": "minecraft:block/stripped_pale_oak_log_top"
+  },
+  {
+    "source": "minecraft:pale_oak_wood",
+    "id": "primitive_survival:pale_oak_wood_trough",
+    "side": "minecraft:block/stripped_pale_oak_log",
+    "end": "minecraft:block/stripped_pale_oak_log_top"
+  },
+  {
+    "source": "minecraft:poplar_log",
+    "id": "primitive_survival:poplar_log_trough",
+    "side": "minecraft:block/stripped_poplar_log",
+    "end": "minecraft:block/stripped_poplar_log_top"
+  },
+  {
+    "source": "minecraft:poplar_wood",
+    "id": "primitive_survival:poplar_wood_trough",
+    "side": "minecraft:block/stripped_poplar_log",
+    "end": "minecraft:block/stripped_poplar_log_top"
+  },
+  {
+    "source": "minecraft:spruce_log",
+    "id": "primitive_survival:spruce_log_trough",
+    "side": "minecraft:block/stripped_spruce_log",
+    "end": "minecraft:block/stripped_spruce_log_top"
+  },
+  {
+    "source": "minecraft:spruce_wood",
+    "id": "primitive_survival:spruce_wood_trough",
+    "side": "minecraft:block/stripped_spruce_log",
+    "end": "minecraft:block/stripped_spruce_log_top"
+  },
+  {
+    "source": "minecraft:stripped_acacia_log",
+    "id": "primitive_survival:stripped_acacia_log_trough",
+    "side": "minecraft:block/stripped_acacia_log",
+    "end": "minecraft:block/stripped_acacia_log_top"
+  },
+  {
+    "source": "minecraft:stripped_acacia_wood",
+    "id": "primitive_survival:stripped_acacia_wood_trough",
+    "side": "minecraft:block/stripped_acacia_log",
+    "end": "minecraft:block/stripped_acacia_log_top"
+  },
+  {
+    "source": "minecraft:stripped_birch_log",
+    "id": "primitive_survival:stripped_birch_log_trough",
+    "side": "minecraft:block/stripped_birch_log",
+    "end": "minecraft:block/stripped_birch_log_top"
+  },
+  {
+    "source": "minecraft:stripped_birch_wood",
+    "id": "primitive_survival:stripped_birch_wood_trough",
+    "side": "minecraft:block/stripped_birch_log",
+    "end": "minecraft:block/stripped_birch_log_top"
+  },
+  {
+    "source": "minecraft:stripped_cherry_log",
+    "id": "primitive_survival:stripped_cherry_log_trough",
+    "side": "minecraft:block/stripped_cherry_log",
+    "end": "minecraft:block/stripped_cherry_log_top"
+  },
+  {
+    "source": "minecraft:stripped_cherry_wood",
+    "id": "primitive_survival:stripped_cherry_wood_trough",
+    "side": "minecraft:block/stripped_cherry_log",
+    "end": "minecraft:block/stripped_cherry_log_top"
+  },
+  {
+    "source": "minecraft:stripped_crimson_hyphae",
+    "id": "primitive_survival:stripped_crimson_hyphae_trough",
+    "side": "minecraft:block/stripped_crimson_stem",
+    "end": "minecraft:block/stripped_crimson_stem_top"
+  },
+  {
+    "source": "minecraft:stripped_crimson_stem",
+    "id": "primitive_survival:stripped_crimson_stem_trough",
+    "side": "minecraft:block/stripped_crimson_stem",
+    "end": "minecraft:block/stripped_crimson_stem_top"
+  },
+  {
+    "source": "minecraft:stripped_dark_oak_log",
+    "id": "primitive_survival:stripped_dark_oak_log_trough",
+    "side": "minecraft:block/stripped_dark_oak_log",
+    "end": "minecraft:block/stripped_dark_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_dark_oak_wood",
+    "id": "primitive_survival:stripped_dark_oak_wood_trough",
+    "side": "minecraft:block/stripped_dark_oak_log",
+    "end": "minecraft:block/stripped_dark_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_jungle_log",
+    "id": "primitive_survival:stripped_jungle_log_trough",
+    "side": "minecraft:block/stripped_jungle_log",
+    "end": "minecraft:block/stripped_jungle_log_top"
+  },
+  {
+    "source": "minecraft:stripped_jungle_wood",
+    "id": "primitive_survival:stripped_jungle_wood_trough",
+    "side": "minecraft:block/stripped_jungle_log",
+    "end": "minecraft:block/stripped_jungle_log_top"
+  },
+  {
+    "source": "minecraft:stripped_mangrove_log",
+    "id": "primitive_survival:stripped_mangrove_log_trough",
+    "side": "minecraft:block/stripped_mangrove_log",
+    "end": "minecraft:block/stripped_mangrove_log_top"
+  },
+  {
+    "source": "minecraft:stripped_mangrove_wood",
+    "id": "primitive_survival:stripped_mangrove_wood_trough",
+    "side": "minecraft:block/stripped_mangrove_log",
+    "end": "minecraft:block/stripped_mangrove_log_top"
+  },
+  {
+    "source": "minecraft:stripped_oak_log",
+    "id": "primitive_survival:stripped_oak_log_trough",
+    "side": "minecraft:block/stripped_oak_log",
+    "end": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_oak_wood",
+    "id": "primitive_survival:stripped_oak_wood_trough",
+    "side": "minecraft:block/stripped_oak_log",
+    "end": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_pale_oak_log",
+    "id": "primitive_survival:stripped_pale_oak_log_trough",
+    "side": "minecraft:block/stripped_pale_oak_log",
+    "end": "minecraft:block/stripped_pale_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_pale_oak_wood",
+    "id": "primitive_survival:stripped_pale_oak_wood_trough",
+    "side": "minecraft:block/stripped_pale_oak_log",
+    "end": "minecraft:block/stripped_pale_oak_log_top"
+  },
+  {
+    "source": "minecraft:stripped_poplar_log",
+    "id": "primitive_survival:stripped_poplar_log_trough",
+    "side": "minecraft:block/stripped_poplar_log",
+    "end": "minecraft:block/stripped_poplar_log_top"
+  },
+  {
+    "source": "minecraft:stripped_poplar_wood",
+    "id": "primitive_survival:stripped_poplar_wood_trough",
+    "side": "minecraft:block/stripped_poplar_log",
+    "end": "minecraft:block/stripped_poplar_log_top"
+  },
+  {
+    "source": "minecraft:stripped_spruce_log",
+    "id": "primitive_survival:stripped_spruce_log_trough",
+    "side": "minecraft:block/stripped_spruce_log",
+    "end": "minecraft:block/stripped_spruce_log_top"
+  },
+  {
+    "source": "minecraft:stripped_spruce_wood",
+    "id": "primitive_survival:stripped_spruce_wood_trough",
+    "side": "minecraft:block/stripped_spruce_log",
+    "end": "minecraft:block/stripped_spruce_log_top"
+  },
+  {
+    "source": "minecraft:stripped_warped_hyphae",
+    "id": "primitive_survival:stripped_warped_hyphae_trough",
+    "side": "minecraft:block/stripped_warped_stem",
+    "end": "minecraft:block/stripped_warped_stem_top"
+  },
+  {
+    "source": "minecraft:stripped_warped_stem",
+    "id": "primitive_survival:stripped_warped_stem_trough",
+    "side": "minecraft:block/stripped_warped_stem",
+    "end": "minecraft:block/stripped_warped_stem_top"
+  },
+  {
+    "source": "minecraft:warped_hyphae",
+    "id": "primitive_survival:warped_hyphae_trough",
+    "side": "minecraft:block/stripped_warped_stem",
+    "end": "minecraft:block/stripped_warped_stem_top"
+  },
+  {
+    "source": "minecraft:warped_stem",
+    "id": "primitive_survival:warped_stem_trough",
+    "side": "minecraft:block/stripped_warped_stem",
+    "end": "minecraft:block/stripped_warped_stem_top"
+  },
+  {
+    "source": "primitive_survival:coca_log",
+    "id": "primitive_survival:coca_log_trough",
+    "side": "primitive_survival:block/stripped_coca_log",
+    "end": "primitive_survival:block/trough_debarked_coca_end"
+  },
+  {
+    "source": "primitive_survival:pine_log",
+    "id": "primitive_survival:pine_log_trough",
+    "side": "primitive_survival:block/stripped_pine_log",
+    "end": "primitive_survival:block/trough_debarked_pine_end"
+  },
+  {
+    "source": "primitive_survival:stripped_coca_log",
+    "id": "primitive_survival:stripped_coca_log_trough",
+    "side": "primitive_survival:block/stripped_coca_log",
+    "end": "primitive_survival:block/trough_debarked_coca_end"
+  },
+  {
+    "source": "primitive_survival:stripped_pine_log",
+    "id": "primitive_survival:stripped_pine_log_trough",
+    "side": "primitive_survival:block/stripped_pine_log",
+    "end": "primitive_survival:block/trough_debarked_pine_end"
+  },
+  {
+    "source": "primitive_survival:stripped_tea_log",
+    "id": "primitive_survival:stripped_tea_log_trough",
+    "side": "primitive_survival:block/stripped_tea_log",
+    "end": "primitive_survival:block/trough_debarked_tea_end"
+  },
+  {
+    "source": "primitive_survival:stripped_yew_log",
+    "id": "primitive_survival:stripped_yew_log_trough",
+    "side": "primitive_survival:block/stripped_yew_log",
+    "end": "primitive_survival:block/trough_debarked_yew_end"
+  },
+  {
+    "source": "primitive_survival:tea_log",
+    "id": "primitive_survival:tea_log_trough",
+    "side": "primitive_survival:block/stripped_tea_log",
+    "end": "primitive_survival:block/trough_debarked_tea_end"
+  },
+  {
+    "source": "primitive_survival:willow_log",
+    "id": "primitive_survival:willow_log_trough",
+    "side": "primitive_survival:block/willow_stripped",
+    "end": "primitive_survival:block/trough_debarked_willow_end"
+  },
+  {
+    "source": "primitive_survival:yew_log",
+    "id": "primitive_survival:yew_log_trough",
+    "side": "primitive_survival:block/stripped_yew_log",
+    "end": "primitive_survival:block/trough_debarked_yew_end"
+  }
+]

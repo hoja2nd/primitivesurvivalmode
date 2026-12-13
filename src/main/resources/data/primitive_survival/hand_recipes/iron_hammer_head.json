@@ -1,0 +1,36 @@
+{
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:iron_hammer_head",
+    "count": 1
+  },
+  "materials": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 2
+    }
+  ],
+  "category": "technology",
+  "station": "large_hearth",
+  "allow_translation": true,
+  "completion_sound": "minecraft:block.anvil.use",
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "age=0": [
+      {
+        "model": "primitive_survival:block/emmer_crop_0",
+        "y": 0
+      },
+      {
+        "model": "primitive_survival:block/emmer_crop_0",
+        "y": 90
+      },
+      {
+        "model": "primitive_survival:block/emmer_crop_0",
+        "y": 180
+      },
+      {
+        "model": "primitive_survival:block/emmer_crop_0",
+        "y": 270
+      }
+    ],
+    "age=1": {
+      "model": "primitive_survival:block/emmer_crop_1"
+    },
+    "age=2": {
+      "model": "primitive_survival:block/emmer_crop_2"
+    },
+    "age=3": {
+      "model": "primitive_survival:block/emmer_crop_3"
+    },
+    "age=4": {
+      "model": "primitive_survival:block/emmer_crop_4"
+    },
+    "age=5": {
+      "model": "primitive_survival:block/emmer_crop_5"
+    },
+    "age=6": {
+      "model": "primitive_survival:block/emmer_crop_6"
+    },
+    "age=7": {
+      "model": "primitive_survival:block/emmer_crop_7"
+    }
+  }
+}

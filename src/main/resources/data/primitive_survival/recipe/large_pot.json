@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "primitive_survival:unfired_large_pot",
+  "result": {
+    "id": "minecraft:decorated_pot"
+  },
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1
+}

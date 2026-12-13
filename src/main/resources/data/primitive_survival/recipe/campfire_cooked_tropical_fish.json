@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:tropical_fish",
+  "result": {
+    "id": "primitive_survival:cooked_tropical_fish",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

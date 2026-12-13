@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "primitive_survival:block/pine_log_resin",
+    "end": "primitive_survival:block/pine_log_top"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "bow_drill": "Use case: stylized-concept. Asset type: Minecraft-style primitive survival inventory sprite on transparent background. A single wooden bow drill FIRE STARTING TOOL, unmistakably a bent wooden bow tied with cord, straight vertical wooden spindle on a small notched wooden fireboard, a little pale handhold. Coarse crisp square pixels on a 32 by 32 logical pixel grid, shown upscaled with nearest-neighbor hard edges, 6 muted oak-brown and tan colors, dark brown outline, minimal stone-gray accent. Compact diagonal inventory silhouette, object alone centered with generous transparent padding. No letters, no text, no frame, no hands, no scenery, no glow, no bow-and-arrow weapon, no soft antialiasing. Intended to become the actual game icon.",
+  "thick_branch_v2": "Use case: stylized-concept. Asset type: replacement actual Minecraft inventory icon for a LARGE NATURAL TREE BRANCH. One stout heavy dry tree limb lying diagonally bottom-left to top-right, visibly thick irregular bark-covered trunk, one very short thick fork angled outward near its upper third, large natural knot, blunt broken pale wood ends. The long main trunk is around 5 times its width. This is a real fallen tree limb suitable for using as a crude striking hammer, NOT a fashioned club, NOT a wooden wedge, NOT an axe, NOT a staff. Strong simple compact readable silhouette. Coarse crisp pixel art on a 32 by 32 logical grid shown enlarged with hard square pixels, only 6 warm oak brown and tan colors, dark bark outline, no soft shading. One complete object centered with transparent padding, fully transparent background. No letters, frame, hand, scenery, rope, metal, stone, leaves or ground shadow.",
+  "sets": {
+    "artPrompts1": [
+      [
+        "stone_axe",
+        "A primitive stone axe: chipped blue-gray broad asymmetrical stone axe head lashed with pale plant fiber cord to a bent medium oak branch handle, diagonal bottom-left to top-right. Distinct from a modern steel axe."
+      ],
+      [
+        "stone_knife",
+        "A primitive stone knife: small sharply knapped dark gray chert blade, triangular angular pointed edge, bound with tan fiber cord onto a short brown wooden handle. Diagonal inventory silhouette."
+      ],
+      [
+        "wooden_wedge",
+        "A single hand-carved wooden splitting wedge: a chunky golden oak triangular tapered wedge, visible dark grain and flat broad striking top, entirely WOOD, no stone and no metal. Three-quarter diagonal view."
+      ],
+      [
+        "chert_flake",
+        "A single knapped chert flake: angular asymmetrical charcoal-gray stone chip, extremely thin sharp lighter cutting edge, visible broad conchoidal flaking facets. No handle and no cord."
+      ]
+    ],
+    "artPrompts2": [
+      [
+        "small_branch",
+        "One tiny crooked dry twig with one thin fork and chipped bark; clearly a small worthless kindling twig, not a log."
+      ],
+      [
+        "branch",
+        "One medium straight oak branch suitable as a tool handle, bark retained, trimmed ends and one short side nub; narrower than a log."
+      ],
+      [
+        "thick_branch",
+        "One thick short forked hardwood branch with a heavy knotted striking end, visibly broad and stout enough to strike as a primitive hammer; rough bark."
+      ],
+      [
+        "rope",
+        "A compact coil of hand-twisted tan plant-fiber rope with visible braiding and one loose end, no modern hardware."
+      ]
+    ],
+    "artPrompts3": [
+      [
+        "chert_pebble",
+        "One palm-sized dark charcoal-gray chert nodule, rounded irregular oval, pale gray chalky rind patches, one shallow smooth chipped face; compact stone, no handle."
+      ],
+      [
+        "granite_pebble",
+        "One palm-sized rounded heavy granite cobble, warm pink-gray stone with clearly visible black and white mineral speckles, compact squat oval; no handle."
+      ],
+      [
+        "quartzite_pebble",
+        "One palm-sized heavy rounded quartzite cobble, pale ivory-gray with a little pink hue and a dense crystalline edge, compact oval; no handle."
+      ],
+      [
+        "shale_pebble",
+        "One flat small shale stone, dark muted slate-brown layered rectangular irregular slab with thin horizontal lamination and chipped stacked edges; no handle."
+      ]
+    ],
+    "artPrompts4": [
+      [
+        "plant_fiber",
+        "A loose small tuft of dry pale straw plant fibers, several frayed thin strands splayed from one end, clearly unprocessed fiber and NOT rope."
+      ],
+      [
+        "kindling",
+        "A small compact pile of three irregular broken wooden tool scraps and short splinters, dry rough tan hardwood, no flame, no metal."
+      ],
+      [
+        "ember",
+        "One small black charcoal ember with a few red-orange glowing cracks and a tiny warm orange center, no large flame or smoke, compact dark chip with clear hot core."
+      ],
+      [
+        "iron_hammer",
+        "A primitive forged iron hammer with a simple rectangular rough dark iron head, small flat striking faces, warm brown wooden handle and plain tan binding, diagonal inventory tool."
+      ]
+    ],
+    "artPromptsLatest": [
+      [
+        "metal_nail",
+        "Three short rough hand-forged dark iron nails, square blunt heads and thin pointed shafts, staggered diagonally."
+      ],
+      [
+        "sunflower_seeds",
+        "A small handful of five edible sunflower seeds, dark pointed teardrop shells with two pale stripes per seed."
+      ],
+      [
+        "iron_sand",
+        "A small compact heap of black magnetic iron sand with charcoal-gray sparkling grains, no bowl or tools."
+      ],
+      [
+        "sand_separator",
+        "A primitive small shallow terracotta clay pan used to separate iron sand in water, round wide lip, tiny drain holes, empty."
+      ],
+      [
+        "bellows",
+        "Primitive wooden-and-leather hand bellows: two flattened oak paddles squeezing a brown leather pouch, one narrow short clay nozzle, tan cord binding."
+      ],
+      [
+        "clay_bowl",
+        "One plain handmade shallow unglazed clay bowl, warm muted terracotta, uneven lip and visible hollow interior, no handles, empty."
+      ],
+      [
+        "resin",
+        "One small hard translucent amber pine resin lump, irregular honey-orange chunk with simple warm highlights and tiny dark bark fleck."
+      ],
+      [
+        "torch",
+        "One primitive burning torch made of a medium brown twig wrapped near its tip with beige braided rope and amber resin, one compact orange-yellow flame, diagonal inventory silhouette."
+      ]
+    ]
+  },
+  "sourceDirectory": "C:/Users/Home/.codex/generated_images/01a1299c-f214-7563-a258-8d6c90a05228",
+  "latestSources": {
+    "plant_fiber": "exec-2c07ea78-f742-4479-bc11-d6707a845b22.png",
+    "kindling": "exec-9f8514ba-5ede-4283-ad81-b0890956e2e4.png",
+    "ember": "exec-a939e735-441a-496f-992d-f9dc5ed430a9.png",
+    "iron_hammer": "exec-2c67af0a-fbf0-4917-9277-310b7b7396da.png",
+    "metal_nail": "exec-72dee708-d9d7-430f-a1e6-5cf6beeb54f1.png",
+    "sunflower_seeds": "exec-8ae5bde2-ef11-47a8-af8e-6a129c7d5ae1.png",
+    "iron_sand": "exec-7f83bb1d-94b5-4936-a724-14f56289211e.png",
+    "sand_separator": "exec-2d0d6972-61da-4d2f-bba1-4d102886e9aa.png",
+    "bellows": "exec-45bca007-426a-430e-a0be-beba2e427f1e.png",
+    "clay_bowl": "exec-5c7834cf-b93e-4575-a535-fcb8903199be.png",
+    "resin": "exec-015648f0-8135-4088-925e-db41e6a4f1a8.png",
+    "torch": "exec-7b2a1e38-c8fb-44b7-9c32-616e0cf803f2.png"
+  }
+}

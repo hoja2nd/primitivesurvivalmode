@@ -1,0 +1,23 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:special",
+          "base": "primitive_survival:item/fox_hat_gui",
+          "model": {
+            "type": "primitive_survival:fur_hat",
+            "kind": "snow_fox"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/snow_fox_hat"
+    }
+  }
+}

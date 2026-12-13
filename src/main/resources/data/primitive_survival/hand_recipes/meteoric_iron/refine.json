@@ -1,0 +1,23 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "primitive_survival:meteoric_iron",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "iron_axe": 1,
+      "iron_hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:meteoric_iron_chunk",
+    "count": 16
+  },
+  "auto_process": true,
+  "duration": 400,
+  "completion_sound": "minecraft:block.anvil.use"
+}

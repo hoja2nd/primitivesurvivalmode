@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "primitive_survival:block/stripped_tea_log",
+    "end": "primitive_survival:block/stripped_tea_log_top"
+  }
+}

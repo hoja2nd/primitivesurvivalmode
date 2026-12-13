@@ -1,0 +1,67 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "primitive_survival:bronze_nugget",
+      "count": 9
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_ingot",
+    "count": 1
+  },
+  "duration": 240,
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

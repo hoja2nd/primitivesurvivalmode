@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "primitive_survival:item/sugar_cane_juice_bowl"
+  }
+}

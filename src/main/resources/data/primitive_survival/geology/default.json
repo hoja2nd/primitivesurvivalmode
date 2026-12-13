@@ -1,0 +1,98 @@
+{
+  "veins": [
+    {
+      "block": "primitive_survival:hematite_ore",
+      "max_y": 80,
+      "rarity": 1,
+      "radius": 4,
+      "attempts": 8,
+      "min_y": -40,
+      "length": 144,
+      "surface_rarity": 4,
+      "surface_radius": 2,
+      "surface_depth": 4,
+      "max_blocks": 16
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "max_y": 90,
+      "rarity": 1,
+      "radius": 4,
+      "attempts": 8,
+      "min_y": -16,
+      "length": 128,
+      "surface_rarity": 4,
+      "surface_radius": 2,
+      "surface_depth": 4,
+      "max_blocks": 16
+    },
+    {
+      "block": "minecraft:coal_ore",
+      "max_y": 120,
+      "rarity": 1,
+      "radius": 3,
+      "attempts": 3,
+      "min_y": 0,
+      "length": 128,
+      "surface_rarity": 8,
+      "surface_radius": 2,
+      "surface_depth": 3,
+      "max_blocks": 24
+    },
+    {
+      "block": "minecraft:gold_ore",
+      "max_y": 48,
+      "rarity": 1,
+      "radius": 3,
+      "attempts": 8,
+      "min_y": -36,
+      "length": 112,
+      "surface_rarity": 8,
+      "surface_radius": 2,
+      "surface_depth": 4,
+      "max_blocks": 6
+    },
+    {
+      "block": "minecraft:lapis_ore",
+      "max_y": 64,
+      "rarity": 1,
+      "radius": 3,
+      "attempts": 8,
+      "min_y": -36,
+      "length": 112,
+      "surface_rarity": 8,
+      "surface_radius": 2,
+      "surface_depth": 4,
+      "max_blocks": 8
+    },
+    {
+      "block": "minecraft:diamond_ore",
+      "max_y": 32,
+      "rarity": 2,
+      "radius": 2,
+      "attempts": 1,
+      "min_y": -36,
+      "length": 32,
+      "surface_rarity": 0,
+      "surface_radius": 1,
+      "surface_depth": 3,
+      "max_blocks": 2,
+      "gem": true,
+      "min_cover": 8
+    },
+    {
+      "block": "minecraft:emerald_ore",
+      "max_y": 112,
+      "rarity": 1,
+      "radius": 2,
+      "attempts": 4,
+      "min_y": -24,
+      "length": 64,
+      "surface_rarity": 32,
+      "surface_radius": 1,
+      "surface_depth": 3,
+      "max_blocks": 2,
+      "gem": true
+    }
+  ]
+}

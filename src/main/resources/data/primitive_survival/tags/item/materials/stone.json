@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:granite_pebble",
+    "primitive_survival:quartzite_pebble",
+    "primitive_survival:stone_hammer",
+    "primitive_survival:stone_pebble",
+    "primitive_survival:basalt_pebble",
+    "primitive_survival:hornfels_pebble"
+  ]
+}

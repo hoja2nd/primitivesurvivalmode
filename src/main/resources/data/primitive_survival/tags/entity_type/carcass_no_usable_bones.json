@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bat",
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    {
+      "id": "minecraft:nautilus",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_nautilus",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:meteoric_iron_knife_blade",
+      "count": 1
+    },
+    {
+      "tag": "primitive_survival:medium_branch_materials",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:meteoric_iron_knife",
+    "count": 1
+  },
+  "shapeless": true,
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

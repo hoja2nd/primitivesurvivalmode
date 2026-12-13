@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/sand_separator"
+  },
+  "parent": "minecraft:item/generated"
+}

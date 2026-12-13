@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "primitive_survival:block/ginseng_stage_0"
+  }
+}

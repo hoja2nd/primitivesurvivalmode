@@ -1,0 +1,36 @@
+{
+  "category": "primitive",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 3
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:unfired_sand_separator",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 6,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

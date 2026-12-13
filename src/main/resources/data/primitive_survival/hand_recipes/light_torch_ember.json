@@ -1,0 +1,37 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "materials": [
+    {
+      "item": "primitive_survival:unlit_torch",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:ember",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:torch",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ],
+  "shapeless": true,
+  "book_method": "primitive.torch.method.ember"
+}

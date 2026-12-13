@@ -1,0 +1,24 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:animal_fat",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:limestone",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:paint",
+    "count": 1
+  },
+  "shapeless": true,
+  "operation": "paint_base"
+}

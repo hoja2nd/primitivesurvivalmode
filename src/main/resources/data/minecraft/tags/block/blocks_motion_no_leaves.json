@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:quartz_cluster",
+    "primitive_survival:large_quartz_bud",
+    "primitive_survival:medium_quartz_bud",
+    "primitive_survival:small_quartz_bud",
+    "primitive_survival:quartz_geode_block",
+    "primitive_survival:budding_quartz"
+  ]
+}

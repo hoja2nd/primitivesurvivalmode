@@ -1,0 +1,46 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:small_branch",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:horsehair",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:paintbrush",
+    "count": 1
+  },
+  "allow_translation": true,
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "duration": 300,
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "materials": [
+    {
+      "item": "primitive_survival:iron_bloom",
+      "count": 4
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 2
+    }
+  ],
+  "category": "technology",
+  "station": "large_hearth",
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "allow_translation": true
+}

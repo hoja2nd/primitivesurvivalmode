@@ -1,0 +1,19 @@
+{
+  "station": "hearth",
+  "category": "smelting",
+  "duration": 200,
+  "materials": [
+    {
+      "item": "primitive_survival:bread_dough",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:bread",
+    "count": 1
+  },
+  "operation": "bread_bake"
+}

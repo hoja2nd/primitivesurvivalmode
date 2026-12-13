@@ -1,0 +1,75 @@
+{
+  "minecraft": "26.3",
+  "format": "modded_entity",
+  "nativeSize": [
+    64,
+    32
+  ],
+  "gameScale": 1.6,
+  "angryTailRadians": 1.5393804,
+  "variants": {
+    "pale": {
+      "file": "wolf.bbmodel",
+      "texture": "wolf-pale.png",
+      "sha256": "9de0bb3927deed2815cdcbe1cb9c76938fb0b8fb6b69c544001acf5f9597bbb3",
+      "textureSHA256": "f5a62617587106ee18b1876be88919112a8f800776ae7f0d5c97741396bb867d",
+      "cubes": 11
+    },
+    "ashen": {
+      "file": "wolf-ashen.bbmodel",
+      "texture": "wolf-ashen.png",
+      "sha256": "22df04dc23abbbfb600d56f2b84535a0696b8f0f95d3202e3cf63bc56bf374c9",
+      "textureSHA256": "8b5558f3463cac5a9ba5fccae1cc265335168d623beaba9086b9d62c234d871d",
+      "cubes": 11
+    },
+    "black": {
+      "file": "wolf-black.bbmodel",
+      "texture": "wolf-black.png",
+      "sha256": "684f65e0c84dc4e030b7498a2bd7de393160cd11c31928f0b4e1db55d39e4421",
+      "textureSHA256": "9ab2982b28485aca6743200ae139ea0bebdcd71cf3262f577a4e48c5a1f13daa",
+      "cubes": 11
+    },
+    "chestnut": {
+      "file": "wolf-chestnut.bbmodel",
+      "texture": "wolf-chestnut.png",
+      "sha256": "6824b36d9c65858ae0a672aabe59b2abdd05075685818242fbfe3a6bb351e572",
+      "textureSHA256": "7b301c46c03d22647109eb0d53943380bd67f59324c692eeaec2aca91d08babb",
+      "cubes": 11
+    },
+    "rusty": {
+      "file": "wolf-rusty.bbmodel",
+      "texture": "wolf-rusty.png",
+      "sha256": "8b06b0403adf7e4c8490f5da46b827820d92cc1d4864fb2252b0874a331ef667",
+      "textureSHA256": "c5f7bf9b4611285bc1314759e9fc396ceb13a69646844b373c5345c972a24c59",
+      "cubes": 11
+    },
+    "snowy": {
+      "file": "wolf-snowy.bbmodel",
+      "texture": "wolf-snowy.png",
+      "sha256": "91e01c9ed0e53230c2f573f77aac679a68f4a72c9a916794ba1d7c0daf3ef18f",
+      "textureSHA256": "1645f563b0cb3d300811d01f61337f4812c327c4c1b5522f77deb31003eac736",
+      "cubes": 11
+    },
+    "spotted": {
+      "file": "wolf-spotted.bbmodel",
+      "texture": "wolf-spotted.png",
+      "sha256": "bcf6233c3c0fabd7ab319ec8e0ba9cd54046e2c92b99e74d2ba3c0bca49c496e",
+      "textureSHA256": "48ce3a89e7f87b494c864375feb847efd0d6e172ac2a3535f31714bf159b0ccd",
+      "cubes": 11
+    },
+    "striped": {
+      "file": "wolf-striped.bbmodel",
+      "texture": "wolf-striped.png",
+      "sha256": "a34376e6bda32b91f46a00705620b585a2af4ec3bfa13f5c29ec3824b9268b99",
+      "textureSHA256": "feec9ee9f24332110ddc7cf0a0f00c5ec6b21aaf47e29653141057e16511a7c2",
+      "cubes": 11
+    },
+    "woods": {
+      "file": "wolf-woods.bbmodel",
+      "texture": "wolf-woods.png",
+      "sha256": "248b69cf698bd9dd4383eaff4bab8656111f529d2af227ac6cb6461fb4ff940d",
+      "textureSHA256": "39e8bfb68eb337c0befb1cecc7e65af287b35510414d29e28ceb39b620610a97",
+      "cubes": 11
+    }
+  }
+}

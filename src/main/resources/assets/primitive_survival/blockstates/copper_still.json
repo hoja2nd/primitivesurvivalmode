@@ -1,0 +1,80 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "primitive_survival:block/copper_still",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottle": "true"
+      },
+      "apply": {
+        "model": "primitive_survival:block/distillation_bottle",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "primitive_survival:block/copper_still",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottle": "true"
+      },
+      "apply": {
+        "model": "primitive_survival:block/distillation_bottle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "primitive_survival:block/copper_still",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottle": "true"
+      },
+      "apply": {
+        "model": "primitive_survival:block/distillation_bottle",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "primitive_survival:block/copper_still",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottle": "true"
+      },
+      "apply": {
+        "model": "primitive_survival:block/distillation_bottle",
+        "y": 270
+      }
+    }
+  ]
+}

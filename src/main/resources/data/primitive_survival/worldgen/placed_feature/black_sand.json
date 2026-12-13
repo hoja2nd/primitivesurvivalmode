@@ -1,0 +1,8 @@
+{
+  "feature": "primitive_survival:black_sand",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

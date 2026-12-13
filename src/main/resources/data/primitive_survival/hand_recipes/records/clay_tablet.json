@@ -1,0 +1,42 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 4
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:clay_tablet",
+    "count": 1
+  },
+  "allow_translation": true,
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

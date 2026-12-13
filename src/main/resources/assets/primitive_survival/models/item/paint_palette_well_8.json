@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "textures": {
+    "paint": "primitive_survival:item/paint",
+    "particle": "primitive_survival:item/paint_box"
+  },
+  "elements": [
+    {
+      "to": [
+        12.5,
+        7.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            6.25,
+            3.25,
+            6.75,
+            3.75
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            6.25,
+            3.25,
+            6.75,
+            3.75
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        10.5,
+        5.0,
+        7.49
+      ]
+    }
+  ]
+}

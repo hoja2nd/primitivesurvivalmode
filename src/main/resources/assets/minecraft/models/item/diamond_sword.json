@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/native_knife_grip",
+  "textures": {
+    "layer0": "minecraft:item/diamond_sword"
+  }
+}

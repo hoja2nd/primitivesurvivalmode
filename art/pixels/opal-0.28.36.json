@@ -1,0 +1,23 @@
+{
+  "size": [
+    32,
+    32
+  ],
+  "colors": 14,
+  "oreColors": [
+    "#454a4b",
+    "#6b7777",
+    "#93a9a6",
+    "#d0dbcd",
+    "#e7e9d8",
+    "#fff8e7",
+    "#90c4bb",
+    "#c8a4bc",
+    "#b1bf81"
+  ],
+  "source": "scripts/pixel_art/opal_2836.py",
+  "binaryAlpha": true,
+  "sha256": "ab3f5416186f78535654288add16fe3721bd246e68df19271a709635193ac592",
+  "reference": "art/references/opal-0.28.36/user-opal.png",
+  "method": "direct integer pixels; reference form only; no image conversion"
+}

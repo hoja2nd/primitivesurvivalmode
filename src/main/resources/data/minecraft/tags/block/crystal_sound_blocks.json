@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:quartz_geode_block",
+    "primitive_survival:budding_quartz"
+  ]
+}

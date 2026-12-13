@@ -1,0 +1,12 @@
+{
+  "placement": [
+    {
+      "chance": 64,
+      "type": "minecraft:rarity_filter"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ],
+  "feature": "primitive_survival:tribal_camp"
+}

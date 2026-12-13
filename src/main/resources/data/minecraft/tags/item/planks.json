@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:pine_planks",
+    "primitive_survival:willow_planks",
+    "primitive_survival:yew_planks"
+  ]
+}

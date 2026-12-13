@@ -1,0 +1,46 @@
+{
+  "bronze": {
+    "project": "bronze_armor.bbmodel",
+    "texture_sha256": "5d4d1f612644f2b50c53d54c6ad28c0b93e3811eec51a212744f3fd30b7545a3",
+    "armor_cubes": 5,
+    "reference_cubes": 6,
+    "native_armor_inflate": 1.0,
+    "texture_size": [
+      64,
+      32
+    ]
+  },
+  "brass": {
+    "project": "brass_armor.bbmodel",
+    "texture_sha256": "2234655e5fae6da4179fa0684ab535b82baa29d9b30555c51fbf6d86b2adc7fc",
+    "armor_cubes": 5,
+    "reference_cubes": 6,
+    "native_armor_inflate": 1.0,
+    "texture_size": [
+      64,
+      32
+    ]
+  },
+  "iron": {
+    "project": "iron_armor.bbmodel",
+    "texture_sha256": "5623062efc256cb20fc34f33aa7d314528678e450f544fdb225541a561f5784d",
+    "armor_cubes": 5,
+    "reference_cubes": 6,
+    "native_armor_inflate": 1.0,
+    "texture_size": [
+      64,
+      32
+    ]
+  },
+  "gold": {
+    "project": "gold_armor.bbmodel",
+    "texture_sha256": "ba18e7105a31e6ef45fea6dd2b78236e7e1fa9b90525df13c56c9c1900ab7ef5",
+    "armor_cubes": 5,
+    "reference_cubes": 6,
+    "native_armor_inflate": 1.0,
+    "texture_size": [
+      64,
+      32
+    ]
+  }
+}

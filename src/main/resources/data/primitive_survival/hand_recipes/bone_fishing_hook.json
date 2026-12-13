@@ -1,0 +1,29 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "shapeless": true,
+  "materials": [
+    {
+      "item": "minecraft:bone",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "knife": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:bone_fishing_hook",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

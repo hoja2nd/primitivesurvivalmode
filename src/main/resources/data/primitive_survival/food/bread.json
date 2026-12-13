@@ -1,0 +1,29 @@
+{
+  "nutrition": 5,
+  "saturation": 6,
+  "ingredients": [
+    "primitive_survival:roasted_emmer",
+    "primitive_survival:sunflower_seeds",
+    "primitive_survival:roasted_sunflower_seeds",
+    "primitive_survival:chili",
+    "primitive_survival:roasted_chili",
+    "primitive_survival:roasted_pumpkin",
+    "minecraft:egg",
+    "minecraft:brown_egg",
+    "minecraft:blue_egg",
+    "minecraft:kelp",
+    "minecraft:dried_kelp",
+    "minecraft:seagrass",
+    "primitive_survival:dried_seagrass",
+    "minecraft:cocoa_beans",
+    "primitive_survival:roasted_cocoa_beans",
+    "primitive_survival:honeycomb_piece",
+    "minecraft:sugar",
+    "primitive_survival:emmer_grain",
+    "primitive_survival:halite",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "primitive_survival:ginseng",
+    "primitive_survival:animal_fat"
+  ]
+}

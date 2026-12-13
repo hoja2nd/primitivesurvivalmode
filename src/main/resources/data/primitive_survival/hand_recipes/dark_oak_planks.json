@@ -1,0 +1,31 @@
+{
+  "materials": [
+    {
+      "item": "minecraft:dark_oak_log",
+      "count": 1
+    }
+  ],
+  "station": "hand",
+  "result": {
+    "item": "minecraft:dark_oak_planks",
+    "count": 4
+  },
+  "category": "materials",
+  "tools": [
+    {
+      "axe": 1,
+      "hammer": 1
+    }
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "allow_translation": true,
+  "shapeless": true
+}

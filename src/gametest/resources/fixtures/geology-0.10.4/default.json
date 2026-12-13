@@ -1,0 +1,88 @@
+{
+  "veins": [
+    {
+      "block": "primitive_survival:hematite_ore",
+      "max_y": 80,
+      "rarity": 1,
+      "radius": 4,
+      "attempts": 8,
+      "min_y": -40,
+      "length": 144,
+      "surface_rarity": 4,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "max_y": 90,
+      "rarity": 1,
+      "radius": 4,
+      "attempts": 8,
+      "min_y": -16,
+      "length": 128,
+      "surface_rarity": 4,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "minecraft:coal_ore",
+      "max_y": 120,
+      "rarity": 1,
+      "radius": 3,
+      "attempts": 3,
+      "min_y": 0,
+      "length": 128,
+      "surface_rarity": 8,
+      "surface_radius": 2,
+      "surface_depth": 3
+    },
+    {
+      "block": "minecraft:gold_ore",
+      "max_y": 24,
+      "rarity": 2,
+      "radius": 2,
+      "attempts": 4,
+      "min_y": -54,
+      "length": 80,
+      "surface_rarity": 32,
+      "surface_radius": 1,
+      "surface_depth": 3
+    },
+    {
+      "block": "minecraft:lapis_ore",
+      "max_y": 32,
+      "rarity": 2,
+      "radius": 2,
+      "attempts": 4,
+      "min_y": -40,
+      "length": 64,
+      "surface_rarity": 32,
+      "surface_radius": 1,
+      "surface_depth": 3
+    },
+    {
+      "block": "minecraft:diamond_ore",
+      "max_y": -24,
+      "rarity": 3,
+      "radius": 1,
+      "attempts": 2,
+      "min_y": -54,
+      "length": 48,
+      "surface_rarity": 128,
+      "surface_radius": 1,
+      "surface_depth": 2
+    },
+    {
+      "block": "minecraft:emerald_ore",
+      "max_y": 112,
+      "rarity": 3,
+      "radius": 1,
+      "attempts": 2,
+      "min_y": 16,
+      "length": 48,
+      "surface_rarity": 128,
+      "surface_radius": 1,
+      "surface_depth": 2
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "primitive_survival:block/small_branches",
+      "y": 0
+    },
+    "rotation=1": {
+      "model": "primitive_survival:block/small_branches_diagonal",
+      "y": 0
+    },
+    "rotation=2": {
+      "model": "primitive_survival:block/small_branches",
+      "y": 90
+    },
+    "rotation=3": {
+      "model": "primitive_survival:block/small_branches_diagonal",
+      "y": 90
+    },
+    "rotation=4": {
+      "model": "primitive_survival:block/small_branches",
+      "y": 180
+    },
+    "rotation=5": {
+      "model": "primitive_survival:block/small_branches_diagonal",
+      "y": 180
+    },
+    "rotation=6": {
+      "model": "primitive_survival:block/small_branches",
+      "y": 270
+    },
+    "rotation=7": {
+      "model": "primitive_survival:block/small_branches_diagonal",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:torch",
+    "primitive_survival:bronze_lantern",
+    "primitive_survival:stone_lamp"
+  ]
+}

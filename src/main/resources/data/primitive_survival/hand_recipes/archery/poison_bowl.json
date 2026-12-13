@@ -1,0 +1,22 @@
+{
+  "category": "combat",
+  "station": "hand",
+  "shapeless": true,
+  "materials": [
+    {
+      "item": "minecraft:pufferfish",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:fired_bowl",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:poison_bowl",
+    "count": 1
+  }
+}

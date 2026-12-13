@@ -1,0 +1,135 @@
+{
+  "veins": [
+    {
+      "block": "primitive_survival:cassiterite_ore",
+      "min_y": -32,
+      "max_y": 88,
+      "attempts": 6,
+      "length": 64,
+      "radius": 2,
+      "rarity": 2,
+      "surface_rarity": 12,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "primitive_survival:galena_ore",
+      "min_y": -40,
+      "max_y": 64,
+      "attempts": 8,
+      "length": 80,
+      "radius": 2,
+      "rarity": 2,
+      "surface_rarity": 12,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "primitive_survival:sphalerite_ore",
+      "min_y": -40,
+      "max_y": 64,
+      "attempts": 8,
+      "length": 80,
+      "radius": 2,
+      "rarity": 2,
+      "surface_rarity": 12,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "primitive_survival:halite_ore",
+      "min_y": 36,
+      "max_y": 76,
+      "attempts": 1,
+      "length": 448,
+      "radius": 64,
+      "rarity": 4,
+      "province_size": 1024,
+      "vertical_radius": 18,
+      "surface_rarity": 4,
+      "surface_radius": 3,
+      "surface_depth": 6
+    },
+    {
+      "block": "primitive_survival:cinnabar_ore",
+      "min_y": 0,
+      "max_y": 100,
+      "attempts": 4,
+      "length": 48,
+      "radius": 2,
+      "rarity": 2,
+      "surface_rarity": 24,
+      "surface_radius": 1,
+      "surface_depth": 3
+    },
+    {
+      "block": "primitive_survival:quartz_vein",
+      "min_y": -40,
+      "max_y": 112,
+      "attempts": 4,
+      "length": 80,
+      "radius": 2,
+      "rarity": 1,
+      "surface_rarity": 12,
+      "surface_radius": 2,
+      "surface_depth": 4
+    },
+    {
+      "block": "primitive_survival:fine_sandstone",
+      "min_y": 0,
+      "max_y": 100,
+      "attempts": 4,
+      "length": 96,
+      "radius": 5,
+      "rarity": 1
+    },
+    {
+      "block": "primitive_survival:ruby_ore",
+      "min_y": -24,
+      "max_y": 88,
+      "attempts": 2,
+      "length": 16,
+      "radius": 1,
+      "rarity": 5,
+      "surface_rarity": 256,
+      "surface_radius": 1,
+      "surface_depth": 2
+    },
+    {
+      "block": "primitive_survival:sapphire_ore",
+      "min_y": -16,
+      "max_y": 100,
+      "attempts": 2,
+      "length": 16,
+      "radius": 1,
+      "rarity": 5,
+      "surface_rarity": 256,
+      "surface_radius": 1,
+      "surface_depth": 2
+    },
+    {
+      "block": "primitive_survival:garnet_ore",
+      "min_y": -32,
+      "max_y": 80,
+      "attempts": 2,
+      "length": 24,
+      "radius": 1,
+      "rarity": 4,
+      "surface_rarity": 192,
+      "surface_radius": 1,
+      "surface_depth": 2
+    },
+    {
+      "block": "primitive_survival:opal_ore",
+      "min_y": 0,
+      "max_y": 80,
+      "attempts": 2,
+      "length": 16,
+      "radius": 1,
+      "rarity": 5,
+      "surface_rarity": 256,
+      "surface_radius": 1,
+      "surface_depth": 2
+    }
+  ]
+}

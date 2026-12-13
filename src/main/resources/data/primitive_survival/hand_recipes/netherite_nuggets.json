@@ -1,0 +1,21 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "iron_axe": 1,
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:netherite_nugget",
+    "count": 9
+  },
+  "shapeless": true
+}

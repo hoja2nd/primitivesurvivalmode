@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "category": "food",
+  "ingredient": "primitive_survival:venison",
+  "result": {
+    "id": "primitive_survival:cooked_venison"
+  }
+}

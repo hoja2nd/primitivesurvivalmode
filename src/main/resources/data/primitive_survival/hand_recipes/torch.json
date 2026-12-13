@@ -1,0 +1,60 @@
+{
+  "tools": [
+    {}
+  ],
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:torch",
+    "count": 1
+  },
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:branch",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    },
+    {
+      "count": 1,
+      "tag": "primitive_survival:lighting_fuels"
+    },
+    {
+      "item": "primitive_survival:ember",
+      "count": 1
+    }
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "count": 1,
+        "ingredient": 3
+      },
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 2
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "book_variants": [
+    "primitive_survival:light_torch_torch",
+    "primitive_survival:light_torch_ember",
+    "primitive_survival:torch"
+  ],
+  "book_method": "primitive.torch.method.fresh"
+}

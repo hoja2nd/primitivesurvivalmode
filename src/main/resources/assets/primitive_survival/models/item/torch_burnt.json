@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/unlit_torch",
+  "textures": {
+    "layer0": "primitive_survival:item/torch_held_burnt"
+  }
+}

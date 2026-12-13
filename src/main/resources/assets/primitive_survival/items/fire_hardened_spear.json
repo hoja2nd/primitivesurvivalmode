@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [{
+      "when": ["gui", "ground", "fixed", "on_shelf"],
+      "model": {"type": "minecraft:model", "model": "primitive_survival:item/fire_hardened_spear"}
+    }],
+    "fallback": {"type": "minecraft:model", "model": "primitive_survival:item/fire_hardened_spear_in_hand"}
+  }
+}

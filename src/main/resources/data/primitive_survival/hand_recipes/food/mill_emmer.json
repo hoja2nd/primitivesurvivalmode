@@ -1,0 +1,21 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:emmer_grain",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:emmer_flour",
+    "count": 1
+  },
+  "shapeless": true
+}

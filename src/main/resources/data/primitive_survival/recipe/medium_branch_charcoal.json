@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "#primitive_survival:charcoal/medium",
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 1
+  },
+  "experience": 0.15,
+  "cookingtime": 200
+}

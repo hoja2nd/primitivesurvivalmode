@@ -1,0 +1,27 @@
+{
+  "duration": 400,
+  "result": {
+    "item": "minecraft:charcoal",
+    "count": 2
+  },
+  "materials": [
+    {
+      "count": 1,
+      "tag": "minecraft:logs"
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "category": "technology",
+  "station": "hearth",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

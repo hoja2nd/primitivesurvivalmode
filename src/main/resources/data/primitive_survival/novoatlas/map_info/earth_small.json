@@ -1,0 +1,111 @@
+{
+  "height_map": "primitive_survival:earth_small_terrain",
+  "fluid_height_map": "primitive_survival:earth_small_water",
+  "starting_y": -64,
+  "scaling": {
+    "horizontal_scale": {
+      "value": 2.0,
+      "interpolation": "bilinear"
+    },
+    "vertical_scale": 1
+  },
+  "center_offset": [
+    0,
+    0
+  ],
+  "image_wrapping": "repeat",
+  "surface_biomes": {
+    "map": "primitive_survival:earth_small",
+    "strict": true,
+    "biomes": [
+      {
+        "biome": "minecraft:ocean",
+        "color": "#24578A"
+      },
+      {
+        "biome": "minecraft:deep_ocean",
+        "color": "#14304F"
+      },
+      {
+        "biome": "minecraft:warm_ocean",
+        "color": "#278DA8"
+      },
+      {
+        "biome": "minecraft:cold_ocean",
+        "color": "#477491"
+      },
+      {
+        "biome": "minecraft:frozen_ocean",
+        "color": "#A4C7D6"
+      },
+      {
+        "biome": "minecraft:river",
+        "color": "#43A8C8"
+      },
+      {
+        "biome": "minecraft:frozen_river",
+        "color": "#B6D9DF"
+      },
+      {
+        "biome": "minecraft:beach",
+        "color": "#D9CFA0"
+      },
+      {
+        "biome": "minecraft:jungle",
+        "color": "#31852C"
+      },
+      {
+        "biome": "minecraft:sparse_jungle",
+        "color": "#4D9A38"
+      },
+      {
+        "biome": "minecraft:savanna",
+        "color": "#B2AD52"
+      },
+      {
+        "biome": "minecraft:desert",
+        "color": "#D9C785"
+      },
+      {
+        "biome": "minecraft:plains",
+        "color": "#789B44"
+      },
+      {
+        "biome": "minecraft:forest",
+        "color": "#3F742F"
+      },
+      {
+        "biome": "minecraft:birch_forest",
+        "color": "#79A25C"
+      },
+      {
+        "biome": "minecraft:taiga",
+        "color": "#35654C"
+      },
+      {
+        "biome": "minecraft:snowy_taiga",
+        "color": "#718A7D"
+      },
+      {
+        "biome": "minecraft:snowy_plains",
+        "color": "#D9E1E2"
+      },
+      {
+        "biome": "minecraft:frozen_peaks",
+        "color": "#EBF0F3"
+      },
+      {
+        "biome": "minecraft:stony_peaks",
+        "color": "#9A9384"
+      },
+      {
+        "biome": "minecraft:windswept_hills",
+        "color": "#7E8478"
+      },
+      {
+        "biome": "minecraft:cherry_grove",
+        "color": "#E7ACC7"
+      }
+    ]
+  }
+}

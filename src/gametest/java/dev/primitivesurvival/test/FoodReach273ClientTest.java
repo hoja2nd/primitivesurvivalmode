@@ -1,0 +1,59 @@
+package dev.primitivesurvival.test;
+import dev.primitivesurvival.*;
+import dev.primitivesurvival.brewing.*;
+import dev.primitivesurvival.carcass.*;
+import dev.primitivesurvival.client.CarcassScreen;
+import dev.primitivesurvival.client.mixin.ContainerScreenAccessor;
+import dev.primitivesurvival.metallurgy.*;
+import dev.primitivesurvival.tribes.*;
+import java.util.*;
+import java.util.concurrent.atomic.*;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.*;
+import net.minecraft.core.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.animal.dolphin.Dolphin;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.phys.*;
+
+/** Real marine death, carcass extraction, native campfire packets/ticks and symmetric melee range. */
+public final class FoodReach273ClientTest implements FabricClientGameTest {
+    private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static void aim(ClientGameTestContext c,Vec3 at){c.waitTicks(3);float[] a=new float[2];c.runOnClient(mc->{var d=at.subtract(mc.player.getEyePosition());a[0]=(float)Math.toDegrees(Math.atan2(-d.x,d.z));a[1]=(float)-Math.toDegrees(Math.atan2(d.y,Math.hypot(d.x,d.z)));});c.getInput().lookAt(a[0],a[1]);c.waitTicks(3);}
+    private static int count(ServerPlayer p,Item item){return p.getInventory().getNonEquipmentItems().stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum()+p.level().getEntitiesOfClass(ItemEntity.class,p.getBoundingBox().inflate(24),e->e.getItem().is(item)).stream().mapToInt(e->e.getItem().getCount()).sum();}
+    private static void slot(ClientGameTestContext c,int slot){c.runOnClient(mc->{var screen=(AbstractContainerScreen<?>)mc.gui.screen();var s=screen.getMenu().getSlot(slot);var a=(ContainerScreenAccessor)screen;var click=new MouseButtonEvent(a.primitive$getLeft()+s.x+8,a.primitive$getTop()+s.y+8,new MouseButtonInfo(1,0));screen.mouseClicked(click,false);screen.mouseReleased(click);});c.waitTicks(4);}
+    @Override public void runTest(ClientGameTestContext c){
+        var dolphin=new AtomicReference<Dolphin>();var corpse=new AtomicReference<CarcassEntity>();var npc=new AtomicReference<TribeNpc>();var goal=new AtomicReference<MeleeAttackGoal>();var player=new AtomicReference<ServerPlayer>();var bodyId=new AtomicReference<UUID>();var potAt=new BlockPos(-10,301,5);TestWorldSave save;
+        ServerTickEvents.END_SERVER_TICK.register(s->{var p=player.get();var g=goal.get();if(p!=null&&g!=null&&p.level().getServer()==s)g.tick();});
+        try(var world=c.worldBuilder().adjustSettings(ui->{ui.setName("Food and equal tribesman reach273");ui.setAllowCommands(true);}).create()){
+            save=world.getWorldSave();world.getConnection().waitForChunksRender();Consumer<Consumer<ServerPlayer>> server=a->world.getServer().runOnServer(s->a.accept(world.getConnection().getServerPlayer()));
+            server.accept(p->{player.set(p);p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();for(int x=-20;x<=20;x++)for(int z=-12;z<=12;z++)p.level().setBlock(new BlockPos(x,300,z),Blocks.STONE.defaultBlockState(),2);for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)for(int y=301;y<=302;y++)p.level().setBlock(new BlockPos(x,y,z),(Math.abs(x)==4||Math.abs(z)==4?Blocks.STONE:Blocks.WATER).defaultBlockState(),2);var d=EntityTypes.DOLPHIN.create(p.level(),EntitySpawnReason.COMMAND);d.setNoAi(true);d.setPos(.5,301,.5);d.setHealth(1);p.level().addFreshEntity(d);dolphin.set(d);p.teleportTo(.5,301,-2.5);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(dev.primitivesurvival.combat.MetalWeapons.ITEMS.get("iron_longsword")));p.getInventory().setItem(1,new ItemStack(ModItems.STONE_KNIFE));p.inventoryMenu.broadcastChanges();});c.waitTicks(12);aim(c,new Vec3(.5,301.3,.5));c.getInput().pressMouse(1);world.getServer().waitFor(s->!dolphin.get().isAlive());
+            server.accept(p->{var b=p.level().getEntitiesOfClass(CarcassEntity.class,dolphin.get().getBoundingBox().inflate(5),e->dolphin.get().getUUID().equals(e.source())).getFirst();check(b.getItem(0).is(ModItems.SEAFOOD_MEAT)&&b.getItem(0).getCount()==2,"Actual native dolphin death makes one body with two seafood portions");corpse.set(b);bodyId.set(b.getUUID());p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);p.teleportTo(.5,301,-1.5);p.inventoryMenu.broadcastChanges();});c.waitTicks(28);aim(c,corpse.get().getBoundingBox().getCenter());c.takeScreenshot("dolphin-native-carcass-visible-underwater");c.getInput().pressMouse(3);c.waitFor(mc->mc.gui.screen() instanceof CarcassScreen);c.takeScreenshot("dolphin-seafood-in-native-carcass-menu");slot(c,0);server.accept(p->check(p.containerMenu.getCarried().is(ModItems.SEAFOOD_MEAT)&&p.containerMenu.getCarried().getCount()==2&&p.getInventory().getItem(1).getDamageValue()==1,"Real slot packet takes actual dolphin meat and wears the real knife once"));c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(4);
+            server.accept(p->{check(count(p,ModItems.SEAFOOD_MEAT)==2&&corpse.get().getItem(0).isEmpty(),"Closing the native menu transfers the two earned portions without duplication");for(int i=0;i<36;i++)if(i!=8&&p.getInventory().getItem(i).is(ModItems.SEAFOOD_MEAT))p.getInventory().setItem(8,p.getInventory().removeItemNoUpdate(i));for(int x:new int[]{-5,0,5})p.level().setBlock(new BlockPos(x,301,7),Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT,true),3);p.teleportTo(.5,301,4.5);});
+            int index=0;for(Item raw:List.of(ModItems.GAME_MEAT,ModItems.VENISON,ModItems.SEAFOOD_MEAT)){
+                int x=new int[]{-5,0,5}[index++];server.accept(p->{p.teleportTo(x+.5,301,4.5);p.setItemInHand(InteractionHand.MAIN_HAND,raw==ModItems.SEAFOOD_MEAT?p.getInventory().removeItemNoUpdate(8):new ItemStack(raw,2));p.inventoryMenu.broadcastChanges();});aim(c,new Vec3(x+.5,301.3,7.5));c.getInput().pressMouse(3);c.waitTicks(4);server.accept(p->{var fire=(CampfireBlockEntity)p.level().getBlockEntity(new BlockPos(x,301,7));check(fire.getItems().getFirst().is(raw)&&p.getMainHandItem().getCount()==1,"Real native right click puts one raw meat on its campfire");});c.takeScreenshot("native-campfire-cooks-"+raw.getDescriptionId());
+            }
+            c.waitTicks(610);server.accept(p->check(count(p,ModItems.COOKED_GAME_MEAT)==1&&count(p,ModItems.COOKED_VENISON)==1&&count(p,ModItems.COOKED_SEAFOOD_MEAT)==1,"Actual600tick campfires cook one of each meat, including the exact harvested dolphin portion"));c.takeScreenshot("three-native-campfires-finished-meat");
+            server.accept(p->{p.level().setBlock(potAt,Facilities.BLOCKS[Facilities.SMALL].defaultBlockState(),3);var pot=PotBrews.create("beer");long now=PotBrews.now(p.level());PotBrews.set(pot,new PotBrew("beer",600,2400,now-10000,600,2400,now-4800,1200,4800,3));var be=(FacilityBlockEntity)p.level().getBlockEntity(potAt);be.setItem(9,pot);PotBrews.tick(pot,p.level());check(PotBrews.content(pot).stage().equals("beer")&&PotBrews.content(pot).vinegarTotal()==24000,"An old beer pot stays drinkable at its old expiry and receives the slower deadline");p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);p.teleportTo(-9.5,301,3);p.inventoryMenu.broadcastChanges();});aim(c,Vec3.atCenterOf(potAt));c.getInput().pressMouse(3);c.waitFor(mc->mc.player.containerMenu instanceof FacilityMenu);c.takeScreenshot("five-times-slower-vinegar-native-gauge");c.runOnClient(mc->mc.player.closeContainer());
+            server.accept(p->{p.setHealth(20);p.setInvulnerableTime(0);p.teleportTo(13.4,301,3.4);var n=Tribes.TYPES.get("tribesman").create(p.level(),EntitySpawnReason.COMMAND);n.configure(UUID.randomUUID(),"woodland",new BlockPos(10,301,0),false);n.setNoAi(true);n.setPos(10.5,301,.5);p.level().addFreshEntity(n);n.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.STONE_KNIFE));n.setTarget(p);npc.set(n);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.STONE_KNIFE));p.inventoryMenu.broadcastChanges();n.setOnGround(true);var g=new MeleeAttackGoal(n,0,true);check(g.canUse(),"Native melee goal can target the real player on the supported floor; target="+n.getTarget());g.start();goal.set(g);});c.waitTicks(6);aim(c,npc.get().position().add(0,1.5,0));float[] health=new float[1];server.accept(p->{check(!npc.get().isWithinMeleeAttackRange(p),"Diagonal position outside the player's3.5 reach is also outside the tribesman's reach");health[0]=npc.get().getHealth();});c.getInput().pressMouse(1);c.waitTicks(25);server.accept(p->check(npc.get().getHealth()==health[0]&&p.getHealth()==20,"Actual player packet and the native melee goal both miss outside the same diagonal range"));c.takeScreenshot("tribesman-and-player-both-miss-outside-diagonal-reach");
+            server.accept(p->{p.teleportTo(14,301,.5);p.setHealth(20);p.setInvulnerableTime(0);check(npc.get().isWithinMeleeAttackRange(p),"The same weapon reaches once both actors enter the shared radius");});c.waitTicks(25);server.accept(p->{check(p.getHealth()<20,"Native melee goal actually damages the real player inside the shared reach");goal.getAndSet(null).stop();p.teleportTo(13.7,301,.5);health[0]=npc.get().getHealth();});aim(c,npc.get().position().add(0,1.5,0));c.getInput().pressMouse(1);c.waitTicks(5);server.accept(p->check(npc.get().getHealth()<health[0],"Actual C2S player attack also hits inside the same weapon radius"));c.takeScreenshot("both-actors-hit-inside-the-same-weapon-reach");server.accept(p->npc.get().discard());
+            var reload=new AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->reload.set(mc.reloadResourcePacks()));c.waitFor(mc->reload.get().isDone()&&mc.gui.overlay()==null);c.takeScreenshot("food-and-equal-reach-after-resource-reload");
+        }finally{goal.set(null);player.set(null);}
+        try(var world=save.open()){world.getConnection().waitForChunksRender();world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();var b=(CarcassEntity)p.level().getEntity(bodyId.get());check(b!=null&&b.species().equals("minecraft:dolphin")&&b.getItem(0).isEmpty(),"Depleted native dolphin carcass persists through disk reopen without regranting meat");var be=(FacilityBlockEntity)p.level().getBlockEntity(potAt);check(PotBrews.content(be.getItem(9)).vinegarTotal()==24000&&PotBrews.alcohol(be.getItem(9)),"Saved in-flight vinegar retains the new deadline and alcohol stage");});c.takeScreenshot("marine-carcass-and-slower-vinegar-after-disk-reopen");}
+        if(FabricLoader.getInstance().isModLoaded("iris"))c.runOnClient(mc->{try{var api=Class.forName("net.irisshaders.iris.api.v0.IrisApi");check((boolean)api.getMethod("isShaderPackInUse").invoke(api.getMethod("getInstance").invoke(null)),"Iris really uses its shader pack");}catch(Exception e){throw new AssertionError(e);}});
+        PrimitiveSurvival.LOGGER.info("PRIMITIVE_FOOD_REACH273_OK actualDolphinC2SKill=true nativeCorpseExtraction=true earnedSeafoodActuallyCooked=true threeNativeCampfires600ticks=true legacyVinegar24000=true nativeMeleeGoalAndPlayerPackets=true diagonalAndInside=true reload=true diskReopen=true iris={}",FabricLoader.getInstance().isModLoaded("iris"));
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "stone_hammer": 0
+    }
+  ],
+  "category": "processing",
+  "station": "hand",
+  "materials": [
+    {
+      "count": 1,
+      "item": "primitive_survival:quartzite_pebble"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "primitive_survival:quartzite_flake"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "shapeless": true
+}

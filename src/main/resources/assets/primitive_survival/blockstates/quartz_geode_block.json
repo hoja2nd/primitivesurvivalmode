@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "primitive_survival:block/quartz_geode_block"
+    }
+  }
+}

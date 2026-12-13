@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {}
+  ],
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:stone_spear",
+    "count": 1
+  },
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "tag": "primitive_survival:ordinary_flakes",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:thick_branch",
+      "count": 1
+    }
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

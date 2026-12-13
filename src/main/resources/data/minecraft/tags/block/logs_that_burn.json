@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:willow_log",
+    "primitive_survival:tea_log",
+    "primitive_survival:coca_log",
+    "primitive_survival:yew_log",
+    "primitive_survival:stripped_pine_log",
+    "primitive_survival:stripped_coca_log",
+    "primitive_survival:stripped_tea_log",
+    "primitive_survival:stripped_yew_log"
+  ]
+}

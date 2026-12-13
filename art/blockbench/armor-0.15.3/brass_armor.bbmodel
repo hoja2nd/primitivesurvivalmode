@@ -1,0 +1,1054 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "황동 — 투구와 흉갑 픽셀 편집",
+  "model_identifier": "brass_worn_armor",
+  "resolution": {
+    "width": 64,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "투구_head",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -4,
+        24,
+        -4
+      ],
+      "to": [
+        4,
+        32,
+        4
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 1,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            16,
+            8,
+            24,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            16,
+            8,
+            8,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            0,
+            16,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            32,
+            16
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "43e55ef9-fdc7-53d0-b7a6-0d1666a51117",
+      "locked": false,
+      "render_order": "in_front"
+    },
+    {
+      "name": "착용_참고용_head",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -4,
+        24,
+        -4
+      ],
+      "to": [
+        4,
+        32,
+        4
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            16,
+            8,
+            24,
+            16
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            16,
+            8,
+            8,
+            0
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            24,
+            0,
+            16,
+            8
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            24,
+            8,
+            32,
+            16
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "6b2e5245-91a0-5457-9563-6189a2c71385",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "흉갑_body",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -4,
+        12,
+        -2
+      ],
+      "to": [
+        4,
+        24,
+        2
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 1,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            20,
+            20,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            28,
+            20,
+            32,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            28,
+            20,
+            20,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            16,
+            28,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            32
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            32
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "e663564a-9b3d-5928-83a4-33de3fcb64f1",
+      "locked": false,
+      "render_order": "in_front"
+    },
+    {
+      "name": "착용_참고용_body",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -4,
+        12,
+        -2
+      ],
+      "to": [
+        4,
+        24,
+        2
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            20,
+            20,
+            32
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            28,
+            20,
+            32,
+            32
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            28,
+            20,
+            20,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            36,
+            16,
+            28,
+            20
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            32,
+            20,
+            40,
+            32
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            20,
+            20,
+            28,
+            32
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "87686823-ee58-5d0d-8110-893f12d94e6e",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "흉갑_right_arm",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        4,
+        12,
+        -2
+      ],
+      "to": [
+        8,
+        24,
+        2
+      ],
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 1,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            40,
+            20,
+            44,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            20,
+            52,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            20,
+            44,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            16,
+            48,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "92050266-b299-5999-819a-e03beaa49891",
+      "locked": false,
+      "render_order": "in_front"
+    },
+    {
+      "name": "착용_참고용_right_arm",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        4,
+        12,
+        -2
+      ],
+      "to": [
+        8,
+        24,
+        2
+      ],
+      "origin": [
+        5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            40,
+            20,
+            44,
+            32
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            48,
+            20,
+            52,
+            32
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            48,
+            20,
+            44,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            52,
+            16,
+            48,
+            20
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            52,
+            20,
+            56,
+            32
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            44,
+            20,
+            48,
+            32
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "94edfa31-758b-5752-944b-44d0bf6d36af",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "흉갑_left_arm",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -8,
+        12,
+        -2
+      ],
+      "to": [
+        -4,
+        24,
+        2
+      ],
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 1,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            52,
+            20,
+            48,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            44,
+            20,
+            40,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            44,
+            20,
+            48,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            48,
+            16,
+            52,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            56,
+            20,
+            52,
+            32
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            48,
+            20,
+            44,
+            32
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "ef5ff249-7922-5917-9dd7-2607cf90d1af",
+      "locked": false,
+      "render_order": "in_front"
+    },
+    {
+      "name": "착용_참고용_left_arm",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -8,
+        12,
+        -2
+      ],
+      "to": [
+        -4,
+        24,
+        2
+      ],
+      "origin": [
+        -5,
+        22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            32,
+            52,
+            36,
+            64
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            40,
+            52,
+            44,
+            64
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            40,
+            52,
+            36,
+            48
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            44,
+            48,
+            40,
+            52
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            44,
+            52,
+            48,
+            64
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            36,
+            52,
+            40,
+            64
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "d4b81feb-18d7-52f1-a4f7-942ffce5bde8",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "착용_참고용_right_leg",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -0.10000000000000009,
+        0,
+        -2
+      ],
+      "to": [
+        3.9,
+        12,
+        2
+      ],
+      "origin": [
+        1.9,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            20,
+            4,
+            32
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            8,
+            20,
+            12,
+            32
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            8,
+            20,
+            4,
+            16
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            12,
+            16,
+            8,
+            20
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            12,
+            20,
+            16,
+            32
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            4,
+            20,
+            8,
+            32
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "30c381ba-324a-537f-b60c-de5ec7d3e030",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "착용_참고용_left_leg",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -3.9,
+        0,
+        -2
+      ],
+      "to": [
+        0.10000000000000009,
+        12,
+        2
+      ],
+      "origin": [
+        -1.9,
+        12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 0,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            16,
+            52,
+            20,
+            64
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            24,
+            52,
+            28,
+            64
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            24,
+            52,
+            20,
+            48
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            28,
+            48,
+            24,
+            52
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            28,
+            52,
+            32,
+            64
+          ],
+          "texture": 1
+        },
+        "north": {
+          "uv": [
+            20,
+            52,
+            24,
+            64
+          ],
+          "texture": 1
+        }
+      },
+      "uuid": "86920c26-343b-5f3e-a122-9093aa4d8527",
+      "locked": true,
+      "render_order": "default"
+    },
+    {
+      "name": "투구_hat",
+      "type": "cube",
+      "box_uv": false,
+      "from": [
+        -4,
+        24,
+        -4
+      ],
+      "to": [
+        4,
+        32,
+        4
+      ],
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "inflate": 1.5,
+      "autouv": 0,
+      "color": 0,
+      "faces": {
+        "east": {
+          "uv": [
+            32,
+            8,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            48,
+            8,
+            56,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            48,
+            8,
+            40,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            56,
+            0,
+            48,
+            8
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            56,
+            8,
+            64,
+            16
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            40,
+            8,
+            48,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "uuid": "358ef966-82fc-55bc-88e7-e1bb6b4ae8c9",
+      "locked": false,
+      "render_order": "in_front"
+    }
+  ],
+  "outliner": [
+    {
+      "name": "황동 갑옷 — 이 그룹에 칠하기",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "uuid": "665a4e47-a6dc-5726-b82a-64bc784bafa6",
+      "export": true,
+      "isOpen": true,
+      "visibility": true,
+      "children": [
+        "43e55ef9-fdc7-53d0-b7a6-0d1666a51117",
+        "e663564a-9b3d-5928-83a4-33de3fcb64f1",
+        "92050266-b299-5999-819a-e03beaa49891",
+        "ef5ff249-7922-5917-9dd7-2607cf90d1af",
+        "358ef966-82fc-55bc-88e7-e1bb6b4ae8c9"
+      ]
+    },
+    {
+      "name": "착용 참고 인체 — 수정하지 않기",
+      "origin": [
+        0,
+        24,
+        0
+      ],
+      "uuid": "9fdcd49f-ef6b-5455-8ebb-4d8a733f3662",
+      "export": false,
+      "isOpen": false,
+      "visibility": true,
+      "locked": true,
+      "children": [
+        "6b2e5245-91a0-5457-9563-6189a2c71385",
+        "87686823-ee58-5d0d-8110-893f12d94e6e",
+        "94edfa31-758b-5752-944b-44d0bf6d36af",
+        "d4b81feb-18d7-52f1-a4f7-942ffce5bde8",
+        "30c381ba-324a-537f-b60c-de5ec7d3e030",
+        "86920c26-343b-5f3e-a122-9093aa4d8527"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "brass_armor.png",
+      "id": "0",
+      "uuid": "e54287ce-003d-50dc-a1b5-6a6f7fa1ea72",
+      "mode": "bitmap",
+      "particle": false,
+      "render_mode": "default",
+      "visible": true,
+      "use_as_default": true,
+      "width": 64,
+      "height": 32,
+      "uv_width": 64,
+      "uv_height": 32,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAB+0lEQVR4nGNkIABunu36//7VbdzyV24xqOuo4ZS38JzNyDCIAQsxilR0PLCK37myg2GoAxZiFA0Hj+ICTAwjHDAxjHDAxDDCARPDCAdMhBTgqwKHA2AE1fOEAgBfNSgopkqRA9SNywa0ncBy69IRvArU9GywVoMgj4MwIf1DJguISojjTAEwz4JSwusXL8FskDhy9sCln1j5Qd0QUocm0zeP1/5H5p/Ynoo3+wwFwMQwwgELIQWgZH9iOwNKTMNiHtQREhLhZxgWKeD1i5cUGURIP6Xm0wqw3LzxDK8CSxcEW0Q2GCPvE9I/2AEjtQ2EFZTIAYYsRqhnSe/xAxZqG4jNg4O5O83EMMIBE8MIByyUGrCw2/4/clUIqjaxJXlYf2LrikkoVaelSzxcPSz/gwpZmHpYOTKkygAVqOPfPPYgWPiRqn7QBwAIvH11F0zD+gqwNgCu/gCp6gdlGWDpEk9S44dU9YM+AI7vWYghhi8GSVU/ZLLAkQPnGWwcEGxREW7wxAmo3/DuzUeK1Q/6ALBxMAR7BMZGnz0CsUlRz8BwkGHIlQE2DoYMvmFhcD62HiOp6odkGUBN9UOuJfgeWqWB8zURhRup6gdtAKigjSDD8jVIHNvoMqnqB10hKISWX0FNV+TuLwyAkrxv4ibGzfP9UOQIqafUfYQAAC6i9FDkuzzkAAAAAElFTkSuQmCC"
+    },
+    {
+      "name": "mannequin_reference.png",
+      "id": "1",
+      "uuid": "bdccbe77-1008-5a1b-961c-e6b3082a2e28",
+      "mode": "bitmap",
+      "particle": false,
+      "render_mode": "default",
+      "visible": true,
+      "use_as_default": false,
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAdVBMVEUAAAAKvLwAzMwmGgokGAgrHg0zJBE/KhW3g2uzeV5SPYn///+qclmbY0mQWT8Af38AaGhVVVWUYD52SzOBUzmPXj5JJRBCHQp3QjVqQDA0JRIoKCg3Nzc/Pz9KSko6MYlBNZtGOqUDenoFiIgElZUApKQAr6/wvakZAAAAAXRSTlMAQObYZgAAAolJREFUeNrt1l1rHucZReFrj/whu5hSCCQtlOTE/f+/Jz4q9Cu0YIhLcFVpVg+FsOCVehi8jmZgWOzZz33DM4CXlum3gH95GgeAzQZVeL4gTm6Cbp4vqFkD8HwBazPY8wWbMq9utu3mNZ5fotVezbzOE3kBEFbaZuc8kb00NTMUbWJp678Xf2GV7RRtx1TDQQ6XBNvsmL2+2vHq1TftmMPIyAWujtN2cl274ua2jpVpZneXEjjo7XW1q53V9ds4ODO5xIuhvGHvfLI3aixauig415uuO2+vl9+cncfsFw25zL650fXn687jqnXuP68/X3+eV3zE7y6u9eB73MlfAcfbTf3yR8CfAX+if8S/H5/EAbAxj5LN48tULvEBOh8V1AageMTXe2YHAOwHbZxrzPkSR3+ffr8TR2JDzE/4Fj8CDgEwDsW+q+9GsR07hhg2CsALBgMo2v5wNxXnQXMeGQVW7gUAyKI2m6KDsJ8Au3++F5RZO+kKNQjQcLLWgjwUjBXLltFgWWMUUlviocBgNoxNGgMjSxiYAA7zgLFo2hgIENiDU8gQCzDOmViGFAsEuBcQSDCothhpJaDRA8E5fHqH2nTbYm5fHLo1V0u3B7DAuheoeScRYabjjjuzs17cHVaTrTXmK78m9swP34d9oK/dfeXSIH2PW/MXwPvxN/bJlxw8zlYAcEyeI6gNgA/O8P8neN8xe1IHP2gTzegjvhUDfuRygmwEs2GE4mkCDIAzm2R4yAuPsIdR9k8AvMc+3L9+2UEjo4WP0FpgP19O0MzCsqxIoMsdDBvYcQyGmO0ZJRoYCKjLJWY0BAhYwGUBCgkh8MRdOKt+ruqMwAB2OcEX94U1TPbYJP0PkyyAI1S6cSIAAAAASUVORK5CYII="
+    }
+  ],
+  "primitive_survival": {
+    "minecraft": "26.3",
+    "source_version": "0.15.3",
+    "metal": "brass",
+    "texture_path": "src/main/resources/assets/primitive_survival/textures/entity/equipment/humanoid/brass.png",
+    "texture_sha256": "2234655e5fae6da4179fa0684ab535b82baa29d9b30555c51fbf6d86b2adc7fc",
+    "note": "Paint the first armor texture. Keep 64x32 UVs. Return this .bbmodel or the armor PNG. Mannequin is reference only."
+  }
+}

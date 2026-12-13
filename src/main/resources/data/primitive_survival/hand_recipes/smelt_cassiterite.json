@@ -1,0 +1,27 @@
+{
+  "station": "hearth",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:cassiterite",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:tin_nugget",
+    "count": 1
+  },
+  "duration": 240,
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

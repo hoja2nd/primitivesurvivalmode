@@ -1,0 +1,21 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "name": "primitive_survival:torch",
+          "type": "minecraft:item",
+          "modifier": {
+            "source": "block_entity",
+            "include": [
+              "primitive_survival:torch_deadline"
+            ],
+            "type": "minecraft:copy_components"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:block"
+}

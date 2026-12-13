@@ -1,0 +1,205 @@
+{
+  "cultures": {
+    "woodland": {
+      "color": "50633c",
+      "accent": "d4b578",
+      "timber": "minecraft:spruce_log",
+      "wall": "minecraft:spruce_planks",
+      "roof": "minecraft:brown_wool",
+      "offers": [
+        {
+          "id": "rope",
+          "item": "primitive_survival:rope",
+          "count": 8,
+          "price": 1
+        },
+        {
+          "id": "resin",
+          "item": "primitive_survival:resin",
+          "count": 4,
+          "price": 1
+        },
+        {
+          "id": "leather",
+          "item": "minecraft:leather",
+          "count": 4,
+          "price": 2
+        },
+        {
+          "id": "meat",
+          "item": "primitive_survival:cooked_game_meat",
+          "count": 4,
+          "price": 2
+        }
+      ]
+    },
+    "river": {
+      "color": "a87e4b",
+      "accent": "4f9291",
+      "timber": "minecraft:oak_log",
+      "wall": "minecraft:mud_bricks",
+      "roof": "minecraft:hay_block",
+      "offers": [
+        {
+          "id": "fish",
+          "item": "minecraft:cooked_salmon",
+          "count": 4,
+          "price": 1
+        },
+        {
+          "id": "clay",
+          "item": "minecraft:clay_ball",
+          "count": 8,
+          "price": 1
+        },
+        {
+          "id": "bottles",
+          "item": "minecraft:glass_bottle",
+          "count": 4,
+          "price": 2
+        },
+        {
+          "id": "pot",
+          "item": "primitive_survival:fired_pot",
+          "count": 1,
+          "price": 2
+        }
+      ]
+    },
+    "steppe": {
+      "color": "8d4a36",
+      "accent": "ddbb63",
+      "timber": "minecraft:acacia_log",
+      "wall": "minecraft:acacia_planks",
+      "roof": "minecraft:orange_wool",
+      "offers": [
+        {
+          "id": "bronze",
+          "item": "primitive_survival:bronze_ingot",
+          "count": 1,
+          "price": 3
+        },
+        {
+          "id": "seeds",
+          "item": "primitive_survival:sunflower_seeds",
+          "count": 16,
+          "price": 1
+        },
+        {
+          "id": "rope",
+          "item": "primitive_survival:rope",
+          "count": 8,
+          "price": 1
+        },
+        {
+          "id": "saddle",
+          "item": "minecraft:saddle",
+          "count": 1,
+          "price": 8
+        }
+      ]
+    },
+    "arid": {
+      "color": "466779",
+      "accent": "dccda5",
+      "timber": "minecraft:spruce_log",
+      "wall": "minecraft:cobblestone",
+      "roof": "minecraft:spruce_planks",
+      "offers": [
+        {
+          "id": "salt",
+          "item": "primitive_survival:halite",
+          "count": 8,
+          "price": 1
+        },
+        {
+          "id": "glass",
+          "item": "minecraft:glass",
+          "count": 4,
+          "price": 2
+        },
+        {
+          "id": "ash",
+          "item": "primitive_survival:ash",
+          "count": 8,
+          "price": 1
+        },
+        {
+          "id": "copper",
+          "item": "minecraft:copper_ingot",
+          "count": 1,
+          "price": 3
+        }
+      ]
+    },
+    "neanderthal": {
+      "color": "6c5442",
+      "accent": "b19a75",
+      "timber": "minecraft:oak_log",
+      "wall": "minecraft:cobblestone",
+      "roof": "minecraft:brown_wool",
+      "offers": []
+    },
+    "pale": {
+      "color": "7e5e3e",
+      "accent": "57412c",
+      "timber": "minecraft:spruce_log",
+      "wall": "minecraft:cobblestone",
+      "roof": "minecraft:spruce_planks",
+      "offers": [
+        {
+          "id": "mercury",
+          "item": "primitive_survival:mercury_bottle",
+          "count": 1,
+          "price": 3
+        },
+        {
+          "id": "spirit",
+          "item": "primitive_survival:neutral_spirit",
+          "count": 1,
+          "price": 3
+        },
+        {
+          "id": "tablet",
+          "item": "primitive_survival:clay_tablet",
+          "count": 1,
+          "price": 1
+        },
+        {
+          "id": "ginseng",
+          "item": "primitive_survival:ginseng",
+          "count": 2,
+          "price": 2
+        },
+        {
+          "id": "herbal_record",
+          "item": "primitive_survival:stimulant_liquor",
+          "count": 1,
+          "price": 4
+        }
+      ]
+    }
+  },
+  "human": {
+    "health": 24,
+    "speed": 0.25,
+    "damage": 2,
+    "resistance": 0.05
+  },
+  "neanderthal": {
+    "health": 30,
+    "speed": 0.27,
+    "damage": 3,
+    "resistance": 0.35
+  },
+  "rules": {
+    "scan_ticks": 20,
+    "path_ticks": 20,
+    "sleep_distance": 96,
+    "detect_distance": 32,
+    "chase_distance": 60,
+    "combat_chase_distance": 96,
+    "camp_spacing_chunks": 32,
+    "counterfeit_detection": 0.35
+  }
+}

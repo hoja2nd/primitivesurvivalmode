@@ -1,0 +1,39 @@
+{
+  "tools": [
+    {}
+  ],
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 1
+    },
+    {
+      "items": [
+        "minecraft:coal",
+        "minecraft:charcoal"
+      ],
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:scent_masking",
+    "count": 2
+  },
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ],
+  "shapeless": true
+}

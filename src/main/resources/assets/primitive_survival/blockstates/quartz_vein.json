@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "host=0": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=1": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=2": {
+      "model": "primitive_survival:block/quartz_vein_hornfels"
+    },
+    "host=3": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=4": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=5": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=6": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=7": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=8": {
+      "model": "primitive_survival:block/quartz_vein"
+    },
+    "host=9": {
+      "model": "primitive_survival:block/quartz_vein"
+    }
+  }
+}

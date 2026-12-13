@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "all": "primitive_survival:block/pine_leaves"
+  },
+  "parent": "minecraft:block/leaves"
+}

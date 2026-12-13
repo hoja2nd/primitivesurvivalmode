@@ -1,0 +1,10 @@
+{
+  "source": "scripts/Generate-Aurochs.py",
+  "size": [
+    128,
+    96
+  ],
+  "method": "original integer rectangles, fixed coat clusters and face-specific UV painting",
+  "reference": "art/references/aurochs-0.12.0.png",
+  "texture_sha256": "c924a1443f443b892f33fbbc3ddc9d9b650793440df886879b53de8f61ea6093"
+}

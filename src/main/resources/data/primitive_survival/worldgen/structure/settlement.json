@@ -1,0 +1,7 @@
+{
+  "type": "primitive_survival:settlement",
+  "biomes": "#minecraft:is_overworld",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

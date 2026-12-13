@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "primitive_survival:block/tea_top",
+    "side": "primitive_survival:block/tea_log"
+  }
+}

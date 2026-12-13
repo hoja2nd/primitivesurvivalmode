@@ -1,0 +1,59 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "durability_by_material": {
+    "primitive_survival:stone_pebble": 5,
+    "primitive_survival:granite_pebble": 192,
+    "primitive_survival:quartzite_pebble": 224,
+    "primitive_survival:basalt_pebble": 160,
+    "primitive_survival:hornfels_pebble": 160
+  },
+  "materials": [
+    {
+      "items": [
+        "primitive_survival:granite_pebble",
+        "primitive_survival:quartzite_pebble",
+        "primitive_survival:stone_pebble",
+        "primitive_survival:basalt_pebble",
+        "primitive_survival:hornfels_pebble"
+      ],
+      "count": 1
+    },
+    {
+      "tag": "primitive_survival:medium_branch_materials",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "knife": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:stone_hammer",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 2,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

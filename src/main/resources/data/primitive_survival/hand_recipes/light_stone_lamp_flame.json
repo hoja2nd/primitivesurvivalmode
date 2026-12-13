@@ -1,0 +1,21 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:stone_lamp",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "ignition": 0
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:stone_lamp",
+    "count": 1
+  },
+  "shapeless": true,
+  "operation": "lantern_ignite"
+}

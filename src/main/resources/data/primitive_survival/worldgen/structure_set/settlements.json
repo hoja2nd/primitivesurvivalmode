@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "primitive_survival:settlement",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 51807302,
+    "spacing": 16,
+    "separation": 6
+  }
+}

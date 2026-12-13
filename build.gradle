@@ -1,0 +1,698 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'primitive-survival' }
+// Keep verification outputs separate when the user is running a client from the ordinary build.
+if (project.hasProperty('verificationBuildDir')) { layout.buildDirectory.set(file(project.property('verificationBuildDir'))) }
+repositories { mavenCentral() }
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        'primitive_survival' {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+    runs {
+        client {
+            runDir 'run/dev'
+            if (project.hasProperty('graphics')) { vmArg '-Xmx6G'; vmArg '-XX:+UseZGC'; vmArg '-Dfabric.noGui=true'; vmArg '-Dprimitive.graphicsEnhanced=true' }
+            vmArg '-Dprimitive.profile=dev'
+            if (project.hasProperty('smokeTest')) {
+                vmArg '-Dprimitive.smokeTest=true'
+                vmArg '-Dprimitive.muteGameAudio=true'
+            }
+            programArgs '--username', 'Player0'
+            if (file('run/dev/saves/Primitive-Development/level.dat').exists()) {
+                programArgs '--quickPlaySingleplayer', 'Primitive-Development'
+            }
+        }
+        survival {
+            client()
+            runDir 'run/survival'
+            if (project.hasProperty('graphics')) { vmArg '-Xmx6G'; vmArg '-XX:+UseZGC'; vmArg '-Dfabric.noGui=true'; vmArg '-Dprimitive.graphicsEnhanced=true' }
+            vmArg '-Dprimitive.profile=survival'
+            if (project.hasProperty('smokeTest')) {
+                vmArg '-Dprimitive.smokeTest=true'
+                vmArg '-Dprimitive.muteGameAudio=true'
+            }
+            programArgs '--username', 'Player0'
+            if (file('run/survival/saves/Primitive-Survival/level.dat').exists()) {
+                programArgs '--quickPlaySingleplayer', 'Primitive-Survival'
+            }
+        }
+        server { runDir 'run/server' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Separate, replaceable upstream mods; NovoAtlas has the documented LGPL compatibility patch.
+    implementation files('.local/engines/novoatlas-fabric-1.9.1+26.3.x.jar')
+    implementation files('.local/engines/exotic_worlds-fabric-1.0.0+mc26.3.jar')
+    productionRuntimeMods files('.local/engines/novoatlas-fabric-1.9.1+26.3.x.jar',
+        '.local/engines/exotic_worlds-fabric-1.0.0+mc26.3.jar')
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    if (project.hasProperty('graphics')) {
+        clientRuntimeOnly files('.local/graphics/mods/iris-fabric-1.11.7+mc26.3.jar',
+            '.local/graphics/mods/sodium-fabric-0.9.2+mc26.3.jar',
+            (project.hasProperty('dhWaterBaseline')?'.local/graphics/mods/DistantHorizons-3.3.4-26.3-fabric-neoforge.jar':'.local/graphics/mods/DistantHorizons-3.3.3-26.3-fabric-neoforge.jar'))
+    }
+    if (project.hasProperty('graphics') || project.hasProperty('performance')) {
+        // Integrated-server CPU and block-state memory optimizations; omitted by basic fallback.
+        clientRuntimeOnly files('.local/graphics/mods/lithium-fabric-0.26.2+mc26.3.jar',
+            '.local/graphics/mods/ferritecore-9.0.0-fabric.jar')
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'primitive-survival-tests'
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+if (project.hasProperty('graphics') || project.hasProperty('performance')) {
+    dependencies {
+        gametestRuntimeOnly files('.local/graphics/mods/lithium-fabric-0.26.2+mc26.3.jar',
+            '.local/graphics/mods/ferritecore-9.0.0-fabric.jar')
+    }
+}
+
+// Fabric's default server test directory and launch configuration are shared by
+// different verification builds. Keep every agent-run test inside its own build.
+if(project.hasProperty('verificationBuildDir')) {
+    def isolated=file(project.property('verificationBuildDir')).canonicalFile
+    if(!isolated.toPath().startsWith(file('.local').canonicalFile.toPath())) throw new GradleException('Verification build must stay inside .local')
+    def serverTestDirectory=new File(isolated,'run/gameTest')
+    loom.runs.named('gameTest') { runDir serverTestDirectory.absolutePath }
+    tasks.named('runGameTest') { workingDir=serverTestDirectory }
+    tasks.named('deleteGameTestRunDir') { setDelete(serverTestDirectory) }
+    tasks.named('acceptGameTestEula') {
+        setActions([])
+        mustRunAfter(tasks.named('deleteGameTestRunDir'))
+        outputs.upToDateWhen { false }
+        doLast { serverTestDirectory.mkdirs();new File(serverTestDirectory,'eula.txt').text='eula=true\n' }
+    }
+    ['runGameTest','runClientGameTest'].each { testTask ->
+        tasks.named(testTask) {
+            doFirst {
+                def directory=new File(isolated,'loom-run/'+testTask);directory.mkdirs()
+                def template=file('.gradle/loom-cache/launch.cfg').text
+                def roots={ output -> output.files.findAll { it.exists() }.collect { it.absolutePath }.join(File.pathSeparator) }
+                def groups=roots(sourceSets.gametest.output)+File.pathSeparator+File.pathSeparator+roots(sourceSets.main.output)+File.pathSeparator+roots(sourceSets.client.output)
+                template=template.replaceAll('(?m)^\\s*fabric.classPathGroups=.*$',java.util.regex.Matcher.quoteReplacement('\tfabric.classPathGroups='+groups))
+                def launch=new File(directory,'launch.cfg');launch.text=template
+                setJvmArgs(getJvmArgs().findAll { !it.startsWith('-Dfabric.dli.config=') })
+                systemProperty('fabric.dli.config',launch.absolutePath)
+            }
+        }
+    }
+}
+
+loom.runs.named('clientGameTest') {
+    if(project.findProperty('beta1Test')=='revision2837') vmArg '-Dprimitive.visualRevision=2837'
+    if(project.findProperty('appearanceTest')=='baseline2824') vmArg '-Dprimitive.appearanceBaseline=true'
+    if(project.findProperty('beta1Test') in ['pipe2819only','pipe2820only','pipe2821only','pipe2822only']) vmArg '-Dprimitive.pipeOnly=true'
+    if(project.findProperty('beta1Test')=='trough2818only') vmArg '-Dprimitive.troughOnly=true'
+    runDir layout.buildDirectory.dir('run/clientGameTest').get().asFile.absolutePath
+    if(project.hasProperty('dhWaterBaseline')) vmArg '-Dprimitive.dhWaterBaseline=true'
+    vmArg '-Dprimitive.muteGameAudio=true'
+    if(project.hasProperty('qa2828Peer')) vmArg '-Dprimitive.qa2828.peer='+project.findProperty('qa2828Peer')
+    if(project.hasProperty('recipeTabletPeer')) vmArg '-Dprimitive.recipeTabletPeer='+project.findProperty('recipeTabletPeer')
+    if(project.hasProperty('stewPeer')) vmArg '-Dprimitive.stew.peer='+project.findProperty('stewPeer')
+    if(project.findProperty('beta1Test')=='worldgen') vmArg '-Dprimitive.settlementAudit=true'
+    if(project.findProperty('beta1Test')=='archery') vmArg '-Dprimitive.yewAudit=true'
+    if(project.findProperty('beta1Test')=='pen') vmArg '-Dprimitive.repairPenOnly=true'
+    if(!project.hasProperty('appearanceTest')&&(!project.hasProperty('survivalPolishTest')||project.findProperty('survivalPolishTest') in ['remaining','branches','tackle'])) vmArg '-Dprimitive.skipAppearanceScreen=true'
+    if(project.hasProperty('landAnimalTest')) vmArg '-Dprimitive.landAnimalPhase='+project.findProperty('landAnimalTest')
+    vmArg '-Dfabric.noGui=true'
+    if(project.findProperty('territoryTest') == 'memory') vmArg '-Dprimitive.territoryMemoryOnly=true'
+    if(project.findProperty('territoryTest') == 'baseline') vmArg '-Dprimitive.territoryBaseline=true'
+    if(project.findProperty('roamingTest') == 'audit') vmArg '-Dprimitive.roamingAudit=true'
+    if(project.findProperty('roamingTest') == 'all') vmArg '-Dprimitive.territoryStepsOnly=true'
+    if (project.findProperty('wildlifeSurfaceTest') == 'audit') vmArg '-Dprimitive.wildlifeAuditOnly=true'
+    if (project.findProperty('pursuitTest') in ['audit','boundary-audit']) vmArg '-Dprimitive.pursuitAudit=true'
+    if (project.hasProperty('testHunger')) vmArg '-Dprimitive.profile=survival'
+    if (project.hasProperty('orePocketClientTest')) vmArg '-Dprimitive.oreMaskAudit=true'
+    if (project.hasProperty('oreBalanceClientTest')) vmArg '-Dprimitive.oreMaskAudit=true'
+    if (project.hasProperty('graphics')) { vmArg '-Xmx6G'; vmArg '-XX:+UseZGC'; vmArg '-Dprimitive.graphicsEnhanced=true' }
+    if (project.hasProperty('oceanLodClientTest') && project.findProperty('oceanFixtureSource')) vmArg "-Dprimitive.oceanFixtureSource=${project.property('oceanFixtureSource')}"
+    if (project.hasProperty('atlatlCameraTest') && project.property('atlatlCameraTest')=='tooltip') vmArg '-Dprimitive.javelinTooltipOnly=true'
+    if (project.hasProperty('earthSeed')) vmArg "-Dprimitive.earthSeed=${project.property('earthSeed')}"
+    if (project.hasProperty('brewingSeed')) vmArg "-Dprimitive.brewingSeed=${project.property('brewingSeed')}"
+    if (project.hasProperty('brewingClientTest') && project.property('brewingClientTest')=='effects') vmArg '-Dprimitive.brewingEffectsOnly=true'
+    if (project.hasProperty('earthLegacyTest')) vmArg '-Dprimitive.earthLegacy=true'
+    if (project.hasProperty('earthClientTest') && project.property('earthClientTest') != 'target' && !project.hasProperty('earthLegacyTest')) vmArg '-Dprimitive.earthPrototype=true'
+}
+
+// Select an opt-in client suite without changing the default entrypoints.
+tasks.named('processGametestResources') {
+    inputs.property('territoryTest', project.findProperty('territoryTest') ?: '')
+    inputs.property('roamingTest', project.findProperty('roamingTest') ?: '')
+    inputs.property('equipmentVisualTest', project.findProperty('equipmentVisualTest') ?: '')
+    inputs.property('armorRedesignTest', project.hasProperty('armorRedesignTest'))
+    inputs.property('appearanceTest', project.hasProperty('appearanceTest'))
+    inputs.property('landAnimalTest', project.findProperty('landAnimalTest') ?: '')
+    inputs.property('meteorGlintTest', project.hasProperty('meteorGlintTest'))
+    inputs.property('metalWeaponsTest', project.hasProperty('metalWeaponsTest'))
+    inputs.property('meteorTest', project.hasProperty('meteorTest'))
+    inputs.property('plateArmorTest', project.hasProperty('plateArmorTest'))
+    inputs.property('scentMaskingTest', project.hasProperty('scentMaskingTest'))
+    inputs.property('distillationRevisionTest', project.hasProperty('distillationRevisionTest'))
+    inputs.property('lightingTest', project.hasProperty('lightingTest'))
+    inputs.property('shapelessHandTest', project.hasProperty('shapelessHandTest'))
+    inputs.property('recipeBookOrderTest', project.hasProperty('recipeBookOrderTest'))
+    inputs.property('recipeCleanupTest', project.hasProperty('recipeCleanupTest'))
+    inputs.property('survivalPolishTest', project.findProperty('survivalPolishTest') ?: '')
+    inputs.property('beta1Test', project.findProperty('beta1Test') ?: '')
+    inputs.property('stoneFractureTest', project.hasProperty('stoneFractureTest'))
+    inputs.property('hearthFacingTest', project.hasProperty('hearthFacingTest'))
+    inputs.property('testHunger', project.hasProperty('testHunger'))
+    inputs.property('pursuitTest', project.findProperty('pursuitTest') ?: '')
+    inputs.property('wolfArtTest', project.hasProperty('wolfArtTest'))
+    inputs.property('wildlifeSurfaceTest', project.findProperty('wildlifeSurfaceTest') ?: '')
+    inputs.property('wildlifeSurfaceTestPresent', project.hasProperty('wildlifeSurfaceTest'))
+    inputs.property('wildlifeRevisionTest', project.hasProperty('wildlifeRevisionTest'))
+    inputs.property('animalCombatTest', project.hasProperty('animalCombatTest'))
+    inputs.property('animalAITest', project.hasProperty('animalAITest'))
+    inputs.property('coinageTest', project.hasProperty('coinageTest'))
+    inputs.property('worldRestrictionsTest', project.hasProperty('worldRestrictionsTest'))
+    inputs.property('oceanLodClientTest', project.hasProperty('oceanLodClientTest'))
+    inputs.property('miningClientTest', project.hasProperty('miningClientTest'))
+    inputs.property('orePocketClientTest', project.hasProperty('orePocketClientTest'))
+    inputs.property('oreBalanceClientTest', project.hasProperty('oreBalanceClientTest') ? (project.property('oreBalanceClientTest') ?: 'scan') : '')
+    inputs.property('barkClientTest', project.hasProperty('barkClientTest') ? (project.property('barkClientTest') ?: 'all') : '')
+    inputs.property('surfaceOreClientTest', project.hasProperty('surfaceOreClientTest') ? (project.property('surfaceOreClientTest') ?: 'scan') : '')
+    inputs.property('foliageClientTest', project.hasProperty('foliageClientTest'))
+    inputs.property('herbalRevisionClientTest', project.findProperty('herbalRevisionClientTest') ?: '')
+    inputs.property('potBrewingClientTest', project.hasProperty('potBrewingClientTest'))
+    inputs.property('brewingClientTest', project.hasProperty('brewingClientTest'))
+    inputs.property('atlatlCameraTest', project.hasProperty('atlatlCameraTest'))
+    inputs.property('oreRevisionClientTest', project.hasProperty('oreRevisionClientTest'))
+    inputs.property('mineralClientTest', project.hasProperty('mineralClientTest'))
+    inputs.property('graphicsTest', project.hasProperty('graphicsTest'))
+    inputs.property('normalWorldTest', project.hasProperty('normalWorldTest'))
+    inputs.property('balanceClientTest', project.hasProperty('balanceClientTest'))
+    inputs.property('atlatlMotionTest', project.hasProperty('atlatlMotionTest'))
+    inputs.property('atlatlClientTest', project.hasProperty('atlatlClientTest'))
+    inputs.property('panningClientTest', project.hasProperty('panningClientTest'))
+    inputs.property('pixelArtClientTest', project.hasProperty('pixelArtClientTest'))
+    inputs.property('earthClientTest', project.hasProperty('earthClientTest'))
+    inputs.property('earthLegacyTest', project.hasProperty('earthLegacyTest'))
+    inputs.property('mapClientTest', project.hasProperty('mapClientTest'))
+    inputs.property('revisionClientTest', project.hasProperty('revisionClientTest'))
+    inputs.property('craftClientTest', project.hasProperty('craftClientTest'))
+    inputs.property('survivalRevisionTest', project.hasProperty('survivalRevisionTest'))
+    inputs.property('followupClientTest', project.hasProperty('followupClientTest'))
+    inputs.property('beta1Server', project.findProperty('beta1Server') ?: '')
+    doLast {
+        if(project.hasProperty('beta1Test')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            if(project.findProperty('beta1Server')=='water2853') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.WaterVillage2853GameTests']
+            if(project.findProperty('beta1Server')=='palette2858') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Palette2858GameTests']
+            if(project.findProperty('beta1Server')=='paint2856') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Paint2856GameTests']
+            if(project.findProperty('beta1Server')=='quartz2855') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Quartz2855GameTests']
+            if(project.findProperty('beta1Server')=='bread2851') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Bread2851GameTests']
+            if(project.findProperty('beta1Server')=='tobacco2848') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Tobacco2848GameTests']
+            if(project.findProperty('beta1Server')=='revision2847') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2847GameTests']
+            if(project.findProperty('beta1Server')=='revision2846') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2846GameTests']
+            if(project.findProperty('beta1Server')=='revision2845') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2845GameTests']
+            if(project.findProperty('beta1Server')=='revision2844') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2844GameTests']
+            if(project.findProperty('beta1Server')=='revision2839') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2839GameTests']
+            if(project.findProperty('beta1Server')=='revision2840') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2840GameTests']
+            if(project.findProperty('beta1Server')=='nature2841') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.CampNature2841GameTests']
+            if(project.findProperty('beta1Server')=='revision2838') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2838GameTests','dev.primitivesurvival.test.Records2838GameTests']
+            if(project.findProperty('beta1Server')=='lodgedProjectiles2873') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.CarcassProjectilesGameTests']
+            if(project.findProperty('beta1Server')=='revision2836') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Revision2836GameTests']
+            if(project.findProperty('beta1Server')=='trough2818') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Trough2818GameTests','dev.primitivesurvival.test.Trough2816GameTests','dev.primitivesurvival.test.Tobacco2817GameTests']
+            if(project.findProperty('beta1Server')=='tobacco2817') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Tobacco2817GameTests']
+            if(project.findProperty('beta1Server')=='llama2816') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Trough2816GameTests','dev.primitivesurvival.test.Llama2816GameTests','dev.primitivesurvival.test.Floating282GameTests','dev.primitivesurvival.test.Pen2814GameTests']
+            if(project.findProperty('beta1Server')=='trader2815') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Trader2815GameTests']
+            if(project.findProperty('beta1Server')=='fire2814') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.FireRoaming2814GameTests']
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Beta1ClientTest']
+    if(project.findProperty('beta1Test')=='mount2818') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Mount2818ClientTest']
+    if(project.findProperty('beta1Test')=='worldgen') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Beta1WorldgenClientTest']
+            if(project.findProperty('beta1Test')=='refinement') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRefinementClientTest']
+            if(project.findProperty('beta1Test')=='defense') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampDefenseClientTest']
+            if(project.findProperty('beta1Test')=='archery') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ArcheryClientTest']
+            if(project.findProperty('beta1Test')=='aim') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ArcheryAimClientTest']
+            if(project.findProperty('beta1Test')=='repairs') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRepairClientTest']
+            if(project.findProperty('beta1Test')=='lamps') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampLampClientTest']
+            if(project.findProperty('beta1Test')=='revision26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RoamingRevisionClientTest','dev.primitivesurvival.test.PropertyVisitClientTest']
+            if(project.findProperty('beta1Test')=='fire26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireAndLampClientTest','dev.primitivesurvival.test.RecipeBookOrderClientTest','dev.primitivesurvival.test.TorchPoseClientTest']
+            if(project.findProperty('beta1Test')=='final26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireAndLampClientTest','dev.primitivesurvival.test.MetalWeaponsClientTest','dev.primitivesurvival.test.RoamingRevisionClientTest']
+            if(project.findProperty('beta1Test')=='repair261') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Repair261ClientTest']
+            if(project.findProperty('beta1Test')=='lamp262') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.InventoryFlameClientTest']
+            if(project.findProperty('beta1Test')=='lampsPlaced262') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PlacedLampFlameClientTest']
+            if(project.findProperty('beta1Test')=='swords263') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SwordGripClientTest']
+            if(project.findProperty('beta1Test')=='aurochs264') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AurochsShieldClientTest']
+            if(project.findProperty('beta1Test')=='recipes270') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeNavigationClientTest']
+            if(project.findProperty('beta1Test')=='sandstone270') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FineSandstoneClientTest']
+            if(project.findProperty('beta1Test')=='mountCamp270') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MountCamp270ClientTest']
+            if(project.findProperty('beta1Test')=='red271') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RedSand271ClientTest']
+            if(project.findProperty('beta1Test')=='ai271') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CalmPursuit271ClientTest']
+            if(project.findProperty('beta1Test')=='revision271') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RedSand271ClientTest','dev.primitivesurvival.test.CalmPursuit271ClientTest']
+            if(project.findProperty('beta1Test')=='black272') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BlackSand272ClientTest']
+            if(project.findProperty('beta1Test')=='revision273') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Convenience273ClientTest','dev.primitivesurvival.test.BlackSand272ClientTest','dev.primitivesurvival.test.Turtle273ClientTest']
+            if(project.findProperty('beta1Test')=='turtle273') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Turtle273ClientTest']
+            if(project.findProperty('beta1Test')=='meat273') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.GameMeat273ClientTest']
+            if(project.findProperty('beta1Test')=='food273') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FoodReach273ClientTest','dev.primitivesurvival.test.GameMeat273ClientTest']
+            if(project.findProperty('beta1Test')=='bat274') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BatSword274ClientTest']
+            if(project.findProperty('beta1Test')=='revision275') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision275ClientTest','dev.primitivesurvival.test.Camp275ClientTest']
+            if(project.findProperty('beta1Test')=='camp275') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Camp275ClientTest']
+            if(project.findProperty('beta1Test')=='ui276') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MapEffects276ClientTest']
+            if(project.findProperty('beta1Test')=='map277') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Map277ClientTest']
+            if(project.findProperty('beta1Test')=='torch278') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Torch278ClientTest']
+            if(project.findProperty('beta1Test')=='lava279') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Lava279ClientTest']
+            if(project.findProperty('beta1Test')=='shore2710') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Shore2710ClientTest']
+            if(project.findProperty('beta1Test')=='motion2710') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Javelin2710ClientTest']
+            if(project.findProperty('beta1Test')=='mount2710') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Mount2710ClientTest']
+            if(project.findProperty('beta1Test')=='revision2710') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Javelin2710ClientTest','dev.primitivesurvival.test.Mount2710ClientTest','dev.primitivesurvival.test.Shore2710ClientTest']
+            if(project.findProperty('beta1Test')=='leaves2711') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Leaves2711ClientTest']
+            if(project.findProperty('beta1Test')=='grip2711') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Grip2711ClientTest']
+            if(project.findProperty('beta1Test')=='revision2711') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Leaves2711ClientTest','dev.primitivesurvival.test.Grip2711ClientTest']
+            if(project.findProperty('beta1Test')=='grip2712') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Grip2712ClientTest']
+            if(project.findProperty('beta1Test')=='panning2713') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Panning2713ClientTest']
+            if(project.findProperty('beta1Test')=='bowl2714') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Bowl2714ClientTest']
+            if(project.findProperty('beta1Test')=='stew280') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Stew280ClientTest']
+            if(project.findProperty('beta1Test')=='cooked281') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Cooked281ClientTest']
+            if(project.findProperty('beta1Test')=='recipes282') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Recipes282ClientTest','dev.primitivesurvival.test.Advanced282ClientTest','dev.primitivesurvival.test.Physics282ClientTest']
+            if(project.findProperty('beta1Test')=='hearthLeash2866') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.LogLeash2866ClientTest','dev.primitivesurvival.test.Advanced282ClientTest','dev.primitivesurvival.test.CarcassInteractionClientTest','dev.primitivesurvival.test.Physics282ClientTest','dev.primitivesurvival.test.WorldMapClientTest']
+            if(project.findProperty('beta1Test')=='recipes283') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Recipe283ClientTest','dev.primitivesurvival.test.Weapons283ClientTest']
+            if(project.findProperty('beta1Test')=='recipes285') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeNavigationClientTest']
+            if(project.findProperty('beta1Test')=='recipes286') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeNavigationClientTest','dev.primitivesurvival.test.Crafting286ClientTest']
+            if(project.findProperty('beta1Test')=='javelin288') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.JavelinLower288ClientTest','dev.primitivesurvival.test.Grip2712ClientTest']
+            if(project.findProperty('beta1Test')=='tradePanda2867') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.TradePanda2867ClientTest','dev.primitivesurvival.test.Molar2812ClientTest']
+            if(project.findProperty('beta1Test')=='woodBears2868') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WoodBears2868ClientTest']
+            if(project.findProperty('beta1Test')=='recipeTabletPeer') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeTabletPeerClientTest']
+            if(project.findProperty('beta1Test')=='molar2812') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Molar2812ClientTest']
+            if(project.findProperty('beta1Test')=='pen2814') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2814ClientTest']
+            if(project.findProperty('beta1Test')=='prices2825') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Prices2825ClientTest']
+            if(project.findProperty('beta1Test')=='distill2826') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Distillation2826ClientTest']
+            if(project.findProperty('beta1Test')=='distill2827') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Distillation2827ClientTest']
+            if(project.findProperty('beta1Test')=='steps2823') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Footsteps2823ClientTest']
+            if(project.findProperty('beta1Test') in ['pipe2822','pipe2822only']) data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Cigar2822ClientTest']
+            if(project.findProperty('beta1Test') in ['pipe2819','pipe2819only','pipe2820','pipe2820only','pipe2821','pipe2821only']) data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Pipe2819ClientTest']
+            if(project.findProperty('beta1Test') in ['trough2818','trough2818only']) data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Trough2818ClientTest']
+            if(project.findProperty('beta1Test')=='tobacco2817') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tobacco2817ClientTest']
+            if(project.findProperty('beta1Test')=='llama2816') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Llama2816ClientTest']
+            if(project.findProperty('beta1Test')=='trader2815') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Trader2815ClientTest']
+            if(project.findProperty('beta1Test')=='fire2814') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireRoaming2814ClientTest']
+            if(project.findProperty('beta1Test')=='gems2811') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gems2811ClientTest']
+            if(project.findProperty('beta1Test')=='visual2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
+            if(project.findProperty('beta1Test')=='npc2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.AttackSpeed2810ClientTest','dev.primitivesurvival.test.Conversation2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
+            if(project.findProperty('beta1Test')=='gallop2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gallop2810ClientTest','dev.primitivesurvival.test.Conversation2810ClientTest','dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.AttackSpeed2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
+            if(project.findProperty('beta1Test')=='weapons289') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Weapons289ClientTest']
+            if(project.findProperty('beta1Test')=='mercenary288') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Mercenary288ClientTest']
+            if(project.findProperty('beta1Test')=='lantern2895') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BronzeLantern2895ClientTest']
+            if(project.findProperty('beta1Test')=='crowding287') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Crowding287ClientTest']
+            if(project.findProperty('beta1Test')=='recipes284') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WeaponParts284ClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2834build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2834BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2834') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2834ClientTest','dev.primitivesurvival.test.Revision2834LightingClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2833build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2833BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2833') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2833ClientTest','dev.primitivesurvival.test.Revision2833VisualClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2832build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2832BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2832migration') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2832MigrationClientTest']
+            if(project.findProperty('beta1Test')=='revision2832') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2832ClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2831build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2831BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2831') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2831ClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2830build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2830BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2830edge') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2830TradeEdgeClientTest']
+            if(project.findProperty('beta1Test')=='revision2830') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2830ClientTest']
+            if(project.findProperty('beta1Test')=='revision2840') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2840ClientTest']
+            if(project.findProperty('beta1Test')=='revision2841') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2841ClientTest','dev.primitivesurvival.test.CampNature2841ClientTest']
+            if(project.findProperty('beta1Test')=='water2853') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WaterVillage2853ClientTest']
+            if(project.findProperty('beta1Test')=='trough2854') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Trough2854ClientTest']
+            if(project.findProperty('beta1Test')=='palette2858') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Palette2858ClientTest']
+            if(project.findProperty('beta1Test')=='shovelsHorns2880') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ShovelsAndHorns2880ClientTest']
+            if(project.findProperty('beta1Test')=='trophyFurs') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.TrophyFursClientTest']
+            if(project.findProperty('beta1Test')=='revision2859') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2859ClientTest']
+            if(project.findProperty('beta1Test')=='saddle2860') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Saddle2860ClientTest']
+            if(project.findProperty('beta1Test')=='village2861') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Village2861ClientTest']
+            if(project.findProperty('beta1Test')=='hammer2862') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.HandCraftingClientTest']
+            if(project.findProperty('beta1Test')=='waterSpear2862') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SpearWaterClientTest']
+            if(project.findProperty('beta1Test')=='pouchMining2863') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PouchMining2863ClientTest']
+            if(project.findProperty('beta1Test')=='hematite2864') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Hematite2864ClientTest']
+            if(project.findProperty('beta1Test')=='palette2857') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Palette2857ClientTest']
+            if(project.findProperty('beta1Test')=='paint2856') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Paint2856ClientTest']
+            if(project.findProperty('beta1Test')=='quartz2855') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Quartz2855ClientTest']
+            if(project.findProperty('beta1Test')=='quartzGlow2872') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.QuartzGlow2872ClientTest']
+            if(project.findProperty('beta1Test')=='bearSummon') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BearSummonClientTest']
+            if(project.findProperty('beta1Test')=='paleVillageFrames') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PaleVillageFramesClientTest']
+            if(project.findProperty('beta1Test')=='revision2873') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Bread2852ClientTest','dev.primitivesurvival.test.FurnaceInventoryClientTest','dev.primitivesurvival.test.Revision2838ClientTest']
+            if(project.findProperty('beta1Test')=='furnace2873') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FurnaceInventoryClientTest']
+            if(project.findProperty('beta1Test')=='lodgedProjectiles2873') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CarcassProjectilesClientTest','dev.primitivesurvival.test.JavelinLower288ClientTest']
+            if(project.findProperty('beta1Test')=='lodgedProjectiles2874') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CarcassProjectilesClientTest']
+            if(project.findProperty('beta1Test')=='glowBerries2876') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.GlowBerryLightClientTest']
+            if(project.findProperty('beta1Test')=='paleTreasury2877') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PaleTreasuryClientTest']
+            if(project.findProperty('beta1Test')=='bread2852') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Bread2852ClientTest']
+            if(project.findProperty('beta1Test')=='bread2851') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Bread2851ClientTest']
+            if(project.findProperty('beta1Test')=='halite2850') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Halite2850ClientTest']
+            if(project.findProperty('beta1Test')=='reins2849') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Reins2849ClientTest']
+            if(project.findProperty('beta1Test')=='tobacco2848') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tobacco2848ClientTest']
+            if(project.findProperty('beta1Test')=='revision2847') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2847ClientTest']
+            if(project.findProperty('beta1Test')=='doors2846') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BarbarianDoors2846ClientTest']
+            if(project.findProperty('beta1Test')=='visual2846') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.NpcVisual2846ClientTest']
+            if(project.findProperty('beta1Test')=='revision2846') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.NpcVisual2846ClientTest','dev.primitivesurvival.test.BarbarianDoors2846ClientTest','dev.primitivesurvival.test.Revision2846ClientTest']
+            if(project.findProperty('beta1Test')=='revision2845') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2845ClientTest','dev.primitivesurvival.test.JavelinLower288ClientTest']
+            if(project.findProperty('beta1Test')=='revision2844') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2844ClientTest']
+            if(project.findProperty('beta1Test')=='revision2843') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.HelmetHorns2843ClientTest']
+            if(project.findProperty('beta1Test')=='revision2842') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2842ClientTest','dev.primitivesurvival.test.HelmetHorns2842ClientTest']
+            if(project.findProperty('beta1Test')=='nature2841only') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampNature2841ClientTest']
+            if(project.findProperty('beta1Test')=='revision2839') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2839ClientTest']
+            if(project.findProperty('beta1Test')=='records2838') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2838ClientTest']
+            if(project.findProperty('beta1Test')=='revision2838') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Materials2838ClientTest','dev.primitivesurvival.test.Revision2838ClientTest']
+            if(project.findProperty('beta1Test') in ['revision2836','revision2837']) data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2836ClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2829build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2829BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2829') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2829ClientTest']
+            if(project.findProperty('beta1Test')=='tutorial2828build') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tutorial2828BuildClientTest']
+            if(project.findProperty('beta1Test')=='revision2828') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2828ClientTest']
+            if(project.findProperty('beta1Test')=='revision2828peer') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2828PeerClientTest']
+            if(project.findProperty('beta1Test')=='stewPeer280') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Stew280PeerClientTest']
+            if(project.findProperty('beta1Test')=='mobs276') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MobVisual276ClientTest','dev.primitivesurvival.test.BatSword274ClientTest']
+            if(project.findProperty('beta1Test')=='revision276') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MapEffects276ClientTest','dev.primitivesurvival.test.MobVisual276ClientTest','dev.primitivesurvival.test.BatSword274ClientTest']
+            if(project.findProperty('beta1Test')=='blackgen272') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.BlackSandWorldgen272ClientTest']
+            if(project.findProperty('beta1Test')=='repro') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.UserCampReproClientTest']
+            if(project.findProperty('beta1Test')=='pen') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRepairClientTest']
+            if(project.findProperty('beta1Test')=='visuals') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Beta1VisualClientTest']
+            if(project.findProperty('beta1Test')=='fixes') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AnimalMountFixClientTest']
+            if(project.findProperty('beta1Test')=='torch') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.TorchPoseClientTest']
+            if(project.findProperty('beta1Test')=='settlements') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SettlementClientTest']
+            if(project.findProperty('beta1Test')=='eyes') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WolfEyesClientTest']
+            if(project.findProperty('beta1Test')=='mountedCombat') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MountedCombatClientTest']
+            if(project.findProperty('beta1Test')=='all') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRefinementClientTest','dev.primitivesurvival.test.Beta1ClientTest','dev.primitivesurvival.test.Beta1VisualClientTest','dev.primitivesurvival.test.Beta1WorldgenClientTest','dev.primitivesurvival.test.SettlementClientTest','dev.primitivesurvival.test.WolfEyesClientTest','dev.primitivesurvival.test.MountedCombatClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('territoryTest')) {
+            // The legacy ecology render check in "all" requires -Pgraphics.
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest'] = (project.findProperty('territoryTest') == 'all') ? ['dev.primitivesurvival.test.TerritoryPursuitClientTest','dev.primitivesurvival.test.AnimalCombatClientTest','dev.primitivesurvival.test.ScentMaskingClientTest','dev.primitivesurvival.test.AnimalAIClientTest'] : ['dev.primitivesurvival.test.TerritoryPursuitClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('roamingTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AurochsRoamingClientTest']
+            if(project.findProperty('roamingTest') == 'all') data.entrypoints['fabric-client-gametest'] += 'dev.primitivesurvival.test.TerritoryPursuitClientTest'
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('plateArmorTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PlateArmorClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('armorRedesignTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ArmorRedesignClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('appearanceTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.findProperty('appearanceTest') in ['baseline2824','intro2824'] ? ['dev.primitivesurvival.test.Appearance2824ClientTest'] : ['dev.primitivesurvival.test.AppearanceClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('landAnimalTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.findProperty('landAnimalTest')=='bat' ? ['dev.primitivesurvival.test.BatClientTest'] : ['dev.primitivesurvival.test.LandAnimalClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('meteorGlintTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MeteoricGlintClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('metalWeaponsTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MetalWeaponsClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('meteorTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MeteoricIronClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('equipmentVisualTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=(project.findProperty('equipmentVisualTest') in ['shield','pose']) ? ['dev.primitivesurvival.test.ShieldControlsClientTest'] : ['dev.primitivesurvival.test.EquipmentVisualClientTest']
+            if(project.findProperty('equipmentVisualTest') == 'shield') data.entrypoints['fabric-client-gametest'] += 'dev.primitivesurvival.test.PlateArmorClientTest'
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('scentMaskingTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ScentMaskingClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('distillationRevisionTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.DistillationRevisionClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('lightingTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.LightingClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('shapelessHandTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.ShapelessHandClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('recipeBookOrderTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeBookOrderClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('recipeCleanupTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeCleanupClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('survivalPolishTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PrimitiveDifficultyClientTest','dev.primitivesurvival.test.AppearanceClientTest','dev.primitivesurvival.test.RecipeCleanupClientTest','dev.primitivesurvival.test.SurfaceRotationClientTest']
+            if(project.findProperty('survivalPolishTest')=='remaining') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeCleanupClientTest','dev.primitivesurvival.test.SurfaceRotationClientTest']
+            if(project.findProperty('survivalPolishTest')=='appearance') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AppearanceClientTest']
+            if(project.findProperty('survivalPolishTest')=='branches') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SurfaceRotationClientTest']
+            if(project.findProperty('survivalPolishTest')=='tackle') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tackle2887ClientTest']
+            if(project.findProperty('survivalPolishTest')=='difficulty') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PrimitiveDifficultyClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('stoneFractureTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.StoneFractureClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('hearthFacingTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.HearthFacingClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('testHunger')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.TestHungerClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('pursuitTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PursuitClientTest']
+            if(project.findProperty('pursuitTest').startsWith('boundary')) data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.TerritorialBoundaryClientTest']
+            else if(project.findProperty('pursuitTest') != 'audit') data.entrypoints['fabric-client-gametest'] += 'dev.primitivesurvival.test.AnimalCombatClientTest'
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('wolfArtTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WolfArtClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('wildlifeSurfaceTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WildlifeSurfaceClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('wildlifeRevisionTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WildlifeRevisionClientTest','dev.primitivesurvival.test.AnimalCombatClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('animalCombatTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AnimalCombatClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('animalAITest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AnimalAIClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('coinageTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CoinageClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('worldRestrictionsTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.WorldRestrictionsClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('oceanLodClientTest')) {
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.property('oceanLodClientTest')=='all' ? ['dev.primitivesurvival.test.OceanLodClientTest','dev.primitivesurvival.test.GraphicsClientTest'] : project.property('oceanLodClientTest')=='earth' ? ['dev.primitivesurvival.test.GraphicsClientTest'] : ['dev.primitivesurvival.test.OceanLodClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('miningClientTest') || project.hasProperty('orePocketClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.hasProperty('miningClientTest') ? ['dev.primitivesurvival.test.MiningRevisionClientTest'] : ['dev.primitivesurvival.test.OrePocketClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('oreBalanceClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.property('oreBalanceClientTest')=='render' ? ['dev.primitivesurvival.test.OreBalanceRenderClientTest','dev.primitivesurvival.test.SurfaceOreRenderClientTest'] : ['dev.primitivesurvival.test.OreBalanceClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('barkClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.property('barkClientTest')=='only' ? ['dev.primitivesurvival.test.BarkArtClientTest'] : ['dev.primitivesurvival.test.BarkArtClientTest','dev.primitivesurvival.test.PixelArtClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('surfaceOreClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.property('surfaceOreClientTest')=='render' ? ['dev.primitivesurvival.test.SurfaceOreRenderClientTest'] : ['dev.primitivesurvival.test.SurfaceOreClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('foliageClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FoliagePolishClientTest','dev.primitivesurvival.test.PixelArtClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('herbalRevisionClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=project.property('herbalRevisionClientTest')=='only' ? ['dev.primitivesurvival.test.HerbalRevisionClientTest'] : ['dev.primitivesurvival.test.HerbalRevisionClientTest','dev.primitivesurvival.test.PotBrewingClientTest','dev.primitivesurvival.test.PixelArtClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('potBrewingClientTest')){
+            def metadata=new File(destinationDir,'fabric.mod.json')
+            def data=new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PotBrewingClientTest','dev.primitivesurvival.test.PixelArtClientTest']
+            metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+        if(project.hasProperty('brewingClientTest')){
+            def brewingMetadata=new File(destinationDir,'fabric.mod.json')
+            def brewingData=new groovy.json.JsonSlurper().parse(brewingMetadata)
+            brewingData.entrypoints['fabric-client-gametest']=project.property('brewingClientTest')=='effects' ? ['dev.primitivesurvival.test.BrewingClientTest'] : ['dev.primitivesurvival.test.BrewingClientTest','dev.primitivesurvival.test.PixelArtClientTest']
+            brewingMetadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(brewingData))
+        }
+        if (project.hasProperty('atlatlCameraTest') || project.hasProperty('oreRevisionClientTest') || project.hasProperty('mineralClientTest') || project.hasProperty('balanceClientTest') || project.hasProperty('normalWorldTest') || project.hasProperty('graphicsTest') || project.hasProperty('atlatlMotionTest') || project.hasProperty('atlatlClientTest') || project.hasProperty('panningClientTest') || project.hasProperty('pixelArtClientTest') || project.hasProperty('earthClientTest') || project.hasProperty('mapClientTest') || project.hasProperty('revisionClientTest') || project.hasProperty('craftClientTest') || project.hasProperty('survivalRevisionTest') || project.hasProperty('followupClientTest')) {
+            def metadata = new File(destinationDir, 'fabric.mod.json')
+            def data = new groovy.json.JsonSlurper().parse(metadata)
+            data.entrypoints['fabric-client-gametest'] = project.hasProperty('oreRevisionClientTest') ? ['dev.primitivesurvival.test.OreRevisionClientTest','dev.primitivesurvival.test.PixelArtClientTest'] : project.hasProperty('mineralClientTest') ? (project.property('mineralClientTest')=='only' ? ['dev.primitivesurvival.test.MineralClientTest'] : ['dev.primitivesurvival.test.MineralClientTest','dev.primitivesurvival.test.PixelArtClientTest']) : (project.hasProperty('normalWorldTest') || project.hasProperty('graphicsTest')) ? ['dev.primitivesurvival.test.NormalWorldClientTest'] : project.hasProperty('balanceClientTest') ? ['dev.primitivesurvival.test.AtlatlClientTest','dev.primitivesurvival.test.FacilityClientTest'] : project.hasProperty('atlatlMotionTest') ? ['dev.primitivesurvival.test.AtlatlClientTest'] : project.hasProperty('atlatlClientTest') ?
+                ['dev.primitivesurvival.test.AtlatlClientTest','dev.primitivesurvival.test.PixelArtClientTest','dev.primitivesurvival.test.LandscapeClientTest','dev.primitivesurvival.test.HandCraftingClientTest','dev.primitivesurvival.test.FacilityClientTest'] : project.hasProperty('panningClientTest') ?
+                ['dev.primitivesurvival.test.PanningRevisionClientTest','dev.primitivesurvival.test.HandCraftingClientTest','dev.primitivesurvival.test.FacilityClientTest','dev.primitivesurvival.test.PixelArtClientTest','dev.primitivesurvival.test.LandscapeClientTest'] : project.hasProperty('pixelArtClientTest') ?
+                ['dev.primitivesurvival.test.LandscapeClientTest','dev.primitivesurvival.test.PixelArtClientTest'] : project.hasProperty('followupClientTest') ?
+                ['dev.primitivesurvival.test.ExpansionClientTest','dev.primitivesurvival.test.CarcassInteractionClientTest','dev.primitivesurvival.test.LandscapeWorldgenClientTest','dev.primitivesurvival.test.EarthWorldClientTest'] : project.hasProperty('survivalRevisionTest') ?
+                ['dev.primitivesurvival.test.HandCraftingClientTest','dev.primitivesurvival.test.RevisionClientTest','dev.primitivesurvival.test.CarcassInteractionClientTest','dev.primitivesurvival.test.LandscapeClientTest','dev.primitivesurvival.test.EarthWorldClientTest'] : project.hasProperty('craftClientTest') ?
+                ['dev.primitivesurvival.test.HandCraftingClientTest','dev.primitivesurvival.test.ExpansionClientTest','dev.primitivesurvival.test.FacilityClientTest','dev.primitivesurvival.test.WorldMapClientTest'] : project.hasProperty('revisionClientTest') ?
+                ['dev.primitivesurvival.test.RevisionClientTest','dev.primitivesurvival.test.WorldMapClientTest','dev.primitivesurvival.test.EarthWorldClientTest'] : project.hasProperty('mapClientTest') ?
+                ['dev.primitivesurvival.test.WorldMapClientTest','dev.primitivesurvival.test.EarthWorldClientTest'] : ['dev.primitivesurvival.test.EarthWorldClientTest']
+            if(project.hasProperty('atlatlCameraTest')){
+                data.entrypoints['fabric-client-gametest']=project.property('atlatlCameraTest') in ['only','tooltip'] ? ['dev.primitivesurvival.test.JavelinCameraClientTest'] : ['dev.primitivesurvival.test.JavelinCameraClientTest','dev.primitivesurvival.test.AtlatlClientTest']
+            }
+            metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        }
+    }
+}
+
+if (project.hasProperty('graphics')) {
+    tasks.register('prepareGraphicsClientTest', Exec) {
+        dependsOn tasks.named('deleteGameTestRunDir')
+        commandLine 'powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',file('scripts/Prepare-Graphics.ps1').absolutePath,
+            '-GameDirectory',layout.buildDirectory.dir('run/clientGameTest').get().asFile.absolutePath
+    }
+    tasks.named('runClientGameTest') { dependsOn tasks.named('prepareGraphicsClientTest') }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.named('jar') {
+    from('THIRD_PARTY.md')
+    from('third_party/licenses') { into 'third_party/licenses' }
+    from('third_party/patches') { into 'third_party/patches' }
+}
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+test {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+tasks.register('releaseJar', Copy) {
+    group = 'distribution'
+    description = 'Run checks and copy the installable mod into dist/.'
+    dependsOn tasks.named('build')
+    from tasks.named('jar')
+    into layout.projectDirectory.dir('dist')
+}
+
+tasks.register('checkDistribution', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    group = 'verification'
+    description = 'Load the built JAR through a production Fabric server, then exit before world creation.'
+    dependsOn tasks.named('jar')
+    runDir = layout.projectDirectory.dir('.local/production-check')
+    minecraftVersion = project.minecraft_version
+    loaderVersion = project.loader_version
+    installerVersion = '1.1.2'
+    programArgs.addAll('nogui', '--initSettings')
+}
+
+tasks.named('releaseJar') { dependsOn tasks.named('checkDistribution') }

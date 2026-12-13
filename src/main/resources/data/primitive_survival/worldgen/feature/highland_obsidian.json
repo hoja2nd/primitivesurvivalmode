@@ -1,0 +1,7 @@
+{
+  "type": "primitive_survival:highland_obsidian",
+  "minimum_y": 128,
+  "patch_chance": 0.7,
+  "maximum_depth": 3,
+  "minimum_rock_fraction": 0.55
+}

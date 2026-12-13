@@ -1,0 +1,29 @@
+{
+  "category": "combat",
+  "station": "hand",
+  "shapeless": true,
+  "operation": "helmet_hide",
+  "hide": "tiger",
+  "materials": [
+    {
+      "tag": "minecraft:head_armor",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:tiger_hat",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:iron_helmet",
+    "count": 1
+  },
+  "recipe_label": "primitive.helmet_hide.tiger"
+}

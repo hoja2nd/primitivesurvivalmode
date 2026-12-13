@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/rope"
+  },
+  "parent": "minecraft:item/generated"
+}

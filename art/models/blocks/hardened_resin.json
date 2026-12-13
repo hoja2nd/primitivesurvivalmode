@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "to": [
+        11,
+        11,
+        16
+      ],
+      "from": [
+        5,
+        4,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#resin",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#resin",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#resin",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#resin",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#resin",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#resin",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    }
+  ],
+  "textures": {
+    "particle": "primitive_survival:block/hardened_resin",
+    "resin": "primitive_survival:block/hardened_resin"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "primitive_survival:bronze_ingot",
+      "count": 2
+    }
+  ],
+  "tools": [
+    {
+      "iron_hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_knife",
+    "count": 1
+  },
+  "duration": 320,
+  "completion_sound": "minecraft:block.anvil.use",
+  "layouts": [
+    [
+      {
+        "slot": 2,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "metals": {
+    "copper": {
+      "ingot": "minecraft:copper_ingot",
+      "nugget": "minecraft:copper_nugget"
+    },
+    "bronze": {
+      "ingot": "primitive_survival:bronze_ingot",
+      "nugget": "primitive_survival:bronze_nugget"
+    },
+    "brass": {
+      "ingot": "primitive_survival:brass_ingot",
+      "nugget": "primitive_survival:brass_nugget",
+      "new_nugget": true
+    },
+    "iron": {
+      "ingot": "minecraft:iron_ingot",
+      "nugget": "minecraft:iron_nugget"
+    },
+    "gold": {
+      "ingot": "minecraft:gold_ingot",
+      "nugget": "minecraft:gold_nugget"
+    },
+    "tin": {
+      "ingot": "primitive_survival:tin_ingot",
+      "nugget": "primitive_survival:tin_nugget"
+    },
+    "lead": {
+      "ingot": "primitive_survival:lead_ingot",
+      "nugget": "primitive_survival:lead_nugget"
+    },
+    "zinc": {
+      "ingot": "primitive_survival:zinc_ingot",
+      "nugget": "primitive_survival:zinc_nugget"
+    },
+    "netherite": {
+      "ingot": "minecraft:netherite_ingot",
+      "nugget": "primitive_survival:netherite_nugget",
+      "new_nugget": true,
+      "fire_resistant": true
+    }
+  },
+  "armor": {
+    "bronze": {
+      "durability_factor": 14,
+      "helmet_defense": 4,
+      "chest_defense": 10,
+      "enchantability": 9,
+      "toughness": 2,
+      "knockback_resistance": 0.025
+    },
+    "brass": {
+      "durability_factor": 11,
+      "helmet_defense": 3,
+      "chest_defense": 9,
+      "enchantability": 9,
+      "toughness": 1,
+      "knockback_resistance": 0.025
+    }
+  },
+  "native_upper_armor_defense": {
+    "iron": {
+      "helmet": 4,
+      "chestplate": 14,
+      "toughness": 3,
+      "knockback_resistance": 0.05
+    },
+    "gold": {
+      "helmet": 1,
+      "chestplate": 3,
+      "toughness": 0,
+      "knockback_resistance": 0
+    }
+  }
+}

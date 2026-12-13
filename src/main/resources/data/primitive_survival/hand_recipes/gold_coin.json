@@ -1,0 +1,40 @@
+{
+  "station": "large_hearth",
+  "shapeless": true,
+  "category": "technology",
+  "materials": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:coin_mold",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:gold_coin",
+    "count": 9
+  },
+  "duration": 240,
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ],
+  "reusable_materials": [
+    1
+  ]
+}

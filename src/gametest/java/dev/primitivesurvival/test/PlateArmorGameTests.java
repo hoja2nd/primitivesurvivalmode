@@ -1,0 +1,86 @@
+package dev.primitivesurvival.test;
+
+import dev.primitivesurvival.*;
+import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.equipment.PlateArmor;
+import dev.primitivesurvival.metallurgy.*;
+import java.util.*;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+public final class PlateArmorGameTests {
+    @GameTest public void requestedUpperArmorTotalsApplyOnActualEquippedPlayer(GameTestHelper h){
+        int index=0;
+        for(String metal:List.of("gold","bronze","brass","iron")){
+            var p=player(h);String prefix=metal.equals("gold")?"minecraft:golden_":metal.equals("iron")?"minecraft:iron_":P+metal+"_";
+            p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(item(prefix+"helmet")));p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(item(prefix+"chestplate")));
+            p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());p.doTick();
+            check(h,p.getArmorValue()==new int[]{4,14,12,18}[index++],"Native equipped "+metal+" helmet/cuirass has requested total half-heart armor points");
+        }h.succeed();
+    }
+    private static final String P="primitive_survival:";
+    private static final List<String> METALS=List.of("copper","bronze","brass","iron","gold","tin","lead","zinc","netherite");
+    private static void check(GameTestHelper h,boolean ok,String why){h.assertTrue(ok,Component.literal(why));}
+    private static ServerPlayer player(GameTestHelper h){var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));return p;}
+    private static FacilityBlockEntity facility(GameTestHelper h,int station){var pos=h.absolutePos(new BlockPos(1,2,1));h.getLevel().setBlock(pos,Facilities.BLOCKS[station].defaultBlockState(),3);return (FacilityBlockEntity)h.getLevel().getBlockEntity(pos);}
+    private static void tick(GameTestHelper h,FacilityBlockEntity be,int n){for(int i=0;i<n;i++)FacilityBlockEntity.tick(h.getLevel(),be.getBlockPos(),be.getBlockState(),be);}
+    private static String id(String metal,String suffix){return (List.of("copper","iron","gold").contains(metal)||metal.equals("netherite")&&suffix.equals("ingot")?"minecraft:":P)+metal+"_"+suffix;}
+    private static Item item(String id){return RecipeCatalog.item(id);}
+    private static int count(ServerPlayer p,Item item){return p.getInventory().getNonEquipmentItems().stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum();}
+    @GameTest public void nineIngotFracturesRequireIronAxeAndAnyActualHammer(GameTestHelper h){
+        var p=player(h);var grid=p.inventoryMenu.getCraftSlots();
+        for(String m:METALS){p.getInventory().clearContent();grid.clearContent();p.inventoryMenu.setCarried(ItemStack.EMPTY);grid.setItem(8,new ItemStack(item(id(m,"ingot"))));p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+            check(h,!HandCrafting.craft(p,P+m+"_nuggets",1,Map.of()).equals("crafted:1")&&grid.getItem(8).getCount()==1,"Hammer alone cannot cut "+m);
+            p.getInventory().setItem(1,new ItemStack(Items.STONE_AXE));check(h,!HandCrafting.craft(p,P+m+"_nuggets",1,Map.of()).equals("crafted:1"),"Stone axe cannot replace iron axe");
+            p.getInventory().setItem(1,new ItemStack(Items.IRON_AXE));p.getInventory().setItem(0,new ItemStack(ModItems.STONE_HAMMER));
+            check(h,HandCrafting.craft(p,P+m+"_nuggets",1,Map.of()).equals("crafted:1"),"Any hammer and iron axe cuts "+m+" from a corner cell");
+            check(h,count(p,item(id(m,"nugget")))==9&&grid.isEmpty()&&p.getInventory().getItem(0).getDamageValue()==1&&p.getInventory().getItem(1).getDamageValue()==1,"Nine fragments, exact input and both real tool wear: "+m);
+        }h.succeed();
+    }
+    @GameTest public void platesUseLiveIronHammerHeatAndBothHearths(GameTestHelper h){
+        var p=player(h);
+        for(int station:new int[]{Facilities.SMALL,Facilities.LARGE}){var be=facility(h,station);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
+            for(String m:METALS){be.clearContent();be.selected=P+m+"_plates";be.progress=0;be.burn=0;p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(ModItems.STONE_HAMMER));be.setItem(4,new ItemStack(item(id(m,"ingot"))));tick(h,be,210);
+                check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Cold hearth cannot forge");be.burn=1000;tick(h,be,205);check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Stone hammer cannot forge plates station="+station+" metal="+m+" result="+be.getItem(9)+" selected="+be.selected);
+                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));be.progress=0;tick(h,be,199);check(h,be.getItem(9).isEmpty(),"No early plate result");
+                p.getInventory().setItem(0,ItemStack.EMPTY);tick(h,be,5);check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Removed owned tool blocks completion");
+                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));tick(h,be,200);check(h,be.getItem(9).is(item(P+m+"_plate"))&&be.getItem(9).getCount()==4&&be.getItem(4).isEmpty(),"Exactly four plates in station="+station+" metal="+m);
+                check(h,p.getInventory().getItem(0).getDamageValue()==1,"One forging wears only the real iron hammer once");
+            }
+        }h.succeed();
+    }
+    @GameTest public void eightArmorPatternsUseLargeHearthAndKeepNativeComponents(GameTestHelper h){
+        var p=player(h);var small=facility(h,Facilities.SMALL);check(h,!small.supports(RecipeCatalog.all().get(P+"bronze_helmet")),"Small hearth rejects armor");var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
+        for(String m:List.of("bronze","brass","iron","gold"))for(String kind:List.of("helmet","chestplate")){
+            be.clearContent();be.progress=0;be.burn=2000;be.selected=P+m+"_"+kind;p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+            var row=RecipeCatalog.all().get(be.selected);var recipe=RecipeCatalog.resolve(be.selected,row,true);be.setItem(4,new ItemStack(item(P+m+"_plate"),recipe.materials().getFirst().count()));check(h,be.plan()==null,"Stacking plates cannot replace vanilla armor layout");be.clearContent();
+            for(var cell:RecipeLayout.cells(row,0,recipe.materials()))be.setItem(cell.slot(),new ItemStack(item(P+m+"_plate")));
+            check(h,be.plan()!=null,"Native pattern is accepted for "+m+" "+kind);tick(h,be,be.duration()-1);check(h,be.getItem(9).isEmpty(),"Armor waits full data-defined duration");tick(h,be,1);
+            var result=be.getItem(9);var expected=item((m.equals("iron")||m.equals("gold")?"minecraft:":P)+(m.equals("gold")?"golden":m)+"_"+kind);
+            check(h,result.is(expected)&&result.getCount()==1&&be.materials().stream().allMatch(s->be.getItem(s).isEmpty()),"Correct armor and exact plate consumption");
+            check(h,result.getMaxStackSize()==1&&result.isDamageableItem()&&result.has(DataComponents.EQUIPPABLE)&&result.has(DataComponents.ATTRIBUTE_MODIFIERS),"Native equipping, attributes, nonstacking and durability");
+            var tag=be.saveWithFullMetadata(h.getLevel().registryAccess());var restored=(FacilityBlockEntity)BlockEntity.loadStatic(be.getBlockPos(),be.getBlockState(),tag,h.getLevel().registryAccess());check(h,ItemStack.isSameItemSameComponents(restored.getItem(9),result),"Real block entity save codec retains finished armor");
+        }
+        check(h,PlateArmor.ITEMS.keySet().stream().noneMatch(n->n.endsWith("boots")||n.endsWith("leggings")),"No new boots/leggings items");h.succeed();
+    }
+    @GameTest public void realEquippedArmorReducesDamageAndWearsNatively(GameTestHelper h){
+        var p=player(h);p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(item(P+"bronze_helmet")));p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(item(P+"bronze_chestplate")));
+        p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());p.doTick();p.setInvulnerableTime(0);var wolf=net.minecraft.world.entity.EntityTypes.WOLF.create(h.getLevel(),net.minecraft.world.entity.EntitySpawnReason.COMMAND);wolf.setPos(p.position().add(0,0,2));float before=p.getHealth();p.hurtServer(h.getLevel(),p.damageSources().mobAttack(wolf),10);float damage=before-p.getHealth();check(h,damage>0&&damage<10,"Actual native armor mitigates animal damage: "+damage);
+        check(h,p.getItemBySlot(EquipmentSlot.HEAD).getDamageValue()>0&&p.getItemBySlot(EquipmentSlot.CHEST).getDamageValue()>0,"Actual native damage wears both pieces");
+        check(h,p.getItemBySlot(EquipmentSlot.LEGS).isEmpty()&&p.getItemBySlot(EquipmentSlot.FEET).isEmpty(),"No legs/feet armor inserted");h.succeed();
+    }
+    @GameTest public void automaticPlatesNeverStealFromAlloyOrReusableCoinMold(GameTestHelper h){
+        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+        be.burn=1000;be.setItem(4,new ItemStack(Items.IRON_INGOT));tick(h,be,200);check(h,be.getItem(9).is(item(P+"iron_plate"))&&be.getItem(9).getCount()==4,"Loose ingot defaults to plates with an owned iron hammer");
+        be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.COPPER_INGOT));be.setItem(5,new ItemStack(Minerals.TIN_NUGGET));tick(h,be,240);check(h,be.getItem(9).is(Minerals.BRONZE_INGOT),"Iron hammer never lets plate fallback steal an alloy input");
+        be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.GOLD_INGOT));be.setItem(5,new ItemStack(Minerals.COIN_MOLD));tick(h,be,240);check(h,be.getItem(9).is(Minerals.GOLD_COIN)&&be.getItem(9).getCount()==9&&be.getItem(5).getCount()==1,"Gold with a reusable mold still makes nine coins even while iron hammer is owned");h.succeed();
+    }
+}

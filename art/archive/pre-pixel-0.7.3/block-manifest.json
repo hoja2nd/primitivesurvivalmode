@@ -1,0 +1,170 @@
+[
+  {
+    "height": 16,
+    "source": "art/block-source/basalt.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/basalt.png",
+    "sha256": "64416D501E68F49775D6C9A41F745637C14C6A39437CDA11E8EF931B9E0466A2"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/bloomery_clay.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/bloomery_clay.png",
+    "sha256": "1B395E8910F90C2C3FEF83477FF68AF32150A641225015DCEA4304C15610D18A"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/chert.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/chert.png",
+    "sha256": "2E2A989520829FC9BAB87C9697750490DEA846B709216219B790363BF7D5B0CB"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/copper_vein.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/copper_vein.png",
+    "sha256": "A776C885437B91D6BEC1E8AA581F3DEB4D5D51A93E7739BE34BEA15AA3891325"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/dry_plant.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/dry_plant.png",
+    "sha256": "B84C57EBB4D972EA1EB6CC9931DFC9CE60C87569CF085F8B6F2BE6193C32AFC7"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/forge_stone.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/forge_stone.png",
+    "sha256": "58D6DEA3A6F5003C96A825E54B2195576CF87A0084E377A6CD35CAA941CA024E"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/granite.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/granite.png",
+    "sha256": "BA0637C3E5929498508C10E9C67A0EF2BF69943B5392B622ED240BE8125C40B8"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/hardened_resin.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/hardened_resin.png",
+    "sha256": "E16751B7E1C3C25CD6EAF6B5E03D12AF77FC3549EFA2E1652AC7A71C40A85F93"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/hearth_lit.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/hearth_lit.png",
+    "sha256": "734E610A556E272D488B29320985D977461C5CD3185288B2C8788E31039F6844"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/hearth.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/hearth.png",
+    "sha256": "045F86DF6E80D5C24FF50143258E90DA8C6BDE5B4786C0D41513CAD610E5AB2B"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/hematite_ore.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/hematite_ore.png",
+    "sha256": "1606EF5B52F9C326365AA3C51C6D7B3255F3029F15B0E0839653540B92D3BA7D"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/hornfels.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/hornfels.png",
+    "sha256": "51CB25C8C130FAF5779AB9D394099BE32AABEE3979657DEED617BF35BBB31BCD"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/kiln_clay.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/kiln_clay.png",
+    "sha256": "3AF68DFA780B176D9FE6056DC8D692262737339B146B249D437F58F3FB6FCE86"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/limestone.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/limestone.png",
+    "sha256": "FB27EB13DDB062559326B17181938C743E2969D07FC2191A77480D30651B6EEB"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/obsidian.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/obsidian.png",
+    "sha256": "7BF3D2F0845CC695972B440911EA809E1E7D455E21A35F729CA93436B8FAED7A"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/pine_leaves.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/pine_leaves.png",
+    "sha256": "793605919F392074AD06AB5021EE8ED4A8FABACB54432BA10BDACB2AB3CFDFDF"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/pine_log_top.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/pine_log_top.png",
+    "sha256": "B7D36FA8E7B1DE34F5C149AC760472994A632C7D069D9DFD6F43255578F7B404"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/pine_log.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/pine_log.png",
+    "sha256": "C9C84C53672AE0FCF9ACE54DAE2EE329AB4DD511ACD556B68A363CB48BCCC700"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/pine_planks.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/pine_planks.png",
+    "sha256": "54E97FD111E12C06BF685494B00B92CDFBF0E686EAB0602EA49AA2BE93123FB0"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/pine_sapling.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/pine_sapling.png",
+    "sha256": "FE1C467B2C2EC430E88EC1C9309987DEEB170B87C8661116095B1AF62565179D"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/quartzite.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/quartzite.png",
+    "sha256": "FB6D374BD28A8E2F48D864176FDEB8AD8647DC034E0ABFDCC1FC063D838C399D"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/sandstone.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/sandstone.png",
+    "sha256": "8A53EC456E7087D7D31F1AD551BCC09A50E9416E8ED8695CD8A3A5FA12D4C1E0"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/shale.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/shale.png",
+    "sha256": "4028B989CFF4B2C29228CC5E5C03B30E1A8D4FE65753506FCCF0A70253C64989"
+  },
+  {
+    "height": 16,
+    "source": "art/block-source/torch_block.png",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/block/torch_block.png",
+    "sha256": "BD707465425F7501CB6FCC43FD0C8A23AF19FF936A0FAE2DC9A18190D192B930"
+  }
+]

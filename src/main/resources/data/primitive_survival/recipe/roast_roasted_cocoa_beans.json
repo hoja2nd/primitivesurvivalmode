@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "minecraft:cocoa_beans",
+  "result": {
+    "id": "primitive_survival:roasted_cocoa_beans",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

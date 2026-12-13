@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "all": "primitive_survival:block/shale"
+  },
+  "parent": "minecraft:block/cube_all"
+}

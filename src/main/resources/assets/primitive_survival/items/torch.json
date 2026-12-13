@@ -1,0 +1,58 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "primitive_survival:item/torch_first_person"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "primitive_survival:item/torch_flame",
+              "model": {
+                "type": "primitive_survival:torch_flame",
+                "first_person": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "when": [
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "primitive_survival:item/torch_held"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "primitive_survival:item/torch_held",
+              "model": {
+                "type": "primitive_survival:torch_flame",
+                "first_person": false
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/torch"
+    }
+  }
+}

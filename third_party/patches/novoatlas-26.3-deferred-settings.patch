@@ -1,0 +1,68 @@
+diff --git a/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/DeferredSettings.java b/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/DeferredSettings.java
+new file mode 100644
+index 0000000..2157eea
+--- /dev/null
++++ b/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/DeferredSettings.java
+@@ -0,0 +1,42 @@
++package com.thedeathlycow.novoatlas.impl.gen.chunk;
++
++import com.google.common.base.Suppliers;
++import com.mojang.datafixers.util.Either;
++import java.util.Optional;
++import java.util.function.Predicate;
++import java.util.function.Supplier;
++import java.util.stream.Stream;
++import net.minecraft.core.Holder;
++import net.minecraft.core.HolderOwner;
++import net.minecraft.core.component.DataComponentMap;
++import net.minecraft.resources.Identifier;
++import net.minecraft.resources.ResourceKey;
++import net.minecraft.tags.TagKey;
++import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
++
++/** LGPL-3.0-or-later. Primitive Survival compatibility patch, 2026-10-12.
++ * 26.3 loads world presets concurrently with settings/density registries.
++ * Delay NovoAtlas's derived settings until the registry references have been bound.
++ */
++final class DeferredSettings extends Holder.Reference<NoiseGeneratorSettings> {
++    private final Supplier<NoiseGeneratorSettings> resolved;
++    DeferredSettings(Supplier<Holder<NoiseGeneratorSettings>> supplier) {
++        super(Type.STAND_ALONE,new HolderOwner<>(){},null,null);
++        this.resolved=Suppliers.memoize(()->supplier.get().value());
++    }
++    @Override public NoiseGeneratorSettings value(){return resolved.get();}
++    @Override public boolean isBound(){return true;}
++    @Override public boolean areComponentsBound(){return true;}
++    @Override public boolean is(Identifier key){return false;}
++    @Override public boolean is(ResourceKey<NoiseGeneratorSettings> key){return false;}
++    @Override public boolean is(Predicate<ResourceKey<NoiseGeneratorSettings>> predicate){return false;}
++    @Override public boolean is(TagKey<NoiseGeneratorSettings> tag){return false;}
++    @Override public boolean is(Holder<NoiseGeneratorSettings> other){return value().equals(other.value());}
++    @Override public Stream<TagKey<NoiseGeneratorSettings>> tags(){return Stream.empty();}
++    @Override public DataComponentMap components(){return DataComponentMap.EMPTY;}
++    @Override public Either<ResourceKey<NoiseGeneratorSettings>,NoiseGeneratorSettings> unwrap(){return Either.right(value());}
++    @Override public Optional<ResourceKey<NoiseGeneratorSettings>> unwrapKey(){return Optional.empty();}
++    @Override public Holder.Kind kind(){return Holder.Kind.DIRECT;}
++    @Override public boolean canSerializeIn(HolderOwner<NoiseGeneratorSettings> owner){return true;}
++    @Override public String toString(){return "Deferred NovoAtlas settings";}
++}
+diff --git a/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/ImageMapChunkGenerator.java b/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/ImageMapChunkGenerator.java
+index 183b7d9..cb0e246 100644
+--- a/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/ImageMapChunkGenerator.java
++++ b/common/src/main/java/com/thedeathlycow/novoatlas/impl/gen/chunk/ImageMapChunkGenerator.java
+@@ -43,7 +43,7 @@ public final class ImageMapChunkGenerator extends ImageBasedChunkGenerator {
+     ) {
+         super(
+                 biomeSource,
+-                applyHeightMapToDensityFunctions(settings.value(), mapInfo, undergroundDensityFunction),
++                new DeferredSettings(() -> applyHeightMapToDensityFunctions(settings.value(), mapInfo, undergroundDensityFunction)),
+                 mapInfo,
+                 undergroundDensityFunction,
+                 enableCarvers
+@@ -69,4 +69,4 @@ public final class ImageMapChunkGenerator extends ImageBasedChunkGenerator {
+     protected MapCodec<ImageMapChunkGenerator> codec() {
+         return CODEC;
+     }
+-}
+\ No newline at end of file
++}

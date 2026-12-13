@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:ginseng"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primitive_survival:ginseng_soil",
+        "state": {
+          "age": "3"
+        }
+      }
+    }
+  ]
+}

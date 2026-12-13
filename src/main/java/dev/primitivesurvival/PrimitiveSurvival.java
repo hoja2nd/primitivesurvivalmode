@@ -1,0 +1,90 @@
+package dev.primitivesurvival;
+
+import net.fabricmc.api.ModInitializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public final class PrimitiveSurvival implements ModInitializer {
+    public static final String MOD_ID = "primitive_survival";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    @Override
+    public void onInitialize() {
+        dev.primitivesurvival.world.LogTroughs.registerUse();
+        dev.primitivesurvival.world.WoodStripping.registerUse();
+        ModComponents.initialize();
+        dev.primitivesurvival.appearance.PlayerAppearance.initialize();
+        ModItems.initialize();
+        dev.primitivesurvival.equipment.TrophyFurs.initialize();
+        dev.primitivesurvival.painting.Paints.initialize();
+        dev.primitivesurvival.painting.PaintBoxes.initialize();
+        dev.primitivesurvival.painting.Painting.initialize();
+        dev.primitivesurvival.records.ClayTablets.initialize();
+        dev.primitivesurvival.metallurgy.Minerals.initialize();
+        dev.primitivesurvival.equipment.PlateArmor.initialize();
+        dev.primitivesurvival.equipment.GreekArmor.initialize();
+        dev.primitivesurvival.metallurgy.MeteoricIron.initialize();
+        dev.primitivesurvival.combat.MetalWeapons.initialize();
+        SandPanningItem.initialize();
+        dev.primitivesurvival.combat.Javelins.initialize();
+        dev.primitivesurvival.mounts.Mounts.initialize();
+        dev.primitivesurvival.equipment.FiberBed.initialize();
+        CombatRules.initialize();
+        MiningRules.initialize();
+        TestingRules.initialize();
+        dev.primitivesurvival.difficulty.PrimitiveDifficulty.initialize();
+        Embers.initialize();
+        EmberCopies.initialize();
+        ModMenus.initialize();
+        dev.primitivesurvival.storage.MaterialPouch.initialize();
+        dev.primitivesurvival.world.SurfaceResources.initialize();
+        dev.primitivesurvival.world.Geology.initialize();
+        dev.primitivesurvival.world.QuartzGeodes.initialize();
+        dev.primitivesurvival.world.BlackSand.initialize();
+        dev.primitivesurvival.world.Volcanoes.initialize();
+        dev.primitivesurvival.world.HighlandObsidian.initialize();
+        dev.primitivesurvival.world.earth.EarthWorld.initialize();
+        dev.primitivesurvival.world.earth.EarthPoles.initialize();
+        dev.primitivesurvival.map.WorldMapSync.initialize();
+        dev.primitivesurvival.metallurgy.Facilities.initialize();
+        dev.primitivesurvival.metallurgy.Distiller.initialize();
+        dev.primitivesurvival.brewing.Brewing.initialize();
+        dev.primitivesurvival.bees.Honey.initialize();
+        dev.primitivesurvival.food.Stews.initialize();
+        dev.primitivesurvival.food.Bread.initialize();
+        dev.primitivesurvival.food.BreadCampfireRecipe.initialize();
+        dev.primitivesurvival.food.StewCampfireRecipe.initialize();
+        dev.primitivesurvival.network.JavelinShot.initialize();
+        dev.primitivesurvival.entities.Wildlife.initialize();
+        dev.primitivesurvival.entities.ScentMasking.initialize();
+        dev.primitivesurvival.carcass.Carcasses.initialize();
+        dev.primitivesurvival.tribes.MolarReputation.initialize();
+        dev.primitivesurvival.tribes.Tribes.initialize();
+        dev.primitivesurvival.tribes.CampDoors.initialize();
+        dev.primitivesurvival.tribes.CampProperty.initialize();
+        dev.primitivesurvival.fire.LightingClock.initialize();
+        dev.primitivesurvival.fire.GlowBerryLights.initialize();
+        dev.primitivesurvival.fire.Torches.initialize();
+        dev.primitivesurvival.fire.Lanterns.initialize();
+        dev.primitivesurvival.fire.BeltLanterns.initialize();
+        dev.primitivesurvival.fire.Campfires.initialize();
+        dev.primitivesurvival.fire.FireTransfer.initialize();
+        dev.primitivesurvival.world.Pines.initialize();
+        dev.primitivesurvival.world.Yews.initialize();
+        dev.primitivesurvival.world.WoodStripping.initialize();
+        dev.primitivesurvival.world.LogTroughs.initialize();
+        dev.primitivesurvival.records.RecordShelves.initialize();
+        dev.primitivesurvival.records.PaleRecords.initialize();
+        dev.primitivesurvival.tobacco.Tobacco.initialize();
+        dev.primitivesurvival.combat.Archery.initialize();
+        dev.primitivesurvival.world.VanillaReplacements.initialize();
+        dev.primitivesurvival.equipment.ArmShield.initialize();
+        dev.primitivesurvival.equipment.ShieldRecovery.initialize();
+        dev.primitivesurvival.crafting.RecipeCatalog.initialize();
+        dev.primitivesurvival.crafting.HandCrafting.initialize();
+        dev.primitivesurvival.tutorial.TutorialRooms.initialize();
+        SurvivalRules.initialize();
+        DebugCommands.initialize();
+        LOGGER.info("Primitive Survival initialized for Minecraft 26.3");
+    }
+}

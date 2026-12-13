@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "opening": "primitive_survival:block/hearth_lit"
+  },
+  "parent": "primitive_survival:block/forge"
+}

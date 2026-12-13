@@ -1,0 +1,37 @@
+{
+  "tools": [
+    {}
+  ],
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "count": 3,
+      "item": "primitive_survival:plant_fiber"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "primitive_survival:rope"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "shapeless": true
+}

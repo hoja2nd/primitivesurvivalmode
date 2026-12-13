@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:pine_leaves",
+    "primitive_survival:willow_leaves",
+    "primitive_survival:tea_leaf_block",
+    "primitive_survival:coca_leaf_block",
+    "primitive_survival:yew_leaves"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "category": "technology",
+  "station": "hearth",
+  "materials": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "iron_hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:gold_plate",
+    "count": 4
+  },
+  "auto_process": true,
+  "duration": 200,
+  "completion_sound": "minecraft:block.anvil.use"
+}

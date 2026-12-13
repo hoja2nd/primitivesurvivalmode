@@ -1,0 +1,113 @@
+{
+  "generator": "built-in image_gen",
+  "native_size": [
+    16,
+    16
+  ],
+  "export": "scripts/Compile-ItemArt.ps1; nearest framing and binary alpha only",
+  "selected": "v3 except unchanged v2 knife blade after final user correction",
+  "revisions": [
+    {
+      "id": "iron_pickaxe",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-9dd76949-2a40-432f-9381-a966be8e974e.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one finished iron pickaxe: dark brown wooden handle diagonal from lower-left to upper-right, wide curved TWO-POINTED forged iron pick head across the upper corner, metal nearly black charcoal outline, steel gray sides, pale silver edge; one pixel ochre binding. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_axe",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-7e4b1b9c-5ab0-4a00-9bc5-63bb1c5cd932.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one finished iron axe: dark brown wooden handle diagonal from lower-left to upper-right, broad single wedge crescent iron blade at upper-right, angular forged iron eye and blade, nearly black charcoal outline, steel gray sides, pale silver edge; one pixel ochre binding. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_pickaxe_head",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3b294aba-ff76-48fd-9ea0-1d6ef7c3facc.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one DETACHED forged iron pickaxe head, TWO pointed ends with short central rectangular shaft socket, a broad curved metal arc diagonally tilted, NO wooden handle and no other objects. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_axe_head",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-069d1f25-6867-4f73-bbce-a5776b2c0f01.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one DETACHED forged iron axe head, a broad wedge crescent blade on the right and short thick square socket on the left with tiny dark opening, NO wooden handle and no other objects. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_knife_blade",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-7094b191-4bcc-4c96-8bb7-ce9da0ce6fa1.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one DETACHED forged iron knife blade, triangular pointed cutting blade diagonally from lower-left to upper-right, short metal tang at lower-left, one pale silver cutting edge and dark gray steel face, NO grip, NO wooden handle and no other objects. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_hammer_head",
+      "revision": "v1",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-1fa24def-5ce5-4617-b6e1-af6c88e0e6fc.png",
+      "prompt": "Use case: Minecraft survival mod production item sprite. Single asset: one DETACHED forged iron hammer head, thick rectangular double-faced angular iron block tilted diagonally, charcoal dark rim, steel gray sides and pale silver striking faces, a dark square shaft socket at the bottom, NO handle and no other objects. STRICT pixel art on EXACTLY a 16 by 16 logical pixel grid, enlarged uniformly as crisp square nearest-neighbor pixels. Minecraft vanilla inventory aesthetics, simple readable silhouette, thick continuous one-logical-pixel near-black outline, 5-7 colors, dark forged iron charcoal and steel gray with small pale silver highlights, warm muted wood only for finished tools. Fill 13-15 of the 16 pixels in both axes, centered with minimal empty margin. Transparent background with real alpha. No text, no shadows, no gradients, no smooth edges, no tiny detail, no display frame, no grid lines, no sprite sheet. The exported game texture will be strictly 16x16; design each square as one full logical pixel."
+    },
+    {
+      "id": "iron_pickaxe",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-20c55d8e-88d4-4512-8063-c4c47528e654.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. A conventional compact utilitarian iron MINING PICKAXE, not a scythe. Short straight balanced steel head at the upper-right, two short pointed tips with only slight one-pixel downward bends. Iron head about 8 logical pixels wide and 3 logical pixels tall, centered perpendicular to a brown wooden handle running lower-left to upper-right. Sturdy simple construction, no huge arc, no dangling long point. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_axe",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-93e31109-7e34-4261-be66-e35e9c588582.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. A compact everyday LUMBERJACK FELLING AXE, not a battleaxe. Short chunky forged steel wedge head at upper-right with a modest convex VERTICAL cutting edge, the lower corner ending level with the base of the head socket. NO beard, no extended downward blade, no crescent moon. A brown wooden handle runs lower-left to upper-right. Head about 6 logical pixels wide and 5 high, with balanced small squared poll on the other side. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_pickaxe_head",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-b07b967d-9a49-4cc5-965f-d6f3a5d85630.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. ONLY the detached conventional mining pickaxe HEAD, no wooden handle: nearly straight balanced forged iron bar with a central short rectangular eye socket, two short pointed tips bending downward only ONE logical pixel. Compact mining tool, NO long curve, NO scythe shape. The metal part occupies a broad 14 by 7 logical pixel silhouette. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_axe_head",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-b092706c-4a6b-4edb-94b6-0d4514a5cae2.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. ONLY a detached compact LUMBERJACK FELLING AXE HEAD, no wooden handle: chunky steel wedge and short squared poll, small black rectangular eye socket. Modest convex vertical cutting edge on the right; lower corner does NOT hang below the eye socket. No beard, no battleaxe, no huge crescent. About 14 by 10 logical pixels. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_knife_blade",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-ae746624-9175-48f6-944d-67c6f3a66fa6.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. ONLY the detached iron KNIFE BLADE, no wood and no grip: a sturdy modest single-edged triangle pointed upper-right, short metal tang lower-left, bright thin silver cutting edge, thick dark gray spine. One solid continuous readable silhouette. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_hammer_head",
+      "revision": "v2",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-93b82a0f-3bbc-48ce-93ce-d1b5a8429bb7.png",
+      "prompt": "Revised production sprite for Minecraft primitive survival mod. ONLY the detached iron HAMMER HEAD, no wood and no handle: short sturdy rectangular forged steel block, two flat striking faces, small dark rectangular eye hole, slightly diagonal orientation. Simple Minecraft low-detail solid chunk, about14 logical pixels long and7high. No ornament and no extra bits. STRICT exactly16 by16 LOGICAL PIXELS, uniformly enlarged crisp square pixels. Continuous one-pixel charcoal outline, dark slate steel face, muted medium gray edge, a few pale silver highlights; finished tools have warm medium-brown wood matching handmade iron hammer/knife sprites. 5-7 colors only. Bold utilitarian silhouette and restrained proportions, center inside canvas with1pixel margin, use13-15pixels on the longest axis. Real transparent alpha background. No soft shading, no gradients, no antialiasing, no shadow, no text, no outline guides, no sheet. Every displayed square is a whole logical pixel; will be exported strictly16x16."
+    },
+    {
+      "id": "iron_pickaxe",
+      "revision": "v3",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-1b6c2a3d-d8af-447a-91bc-f57685624f76.png",
+      "prompt": "Final revised Minecraft item sprite. Real traditional IRON PICKAXE, physically plausible T-shaped tool. Long plain brown hardwood shaft diagonally from bottom left to upper right, inserted directly into the CENTRAL EYE of a SHORT iron double-ended head. Head is perpendicular to the shaft, about two-thirds shaft length, tapering to one slim point on each end with a very subtle shallow curve. The head has a thick central eye and NO long downturned hooks. Real mining pick proportions. No rope or gold trim. Depict the actual recognizable real-world tool geometry and balanced proportions. STRICT EXACT16x16 logical pixels, uniformly enlarged nearest-neighbor square pixel art. Plain dark forged iron charcoal face, medium cool steel gray facets, tiny pale silver edges, dark near-black continuous1pixel outline; wood only on complete tools. Small 5-7color Minecraft vanilla-style palette. Centered1pixel outer margin, no empty excessive padding. Genuinely transparent background. No text, no borders, no shadow, no gradients, no antialiasing, no decorative filigree or fantasy shapes. Single item only."
+    },
+    {
+      "id": "iron_axe",
+      "revision": "v3",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-627366f1-289f-47a9-b761-2a117e51fa99.png",
+      "prompt": "Final revised Minecraft item sprite. Real single-bit FORESTRY FELLING AXE, physically plausible utilitarian tool. Long plain brown hardwood shaft diagonally bottom-left to upper-right, seated in a compact thick forged iron eye. Short squared poll behind the shaft and a short wedge blade in front, with a slightly convex cutting edge. Head is compact, only about one-third shaft length, and NOT a fantasy bearded axe: the cutting edge does not drop below the eye. No horns, no crescent moon, no rope or gold trim. Depict the actual recognizable real-world tool geometry and balanced proportions. STRICT EXACT16x16 logical pixels, uniformly enlarged nearest-neighbor square pixel art. Plain dark forged iron charcoal face, medium cool steel gray facets, tiny pale silver edges, dark near-black continuous1pixel outline; wood only on complete tools. Small 5-7color Minecraft vanilla-style palette. Centered1pixel outer margin, no empty excessive padding. Genuinely transparent background. No text, no borders, no shadow, no gradients, no antialiasing, no decorative filigree or fantasy shapes. Single item only."
+    },
+    {
+      "id": "iron_pickaxe_head",
+      "revision": "v3",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-ea31ffd9-34a4-4834-8d5e-a2f213edd108.png",
+      "prompt": "Final revised Minecraft item sprite. Real detachable traditional iron PICKAXE HEAD, physically plausible long narrow balanced iron piece with thick CENTRAL EYE socket and two tapered pointed ends. Nearly straight with a very shallow gentle curve, NO dangling hook and no scythe. Top-side orthographic view so central shaft eye is clearly dark and readable. NO WOOD, no handle, no rope. Length about14logical pixels, thickness3to5logical pixels. Depict the actual recognizable real-world tool geometry and balanced proportions. STRICT EXACT16x16 logical pixels, uniformly enlarged nearest-neighbor square pixel art. Plain dark forged iron charcoal face, medium cool steel gray facets, tiny pale silver edges, dark near-black continuous1pixel outline; wood only on complete tools. Small 5-7color Minecraft vanilla-style palette. Centered1pixel outer margin, no empty excessive padding. Genuinely transparent background. No text, no borders, no shadow, no gradients, no antialiasing, no decorative filigree or fantasy shapes. Single item only."
+    },
+    {
+      "id": "iron_axe_head",
+      "revision": "v3",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-7ea0eb0e-4f72-4c21-bc4d-70898ba58ec0.png",
+      "prompt": "Final revised Minecraft item sprite. Real detachable single-bit FORESTRY FELLING AXE HEAD. Side orthographic view, short rectangular poll on left, thick central oval/rectangular eye seen obliquely, compact wedge blade to right flaring evenly a little upward and downward. Slightly convex silver cutting edge. Real solid forged iron construction. NOT bearded, NO long lower extension, NO horns, NO crescent. NO WOOD or handle or rope. Length about13pixels, height7to9pixels. Depict the actual recognizable real-world tool geometry and balanced proportions. STRICT EXACT16x16 logical pixels, uniformly enlarged nearest-neighbor square pixel art. Plain dark forged iron charcoal face, medium cool steel gray facets, tiny pale silver edges, dark near-black continuous1pixel outline; wood only on complete tools. Small 5-7color Minecraft vanilla-style palette. Centered1pixel outer margin, no empty excessive padding. Genuinely transparent background. No text, no borders, no shadow, no gradients, no antialiasing, no decorative filigree or fantasy shapes. Single item only."
+    },
+    {
+      "id": "iron_hammer_head",
+      "revision": "v3",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-c1f47c37-6d5b-4117-b68a-1c8c9a20abca.png",
+      "prompt": "Final revised Minecraft item sprite. Real detachable blacksmith CROSS-PEEN HAMMER HEAD. Side oblique orthographic view. Thick compact central iron block with clearly dark oval shaft eye, one short flat square striking face on the right, short tapering cross-peen wedge on left. Physically plausible blacksmith tool, simple solid iron, NO WOOD and no handle or rope. About13pixels long and6to8pixels tall. Depict the actual recognizable real-world tool geometry and balanced proportions. STRICT EXACT16x16 logical pixels, uniformly enlarged nearest-neighbor square pixel art. Plain dark forged iron charcoal face, medium cool steel gray facets, tiny pale silver edges, dark near-black continuous1pixel outline; wood only on complete tools. Small 5-7color Minecraft vanilla-style palette. Centered1pixel outer margin, no empty excessive padding. Genuinely transparent background. No text, no borders, no shadow, no gradients, no antialiasing, no decorative filigree or fantasy shapes. Single item only."
+    }
+  ]
+}

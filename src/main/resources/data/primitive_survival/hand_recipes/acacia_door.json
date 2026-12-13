@@ -1,0 +1,112 @@
+{
+  "materials": [
+    {
+      "item": "minecraft:acacia_planks",
+      "count": 6
+    },
+    {
+      "item": "primitive_survival:metal_nail",
+      "count": 4
+    }
+  ],
+  "station": "hand",
+  "result": {
+    "item": "minecraft:acacia_door",
+    "count": 1
+  },
+  "category": "building",
+  "tools": [
+    {
+      "axe": 1,
+      "hammer": 1
+    }
+  ],
+  "material_options": [
+    [
+      {
+        "count": 2,
+        "tag": "minecraft:acacia_logs"
+      },
+      {
+        "item": "primitive_survival:metal_nail",
+        "count": 4
+      }
+    ]
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 2,
+        "count": 2,
+        "ingredient": 1
+      },
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 6,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 1
+      }
+    ],
+    [
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 2,
+        "count": 2,
+        "ingredient": 1
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 1
+      }
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "shapeless": true,
+  "operation": "attach_fishing_sinker",
+  "materials": [
+    {"item": "minecraft:fishing_rod", "count": 1},
+    {"item": "primitive_survival:lead_nugget", "count": 1}
+  ],
+  "tools": [{}],
+  "result": {"item": "minecraft:fishing_rod", "count": 1}
+}

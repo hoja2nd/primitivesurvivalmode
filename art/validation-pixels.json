@@ -1,0 +1,7714 @@
+[
+  {
+    "id": "amethyst_shard",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      4,
+      25,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "C6C5DF8C84044D48251262DA7E03CDE25572BB08F7DC66B094D42F425B08A3B6"
+  },
+  {
+    "id": "animal_fat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "3696F2FD62F69B1753C9C5E3152C45735811A05FB94EF2061B0EEA98C3922D2A"
+  },
+  {
+    "id": "antler",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "0FD817B8B214A985B5CD27431A41782E7F9B7F2E21D41EA3255B705C2F73AD39"
+  },
+  {
+    "id": "ash",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B80B71525914ABC82F3584BAF292CCACD350064759A54A27DF592CA3FF2BDF50"
+  },
+  {
+    "id": "atlatl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      6,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "8B01D32C48CDAECA06AB578CE5FFC86D33A71D79B3C6BC79FA1CBB55A6255905"
+  },
+  {
+    "id": "aurochs_horn",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "0D306C28485E38B44CDEAD6ED7B58C9A9A2952FC660E1D8163BD7B786E529156"
+  },
+  {
+    "id": "aurochs_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "25247025C6B0235A1D437E8EFFA0EF890C40C30241EB0F00650A6C591408EDFE"
+  },
+  {
+    "id": "basalt_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "D4F1F5B00DF223C195473E1728A5E1684C1C3556EFD32C469DAD249DD0992646"
+  },
+  {
+    "id": "bear_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "1CB3924CBECC91C7C95904F4773617B84B6018F616B3BEDE1F03FD3C76ACFCA0"
+  },
+  {
+    "id": "beeswax_piece",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "74C23332CD0E69AA7D6BDEDE19FF61F438EF30094423CE8B9CD743CE097B1884"
+  },
+  {
+    "id": "bellows",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "7C7A62ACC22235CD77D8DAFCDF7BB59FB525849AB93C63546EEEAB0AE8D7A93D"
+  },
+  {
+    "id": "boar_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "E701FBCD7F25A6663CFE4EA26BF5AF7EB3734C9AED1AC0FA5CC9CBA34ED2EA62"
+  },
+  {
+    "id": "bola",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      5,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "908F40C89803BD80961EED8C36B753FD4D5C729705C6DDF39E8968EC712388F4"
+  },
+  {
+    "id": "bone_fishing_hook",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      2,
+      28,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "2F7A0E8249EAD2E317B542694DD37F03A1D59E05846AE795014F824175844E7B"
+  },
+  {
+    "id": "bow_drill",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "345289DAF890F641B5EED47CB947F328A658133446B8D690029990FDC0F46F40"
+  },
+  {
+    "id": "branch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "A25E14E947D6514ECAC95B792F0116BEE85CCFDB7B039E192C31BFB6661B9192"
+  },
+  {
+    "id": "brass_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "F887E37501CA8021F6D80711B1D08B68FAD6E932FA19F80A133F36BDCE002E3C"
+  },
+  {
+    "id": "brass_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "BB89D6C3CBF28D4C4B2C101150D105EB43BE6E527A284CEC73682E8925F28F22"
+  },
+  {
+    "id": "brass_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "16854B4513D1643B20A73898E2DC3BE0B39AE9B6AD3AA7465FAB1FE05FC069D2"
+  },
+  {
+    "id": "brass_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "9EE39C4A8FDABB0E0D11C43B6CFC09724C747A652C46D7752335BFD150733681"
+  },
+  {
+    "id": "brass_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "F6F5DF44EA4A0ED38B00494BF30084D2A49CF31F79A923F383A4EC811E5647DA"
+  },
+  {
+    "id": "bread_dough",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "15885C91DA7BCD58B589B83D4AF3B1C7F449925D96CDF5241C51A2AB490E2D76"
+  },
+  {
+    "id": "bronze_axe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "D8E0D2ADB34C54C7816318038971E30409723F489EAF537B42435160AFC7E949"
+  },
+  {
+    "id": "bronze_axe_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      28,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "D3081CC670AEED38DC0D85BFDFC1F6A4CB0F7533538C5879F14E6179A50C7732"
+  },
+  {
+    "id": "bronze_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "06E6CC617A6E148878DE8C7F4F528FD79A2690AB0D81EEEFB011D9C65B3613A2"
+  },
+  {
+    "id": "bronze_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "EDF04021AAA4CEEFB138788437F677A0AECAE0029B87685F2A60D0620C8E6E6C"
+  },
+  {
+    "id": "bronze_fishing_hook",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      2,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "6F692FAA34EFA5A2728843EE652B037CC498E4FFCC5B0283EADD6B46E1915C30"
+  },
+  {
+    "id": "bronze_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "44BB94E2564CDC7D70A776925892CE082A4130A1B19B649C523E2E456D87BF97"
+  },
+  {
+    "id": "bronze_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "4F111CFA488488ED3D2F1D48F7129D75196672BB4602836B11257361BF6F8E05"
+  },
+  {
+    "id": "bronze_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "38E9AACF18A5B3820E4A566F6292CAC7D1A1B1DE53DBAB02E8C0D51FEE8267B2"
+  },
+  {
+    "id": "bronze_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      7,
+      25,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "5DF9835EE0271F19196A6E2C19BB10A4B2DA955D3DC859C01D61D8B39918FA16"
+  },
+  {
+    "id": "bronze_longsword",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "889E47730D42CA83FFCBF7606C76B89AD902B389DA27364B77E39C9B4C312A86"
+  },
+  {
+    "id": "bronze_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "2E28795DB353A7D3764995596898274A71B0CA55168D72CD20358E10FF130324"
+  },
+  {
+    "id": "bronze_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "2C58B6356DA7BB77AC29DDCF9C895A6409B6EC14BB5B84B8CB5F3D1AA944E30B"
+  },
+  {
+    "id": "bronze_shovel",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "CAA52E65A44944386E17B9940E4ABF765D9E22B9DE7EB90EB61D9BD3417AA595"
+  },
+  {
+    "id": "bronze_shovel_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "70286BD025E4E804396EA397A17F3EDB53D09737F9226B186F454B662637D427"
+  },
+  {
+    "id": "bronze_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "376A198327FAD92AD0D8B28780769C73A274265D4E79C26878372F27E566C1D0"
+  },
+  {
+    "id": "bronze_spear_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "52F059772F65A9D723E0D88B69119517867BF3F648479C950EC5F9A12A81FA34"
+  },
+  {
+    "id": "cassiterite",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "ABFD2820ACA38F48A8A350D35A3230908A68278A2493ECA0ED00AE116BA58955"
+  },
+  {
+    "id": "chert_flake",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "6CFFEE003E4481B970115AC6C5CC39EBC23591BC730309EBA40607B908AC224E"
+  },
+  {
+    "id": "chert_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "D58CBC05E21EEB93EA0E9EB503757EE872F9600553545CF9FB482F727F8417A9"
+  },
+  {
+    "id": "chili",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "C8E7D1225ACDE42A1D2F13019F2B2307532E741F94166AD2A68D639ADFBDCB59"
+  },
+  {
+    "id": "cigar",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "85C9ED769CC97A5B97F78559475DE223FCFFA77CC5998E8CA77E560DAC4983E7"
+  },
+  {
+    "id": "cigar_lit_0",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "0BE70FF93B13A38E64AEE3D358D281C11ED490E806E95D54E8FEBC58558F600A"
+  },
+  {
+    "id": "cigar_lit_1",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "C55AEBBC9CE21A3B367A79F0E58D542498A7C53F4E0B07FFFAE472191A7EE80D"
+  },
+  {
+    "id": "cigar_lit_2",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      9,
+      25,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "4FDF6851C5861A4D9D43BFAA05AE53A3D4E6FCA678FF246BC9B6FDEFE309B8F6"
+  },
+  {
+    "id": "cigar_lit_3",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      12,
+      22,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "C17929D490F4198D0AA18A2B1CCE123396D0AFFE4A7801CB721DCF6F1DB21577"
+  },
+  {
+    "id": "cigar_lit_4",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      15,
+      19,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "9B324CA6F21907BFC59BF57D1828F91C78BA7BE86247C5F559B7DE3F11306067"
+  },
+  {
+    "id": "cigar_lit_5",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      18,
+      16,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "615FDF9448A271AB4B9386EEF0161B01A2371B1102744AD1841ECDA27AEAE823"
+  },
+  {
+    "id": "cigar_lit_6",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      21,
+      13,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "6BCA4FFF3BEF2072AEA558F5ECB195D5D64C6A9CB0070E96C58AD232EE466772"
+  },
+  {
+    "id": "cigar_lit_7",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      24,
+      10,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "07FAA92096361952947F52EDFE210607DF122AE3BCC31CE10E3DC5B725C3EDAA"
+  },
+  {
+    "id": "cigar_unlit_0",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "696175E24BFCEEACEB782992BBDC143C90B12A2CBE13B1C2E97FAD82BF00068C"
+  },
+  {
+    "id": "cigar_unlit_1",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B7B032F11C24A9F702F87E41B9B816ACA17625DEEF87EDF766096DFF839BFB4F"
+  },
+  {
+    "id": "cigar_unlit_2",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      9,
+      25,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "C201D07AB39E6F027E197FB2E560B62D0F52BE4D82A99D3CA0A80C083EE04808"
+  },
+  {
+    "id": "cigar_unlit_3",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      12,
+      22,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "46F17B74E0AE8C2334B875ECFCFCFA78E0CB079F1A7CC9DF924F322853BB80DE"
+  },
+  {
+    "id": "cigar_unlit_4",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      15,
+      19,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "D15872D75AFF08C05DE33F9952C40625BEB121EF0FFE84A498887C5601DCA387"
+  },
+  {
+    "id": "cigar_unlit_5",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      18,
+      16,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "2908BCC03E8FE3D57D1AC817274C2F32A4E0F4B81277B8CEA49804B22C66A28F"
+  },
+  {
+    "id": "cigar_unlit_6",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      21,
+      13,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "C8355DAC2D22101D94FB63CB8549B6768AB22134F4C2E590C09986D9E3FA1F9C"
+  },
+  {
+    "id": "cigar_unlit_7",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      24,
+      10,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "9060369C0D6EAB95398A234320ED00AFFEDCE28B351C9F0997185C3AE357C5AE"
+  },
+  {
+    "id": "cinnabar",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "7B586BEEA9F1CC35360FEB7A3736557B51B3BBB7855EDA905E4732AD60B18F8C"
+  },
+  {
+    "id": "clay_bowl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "EE805139C2AF03F972F8DBFA2EC482DFF42B4F021DCD2C3345D01BE298F38113"
+  },
+  {
+    "id": "clay_pipe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      31,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "090FBE8F070350C96B16A7210F5F23259AED5B8275E978F3DBDAD1EB43F87D3C"
+  },
+  {
+    "id": "clay_pipe_filled",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      31,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "D1AED26EACD6779D9A1EF29809523C9A6C40EFBEECE2500B66F299877E262224"
+  },
+  {
+    "id": "clay_pipe_lit",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      31,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "72DB27E9749C9CBA429B96FF75CE7BAA8C63D9758F502A7BCA4D71BA01599DCA"
+  },
+  {
+    "id": "clay_pot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "7D115F94C17B8EF48DFD9FEC6FABF2A6A7F00649A6A88A2D8B244A1BF68AD35C"
+  },
+  {
+    "id": "clay_tablet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "E26EC11224CE96D8B4E174070E831CE0ED04DBF525CD4E975B157C84AEF7DD76"
+  },
+  {
+    "id": "clay_tablet_fired",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "91A947579C99FD34535FE201988C7C8EC9BD5B612DF0194E797D895C0BF270AA"
+  },
+  {
+    "id": "clay_tablet_fired_written",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "6C79E7108F383523C212D835F26E8BCB17992558B83DDC9DFCF238236DBE2A06"
+  },
+  {
+    "id": "clay_tablet_written",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "52C88E41F96627C9863C6F2765915BADDA744162DF1A5967D1978AF873CBBEDA"
+  },
+  {
+    "id": "coca_bush",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "9716171504889D5B811DEA36B2D589444FBE992315F64D6F5A714E6B5F240F07"
+  },
+  {
+    "id": "coca_leaf_block",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      32,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "297EB7E89E24B91D440E347DBF67DB470B1A024111EFC929B7D3275C0EA272D2"
+  },
+  {
+    "id": "coca_leaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "09F25D39CB2D3392722B486B52E1521B59297A78BA3D9AE8134A2FEEF3BB7B67"
+  },
+  {
+    "id": "coca_log",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "2697A75CD9715E3E1E7802E41E4A85DA9AAAB57EBE403637735DEBCCB290D2DC"
+  },
+  {
+    "id": "coin_mold",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "B3BF73F5F0BC5F3F0A0D88C2FDAAAC12772EB1F05857367A376B4BA5740CDB89"
+  },
+  {
+    "id": "cooked_brown_mushroom",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "3248A18F9EF89BCFE05366176AEDEC25C34245AD772852ED8EFF4EC4A6B430E4"
+  },
+  {
+    "id": "cooked_egg",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      13,
+      14
+    ],
+    "seamless_edges": false,
+    "sha256": "F7B00530D2C93338DEC14804B879976346463D6AC11EB327262A743A090D6C04"
+  },
+  {
+    "id": "cooked_game_meat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "1D0795DD8F4C26CAA54028F774BB86E18D5B304B0FA7D4388CF8F63511856AF7"
+  },
+  {
+    "id": "cooked_pufferfish",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      1,
+      16,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "D06B37CE24ED8AC82079BFDA3D586B460553123E503EF6DEFF034F2A9C10C63C"
+  },
+  {
+    "id": "cooked_red_mushroom",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      9,
+      12,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "49E62760514537014FC7EFEE727A8E83CC32EB4AB996CE1E38537CE9E80EB3B2"
+  },
+  {
+    "id": "cooked_sea_pickle",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      10,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1BE4D4FE3DEE22BE90CCEF1968A5C7723F78DF6C5590A0B8E421A8743619BE5D"
+  },
+  {
+    "id": "cooked_seafood_meat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "81CC71FC157F5907BD0E9978CED07E5A671E1D989EB467AE957AD7401A34DA69"
+  },
+  {
+    "id": "cooked_tropical_fish",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      15,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "7B75B334F43260E45DCBD3E3FF5620A99BCD98535FDE18D7E8910FFD12ED99E1"
+  },
+  {
+    "id": "cooked_venison",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "20D5376FBBD6AF5F87B3FC4901A34A14F8A22E42910CCA89A2B4F8E7C40D83AE"
+  },
+  {
+    "id": "copper_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "7D54F1648F6D8A1BA65B3EAD30F23A663257964E37A847E06DF3667914250901"
+  },
+  {
+    "id": "copper_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "87375A373E087A27D3F120A0655A799831B9E6F1E7D6FB46FB8031534ADC8338"
+  },
+  {
+    "id": "copper_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "291465B8F2898E78A913F1C3A58CD7D4003D586BD28EDF0B82CAED5B35DA5082"
+  },
+  {
+    "id": "copper_still",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      32,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "A6FD03C37DF1CF61ECED5A0021CC5689105E71816E018019768F3D3A0BB216C1"
+  },
+  {
+    "id": "counterfeit_gold_coin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "6AEA1F5C50E34CC487AC411563E24FB4147EE061318A6FCAEC40616D9FA6445D"
+  },
+  {
+    "id": "deer_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A2961F3046C6406ABBC94E7A34567910F48DFD7AB789BE0AF54DF695C982CBD2"
+  },
+  {
+    "id": "diamond",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      4,
+      28,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "9864FBF4BFFA14FCFBA5BB66FF4494B4126FA5F83BF124BDD7A401A78BF93BBD"
+  },
+  {
+    "id": "dried_seagrass",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      4,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1EABAF4FDAA9B7B046085DBA952567B6BBAE0E3D646B7461B7CDCDC6559E176E"
+  },
+  {
+    "id": "dried_tobacco_leaf",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      29,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "63ECC9392B651DEE714976616C676E3FDD99DF6E6C3C2A4189AAA3403B7A546E"
+  },
+  {
+    "id": "ember",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "A386218C2B504B88896AD62ADB6F2967B32C6DBFD3C09C01D647A9FF70B8687E"
+  },
+  {
+    "id": "emerald",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      5,
+      26,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "CBB57C33CAD2244B9C00466564F4B6CD46CABFEA4CBD8BC1542451D868879BD5"
+  },
+  {
+    "id": "emmer_beer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "emmer_flour",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      10,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "33333878DF3299C404AC4E136A572E3A053313118F21D280563499E8C36A2646"
+  },
+  {
+    "id": "emmer_grain",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      0,
+      30,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "40C8CC8AC9C06A54FB1100429A6A5726451F1F8B0E2F7E7F520D63E7C2699A0C"
+  },
+  {
+    "id": "emmer_malt",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "ED0513A3A8B2D4EECF1C3F10980A46B67D33E72C479473BAF5F3BE8C8FAA516C"
+  },
+  {
+    "id": "emmer_seeds",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      0,
+      30,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "40C8CC8AC9C06A54FB1100429A6A5726451F1F8B0E2F7E7F520D63E7C2699A0C"
+  },
+  {
+    "id": "emmer_wort",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "fermentation_vat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "fiber_bed",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "FADB2E590B67ECC0639733A1CFC604B0B5203CEB5157FC6B29F7242B0DB44D74"
+  },
+  {
+    "id": "fire_hardened_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "70AAD00020442376E07FD50B69FB97B486F7A10864B23EE11B23767216D4C4DE"
+  },
+  {
+    "id": "fire_hardened_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A7FF4F8D0370893E40A4A1672072F70947700E0C11C7E847D2281A136A364CD2"
+  },
+  {
+    "id": "fire_hardened_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "A55EA143C8434DBCA67C18D553D5995025A48CD9397CACC1BA798DFCD3160A25"
+  },
+  {
+    "id": "fired_bowl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "3087C5E2C89793A3029166390B27D0CA5963A1B4E0E0F52532673B0E57B18F0A"
+  },
+  {
+    "id": "fired_pot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "fishing_float",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      0,
+      28,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "C973FD5085A6519D80CA573C7FED3180C774BF3B660223223FE2B661A5A5DBC7"
+  },
+  {
+    "id": "fishing_rod",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "591F83019DCFD7F62D40925287C532B97080188440D96880C1188EB36A5D8845"
+  },
+  {
+    "id": "fishing_rod_cast",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "395FC3144AA93AB367D033BB9BED62C3F285B6F35582AAF6AF2FCF91B58AF211"
+  },
+  {
+    "id": "galena",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "C0ACDB89DEF959EB8BA81CE529DC0145398004AAEDA9FC9125B656652AD12F0E"
+  },
+  {
+    "id": "game_meat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "A2F308EF11DAB01F00F4BBD09A0AAC6AD9F1702B48AF5C08C9EA196764D54F70"
+  },
+  {
+    "id": "garnet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "3A614FD59F1DB751FEC092494D81978513FDE9FE4BE8A5CAE36655231719A4C6"
+  },
+  {
+    "id": "ginseng",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "43F462BCC7B7153EDEDDD35FF18BAE219E0BAB77C2BF19DB960D16F13AD25568"
+  },
+  {
+    "id": "glass_batch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "54B16DEA70D89642A20E6E446592831180587C7B85C784DA0598F57551DCAE4F"
+  },
+  {
+    "id": "glass_bottle",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "71A62E08091C6CB8BAC70F777309BFE9775E22C7334665DE628062C9E7A2FB63"
+  },
+  {
+    "id": "gold_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "D491AB91FC8BF856DE8FC3E6FC75790F0253E860A9BD23431F0710DB55720495"
+  },
+  {
+    "id": "gold_coin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "5F53B4B4A5B50520AECBAD590F325FDAB7818BE57C1C8BE1B7618BE79098816B"
+  },
+  {
+    "id": "gold_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "D93775DA468A96D2110FFAB6250C007251A8D3313BDA37752EFE9B3427B90924"
+  },
+  {
+    "id": "gold_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "4884BC32E682FAAF2E73F5D09BB16D5A5784566B29202BBC45AD6FD60CFA4669"
+  },
+  {
+    "id": "gold_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "B9288FE8111A1CA77A771249154F90FF3D9C4FF1C8216BD55CA0459DC2B5C007"
+  },
+  {
+    "id": "gold_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "F26837FA9D10146E2EF2DC4536D879E72C7F6E9A2C87069E8E1D4300C73F6A2A"
+  },
+  {
+    "id": "granite_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "5513AC49E77B3C0DF68AD0203DA1D68B48FDBFEBD43A6EED8592BDB884F96FC4"
+  },
+  {
+    "id": "grizzly_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      5,
+      28,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "AAC6344BBAC71C128BAAD9FA6559D38D87EBE3E275120048808FAB1D2D188804"
+  },
+  {
+    "id": "grizzly_head_hide",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "7CAD33749D782D1D7EFE1ECA8F6F48AC36B6DC90E4EF0E2BAA0D29EC252CD281"
+  },
+  {
+    "id": "halite",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "24865C64CF2FCE92F4B304BFFE99079CFF0298F92FB1E6760F5CBAFD87287480"
+  },
+  {
+    "id": "hearth_bread",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      32,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "A0BEA32F7200C29B78895D0427637D827DE779FD7D941C9EED1F8CCB82717FF1"
+  },
+  {
+    "id": "hematite",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "EBF53B8FEEB468DBA8F3AC77DC204D120E2CF3F708D7502B476B08278931633E"
+  },
+  {
+    "id": "hematite_powder",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "A24DE600C934619224EF9ECC8E845EF177BEE2035F84ABD3CF6586EFFCD2B5A4"
+  },
+  {
+    "id": "honey_bottle",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "8C43959A6F5A93C462836C6752EC8352CCF2D7F1CB2FBDF0E11E405FA2B17B71"
+  },
+  {
+    "id": "honeycomb_piece",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      14,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "8A14CD1019E50A019EC80C1FDB06D1970DE23364A67253104FEE3122B7582361"
+  },
+  {
+    "id": "horn_bow",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      14,
+      0,
+      26,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "63D4E621B1A25251EEA809B3A3A1DBB11AAC83D69DB187C08A2419CFC00F472C"
+  },
+  {
+    "id": "horn_bow_pulling_0",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      10,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "746FA5B70A9FDE9E752CC2393BD7D77D0B7A302499072FB324E0BD2206258681"
+  },
+  {
+    "id": "horn_bow_pulling_1",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "4984B520C0799F7B23EB1F8844D3547F21248E96D258412B72FDF0823B05F7FA"
+  },
+  {
+    "id": "horn_bow_pulling_2",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "D9100B8539CA3EEDB4FF550B6E83F1439A4C3C16821179D9A0FFE0A4C6141820"
+  },
+  {
+    "id": "hornfels_flake",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "578DC52D3482F8EEFE65A15EF786E089CC8CDD5EB1FF59B5983E1779EF56C22F"
+  },
+  {
+    "id": "hornfels_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "51659911723A5671AF7EA4618799F7188BA63D96F8A3B5812EF6B79C74C9B2E4"
+  },
+  {
+    "id": "horsehair",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      5,
+      27,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "030B8A0708BDC13DE00A0B7AFC8F8743F1BADC571BADCBC6EF6662DD2C189169"
+  },
+  {
+    "id": "iron_axe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "EFD87535FA8457599D13B866D0F4FFD0C7565FB5D1167DCFDCF99E7851EE24F2"
+  },
+  {
+    "id": "iron_axe_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      28,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "B3889F0959DCB05000E24BAB01AF030036F7C605728665182636CA2DD98DC295"
+  },
+  {
+    "id": "iron_bloom",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "341C3812D20B8D20504E5A3FBE048E0ED2E6C6F22E7E5C9618BD770B6F279C0D"
+  },
+  {
+    "id": "iron_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "332B9AA1DA930674C84B7D7ABF0B04E957A83524BEECD48CF579BECBB4D55405"
+  },
+  {
+    "id": "iron_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "14DB4358A6737FFF25574AA2E9727A733DC96F17AD92700F7FBFE9BAA180E1E9"
+  },
+  {
+    "id": "iron_fishing_hook",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      2,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "661B55F8E412F74944D25B84C1E5BB03F988F19FC2471A4A69BB8F15AF9B31A9"
+  },
+  {
+    "id": "iron_hammer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B4E85A5AEE79B9B08FE61C1D12663A1D6D16E8461568B669BA674F1FF0AF9324"
+  },
+  {
+    "id": "iron_hammer_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      7,
+      28,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "09ED0A67BBD2C9F1027AF2DD5004F7E7233A9946B88C176FF7E649948BC45557"
+  },
+  {
+    "id": "iron_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "EB6D322FCA4B6A270E8BDED04C247555FE31FF4C551299944AC3A619B423D4BF"
+  },
+  {
+    "id": "iron_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "F8A72B50A6C19DF73B198A501403A52ABEB56FC47C5C5801EDC9F70E988F0625"
+  },
+  {
+    "id": "iron_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "FAB2A8C05D8884EA4C4DDB7F67FAD4E08E0A0B749B5D60D14FB790B984C2485F"
+  },
+  {
+    "id": "iron_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "12E0C718F47412A762CD4F044DDB489BF34F98C9A96ED30E9F932789CCE71FD7"
+  },
+  {
+    "id": "iron_knife_blade",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "AC44FBDA38AC20C32C30CF46FFE638B0E360089B1A5B8164B31FC8639ED5FB44"
+  },
+  {
+    "id": "iron_longsword",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "9B7655362B796049F64B6BEB268D91B07F9BA89D66C0FC733C47140BCD687A12"
+  },
+  {
+    "id": "iron_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "A214E0E192A15FFCCA2ECD6E2785BC09ED5E223BB5C39A87864213FB19077759"
+  },
+  {
+    "id": "iron_pickaxe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      0,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "51DBF222437DC5062055F2EDCBB76ED362022FB10BBEA13533A607A188F3E507"
+  },
+  {
+    "id": "iron_pickaxe_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      4,
+      30,
+      21
+    ],
+    "seamless_edges": false,
+    "sha256": "9C910E25EB9D10E2E2F1A166441C8065BD11558662C2A0F82D97160CB8F4F26B"
+  },
+  {
+    "id": "iron_piece",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "A214E0E192A15FFCCA2ECD6E2785BC09ED5E223BB5C39A87864213FB19077759"
+  },
+  {
+    "id": "iron_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "28946C28CDED769983F8090DCA626601409A63FE40A74FA83E969BE2BE336FCF"
+  },
+  {
+    "id": "iron_sand",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "914831AD5B38EE81BCD8E2FE7D81D14178473A897C3ACA1DA28E39F7C76AAD59"
+  },
+  {
+    "id": "iron_shovel",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "6748BEBE6C69891B431FB588597323DC6F9163A7AE7A9B5DFBFF9C45FFD6AFE0"
+  },
+  {
+    "id": "iron_shovel_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "F8C5496D1D2F90C6CC2A1F504B32E4CD132D137CEEED71E46692253B890000BA"
+  },
+  {
+    "id": "iron_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "C31B9AC5BAB250FF65E0A9C9BB8E04E3C1454D9363D429E58263368AE3D00FC1"
+  },
+  {
+    "id": "iron_spear_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "47A704B3DAF7AB1E9B4C0C4E791473F2F6EC02B829552A0A48104F54547C197D"
+  },
+  {
+    "id": "kindling",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "0C8155A9BAEDFCB955597F70DAC167875640945F170304E2EDA2398093B09F7E"
+  },
+  {
+    "id": "lapis_lazuli",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      6,
+      29,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "75E7210109CE2FC5ED247F0BA429583DE4DC874DBCA642EEF958826CA359270D"
+  },
+  {
+    "id": "large_hearth",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "9EE52E59307197ADDB9AB1B9C59C87BAF4DB0A76448683AE07AB28DA701FA9C6"
+  },
+  {
+    "id": "lead_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "80DD8D0421813C45208DA09D694EEAA45E939C6E2471EF87B62EE598D9E40B9C"
+  },
+  {
+    "id": "lead_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "017A81332D6AFE66F5E6F76C6B0CB64886C481C7EECE354A829C6811F3BE6D71"
+  },
+  {
+    "id": "lead_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "5EDF07512214CD1E55ADC4A7859A3D2EDE857398EA980D004C9047E7B25004DA"
+  },
+  {
+    "id": "limestone_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "40DBFCBE03AEABF794BD3EAEE86365A13BC5D60E39898B0FB3398AF56F1BD4DA"
+  },
+  {
+    "id": "limestone_powder",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "612C767C90A7B7282B5DE58FFF20D1228553E342CF5C89686787B89D8B53A994"
+  },
+  {
+    "id": "longbow",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      17,
+      1,
+      26,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "2F90496D3C24C3352C73E015115351442D359AB355D2B4706EC2D4BECDA3FCC7"
+  },
+  {
+    "id": "longbow_pulling_0",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      12,
+      1,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "9C426D883E111E0605C920854B84C31BCBB67B250990217860BAB7DC5DDD09C4"
+  },
+  {
+    "id": "longbow_pulling_1",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      1,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "D60861E0872B73DFC268E8F57E7F307E9967839E6F03DFF5AA510A8A978CBBF9"
+  },
+  {
+    "id": "longbow_pulling_2",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "F87881C52CA00D0A3A35320E7F7D0821AC3C9DD8D55C17E37D8A42F6D734B0AB"
+  },
+  {
+    "id": "mead",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "mercury_bottle",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "694EE19A2037BCD0F4E266C72BE668CD02720D42CB79014D864BD7F65555867E"
+  },
+  {
+    "id": "metal_distiller",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      7,
+      32,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "6F68014788FB69363314FD2D38161920F8EE6E542EF21E7EF3740280D9BB2C4C"
+  },
+  {
+    "id": "metal_nail",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "831ACA3D3890CCC488F63C4DB970961D1B0474F457578BB5C43A67CE1B58BBF8"
+  },
+  {
+    "id": "meteoric_iron_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "166B9EAE004A19E03FE76C27C616BC177E781110D6C7BD9AF930C9C14BB24221"
+  },
+  {
+    "id": "meteoric_iron_chestplate_etched",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "BD62537D827B32820C67A15D2ECEE399D0DC049C782BA5528086AF4C7A5E46C8"
+  },
+  {
+    "id": "meteoric_iron_chunk",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      4,
+      29,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "BD410B65DA1F4B6EF3F5ED393EACCE983D3049A2E68FA1278C035E93FE4C8EB2"
+  },
+  {
+    "id": "meteoric_iron_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "F33884D512059EB843B86D6950616282BC8D20E130247E70F5208D33C98AB052"
+  },
+  {
+    "id": "meteoric_iron_helmet_etched",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "3D8C19D1F17CD9E83D8753053B3E955640C3C815C7778C60909803A5AA3A712A"
+  },
+  {
+    "id": "meteoric_iron_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      1,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "69690640BDCB8C119ED9CD75788AD06B590EC732AD099A13D6E2F70D8ACA421E"
+  },
+  {
+    "id": "meteoric_iron_knife_blade",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "EC329402F61977826C5B1990F6CB88C93EF23B3DBC11ACD4142A7715E7AE4F45"
+  },
+  {
+    "id": "meteoric_iron_knife_etched",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      1,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "82E8C67EA20A0580F1A600D0AACA8A074F30BC80546EB4995B09C7E179A5682E"
+  },
+  {
+    "id": "meteoric_iron_longsword",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      0,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "E78E41EA661AFEA00737BF85EBCF54EE48447E98EED1C72533446D957F7FC206"
+  },
+  {
+    "id": "meteoric_iron_longsword_blade",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      0,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "231E64F2565B52C196BB2F6A6B11321F3B656BB0EAEF35A26F886A9951F22DE8"
+  },
+  {
+    "id": "meteoric_iron_longsword_etched",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      0,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A9F338F63B5DBCC212B0C06B64C4AA0F718497679A19247C38538B64A30F63A1"
+  },
+  {
+    "id": "mouflon_horn",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      3,
+      15,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "A0CBD00630078CA35903BCF465F507763853141A930969DEEEBE864977DB5CB3"
+  },
+  {
+    "id": "mouflon_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "7DEF470261BF14E831A8046A591C69052F628E82D84593D6245E980B0131B21F"
+  },
+  {
+    "id": "netherite_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "A54F6D0E6F0055EAAF1261357C0052DA81D952225BF9918015234CB997CB2C8C"
+  },
+  {
+    "id": "netherite_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "B668AC4119BEAA73ECC416E532670B0CAC514F87C835BE832B886E9017A17688"
+  },
+  {
+    "id": "netherite_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "40191443FBAB2BBC903F9A62E8131695117F4861E91C61D68399DBDD3DEB38D9"
+  },
+  {
+    "id": "neutral_spirit",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "52C252BEECC8FBA87D4F712BD9E72F62F6D585370AFAD5416774E6949F05C585"
+  },
+  {
+    "id": "obsidian_axe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "50CA34E0C8D672F34A0FD834563AAEAA262C5499749E32A88C2382C2EA0D376A"
+  },
+  {
+    "id": "obsidian_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "0F8ED6D7C8508D950C4B04D47A7F8D0AF1B84A338B471D7063199CCE24F68C54"
+  },
+  {
+    "id": "obsidian_flake",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "13C9F5E8B07DAB7D1A8E01808199AB56E06E6119F05E6A133FE411518C95B461"
+  },
+  {
+    "id": "obsidian_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 19,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "15E3CA2E33B52D1249BAB41BD69F2919E6E6B08815C2F98AF61D4A5131CE5F45"
+  },
+  {
+    "id": "obsidian_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "931C1DCD8E5378A2004C22C1737532FEC993E775619604C959B86E225E19CDD2"
+  },
+  {
+    "id": "obsidian_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "CBAC39F69333CD6BFB63633D6E5A80701FDA10F8CE77C4A743E210700D73DB2C"
+  },
+  {
+    "id": "obsidian_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "B1790E21BCF0D22A3E3453562244515D37CDEF95B979054B2754781D984DC6EE"
+  },
+  {
+    "id": "opal",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "9C29DA750173874BEBC37D1563D57545F6F4187166E48E1E8951421F7043AFBC"
+  },
+  {
+    "id": "paint",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      2,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5578035C008BD1C030D854F1671C155096D731BBF66CA891178FA720A26B7CEE"
+  },
+  {
+    "id": "paint_box",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "13BCD3EABF9D67CEADB522E3A5EADD2DB101389723B9D06B076D0C3558080D18"
+  },
+  {
+    "id": "paintbrush",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      27,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "FD6765AD2EBED93C6A727311B154ADA093508897B9A6DF1099FB66AD07FE5CD3"
+  },
+  {
+    "id": "panda_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      5,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "2FC60DBD878948FD8B01C2266DA6B0C8DC0C6655A9472C9F73A52E55F33A2E14"
+  },
+  {
+    "id": "panda_head_hide",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "EF12809EDFC57FA65C7A7ECACC1DACDD206F5A90719B76905AA1C0767E432872"
+  },
+  {
+    "id": "placer_gold",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "C9FC7A945B86976D8531F13ED4956D9A967C9D97AF75E43ED6C308C2E555535C"
+  },
+  {
+    "id": "plant_fiber",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      29,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "88250E611F81AA4F8DDAC9E4987253CF93CF2EFAB90C21FECEAA6957CFE06DDE"
+  },
+  {
+    "id": "poison_arrow",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "6A781B3EBCA79AA6B99788B44ECB762AD878F779253C5E26B71F2087B5E7B31D"
+  },
+  {
+    "id": "poison_bowl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "F658D320D71BA283BB35D9393A33A7757868BEDF094BB99307192509E625201A"
+  },
+  {
+    "id": "polar_bear_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      5,
+      28,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "F3F2410998DD28E71BEC710180BAA0A134197FBF002E2FA2C7E1C9F36EC471A6"
+  },
+  {
+    "id": "polar_bear_head_hide",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "63067FD66EDD5DD904E220AA6D269BE1CE9209184607C819AEBA76785CDC7F64"
+  },
+  {
+    "id": "pot_beer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "pot_mash",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "pot_mead",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "pot_water",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B1807273DF49BE981DC7F143954D4982C9AD46C82717225DF1BDD7ACD13B9815"
+  },
+  {
+    "id": "primitive_shield",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      2,
+      27,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "3F7D258E5E56F9AD13E7AE4BC915378F3C60E94D58C5E448970C69A37322410C"
+  },
+  {
+    "id": "quartz",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      4,
+      25,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "A94413E7D396FE4D03D5B61C27A87403DE33AD1E5FB46C9096CA3A2D6AAE6753"
+  },
+  {
+    "id": "quartzite_flake",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "ED81F40C80E050393420B16B2783E043FE4D581B53494D72B0E1A44FF6597B72"
+  },
+  {
+    "id": "quartzite_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "FF2C6AF3B3992D94BB8FA6D8004A70E7D4AF6425B78E137D247C1FD726B3FA2D"
+  },
+  {
+    "id": "red_fox_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "5ED2E6948E34D44D4C5B14D7976944818FD6827542C669AC53B439D13B04EB33"
+  },
+  {
+    "id": "red_fox_pelt",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      2,
+      25,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "D77836290E1C96EFF8DF1E3304FCC26D3A377A9D84287D7D20FB329F33CEE9ED"
+  },
+  {
+    "id": "red_sandstone_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "D37F2DA305C80679247B0A8182A236F5C1A6F110C433F041FB594F03DDA799D7"
+  },
+  {
+    "id": "refined_beeswax_piece",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "09DDE1DF617C9A521BB3181C6D510BDD14C07AF77C52BCEDE2248D48B0628A1C"
+  },
+  {
+    "id": "resin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B084C23058FED33034608C9E645BA03A4294592B3F7FF3EFE891C17625194A5E"
+  },
+  {
+    "id": "restorative_liquor",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "658D628E39C1677C9EA9BB7DC01E653346D6721853613EB7A95F61220816A62F"
+  },
+  {
+    "id": "roasted_chili",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "AFD8E9F408FB934032F0136F2B9A4AB86BA6BE49F2D21C2435F294D740264777"
+  },
+  {
+    "id": "roasted_cocoa_beans",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      14,
+      14
+    ],
+    "seamless_edges": false,
+    "sha256": "B84A25B3A2C8D53A05F19428CFE83E6F399BD9A6B763E205960E2BEF6BC57C53"
+  },
+  {
+    "id": "roasted_emmer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "80BC68EC18843D57785C85CE4DF5726011AA8201B5A55F4C6B95B4277FD5FCF1"
+  },
+  {
+    "id": "roasted_pumpkin",
+    "category": "item",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      14,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "742908CA5A0C533F64CDEC68BA7E1597A3840C767D4F34D4EB18ADC7A7320D13"
+  },
+  {
+    "id": "roasted_sunflower_seeds",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      28,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "5A10AB777083E06BF2A4FF1B44F25168C75C0491D0FD5B41FB5B31CDE3AC9969"
+  },
+  {
+    "id": "rope",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A3C2AAC7C924AA7FA7799799AC15CA36A80ED335E3850CBA2A543F5AACD2F1C9"
+  },
+  {
+    "id": "rough_garnet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      6,
+      28,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "B8F033BC0AE1729C8054C01DE7359F56C59BF030097824AA1C534703BA11E11C"
+  },
+  {
+    "id": "rough_opal",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "AB3F5416186F78535654288ADD16FE3721BD246E68DF19271A709635193AC592"
+  },
+  {
+    "id": "rough_ruby",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      5,
+      26,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "D7C55429AF47626F8E303913E6A618367AD49F6B62547CBAE30B9715572F094C"
+  },
+  {
+    "id": "rough_sapphire",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      4,
+      26,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "22CAE250F93E6CA283073C94FE030A18E0DAC7F5B07F8CD5908E57E8E273AC97"
+  },
+  {
+    "id": "ruby",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "932E590A291E39448C0EA7A137A659D6AE2DAEAED4134EE94E9C07E1810B9095"
+  },
+  {
+    "id": "sand_separator",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "D58AA368C5E087003B0077307C32C2E9F4B32B50DC5728B5A923401E68B2DF28"
+  },
+  {
+    "id": "sandstone_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "8F6B26F5E0473FF220096CC90E4AEB77101FC8D95DFEE0DEB5E23A68CF9D7A42"
+  },
+  {
+    "id": "sapphire",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "989B92EDD4F16202219579B18A1E4A6DF5F57CD36C967863A98208A478B49CA9"
+  },
+  {
+    "id": "scent_masking",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "DF5F558806657FC3F7CF757903C6D5FC5417B6698C782E8C2C5899AA9B80B14C"
+  },
+  {
+    "id": "seafood_meat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "271806CAF39A6F8CF0172E6A6E5E6B6D715B44E736C62329B45051DF0513BA14"
+  },
+  {
+    "id": "shale_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      5,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "08AE09B9FB6FE71C8855A7B4E5F61EB3053D3216DAE025224E09695500C07905"
+  },
+  {
+    "id": "silver_fox_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "0C9E7E62983AF280F5F0E32B9A7E81B4CAB3FE3F02295684734FF9E738259AA9"
+  },
+  {
+    "id": "silver_fox_pelt",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      2,
+      25,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "4DC798FD4D1876FE84EB3472A439E5A48F1FC5C37EB313B2EF65BA65B6ED5758"
+  },
+  {
+    "id": "silver_fox_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "761B299CC401894B8547B1D41E65E15E49C049905859880C230E77B8DCAA96FA"
+  },
+  {
+    "id": "small_branch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "E5B7D0B2BE4F93F3DD25CB49A46A6D7A2AD28B2F5193DF3BE7C4CD051FEC32DE"
+  },
+  {
+    "id": "small_hearth",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "23C7F89555959DFBDAEF6FCE8830221B9DEB336F7695ED3B3954CA680943F01B"
+  },
+  {
+    "id": "snow_fox_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "7054F4214947F5ACD29248B22A676EBE4A3D3A6E15B3751D6F792B5D3CDF9781"
+  },
+  {
+    "id": "snow_fox_pelt",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      2,
+      25,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "CE76665D59A2F14BB760730FA647FED0B079CABCD08E526D90F845A71AFCDF41"
+  },
+  {
+    "id": "sphalerite",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "579BFA2B1A2F428874BF8026781AD5A8EC006A08D814D7939F172EDAC563A435"
+  },
+  {
+    "id": "sprouted_emmer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "CE89B5118EBF4639FC6CC23949D44FD07CDA71A294D7B21BB1C439DDA5E0621A"
+  },
+  {
+    "id": "stew",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "675640EC322B0E01B96B8C80C08482DF33FFB2E73370CCD075B920375A60CFD5"
+  },
+  {
+    "id": "stimulant_liquor",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "2EE44C57AD556BBB50A23F413F6A37D8834AD6D4E212DD1E6DB2320CA087825F"
+  },
+  {
+    "id": "stone_arrow",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "DF036DCC2734FF40A1348564883B53414FDE95B24CF61CF150483483710ADA66"
+  },
+  {
+    "id": "stone_axe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "D00D1C73E5BEB8838AB7C1CB0BB0A781E1EE20AB805647C2F9400C005F2628DA"
+  },
+  {
+    "id": "stone_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "8EB525C6B2ABDAB9912D9D7E9964A05D310C1315B85D173E6C89A417A4E92E24"
+  },
+  {
+    "id": "stone_hammer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 19,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "1147E16738D5144773996EC3BD110AD6921D44467984ED86BEC080457047D058"
+  },
+  {
+    "id": "stone_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 19,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "D2C5C85BDF8FD606F90D7ECBCC90DBDF12EB975DD5D0FEDC4039C59082A953D0"
+  },
+  {
+    "id": "stone_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B97D7519C0DBF57E679C5E8B2ED9A312106D68977AFEF640C91558B61A7914C0"
+  },
+  {
+    "id": "stone_pebble",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "6945FFA3B9C3E705D548380BDB478280B2D294DBE3375AB20949C688A0FFC818"
+  },
+  {
+    "id": "stone_shovel",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "4E32639A9BF6B7A28A1ECC7EC866740646A650152C42C2CD413E90818D67B91A"
+  },
+  {
+    "id": "stone_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "8A9F77B3F2F19D0C9432E73F0E8764DFE1A372B4BAFE422CCB1D34593E6CBE1D"
+  },
+  {
+    "id": "sugar",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "7BDB8CF1053061F73A9E724C85D5DB09B08C75EA82D99EBE6B986FC510C2BB23"
+  },
+  {
+    "id": "sugar_cane_juice_bowl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "1DB208B3E7C4A83146B7F3CEEBEA1E0C161F6E76956B7B4E76982EAD12219D4C"
+  },
+  {
+    "id": "sulfur",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "71630D1D02C0167831CF7A3EB997F050FE4C4E88D5C66907D691D48772A3B211"
+  },
+  {
+    "id": "sunflower_seeds",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      28,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "F29647194E281EA45BB8F1F2122114E4E7AC185A1182247751D0712403F519E6"
+  },
+  {
+    "id": "tea_bush",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A3B41011A8E8904B3265C85C936121179D68AE6CF8F059C60FBF0ACE86B2A77A"
+  },
+  {
+    "id": "tea_leaf_block",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      32,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "FB873D741D3FB08061C41CA7EDCE668EC6176F96778EC82B2945853BC02CAD16"
+  },
+  {
+    "id": "tea_leaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "8E96CDF0C186ABF3692AE02589D96394C767E0E1B3697AD07D0A983F37E7A7CE"
+  },
+  {
+    "id": "tea_log",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "EFFDEF64D2F146AA26E4C453908F73A1EA580AFDC2AF378532F3BB5F76B4EA70"
+  },
+  {
+    "id": "thick_branch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "2721B4BB4E132C1F5B52FAE5D6AF9E974DB447AF36D22BABB047C4D06069CDF6"
+  },
+  {
+    "id": "tiger_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      31,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "7E23D22B834CF7E9ADB72DCCA722142863EE203D46134F3FFEFEBDAC4CE949CA"
+  },
+  {
+    "id": "tiger_head_hide",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "F79A5B9C28B3DEEFEBB5F4D0D5C445D3BC5F62FD44837B9B61699ABF5FB9C73A"
+  },
+  {
+    "id": "tiger_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "C1A2566C7F7B3A8C146AD8FFBB2F11F566DF44FBBD5911DE463EF50A6EC68160"
+  },
+  {
+    "id": "tin_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "34EACB3172BBD8A2C2CB753F5AE4796212487F17A995A27409B7C2399356AEAC"
+  },
+  {
+    "id": "tin_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "9D24850017AE34582AF877F16F53AEA161AF317961D845A8EE3550680B22BD16"
+  },
+  {
+    "id": "tin_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "CA48A4149349CE453B994484E6B756058EE8B73D707F883EDFE9D3B68896C490"
+  },
+  {
+    "id": "tobacco_leaf",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      29,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "2FE0C7DE363F475EDFC3EC788A3860F4E1AA120131128700325EAE5DE4C55BD7"
+  },
+  {
+    "id": "tobacco_powder",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "42C2413A47FA1F5D247B81AF85E399DB73F7E1334866D4B7D490D5203994A394"
+  },
+  {
+    "id": "tobacco_seeds",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      7,
+      26,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "5F463360868D619E994C0A8A05A15FA2D3AA384368BD72B035E14D28D387F35C"
+  },
+  {
+    "id": "torch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      0,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "C8AA366FBEBD53C7BB74F9F38826B33CB4C61EA78C1C04967FBAB4FC8746B2DB"
+  },
+  {
+    "id": "torch_held_burnt",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "F82D7718F42485797D96705116FAF1067FBD21D4E17327A20CA66A7FDA58CD66"
+  },
+  {
+    "id": "ultimate_potion",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "4EEEF31F141D2D904F2842F4786C30288B5796E21458BDD2B0B0FD3F3C16117F"
+  },
+  {
+    "id": "uncooked_stew",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "5890BE48AC17CA448CE38207E4079810D6D18810C1000D455F09A55B597207FA"
+  },
+  {
+    "id": "unfired_clay_pipe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      31,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "29B220C8DC5CCBF3F169945E485AFB17C64E889D2F0922503BCA3C00E1E76F8A"
+  },
+  {
+    "id": "unfired_coin_mold",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "5E1ACE90467A5DBC99FCD184704358229562D0132E2751F845D5E129DD74B04D"
+  },
+  {
+    "id": "unfired_paint_palette",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      2,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B342670779DDD194FB48FB5B076A7A7457FA149147BABBBBA4153622D809D17B"
+  },
+  {
+    "id": "unfired_sand_separator",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "3FA376832F0016A290D093DD4CCF0A36197DB6A1A27C7CFEC1E431F844A0F599"
+  },
+  {
+    "id": "unlit_torch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      4,
+      28,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "3DD40F26342B3E2766449532B0DD981D95AAE23F0BB443A909C1CE2BD4872DC4"
+  },
+  {
+    "id": "venison",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      29,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "34D7A98DE8A0FB268F5F91D20011FF9EA06DDA60A178D17F8BCE2562635D749F"
+  },
+  {
+    "id": "verdigris",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      12,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "3118327374F387965EF5904E1314B52D077C874DF61182A36DD0851C38A82823"
+  },
+  {
+    "id": "water_clay_bowl",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      8,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "777485594536AF444E34D59369A8EE7BC880FB8A8D5B7398C7A49D25295709CE"
+  },
+  {
+    "id": "whetstone",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      6,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "161F383E99248108E1832AC16E4F38A91FAA8B01CF6EE57BFF5CC276660A4145"
+  },
+  {
+    "id": "white_tiger_hat",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      3,
+      31,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "7DEB883493225D692E336DBD90A73AC6114578969BAED47B27BECA27D3BD7B31"
+  },
+  {
+    "id": "white_tiger_head_hide",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "716E72CAB2FD0C31BBEF5D3D03DC0806D16929667D68778F0155627A0B5414BC"
+  },
+  {
+    "id": "white_tiger_spawn_egg",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "3280CB96445B576121A66774F4CCD6E250B05C840DD137A6DAFE7D609FCCA03C"
+  },
+  {
+    "id": "wild_chili",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      4,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "DD2F1E11E882AAA615D1810AAA6FC0AE2465E6BDEC2A9CC0E96222E976FB7BB8"
+  },
+  {
+    "id": "wild_emmer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      30,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "6144497DED8C881B66A8FED18092190B3969E1E1018B6FE415AF1E5E016F5BDC"
+  },
+  {
+    "id": "wild_ginseng",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "CD99A583D946ADC54E89DDEEA89D4D585F67CDAB3FA994B94B9716BE64C53325"
+  },
+  {
+    "id": "willow_bark",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      27,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "141DD8C275EA620951E1B2247712AFF992785BE060A0C45B7020F7716698DAEA"
+  },
+  {
+    "id": "willow_leaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "FBFF35B80768B80D7E776C5D3936689E49A32FDBDDCA7B272E2EE647A0111E80"
+  },
+  {
+    "id": "willow_log",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "14258C8BC2C928C4846C22E46CFFD5E3F85FEAAB295FD06A3D336AF6B3D68607"
+  },
+  {
+    "id": "willow_sapling",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      4,
+      29,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "3C010DA69900CD0AB5C1211F6DB5C9FFE2FEEF36AA27EC92A180C2BA2057A587"
+  },
+  {
+    "id": "wooden_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "30FAB3FE1D514EB8EB7197BDB5579D99404F0B696990B8CEB68A23046712A870"
+  },
+  {
+    "id": "wooden_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "1F58F72DBDEBC69F91BAEB5AE5D1CF20636098D6BF5FB177A1E57BDB6866A353"
+  },
+  {
+    "id": "wooden_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "CC3D9F2E10984D90481A0706F3AD964EF23893D5A4B58DD5B567239191462E48"
+  },
+  {
+    "id": "yew_branch",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      10,
+      0,
+      22,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "E56D98EACB2663DFA704EE268FF6AA578413AA566F4307A06C317458973ADD44"
+  },
+  {
+    "id": "zinc_ingot",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      31,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "FC7162339006AA655824A8354967D46A9C76A95D7DFB677F1E052B06F58C0CFC"
+  },
+  {
+    "id": "zinc_nugget",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      10,
+      22,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "3C01B8B942E1FABEC49FD45F0F6F1F2C9FC0DB05C0410DD7614BD4B3FE6D309B"
+  },
+  {
+    "id": "zinc_plate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      30,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "0883888E42F8D95DC038108D89835F46B81F16890043CDE0C30D3C4C249118C4"
+  },
+  {
+    "id": "acacia_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B111FFC486F98E384BB68BA0929B325E832DD8E1BD23B26EF1C9D15DD3CB1BA3"
+  },
+  {
+    "id": "bamboo_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FCE3B97E439809EC4848C099FB14287B1C7B31C01B4D64C6A02B50D6FA0D2E58"
+  },
+  {
+    "id": "basalt",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 193,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "64416D501E68F49775D6C9A41F745637C14C6A39437CDA11E8EF931B9E0466A2"
+  },
+  {
+    "id": "birch_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "73AB7677DE12839CDDAB3E670FBA06D350CFFD1BD2B3F3CC6C465CBA15B736D6"
+  },
+  {
+    "id": "black_sand",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "8B52657F5A3C0CCADA11B156F47363F5210A09F010FFCD93C64618B70480DE8C"
+  },
+  {
+    "id": "bloomery_clay",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 249,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1B395E8910F90C2C3FEF83477FF68AF32150A641225015DCEA4304C15610D18A"
+  },
+  {
+    "id": "bronze_lantern_dish",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5658C463BC1B9C8261A79B50698EC38083E19E80B9115C711AD807DF4B74F1F7"
+  },
+  {
+    "id": "bronze_lantern_glass",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DB71BE8453B6A0BEA508D21D2305598E230FDD57C0933907458FE51C8971DF9E"
+  },
+  {
+    "id": "bronze_lantern_metal",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1354A2A0F367279F1E5BF6C22B81FF3B3EBF4A1CCE9B1C401936BBD45B356269"
+  },
+  {
+    "id": "bronze_lantern_wick",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9B15D99872ED62324019F9EEA8DC86B47EB74B9D6E492EAF003176E5509DC2C0"
+  },
+  {
+    "id": "budding_quartz",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "899A2A2D3931485C2D18AA8B1B748F1D590BEB2C7355861E484550FA9B164A0A"
+  },
+  {
+    "id": "camp_standard_arid",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FE8FBD43428F06D760163835CDDBC050593ADDD5677649C73F2DE25C8AF02422"
+  },
+  {
+    "id": "camp_standard_neanderthal",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9F9BC338D873DCDAD91485455B9B59AF85D4752AE556A373B7B29A6768860D22"
+  },
+  {
+    "id": "camp_standard_river",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5D052DD5A91D98AC210D9E6F102298ED43AC243EB19D7B3FF599DF024805A184"
+  },
+  {
+    "id": "camp_standard_steppe",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "A91CE36DC697F0975E5616AD95F095CBDE7B9164D8E0C11CB9D806F0C57509E5"
+  },
+  {
+    "id": "camp_standard_woodland",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "0D78E7692FA84A2A24B3EE22E6EF1201F44998CA13FEEF4CEF5DF66B451A4DE2"
+  },
+  {
+    "id": "cassiterite_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 198,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4EFB395FBF111E751F9FCE806E5926A27A35F299A37B5E645BFFCCE79D7ADE3B"
+  },
+  {
+    "id": "cassiterite_ore_hornfels",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 195,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9155F7296FAF239317262811712A41EA84CE7D0A7C83761F7A9C9C4B5617AEB2"
+  },
+  {
+    "id": "cherry_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "E98313103AA3C825FE4F26D640F73BF05117A0BDC67BE0B2AE345D15A90535DF"
+  },
+  {
+    "id": "chert",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 184,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "2E2A989520829FC9BAB87C9697750490DEA846B709216219B790363BF7D5B0CB"
+  },
+  {
+    "id": "cigar_ash",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "6FC234EE5D62F564642A8AD27C9047A54F58E896149D59BA7A4A7B29DEF56647"
+  },
+  {
+    "id": "cigar_embers",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5301013E5556DC8684BF64F4195B6CA4683A73B8A081C842CCBDE5C0BA7DB94B"
+  },
+  {
+    "id": "cigar_surface",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "46AAC4061EF8886753B3D8997CD1BA40914F63CCE62697196F21C3170C0CFC66"
+  },
+  {
+    "id": "cigar_tobacco",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "922106E2A27D45392F28C719EBBF63D91CCDD40F31230F993C076D7D5A549300"
+  },
+  {
+    "id": "cinnabar_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 174,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "78C8B904FA1A55438A1E7D0E06D8D2F384FF39C0646EF16C10CBF6DE7FB4CB1D"
+  },
+  {
+    "id": "cinnabar_ore_hornfels",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 190,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "CB4B4D905A9D3D0595763E51B8E3DE00A225A8DFCAEA267B1B507CD01D6B2763"
+  },
+  {
+    "id": "clay_pipe_embers",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "72AE06AADCE4332B41763168F8C56F1F2EDBFDCAC7839CF4BD1B2852831676C3"
+  },
+  {
+    "id": "clay_pipe_glow",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      13,
+      12
+    ],
+    "seamless_edges": false,
+    "sha256": "ECF2EF9A48F5B1AA2D159A8F7BEB390BD7DEEB3A4AD92C6470196BC070EBC7FA"
+  },
+  {
+    "id": "clay_pipe_surface",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "863FE1944020FFD82746D301B300FE5991AAA9D514A1CCBBB4868D9C04A741F1"
+  },
+  {
+    "id": "clay_pipe_tobacco",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "BAFE6CCBFEC60A4F00610583D70E62064250EFF722EB9A7F3E99E1240F197E9A"
+  },
+  {
+    "id": "coca_bush",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "19B64BE8DDC2D3BAD51E14CD76126571C9764D20A606B2B82929EE41EBED7A90"
+  },
+  {
+    "id": "coca_leaf_block",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B8E7C187835E317AABEA26CA50E3D726F3B4142409B750BCEE70823DD4746014"
+  },
+  {
+    "id": "coca_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "3880A9ABB16C1B740BAD82285B0D7B29C6F402538D8E320B2D84D07A865A9F74"
+  },
+  {
+    "id": "coca_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 20,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "80D4F5B90768E468DF182C567A9F99E0E0B159E7C78677263B37D2C254139168"
+  },
+  {
+    "id": "copper_vein",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 228,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "A776C885437B91D6BEC1E8AA581F3DEB4D5D51A93E7739BE34BEA15AA3891325"
+  },
+  {
+    "id": "crimson_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "42F05DF3C096179F8539FD0C576DED677A4165BAC0855704991A68B1EB7F6F8D"
+  },
+  {
+    "id": "dark_oak_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F06271E1415239E866807E4CF8683EEF05D8EFAD95BCDF78C0701A1645E88AE9"
+  },
+  {
+    "id": "distillation_glass",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "BF75A5C1B5BCB8E73C8211BD4A2C57BD24E42805F2AF84CE77BF0752384A3754"
+  },
+  {
+    "id": "distillation_liquid",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F99D54F56CE4387AA09A820FFDEB4CB2A8784DF2F154BCF662D1B686B70B972F"
+  },
+  {
+    "id": "distiller_clay",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4968A2BCC798D3807CFE796FC5E04A5BCC28B7A6A2043390F690FB251696387D"
+  },
+  {
+    "id": "distiller_inner",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F1CE6D3BDC1571949F5964D44E3D9B70046416D162C41E758BFACB1BCA1ECD82"
+  },
+  {
+    "id": "dry_plant",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 48,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      15,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "B84C57EBB4D972EA1EB6CC9931DFC9CE60C87569CF085F8B6F2BE6193C32AFC7"
+  },
+  {
+    "id": "emmer_stage_0",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      14,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "4AAEC34B9B0FCD5E1E15B165E1AF943E028824647CB7F2687D24C6E07D40BAFA"
+  },
+  {
+    "id": "emmer_stage_1",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      7,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "E969725CB9D716C3091956FA8E8F75CDAD782C3045F0283D8899E0EFBC7185F8"
+  },
+  {
+    "id": "emmer_stage_2",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      7,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "94E7B5283FD138A1DFA6D24E881373FB39DAD6C5DF9BC169A0D77C197B130FB5"
+  },
+  {
+    "id": "emmer_stage_3",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      6,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "3B0F70214CCFAA16D09CAECFBEF70E41C04DD2948B0C4958DBFB75BECB85DE26"
+  },
+  {
+    "id": "emmer_stage_4",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      5,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C756A24760CCF6DAB60D02C411ACC7F2184947D3BFECC658928BFB5171F42C0D"
+  },
+  {
+    "id": "emmer_stage_5",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      4,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C76B39197AF43D415AEB2842BDDDBB59A055845F1A76850BF933003C60E232BC"
+  },
+  {
+    "id": "emmer_stage_6",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      3,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B9BD2A4D1B33C8E8267C640F523483521BFDAE702E21BFBDC5E3FF458D321F58"
+  },
+  {
+    "id": "emmer_stage_7",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "69A9369B71C0F4CE03B4F3E9FF1E15A6776413E4371F2ADF4FBBB6F4E6128AFB"
+  },
+  {
+    "id": "fiber_bed_mat",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 246,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FD3B9129A841BBF572B8415966343CDE3E533DCC13B12927D0A143769B333CA2"
+  },
+  {
+    "id": "fine_sandstone",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "A344FC873277DEA98AE557FCACBD2830B2D2C48CA29CA54325C79D50EE533B25"
+  },
+  {
+    "id": "forge_stone",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 211,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "58D6DEA3A6F5003C96A825E54B2195576CF87A0084E377A6CD35CAA941CA024E"
+  },
+  {
+    "id": "galena_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 173,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "77DFD47BA4DBFB075E69F51E802F47BE38352CB28FD003D575B96FF7F1A5958F"
+  },
+  {
+    "id": "garnet_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 195,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "42E57A08670A101F81A0E6B2411CD5DAE2D6B2EFF1AFC0D2924CD4ECAC586E5E"
+  },
+  {
+    "id": "ginseng_crown",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "A4C9EA5C9D0F2B8277EE895983B6E302325E34E3BBC0D5561B023C50B3BB00B8"
+  },
+  {
+    "id": "ginseng_stage_0",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      7,
+      12,
+      9,
+      13
+    ],
+    "seamless_edges": false,
+    "sha256": "64CB26508B5F9016C056218E86AC6FF62073C9E9DAB16559A9CEAB93C13C14A4"
+  },
+  {
+    "id": "ginseng_stage_1",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      9,
+      12,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DB52DD3430C457168E1997DB6B808B9EA030782A4A46B2A992582EACD6F9EE3B"
+  },
+  {
+    "id": "ginseng_stage_2",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      7,
+      13,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "D1BFA7C644A29496633677A55F7BAE756E4D2BA36AE6FBC9AAAE427018AD71A3"
+  },
+  {
+    "id": "ginseng_stage_3",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      16,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "C006CB94D0F1F5AA62C1FDC6E97EDC61479B95CA10CE7AD2C5E05E319F02DF1F"
+  },
+  {
+    "id": "granite",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 234,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "BA0637C3E5929498508C10E9C67A0EF2BF69943B5392B622ED240BE8125C40B8"
+  },
+  {
+    "id": "halite_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "45011B7723BA6673F0E2742E654388906C9DCC660B27907DA0CCA871FC01C8C1"
+  },
+  {
+    "id": "hardened_resin",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 123,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      15,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "E16751B7E1C3C25CD6EAF6B5E03D12AF77FC3549EFA2E1652AC7A71C40A85F93"
+  },
+  {
+    "id": "hearth",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 182,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "045F86DF6E80D5C24FF50143258E90DA8C6BDE5B4786C0D41513CAD610E5AB2B"
+  },
+  {
+    "id": "hearth_lit",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 200,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "734E610A556E272D488B29320985D977461C5CD3185288B2C8788E31039F6844"
+  },
+  {
+    "id": "hematite_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 223,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1606EF5B52F9C326365AA3C51C6D7B3255F3029F15B0E0839653540B92D3BA7D"
+  },
+  {
+    "id": "hornfels",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 218,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "51CB25C8C130FAF5779AB9D394099BE32AABEE3979657DEED617BF35BBB31BCD"
+  },
+  {
+    "id": "jungle_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1A51EF3A2D3065AB4E6B89BB3858E87003540F140D4E281C984BF2E4E41139F8"
+  },
+  {
+    "id": "kiln_clay",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 231,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "3AF68DFA780B176D9FE6056DC8D692262737339B146B249D437F58F3FB6FCE86"
+  },
+  {
+    "id": "large_hearth_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "36A8CE577C06451C50DA1CA37F4D28062257E3608E83F8EDAFD0DEF2617349E9"
+  },
+  {
+    "id": "large_hearth_front_on",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "22693BE518D50E34E42F291C0A06522093906990E166DA67C3F6CDECBFC0A6FC"
+  },
+  {
+    "id": "large_hearth_side",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 216,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DF1E40748B23A7D2993568A770DEDCC33441D053AF9E25BBEDF8371C1FC8309A"
+  },
+  {
+    "id": "large_hearth_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 229,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "22739EEC35D06D29F433DFEED06552823BAC240647BAF7DA6B582808FA9984C5"
+  },
+  {
+    "id": "large_quartz_bud",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      6,
+      14,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "A7AA8AD6B463E299D07450747E26B415849994772AD7D57C3919C97FC25ACEA4"
+  },
+  {
+    "id": "limestone",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 203,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FB27EB13DDB062559326B17181938C743E2969D07FC2191A77480D30651B6EEB"
+  },
+  {
+    "id": "liquor_beer",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "05D13E8C37BD966BDB6490D2DC81233FB39F155CA9F9028FCB57EE3F8B9A0C4D"
+  },
+  {
+    "id": "liquor_mead",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "28F613837DD19598C1250AF0FF2023642F5067CB0A7AE3CC596AA93C5E5465A0"
+  },
+  {
+    "id": "mangrove_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F3942B84A36020C1111D397D754BA461E3873A28B2149FCD471331AAFA9D1251"
+  },
+  {
+    "id": "medium_quartz_bud",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      9,
+      13,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "2ADE8C866A437C6BD2DC6A4F30F471CEC2772E6BC7687765BC49074676904943"
+  },
+  {
+    "id": "meteoric_iron",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "780F27F4AC4C5335A94DD4DE156D97CF2F8F35651EC3B9CFCC95F87292BD268F"
+  },
+  {
+    "id": "oak_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4C410C5D9F6C3C8C0374EEE01452521DCE80CFBA997BC20B8FC2DCB42270B69B"
+  },
+  {
+    "id": "obsidian",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 183,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "7BF3D2F0845CC695972B440911EA809E1E7D455E21A35F729CA93436B8FAED7A"
+  },
+  {
+    "id": "opal_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 209,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5B3BD681AB1201A7650C5C299E92A496D1763D1AA2C99915F952103850CA3C18"
+  },
+  {
+    "id": "paint_box_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "96524478C7888D9A1803D07FA696812DFCD83F77A564305C8029754809FD7319"
+  },
+  {
+    "id": "paint_box_side",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "96524478C7888D9A1803D07FA696812DFCD83F77A564305C8029754809FD7319"
+  },
+  {
+    "id": "paint_box_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1B4A3800A934CE4B1678A721859F5B914ADD6F090FAF8D444E18C5BEF72CA747"
+  },
+  {
+    "id": "pale_oak_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F2974289D6DD65694B1B5B72E7FCA0C0001E69C334E5E2EBFC7BD5E79CAA8AE8"
+  },
+  {
+    "id": "pine_leaves",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 250,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "793605919F392074AD06AB5021EE8ED4A8FABACB54432BA10BDACB2AB3CFDFDF"
+  },
+  {
+    "id": "pine_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 216,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C9C84C53672AE0FCF9ACE54DAE2EE329AB4DD511ACD556B68A363CB48BCCC700"
+  },
+  {
+    "id": "pine_log_resin",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 220,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "AE86D5460D94E2337AB6C3552B8EB5E14BEEC64FFA463D247C53FA3F90AE1AA2"
+  },
+  {
+    "id": "pine_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 182,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B7D36FA8E7B1DE34F5C149AC760472994A632C7D069D9DFD6F43255578F7B404"
+  },
+  {
+    "id": "pine_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "EA925F31AEE76D4BCB2C8D689A88DD705AAD90C20AA82668FEAA7048B5F12407"
+  },
+  {
+    "id": "pine_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5DA8DE9C94FE8EB7A4B84047BF803D97BD2A52CA3CF2361315D8E2232544528D"
+  },
+  {
+    "id": "pine_sapling",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 66,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      13,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "FE1C467B2C2EC430E88EC1C9309987DEEB170B87C8661116095B1AF62565179D"
+  },
+  {
+    "id": "poplar_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "8E09B37535B8B72A82FDA4C4FC33B4948CBA1945FCF14580E277A936D1011A29"
+  },
+  {
+    "id": "quartz_cluster",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      1,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DC0C1B8DCEAA304726DF318F476EF2BDF497912AE0781D7D1CCC7955F1AF5361"
+  },
+  {
+    "id": "quartz_geode_block",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "EA005D09250925DC0BFA468055A56DC2547EE6D495A4F4D27C3BECF765E9DDA3"
+  },
+  {
+    "id": "quartz_vein",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 142,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "BF56A76C0F4EE9041BA9333740B04076709D5C48B9D22CD19DE01A4CAA7BCB9A"
+  },
+  {
+    "id": "quartz_vein_hornfels",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 139,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "98C5CE7F393CFD1E6EF4AE156219D57432E66A939BDA4FAA997AE162602BC823"
+  },
+  {
+    "id": "quartzite",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 233,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FB6D374BD28A8E2F48D864176FDEB8AD8647DC034E0ABFDCC1FC063D838C399D"
+  },
+  {
+    "id": "ruby_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 190,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B3165845A6CF269A9FF24EAF1577C2FD19944A732BEE3338FD6210A7AE8F174B"
+  },
+  {
+    "id": "sandstone",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 246,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "8A53EC456E7087D7D31F1AD551BCC09A50E9416E8ED8695CD8A3A5FA12D4C1E0"
+  },
+  {
+    "id": "sapphire_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 164,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C10EFE96EE5104ACD1877425EF66D301FE04606F46B6C39F04352B50CF9E2C10"
+  },
+  {
+    "id": "shale",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 233,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4028B989CFF4B2C29228CC5E5C03B30E1A8D4FE65753506FCCF0A70253C64989"
+  },
+  {
+    "id": "shield_back",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "56FAFBCA843D285DCEE1EC630B02A03C28EBC47D86F49C066E1617F448286967"
+  },
+  {
+    "id": "shield_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "8567221FC90A64F0D9123E691B0E46087651FDA5364DF46DF90977E62AE3FB49"
+  },
+  {
+    "id": "small_hearth_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 192,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DF09EABD220D833A6C4EF52F7A581DDD1432403174FACD70EA1316C481BE5542"
+  },
+  {
+    "id": "small_hearth_front_on",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 198,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "000BFF2A971520D999F1AE6A37EAA465350BF945D2AEEBBBE942552A1ABC34EE"
+  },
+  {
+    "id": "small_hearth_side",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 115,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F07D3727FB5FF63DDAEABBC2BA8FA9B0E18160C4EE45AF40EFDDC421B218F60F"
+  },
+  {
+    "id": "small_hearth_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 181,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F3DC0C6D68E4375ECA3C237B6BAABA64F0E775F67B585322470B4A4252744D85"
+  },
+  {
+    "id": "small_quartz_bud",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      11,
+      13,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "418EA2803FB186E8BE19411F2A73C14F2F7A3BBB412EA139A2E124A52F33BA38"
+  },
+  {
+    "id": "sphalerite_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 182,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "6B833DEE1FAF62E11C2E09DEF9F4DD4A8D9BFF6180971321BF40D024138BC28C"
+  },
+  {
+    "id": "spruce_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C3F5A11D4F68FE3F1C3D26BA58DCF3F06FB99BFCFB6C6F3C3FDC41154FDB3E72"
+  },
+  {
+    "id": "still_copper",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "DB2E1BE74C2847F55AF7640B81D746EEB558AECB510B796F40CAA475BAA3F0BD"
+  },
+  {
+    "id": "still_dark",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "2D3308B309E4F324772471D9CF477B52D532D567A5C5246FE45A47E482C15A66"
+  },
+  {
+    "id": "stone_lamp_resin",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "46E01323F1DD036D14E902593E970839630C549F6C4D7319E0480838405128E7"
+  },
+  {
+    "id": "stone_lamp_stone",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F12165ECA2CDF87D957701A34B1FD2C09672CCF1450565856579FF58E6E0B65A"
+  },
+  {
+    "id": "stripped_coca_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "AA007A696EBB3460EBB787B6A0A9437F07B3672F2818152F065334B58EA1DDFF"
+  },
+  {
+    "id": "stripped_coca_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 21,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "0AC3DB15268092B9123022F6C4E9D9FA1854A39AE00262D69BFD6D890AF89E00"
+  },
+  {
+    "id": "stripped_pine_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "92B5994CE6DE0D8B384BEA0514C2309137E78027B4163EA232F7A5717125E4E4"
+  },
+  {
+    "id": "stripped_pine_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 103,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4DA1D9399D377479379593D31D50ADAD69E03928229071A4AD04982DA732EB6C"
+  },
+  {
+    "id": "stripped_tea_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "5EA76F18CD336F9F7473C137EDFB0ACF955FC6E76F8BDC1EE69AE65A48E4DA2A"
+  },
+  {
+    "id": "stripped_tea_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "E595BE5EEE7251D1F21354EC32A36C9FCB05436D4942F75F7CBF183C6DF97931"
+  },
+  {
+    "id": "stripped_willow_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 22,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C5607E9ED6929B6F8B06EF2015C0484DBB591998647BB1C269E2C8EFDCAFBEEA"
+  },
+  {
+    "id": "stripped_yew_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "A8438C7D49061DFB9A3296B5DB4789EE9EAF84490B52ABA0DEF672A1A9A7CCD0"
+  },
+  {
+    "id": "stripped_yew_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 20,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "86973B627A23804EA1BB2C4C94937C4FB84DE9FA58299F296E68F02F805DB958"
+  },
+  {
+    "id": "tea_bush",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9D7A9DA717903FCF1729048DFB36B5A89197BC21AE175FE66517731E908CFD80"
+  },
+  {
+    "id": "tea_leaf_block",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "BAD4FB79EDCF98EEF6CB4A22BBB907FC0DD7537BE3EA8B10244F3DBA402C0C1C"
+  },
+  {
+    "id": "tea_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 22,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "A5A056EBC678680B3D64353CDF6E41DB2A899C72F04513BF82B499B5CCA82F34"
+  },
+  {
+    "id": "tea_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 21,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "C67CA077F2928A7D3DED9718C3600D5CA6FAF74C577A8A7CBB8C0CF3FB2DB44B"
+  },
+  {
+    "id": "tobacco_stage_0",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      10,
+      10,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "FB1D8B4DA5AB33DB9B58CE2DD1C131BC728ABB8809A2CBF12623D7756A7B8EDC"
+  },
+  {
+    "id": "tobacco_stage_1",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      5,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "81E68E273B0BC783D15D1C4C35C4C8ACB3F8C52CE61EAD811B214AF159F1E3FF"
+  },
+  {
+    "id": "tobacco_stage_2",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1A10B06EF1564210D65B0365EAC3E161AC8678500C3AE58DC3A2B6DA9B19380B"
+  },
+  {
+    "id": "tobacco_stage_3",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      0,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4D9A88898660FC9DB477C994D27FD0F4356C90D3B4CF8E10C084F026B5C07225"
+  },
+  {
+    "id": "torch_block",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 30,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      9,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "BD707465425F7501CB6FCC43FD0C8A23AF19FF936A0FAE2DC9A18190D192B930"
+  },
+  {
+    "id": "torch_ember",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      5,
+      11,
+      15
+    ],
+    "seamless_edges": false,
+    "sha256": "F29E6A4612D00494D79171C78E1EFF24C0AB2A568D2FFA20C362B1192EC8ACD8"
+  },
+  {
+    "id": "trough_debarked_coca_end",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F3B53C1A239D01CF849FA6FD3C3D59D1EB8E0FD960B45D00DE18F9CCB85D0710"
+  },
+  {
+    "id": "trough_debarked_pine_end",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "00D33730FB95120AAFEC3293B9D138E9F8E006682C7DD75146036F6C96563ACA"
+  },
+  {
+    "id": "trough_debarked_tea_end",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4EDE97E935B63ABB490CCE2BBA1B20F9D7D3798176D29AF178EA39E36F44B390"
+  },
+  {
+    "id": "trough_debarked_willow_end",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9C32022E00B6C2B45DCC6DC000BC1EE4A65855A233537634D083792C5E6E4377"
+  },
+  {
+    "id": "trough_debarked_yew_end",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "90F6D07F1408A9CA6CD12DED9D9D3E412E8A3ED6B77FCEB6EE722BC9DEF478EE"
+  },
+  {
+    "id": "unfired_large_pot",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "57F15812D716ED45C2BAB307A3A6ABC6D7E8484F0729FAB20B930CC1249BA425"
+  },
+  {
+    "id": "vanilla_coal_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 167,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "025DEC05BE0886267D517E86BD0782C2DC1BEFB490ADACA6C03C8F462D80D8BF"
+  },
+  {
+    "id": "vanilla_copper_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 154,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "54645442503F0DE113B4CDAD3292451A325BF3FFA5E93FA58016A8B27F252844"
+  },
+  {
+    "id": "vanilla_diamond_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "019DC9020AA30E923375E666FA5686BA4CC0F0CAC5B04FFE25A7E28D3631EEA8"
+  },
+  {
+    "id": "vanilla_emerald_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 168,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "84C6D5463DC1F2292E6300CB3C303475B2DAC2B4425F6A5A50F3812B5493EE49"
+  },
+  {
+    "id": "vanilla_gold_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 159,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9978B88D15003FEAF87D55947728637C9F1CF9763B89721832701CA398878C09"
+  },
+  {
+    "id": "vanilla_lapis_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 148,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B7D0F32118732D4FF25D37B472B5614E6954E8FB319401A0CA09AEA6885DD680"
+  },
+  {
+    "id": "vanilla_nether_gold_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 175,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "792E9E94D152B32F38CB14F59FE56F2E444EE64F553C3590D94185BC3A7B0424"
+  },
+  {
+    "id": "vanilla_nether_quartz_ore",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 161,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "64CCAFCE43A94C183B56ADACC1D2AA309BBC7126C809B8E7FD2EFC46C480956A"
+  },
+  {
+    "id": "vat_clay",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "10373139047F44DAD4FB1C351D3A1DC86F851AEAA3A65BF75E8B21CCB69ADAF7"
+  },
+  {
+    "id": "vat_lid",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "E41E382463B609FD61E4488030E6B159FEACB13BCE1530AEECFDEC0CAF7276DC"
+  },
+  {
+    "id": "warped_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "B72D276D6CC7E4106F46719A6AED5FED700C8D5F562FF7516687D6551998E393"
+  },
+  {
+    "id": "wild_chili",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      3,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "449CAA3BACC9EBE1189BDE22805D0C67C83B2F04FBDE450A4074EE3696D6481B"
+  },
+  {
+    "id": "wild_emmer",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "69A9369B71C0F4CE03B4F3E9FF1E15A6776413E4371F2ADF4FBBB6F4E6128AFB"
+  },
+  {
+    "id": "wild_ginseng",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      2,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4FC3B55557B02C99DF966D6E7D43E6B06DAB29988669D3B7FE7E4368CA6A973F"
+  },
+  {
+    "id": "willow_leaves",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "F3359929EED92174F4B330B6FF8B5FBAE59DDA6539A0395EBCA32E4DB6AB5335"
+  },
+  {
+    "id": "willow_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 20,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "3171B5C0DFEFFAE78ADAACEF4D53223DFC494A9EFD01A477C2AFAD05FF2B0E2B"
+  },
+  {
+    "id": "willow_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "E61B714E972FC0E95B16DA300544B1A65E9ED67B6D4C78509358141B984B171F"
+  },
+  {
+    "id": "willow_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1F972CFF4F17814D230F01804A8C482B68CA578C7ECEF6724B07C28B25DE3813"
+  },
+  {
+    "id": "willow_sapling",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 5,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      14,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "2266B078761C1199AEAB1480427CB4B7BA5FB08C7238159FBAD7E01192F6963D"
+  },
+  {
+    "id": "willow_stripped",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 16,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "167DEE4968AAD72EACCBA2569CA8CEC5D3E5BDB764F6FF754723C7E4E44C0F9B"
+  },
+  {
+    "id": "willow_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 24,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": true,
+    "sha256": "674F83AFDF1B88BAA999AC65E46F073920F2DFAE9FE537C6736AF9ABDE99480E"
+  },
+  {
+    "id": "yew_leaves",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 3,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "C58123D729DFBE80C7E021CFDA4C8F7A58CE27E96121A928F7B587CDE53BE166"
+  },
+  {
+    "id": "yew_log",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 24,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9B2C55ADC6070244C7E7D187BC33DE9B097246E25B0726273B5B055715E04F3C"
+  },
+  {
+    "id": "yew_log_top",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "2775AB4EB633BE0F8A0C49B14C3785D1414FDCC4BE64B47132895C5A2EAA6E3E"
+  },
+  {
+    "id": "yew_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "4AA36FB6B4C50B0153A38B7B12106EB03E78E1824986DA115067E411EF6B37E1"
+  },
+  {
+    "id": "yew_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "CFA3A7B8BEB05700F4A1BD78DDCB303B24C4A17A116AC62190F4989B448497B0"
+  },
+  {
+    "id": "yew_sapling",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 4,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      15,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "5E70C050460BC30A1CE954499F44F4EA6A2EFB63AAB91E7CE2DDE2E35B6DC3F2"
+  }
+]

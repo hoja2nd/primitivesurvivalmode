@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "burial=2": {
+      "model": "primitive_survival:block/meteoric_iron_2"
+    },
+    "burial=3": {
+      "model": "primitive_survival:block/meteoric_iron_3"
+    },
+    "burial=4": {
+      "model": "primitive_survival:block/meteoric_iron_4"
+    }
+  }
+}

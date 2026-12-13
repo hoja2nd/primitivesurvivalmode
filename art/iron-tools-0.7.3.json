@@ -1,0 +1,79 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-10-14",
+  "request": "철칼날 빼고는 다시 디자인 해줘.더 명확해야 해",
+  "native_size": [
+    16,
+    16
+  ],
+  "export": "scripts/Compile-ItemArt.ps1; mechanical framing, nearest sampling, binary alpha",
+  "preserve": "Existing iron_knife_blade source/runtime/model/item definition remain byte-identical to 0.7.2.",
+  "assets": [
+    {
+      "id": "iron_pickaxe",
+      "prompt": "Use case: stylized-concept. Asset type: production Minecraft inventory item sprite. CRITICAL readability correction: previous sprites became muddy black blobs or thin sticks at native 16x16. Make the shape INSTANTLY recognizable at only 16 by 16 logical pixels. Native Minecraft vanilla-style low-resolution pixel art. Exactly 16x16 logical square pixels, uniformly enlarged with crisp nearest-neighbor edges. Simple broad connected silhouette, clear one-logical-pixel dark charcoal outline, flat light steel-gray metal fill, bright near-white cutting/striking edge, one medium blue-gray shadow band; no black fill, no mottled texture. Only 5-7 flat opaque colors. Transparent background, real alpha, no checkerboard drawn. Occupy 14-15 pixels along the longest dimension with minimal margin. No text, labels, grid, border, perspective render, antialiasing, gradient, shadow, sparkle, ornamental wrapping or extra objects. One sprite only, centered.\nSubject: ONE COMPLETE IRON PICKAXE. Classic recognizable mining pick shape. A long straight medium-brown wooden handle runs diagonally from bottom-left to upper-right. At its top, a LARGE broad STEEL TWO-ENDED ARCHED PICK HEAD crosses the handle, spanning almost the whole upper half. Both metal ends are visibly pointed and bend slightly downward. The metal head must be thick enough to contain a light steel interior, dark outline and bright top edge, at least 3 logical pixels thick near the central eye; each arm long and clearly visible. The center eye joins the handle. Real pickaxe proportions, not a hammer, not a thin bent wire. Brown shaft is 2 logical pixels wide and extends to lower-left. The metal occupies a substantial 10x7 logical pixel region.",
+      "generated_path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-66e4c9bf-6ab1-4fc4-840c-7a3d83080a48.png",
+      "source": "art/source/iron_pickaxe.png",
+      "runtime": "src/main/resources/assets/primitive_survival/textures/item/iron_pickaxe.png",
+      "source_sha256": "6e36cb5fba180f1f869efa144b8276ed469aaf6d89b525bfa864dfe6510f872f",
+      "generated_dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "iron_axe",
+      "prompt": "Use case: stylized-concept. Asset type: production Minecraft inventory item sprite. CRITICAL readability correction: previous sprites became muddy black blobs or thin sticks at native 16x16. Make the shape INSTANTLY recognizable at only 16 by 16 logical pixels. Native Minecraft vanilla-style low-resolution pixel art. Exactly 16x16 logical square pixels, uniformly enlarged with crisp nearest-neighbor edges. Simple broad connected silhouette, clear one-logical-pixel dark charcoal outline, flat light steel-gray metal fill, bright near-white cutting/striking edge, one medium blue-gray shadow band; no black fill, no mottled texture. Only 5-7 flat opaque colors. Transparent background, real alpha, no checkerboard drawn. Occupy 14-15 pixels along the longest dimension with minimal margin. No text, labels, grid, border, perspective render, antialiasing, gradient, shadow, sparkle, ornamental wrapping or extra objects. One sprite only, centered.\nSubject: ONE COMPLETE IRON FELLING AXE. Classic recognizable woodcutting axe shape. A long straight medium-brown wooden handle runs diagonally from bottom-left to upper-right. At the upper end is a LARGE BROAD SILVER WEDGE BLADE opening toward the UPPER LEFT of the handle: a straight-to-gently-convex vertical cutting edge, flat poll to the right, rectangular eye around the shaft. The blade alone is approximately 7x6 logical pixels, thick and bright, visibly MUCH WIDER than the shaft. Compact symmetrical felling axe cheek, no long downward beard, no battleaxe spikes. Clear dark contour, near-white cutting edge and light steel cheek. Brown shaft 2 pixels thick. Immediately recognizable as an axe rather than a tiny hammer or stick.",
+      "generated_path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-ab52bb85-8dda-4843-82fb-ba7a1477fc92.png",
+      "source": "art/source/iron_axe.png",
+      "runtime": "src/main/resources/assets/primitive_survival/textures/item/iron_axe.png",
+      "source_sha256": "347cebce99ccd8cd159cfa08e35a844274f1c50c921eda682ef3ff15e7997435",
+      "generated_dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "iron_pickaxe_head",
+      "prompt": "Use case: stylized-concept. Asset type: production Minecraft inventory item sprite. CRITICAL readability correction: previous sprites became muddy black blobs or thin sticks at native 16x16. Make the shape INSTANTLY recognizable at only 16 by 16 logical pixels. Native Minecraft vanilla-style low-resolution pixel art. Exactly 16x16 logical square pixels, uniformly enlarged with crisp nearest-neighbor edges. Simple broad connected silhouette, clear one-logical-pixel dark charcoal outline, flat light steel-gray metal fill, bright near-white cutting/striking edge, one medium blue-gray shadow band; no black fill, no mottled texture. Only 5-7 flat opaque colors. Transparent background, real alpha, no checkerboard drawn. Occupy 14-15 pixels along the longest dimension with minimal margin. No text, labels, grid, border, perspective render, antialiasing, gradient, shadow, sparkle, ornamental wrapping or extra objects. One sprite only, centered.\nSubject: ONE DETACHED IRON PICKAXE HEAD, no wooden handle. Strict side profile, horizontal, a wide downward-curving two-pointed arc with a substantial thick raised CENTER EYE. Two equal steel arms taper to pointed downward tips at far left and far right. Approximately 14 logical pixels wide, 7-8 logical pixels tall. The chunky center is 4x4 logical pixels, containing a small dark rectangular shaft socket. Large light steel interior, bright upper ridge, clear dark outline. Very recognizable PICKAXE head silhouette; not a thin wire, not a hat, not a roof or spear. Keep the entire head fully visible.",
+      "generated_path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-93551a44-1daa-45f7-8287-2c688cb5a3ad.png",
+      "source": "art/source/iron_pickaxe_head.png",
+      "runtime": "src/main/resources/assets/primitive_survival/textures/item/iron_pickaxe_head.png",
+      "source_sha256": "5c261b3f352c99c68c375c75d2e01fcd70f3843b3fd6cb583310dc0488260ee2",
+      "generated_dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "iron_axe_head",
+      "prompt": "Use case: stylized-concept. Asset type: production Minecraft inventory item sprite. CRITICAL readability correction: previous sprites became muddy black blobs or thin sticks at native 16x16. Make the shape INSTANTLY recognizable at only 16 by 16 logical pixels. Native Minecraft vanilla-style low-resolution pixel art. Exactly 16x16 logical square pixels, uniformly enlarged with crisp nearest-neighbor edges. Simple broad connected silhouette, clear one-logical-pixel dark charcoal outline, flat light steel-gray metal fill, bright near-white cutting/striking edge, one medium blue-gray shadow band; no black fill, no mottled texture. Only 5-7 flat opaque colors. Transparent background, real alpha, no checkerboard drawn. Occupy 14-15 pixels along the longest dimension with minimal margin. No text, labels, grid, border, perspective render, antialiasing, gradient, shadow, sparkle, ornamental wrapping or extra objects. One sprite only, centered.\nSubject: ONE DETACHED IRON FELLING AXE HEAD, no wooden handle. Strict flat side profile. A LARGE BROAD SILVER WEDGE BLADE fills the LEFT half, with a long clearly visible convex vertical cutting edge on the left. It narrows toward a rectangular EYE and short flat POLL on the RIGHT. Metal silhouette approximately 14 pixels wide and 10 pixels tall. Use a light steel cheek, bright near-white cutting bevel, dark charcoal outer contour, a small dark socket near the right. Compact real woodcutting axe shape, shallow underside; no long downward beard, no battleaxe, no rock lump, no claw. The flat blade must be visually distinct from the hammer head.",
+      "generated_path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-0f84f81c-1ef6-46be-a149-967e393a655d.png",
+      "source": "art/source/iron_axe_head.png",
+      "runtime": "src/main/resources/assets/primitive_survival/textures/item/iron_axe_head.png",
+      "source_sha256": "29b3570bb540c89920c46851c12d0c02adb9f4f125d2fb730de725fbf5877a0c",
+      "generated_dimensions": [
+        1484,
+        1060
+      ]
+    },
+    {
+      "id": "iron_hammer_head",
+      "prompt": "Use case: stylized-concept. Asset type: production Minecraft inventory item sprite. CRITICAL readability correction: previous sprites became muddy black blobs or thin sticks at native 16x16. Make the shape INSTANTLY recognizable at only 16 by 16 logical pixels. Native Minecraft vanilla-style low-resolution pixel art. Exactly 16x16 logical square pixels, uniformly enlarged with crisp nearest-neighbor edges. Simple broad connected silhouette, clear one-logical-pixel dark charcoal outline, flat light steel-gray metal fill, bright near-white cutting/striking edge, one medium blue-gray shadow band; no black fill, no mottled texture. Only 5-7 flat opaque colors. Transparent background, real alpha, no checkerboard drawn. Occupy 14-15 pixels along the longest dimension with minimal margin. No text, labels, grid, border, perspective render, antialiasing, gradient, shadow, sparkle, ornamental wrapping or extra objects. One sprite only, centered.\nSubject: ONE DETACHED FORGED IRON BLACKSMITH HAMMER HEAD, no wooden handle. Strict flat side profile, horizontal. Immediately recognizable as a BLOCKY DOUBLE-ENDED HAMMER HEAD: a broad square flat STRIKING FACE on the LEFT, thick central rectangular eye, and shorter squared narrow PEEN on the RIGHT. Approximately 14 pixels wide and 8 pixels tall. Upper and lower edges largely straight; square ends, central body substantial. Light steel gray broad flat faces, bright silver top edge, a medium gray underside and one dark socket near the center, continuous dark outline. NOT a claw hammer, not a curved animal head, not a rock lump, not an axe wedge. Large, simple, readable rectangular forged-steel shape.",
+      "generated_path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-7659c47c-f86d-40ae-8132-06b81153edfe.png",
+      "source": "art/source/iron_hammer_head.png",
+      "runtime": "src/main/resources/assets/primitive_survival/textures/item/iron_hammer_head.png",
+      "source_sha256": "90fbcfe9b01cdc110aa4bd7963e5a07c25fca346c675c8e1252568f8d79a9e7e",
+      "generated_dimensions": [
+        1659,
+        948
+      ]
+    }
+  ],
+  "preserved_blade_hashes": {
+    "art/source/iron_knife_blade.png": "a06754c49863149de1f541f6faba87d777f5c886bea4a825306196acfc242958",
+    "src/main/resources/assets/primitive_survival/textures/item/iron_knife_blade.png": "c16b6b7ec8fbff15c3d99d711099fe289266b048fa008c60050a825d46406a72",
+    "src/main/resources/assets/primitive_survival/models/item/iron_knife_blade.json": "192e4ca5ddf39beb4dab6264fb05bd28c7f7d32475957b4faaa56f11274eca8a",
+    "src/main/resources/assets/primitive_survival/items/iron_knife_blade.json": "b2b3cf58559721f964d532557e30dec5f2b0d5db8815d39bb395eb003ec9b5ac"
+  }
+}

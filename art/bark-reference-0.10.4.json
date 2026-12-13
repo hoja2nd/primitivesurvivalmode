@@ -1,0 +1,14 @@
+{
+  "willow": {
+    "path": "art/references/bark-willow-0.10.4.png",
+    "sha256": "650c0675f124574b51352d6a62a704b35d785fdfc1b3321b891dbc89395a5bd1"
+  },
+  "coca": {
+    "path": "art/references/bark-coca-0.10.4.png",
+    "sha256": "65953abe2f153f3bb46eded052c670c1abcc46e282f3845709b0d6bcdfff312c"
+  },
+  "tea": {
+    "path": "art/references/bark-tea-0.10.4.png",
+    "sha256": "1242bc0b81680f4bab741d02fe9c1a03a9760e16cd516ca52ffd279ea3d91d83"
+  }
+}

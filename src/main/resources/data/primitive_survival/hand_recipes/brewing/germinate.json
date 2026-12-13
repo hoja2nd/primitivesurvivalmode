@@ -1,0 +1,44 @@
+{
+  "station": "fermentation_vat",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:emmer_grain",
+      "count": 1
+    },
+    {
+      "item": "minecraft:potion",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:sprouted_emmer",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ],
+  "duration": 1200,
+  "water_slots": [
+    5
+  ],
+  "remainder": {
+    "item": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "legacy": true
+}

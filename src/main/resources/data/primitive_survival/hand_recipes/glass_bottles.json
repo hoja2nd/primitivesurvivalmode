@@ -1,0 +1,37 @@
+{
+  "station": "large_hearth",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:glass_batch",
+      "count": 3
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:glass_bottle",
+    "count": 3
+  },
+  "duration": 240,
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

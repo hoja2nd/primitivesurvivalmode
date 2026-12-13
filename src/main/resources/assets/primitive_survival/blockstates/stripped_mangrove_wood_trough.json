@@ -1,0 +1,532 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "single",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "left",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "middle",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "part": "right",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_single",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "single",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_single_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "left",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_left_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_middle",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "middle",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_middle_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "span": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "span": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "span": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/stripped_mangrove_wood_trough_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "level": "1"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "level": "2"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "part": "right",
+        "level": "3"
+      },
+      "apply": {
+        "model": "primitive_survival:block/trough_water_right_3",
+        "y": 90
+      }
+    }
+  ]
+}

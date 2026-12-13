@@ -1,0 +1,20 @@
+{
+  "gui_light": "side",
+  "textures": {
+    "particle": "minecraft:item/leather"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        8,
+        28,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    }
+  }
+}

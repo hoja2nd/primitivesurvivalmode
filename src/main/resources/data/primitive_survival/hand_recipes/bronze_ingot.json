@@ -1,0 +1,36 @@
+{
+  "station": "large_hearth",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:tin_nugget",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_ingot",
+    "count": 1
+  },
+  "duration": 240,
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

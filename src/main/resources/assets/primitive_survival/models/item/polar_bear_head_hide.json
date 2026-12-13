@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "primitive_survival:item/polar_bear_head_hide"
+  }
+}

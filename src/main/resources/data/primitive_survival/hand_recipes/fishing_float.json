@@ -1,0 +1,17 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "materials": [
+    {"item": "primitive_survival:refined_beeswax_piece", "count": 1},
+    {"tag": "primitive_survival:medium_branch_materials", "count": 1},
+    {"item": "primitive_survival:paint", "count": 1}
+  ],
+  "tools": [{"axe": 1, "knife": 1}],
+  "result": {"item": "primitive_survival:fishing_float", "count": 1},
+  "layouts": [[
+    {"slot": 1, "ingredient": 0, "count": 1},
+    {"slot": 4, "ingredient": 1, "count": 1},
+    {"slot": 7, "ingredient": 2, "count": 1}
+  ]],
+  "paint_slots": {"7": 14960167}
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/iron_knife"
+  },
+  "parent": "primitive_survival:item/knife_grip"
+}

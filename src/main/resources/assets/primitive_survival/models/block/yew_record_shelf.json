@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "primitive_survival:block/yew_record_shelf_front",
+    "side": "primitive_survival:block/yew_planks",
+    "top": "primitive_survival:block/yew_planks"
+  }
+}

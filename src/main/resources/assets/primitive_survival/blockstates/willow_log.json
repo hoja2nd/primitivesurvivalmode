@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,bark=true": {
+      "model": "primitive_survival:block/willow_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bark=false": {
+      "model": "primitive_survival:block/willow_stripped",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,bark=true": {
+      "model": "primitive_survival:block/willow_log"
+    },
+    "axis=y,bark=false": {
+      "model": "primitive_survival:block/willow_stripped"
+    },
+    "axis=z,bark=true": {
+      "model": "primitive_survival:block/willow_log",
+      "x": 90
+    },
+    "axis=z,bark=false": {
+      "model": "primitive_survival:block/willow_stripped",
+      "x": 90
+    }
+  }
+}

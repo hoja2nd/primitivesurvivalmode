@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "primitive_survival:item/cigar_lit_2"
+  }
+}

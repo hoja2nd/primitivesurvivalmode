@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/iron_piece"
+  },
+  "parent": "minecraft:item/generated"
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:crops",
+    "minecraft:pumpkin_stem",
+    "minecraft:attached_pumpkin_stem",
+    "minecraft:melon_stem",
+    "minecraft:attached_melon_stem",
+    "minecraft:sweet_berry_bush",
+    "primitive_survival:emmer_crop",
+    "primitive_survival:wild_emmer",
+    "primitive_survival:wild_chili",
+    "primitive_survival:wild_ginseng"
+  ]
+}

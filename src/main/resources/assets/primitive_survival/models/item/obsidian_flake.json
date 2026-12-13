@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "primitive_survival:item/obsidian_flake"
+  }
+}

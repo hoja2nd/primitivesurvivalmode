@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/small_branch"
+  },
+  "parent": "minecraft:item/generated"
+}

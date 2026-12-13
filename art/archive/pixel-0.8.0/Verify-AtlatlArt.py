@@ -1,0 +1,53 @@
+"""Check authored atlatl resources, held-only reversal and preserved approved PNG bytes."""
+from pathlib import Path
+from zipfile import ZipFile
+import json
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[1]
+A=ROOT/'src/main/resources/assets'
+OLD=ROOT/'art/archive/pixel-0.7.11'
+report={}
+old_items={p.stem:p for p in (OLD/'item').glob('*.png')}
+items={p.stem:p for p in (A/'primitive_survival/textures/item').glob('*.png')}
+assert len(old_items)==64 and len(items)==83
+assert all(p.read_bytes()==items[name].read_bytes() for name,p in old_items.items()),'An approved item PNG changed'
+old_blocks={p.stem:p for p in (OLD/'block').glob('*.png')}
+blocks={p.stem:p for p in (A/'primitive_survival/textures/block').glob('*.png')}
+assert old_blocks.keys()==blocks.keys() and len(blocks)==34
+assert {name for name in blocks if blocks[name].read_bytes()!=old_blocks[name].read_bytes()}=={'large_hearth_front','large_hearth_front_on'}
+for name in ['large_hearth_front','large_hearth_front_on']:
+    with Image.open(blocks[name]) as im:
+        assert im.size==(16,16)
+        assert len({im.getpixel((x,y)) for y in range(16) for x in range(16)})<=24
+        mortar=(110,100,84,255)
+        assert all(im.getpixel((0,y))==mortar for y in [4,9,14]),'Brick course height must be five pixels'
+        assert im.getpixel((4,1))==im.getpixel((12,1))==mortar,'Staggered brick width must be eight pixels'
+with ZipFile(Path.home()/'.gradle/caches/fabric-loom/26.3/minecraft-merged.jar') as jar:
+    base=json.loads(jar.read('assets/minecraft/models/item/handheld.json'))['display']
+    held=json.loads((A/'primitive_survival/models/item/handheld_edge_down.json').read_text())['display']
+    assert set(held)=={k for k in base if k.startswith(('firstperson_','thirdperson_'))}
+    for key,value in held.items():
+        assert value['rotation'][:2]==base[key]['rotation'][:2] and value['rotation'][2]==(base[key]['rotation'][2]+180)%360
+        expected=base[key]['translation'].copy()
+        if key.startswith('firstperson_'):expected[1]+=8
+        assert value['translation']==expected and value['scale']==base[key]['scale']
+    native=[p for p in jar.namelist() if p.startswith('assets/minecraft/models/item/') and p.endswith(('_axe.json','_sword.json'))]
+    for path in native:
+        old=json.loads(jar.read(path));new=json.loads((ROOT/'src/main/resources'/path).read_text())
+        assert new.pop('parent')=='primitive_survival:item/handheld_edge_down';old.pop('parent');assert old==new
+for name in ['stone_axe','obsidian_axe','iron_axe','stone_knife','obsidian_knife','iron_knife']:
+    assert json.loads((A/'primitive_survival/models/item'/f'{name}.json').read_text())['parent']=='primitive_survival:item/handheld_edge_down'
+recipes=ROOT/'src/main/resources/data/primitive_survival/hand_recipes'
+atlatl=json.loads((recipes/'atlatl.json').read_text());assert atlatl['tools']==[{'knife':1}] and atlatl['materials']==[{'item':'primitive_survival:thick_branch','count':1}]
+kinds=['wooden','fire_hardened','stone','obsidian','copper','iron','golden','diamond','netherite']
+for kind in kinds:
+    recipe=json.loads((recipes/f'{kind}_javelin.json').read_text());materials=recipe['materials']
+    assert materials[:4]==[{'item':'primitive_survival:atlatl','count':1},{'item':'primitive_survival:rope','count':1},{'item':'primitive_survival:resin','count':1},{'item':'minecraft:feather','count':4}]
+    assert materials[4]['item'].endswith(kind+'_spear') and materials[4]['count']==1
+    model=json.loads((A/'primitive_survival/items'/f'{kind}_javelin.json').read_text())['model']
+    assert model['property']=='minecraft:has_component' and model['component']=='minecraft:charged_projectiles'
+    assert model['on_false']['model']=='primitive_survival:item/atlatl'
+report.update(approvedItemPNGsUnchanged=64,itemTextures=83,newCoordinateTextures=19,frozenBlocksUnchanged=32,changedHearthFronts=2,nativeHeldModels=len(native),modHeldModels=6,handContexts=4,namedJavelinRecipes=9)
+(ROOT/'reports/atlatl-art-0.8.0.json').write_text(json.dumps(report,indent=2)+'\n')
+print('ATLATL_ART_OK: 64 approved icons / 32 frozen blocks unchanged; 19 native item assets; two hearth fronts; nine named recipes and charged/empty models; held-only reversal')

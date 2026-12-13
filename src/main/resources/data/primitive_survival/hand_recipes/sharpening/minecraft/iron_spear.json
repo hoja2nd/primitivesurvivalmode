@@ -1,0 +1,23 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:iron_spear",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:whetstone",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:iron_spear",
+    "count": 1
+  },
+  "shapeless": true,
+  "operation": "sharpen"
+}

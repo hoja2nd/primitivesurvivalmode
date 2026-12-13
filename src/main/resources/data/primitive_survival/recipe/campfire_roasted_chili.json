@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "primitive_survival:chili",
+  "result": {
+    "id": "primitive_survival:roasted_chili",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

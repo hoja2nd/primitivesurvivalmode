@@ -1,0 +1,53 @@
+{
+  "byproducts": [
+    {
+      "item": "primitive_survival:iron_sand",
+      "count": 1,
+      "chance": 0.2
+    },
+    {
+      "item": "primitive_survival:placer_gold",
+      "count": 1,
+      "chance": 0.02
+    },
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 1,
+      "chance": 0.005
+    }
+  ],
+  "red_sand_byproducts": [
+    {
+      "item": "primitive_survival:hematite_powder",
+      "count": 1,
+      "chance": 0.05
+    },
+    {
+      "item": "primitive_survival:placer_gold",
+      "count": 1,
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 1,
+      "chance": 0.0025
+    }
+  ],
+  "black_sand_byproducts": [
+    {
+      "item": "primitive_survival:iron_sand",
+      "count": 1,
+      "chance": 0.3
+    },
+    {
+      "item": "primitive_survival:placer_gold",
+      "count": 1,
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 1,
+      "chance": 0.01
+    }
+  ]
+}

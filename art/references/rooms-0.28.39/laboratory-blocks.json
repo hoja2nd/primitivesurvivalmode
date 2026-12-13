@@ -1,0 +1,637 @@
+{
+  "sourceScreenshots": [
+    "2026-11-14_15.21.01.png",
+    "2026-11-14_15.25.59.png"
+  ],
+  "worldReadOnly": true,
+  "blockStatesOnly": true,
+  "room": "laboratory",
+  "blocks": [
+    {
+      "pos": [
+        370,
+        118,
+        130
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        119,
+        130
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        130
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        130
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        131
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        131
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        132
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        132
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        133
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        133
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        118,
+        134
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        119,
+        134
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        134
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        134
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        118,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        119,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        120,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        370,
+        121,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:spruce_record_shelf",
+        "Properties": {
+          "slot_5_occupied": "true",
+          "slot_4_occupied": "true",
+          "facing": "east",
+          "slot_2_occupied": "true",
+          "slot_1_occupied": "true",
+          "slot_3_occupied": "true",
+          "slot_0_occupied": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        371,
+        118,
+        132
+      ],
+      "state": {
+        "Name": "primitive_survival:research_table",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        119,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        120,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        121,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        122,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        372,
+        119,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:stone_lamp",
+        "Properties": {
+          "waterlogged": "false",
+          "hanging": "false",
+          "lit": "true",
+          "fueled": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        373,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        373,
+        122,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        374,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        374,
+        122,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        375,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        375,
+        119,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        375,
+        120,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        375,
+        121,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        375,
+        122,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:obsidian",
+        "Properties": {}
+      }
+    },
+    {
+      "pos": [
+        376,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "minecraft:barrel",
+        "Properties": {
+          "open": "false",
+          "facing": "south"
+        }
+      }
+    },
+    {
+      "pos": [
+        376,
+        119,
+        129
+      ],
+      "state": {
+        "Name": "primitive_survival:stone_lamp",
+        "Properties": {
+          "waterlogged": "false",
+          "hanging": "false",
+          "lit": "true",
+          "fueled": "true"
+        }
+      }
+    },
+    {
+      "pos": [
+        377,
+        118,
+        129
+      ],
+      "state": {
+        "Name": "minecraft:chest",
+        "Properties": {
+          "type": "single",
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      }
+    },
+    {
+      "pos": [
+        377,
+        118,
+        133
+      ],
+      "state": {
+        "Name": "primitive_survival:large_hearth",
+        "Properties": {
+          "facing": "west",
+          "lit": "false"
+        }
+      }
+    },
+    {
+      "pos": [
+        377,
+        119,
+        133
+      ],
+      "state": {
+        "Name": "primitive_survival:metal_distiller",
+        "Properties": {
+          "bottle": "false",
+          "facing": "west"
+        }
+      }
+    },
+    {
+      "pos": [
+        377,
+        118,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:small_hearth",
+        "Properties": {
+          "facing": "west",
+          "lit": "false"
+        }
+      }
+    },
+    {
+      "pos": [
+        377,
+        119,
+        135
+      ],
+      "state": {
+        "Name": "primitive_survival:copper_still",
+        "Properties": {
+          "bottle": "false",
+          "liquor": "0",
+          "facing": "west",
+          "mounted": "true"
+        }
+      }
+    }
+  ]
+}

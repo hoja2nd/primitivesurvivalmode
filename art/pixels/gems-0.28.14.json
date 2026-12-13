@@ -1,0 +1,164 @@
+[
+  {
+    "id": "rough_ruby",
+    "colors": 9,
+    "beforeBounds": [
+      3,
+      2,
+      29,
+      31
+    ],
+    "bounds": [
+      6,
+      5,
+      26,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#652334"
+  },
+  {
+    "id": "rough_sapphire",
+    "colors": 9,
+    "beforeBounds": [
+      4,
+      1,
+      28,
+      31
+    ],
+    "bounds": [
+      6,
+      4,
+      26,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#254672"
+  },
+  {
+    "id": "rough_garnet",
+    "colors": 8,
+    "beforeBounds": [
+      2,
+      3,
+      30,
+      31
+    ],
+    "bounds": [
+      4,
+      6,
+      28,
+      28
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#50302b"
+  },
+  {
+    "id": "rough_opal",
+    "colors": 16,
+    "beforeBounds": [
+      1,
+      2,
+      31,
+      30
+    ],
+    "bounds": [
+      3,
+      5,
+      29,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#9b8056"
+  },
+  {
+    "id": "diamond",
+    "colors": 9,
+    "beforeBounds": [
+      2,
+      1,
+      30,
+      31
+    ],
+    "bounds": [
+      5,
+      4,
+      28,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#758c88"
+  },
+  {
+    "id": "emerald",
+    "colors": 9,
+    "beforeBounds": [
+      4,
+      2,
+      28,
+      31
+    ],
+    "bounds": [
+      6,
+      5,
+      26,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#205a44"
+  },
+  {
+    "id": "amethyst_shard",
+    "colors": 8,
+    "beforeBounds": [
+      5,
+      1,
+      26,
+      31
+    ],
+    "bounds": [
+      8,
+      4,
+      25,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#70597d"
+  },
+  {
+    "id": "quartz",
+    "colors": 8,
+    "beforeBounds": [
+      5,
+      1,
+      26,
+      31
+    ],
+    "bounds": [
+      8,
+      4,
+      25,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#8c978b"
+  },
+  {
+    "id": "lapis_lazuli",
+    "colors": 12,
+    "beforeBounds": [
+      1,
+      3,
+      31,
+      30
+    ],
+    "bounds": [
+      4,
+      6,
+      29,
+      29
+    ],
+    "outlineWidth": 1,
+    "outlineColor": "#233e76"
+  }
+]

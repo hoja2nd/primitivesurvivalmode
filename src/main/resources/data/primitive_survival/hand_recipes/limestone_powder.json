@@ -1,0 +1,30 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:limestone",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:limestone_powder",
+    "count": 1
+  },
+  "allow_translation": true,
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ],
+  "shapeless": true
+}

@@ -1,0 +1,28 @@
+{
+  "station": "large_hearth",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:sphalerite",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:zinc_nugget",
+    "count": 1
+  },
+  "duration": 240,
+  "distillation": "zinc",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

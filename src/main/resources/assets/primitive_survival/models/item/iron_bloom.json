@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/iron_bloom"
+  },
+  "parent": "minecraft:item/generated"
+}

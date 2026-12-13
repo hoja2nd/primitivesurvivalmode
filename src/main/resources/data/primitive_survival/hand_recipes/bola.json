@@ -1,0 +1,61 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    },
+    {
+      "items": [
+        "primitive_survival:stone_pebble",
+        "primitive_survival:chert_pebble",
+        "primitive_survival:shale_pebble",
+        "primitive_survival:granite_pebble",
+        "primitive_survival:quartzite_pebble",
+        "primitive_survival:hornfels_pebble",
+        "primitive_survival:basalt_pebble",
+        "primitive_survival:limestone_pebble",
+        "primitive_survival:sandstone_pebble",
+        "primitive_survival:red_sandstone_pebble",
+        "primitive_survival:obsidian_pebble"
+      ],
+      "count": 3
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:bola",
+    "count": 1
+  },
+  "shapeless": true,
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ],
+  "separate_material_cells": [
+    1
+  ]
+}

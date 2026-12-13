@@ -1,0 +1,560 @@
+[
+  {
+    "source": "art/source/antler.png",
+    "height": 16,
+    "item": "antler",
+    "texture": "assets/primitive_survival/textures/item/antler.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "19790AC4AE1F78F6CF7B7E4CE54714BF1C742A3747AA94D2DF6566D1C6D1E0EC"
+  },
+  {
+    "source": "art/source/basalt_pebble.png",
+    "height": 16,
+    "item": "basalt_pebble",
+    "texture": "assets/primitive_survival/textures/item/basalt_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "6D5A47077A31DC9748839F349DACBBE498C0F6F58A7DD4924261A4CE33527727"
+  },
+  {
+    "source": "art/source/bellows.png",
+    "height": 16,
+    "item": "bellows",
+    "texture": "assets/primitive_survival/textures/item/bellows.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "B82516720B5294DF5906A52E3545DC5429FD38E11DD40ECCE60AA6D122F24DCC"
+  },
+  {
+    "source": "art/source/bow_drill.png",
+    "height": 16,
+    "item": "bow_drill",
+    "texture": "assets/primitive_survival/textures/item/bow_drill.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "D35D7AAAEF45BB1920D4DC4C2D81B56A1274DCABBAC155381D1A1C541532A9C7"
+  },
+  {
+    "source": "art/source/branch.png",
+    "height": 16,
+    "item": "branch",
+    "texture": "assets/primitive_survival/textures/item/branch.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "1CDE6DE788CBD47DF5617B87AE372034DD0199DDAB3CCF48949D809D40B780A6"
+  },
+  {
+    "source": "art/source/chert_flake.png",
+    "height": 16,
+    "item": "chert_flake",
+    "texture": "assets/primitive_survival/textures/item/chert_flake.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "C5E976A11BC33DF1D65A9E835A98E2266C9E6E2DC5A426EBA7AA3355D9C42D5E"
+  },
+  {
+    "source": "art/source/chert_pebble.png",
+    "height": 16,
+    "item": "chert_pebble",
+    "texture": "assets/primitive_survival/textures/item/chert_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "B132B48E5810A5E92D05835B92581EFA7B064298990FE94E71E9D179C6764922"
+  },
+  {
+    "source": "art/source/clay_bowl.png",
+    "height": 16,
+    "item": "clay_bowl",
+    "texture": "assets/primitive_survival/textures/item/clay_bowl.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "2D2652B5CE5293B3C32F9D8B5F5422A5049582774965BC5D87E4381610188988"
+  },
+  {
+    "source": "art/source/clay_pot.png",
+    "height": 16,
+    "item": "clay_pot",
+    "texture": "assets/primitive_survival/textures/item/clay_pot.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "B27F59542A3A12708774B1E2BC24135B71257C41457B6B87E93C0091B85AC7A3"
+  },
+  {
+    "source": "art/source/cooked_game_meat.png",
+    "height": 16,
+    "item": "cooked_game_meat",
+    "texture": "assets/primitive_survival/textures/item/cooked_game_meat.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "0DF972E594D2688D118221E9A632610E17855E5F7C67ACFCB42B859DF7596B09"
+  },
+  {
+    "source": "art/source/cooked_venison.png",
+    "height": 16,
+    "item": "cooked_venison",
+    "texture": "assets/primitive_survival/textures/item/cooked_venison.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "87DB307F97F0A2BB88B5FB73281D86B6327C1B3B828D1360D807D7AF54C085C6"
+  },
+  {
+    "source": "art/source/ember.png",
+    "height": 16,
+    "item": "ember",
+    "texture": "assets/primitive_survival/textures/item/ember.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "102CED207CB4A6C34305F12016F05CA8960559F2063D3729D6DBB94B7B20201B"
+  },
+  {
+    "source": "art/source/fire_hardened_spear.png",
+    "height": 16,
+    "item": "fire_hardened_spear",
+    "texture": "assets/primitive_survival/textures/item/fire_hardened_spear.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "1BE5E4D4E44543E19EA37F0DF5C3E8CA7C48FDF1A1E716F9DDBC4843922381AB"
+  },
+  {
+    "source": "art/source/fired_pot.png",
+    "height": 16,
+    "item": "fired_pot",
+    "texture": "assets/primitive_survival/textures/item/fired_pot.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "21EEC13B15DA8BEF99C2B5E082DF6AA26A49EB93F206290B5E4B4FF0360FF0F5"
+  },
+  {
+    "source": "art/source/game_meat.png",
+    "height": 16,
+    "item": "game_meat",
+    "texture": "assets/primitive_survival/textures/item/game_meat.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "38FA3C88B1835B00EBF9DFB21C13FEACE8C1C25C6F230984DBD3D039FE9A0ED4"
+  },
+  {
+    "source": "art/source/granite_pebble.png",
+    "height": 16,
+    "item": "granite_pebble",
+    "texture": "assets/primitive_survival/textures/item/granite_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "BCF55C2F94B65551B0C7DC1A146F0A1F77E9C4851C2B8348240F6E21C04E67F3"
+  },
+  {
+    "source": "art/source/hematite.png",
+    "height": 16,
+    "item": "hematite",
+    "texture": "assets/primitive_survival/textures/item/hematite.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "186A8BE2EE676B544F66851F4DC7D0235E5537C3CDF242E1AB42500265375379"
+  },
+  {
+    "source": "art/source/hornfels_pebble.png",
+    "height": 16,
+    "item": "hornfels_pebble",
+    "texture": "assets/primitive_survival/textures/item/hornfels_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "1283FA3F97F0CF48C8C4C828A57CF9FC53BF209E8734485F7B00A6AB51B52E2B"
+  },
+  {
+    "source": "art/source/iron_bloom.png",
+    "height": 16,
+    "item": "iron_bloom",
+    "texture": "assets/primitive_survival/textures/item/iron_bloom.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "59A6355E9D037A222A10516A966913FC6D26EE587A04AEE886BC66E71322594C"
+  },
+  {
+    "source": "art/source/iron_hammer.png",
+    "height": 16,
+    "item": "iron_hammer",
+    "texture": "assets/primitive_survival/textures/item/iron_hammer.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "6B75A118902EA87B5A489403D3510B5A07DBC45143E36AE043A3B5C153895A5E"
+  },
+  {
+    "source": "art/source/iron_knife.png",
+    "height": 16,
+    "item": "iron_knife",
+    "texture": "assets/primitive_survival/textures/item/iron_knife.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "2F6B41B10065404E8A674903CA174A439363419398940595F7780D448B74295F"
+  },
+  {
+    "source": "art/source/iron_piece.png",
+    "height": 16,
+    "item": "iron_piece",
+    "texture": "assets/primitive_survival/textures/item/iron_piece.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "8D59BC3141E9EF2FBECDAB417F101AE840FD125957B518A31406DB05DCA39BE7"
+  },
+  {
+    "source": "art/source/iron_sand.png",
+    "height": 16,
+    "item": "iron_sand",
+    "texture": "assets/primitive_survival/textures/item/iron_sand.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "E2722415BAE8EE79F1CF7F1BF62BCBF1DEE9F16E61EED4B2F2B6994FF190AC7F"
+  },
+  {
+    "source": "art/source/kindling.png",
+    "height": 16,
+    "item": "kindling",
+    "texture": "assets/primitive_survival/textures/item/kindling.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "066356FF3B561236788ED21F63D113A00841085999EE905E6AB2F1D0A39722E4"
+  },
+  {
+    "source": "art/source/limestone_pebble.png",
+    "height": 16,
+    "item": "limestone_pebble",
+    "texture": "assets/primitive_survival/textures/item/limestone_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "D425C57D852CB6CCAB254C8DC7B388B7255DAB81B477AC93FA7E1D7CEE185223"
+  },
+  {
+    "source": "art/source/metal_nail.png",
+    "height": 16,
+    "item": "metal_nail",
+    "texture": "assets/primitive_survival/textures/item/metal_nail.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "8548E9C9D3A59E370DA2ADD2EB0FBFBC10A5749C9CFC428AC62D2EC38353DFA1"
+  },
+  {
+    "source": "art/source/obsidian_pebble.png",
+    "height": 16,
+    "item": "obsidian_pebble",
+    "texture": "assets/primitive_survival/textures/item/obsidian_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "7D793A67E068278EDE56B870BA78D4834B1880394B77DA6D1B2769063F889F76"
+  },
+  {
+    "source": "art/source/plant_fiber.png",
+    "height": 16,
+    "item": "plant_fiber",
+    "texture": "assets/primitive_survival/textures/item/plant_fiber.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "E8BD8881D3276318779EFA95EA1F9230541AAD2E841F2A81BE28D68AC1F493CC"
+  },
+  {
+    "source": "art/source/quartzite_pebble.png",
+    "height": 16,
+    "item": "quartzite_pebble",
+    "texture": "assets/primitive_survival/textures/item/quartzite_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "6218F55F23DCCE5BCC40215B450DA59DF45E225AEF31D9831EC969776647D259"
+  },
+  {
+    "source": "art/source/resin.png",
+    "height": 16,
+    "item": "resin",
+    "texture": "assets/primitive_survival/textures/item/resin.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "7AA2C03D29494DBCC365553E2450691E288EF44885126D1AD6AA975BA316E961"
+  },
+  {
+    "source": "art/source/rope.png",
+    "height": 16,
+    "item": "rope",
+    "texture": "assets/primitive_survival/textures/item/rope.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "31F0930B81771958D9240311C10D0B16FFD57643CE62B7068410307A64BF567F"
+  },
+  {
+    "source": "art/source/sand_separator.png",
+    "height": 16,
+    "item": "sand_separator",
+    "texture": "assets/primitive_survival/textures/item/sand_separator.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "F4D88811FC4044A1C3A946C623623D0782384C44FB6B52C610F8566210CBF247"
+  },
+  {
+    "source": "art/source/sandstone_pebble.png",
+    "height": 16,
+    "item": "sandstone_pebble",
+    "texture": "assets/primitive_survival/textures/item/sandstone_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "9B4131A5094FDF2ABCD55207C8DB7A82CD8823D9FF27703B27FAE4C40224E5BE"
+  },
+  {
+    "source": "art/source/shale_pebble.png",
+    "height": 16,
+    "item": "shale_pebble",
+    "texture": "assets/primitive_survival/textures/item/shale_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "A0BC7183B788DF24B39C738AA17E55DCC65024FDAEF7D17680279B777FBFB19D"
+  },
+  {
+    "source": "art/source/small_branch.png",
+    "height": 16,
+    "item": "small_branch",
+    "texture": "assets/primitive_survival/textures/item/small_branch.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "4A4AA7E5090B2A4E63851D0E335DCBEA803BF584FB8E274A4B08CEF8B7569AA2"
+  },
+  {
+    "source": "art/source/stone_axe.png",
+    "height": 16,
+    "item": "stone_axe",
+    "texture": "assets/primitive_survival/textures/item/stone_axe.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "58F80CA8DCA45C2ABF7BD007798C55D03E0A26FE25AFDC122B54939A973B4DD3"
+  },
+  {
+    "source": "art/source/stone_hammer.png",
+    "height": 16,
+    "item": "stone_hammer",
+    "texture": "assets/primitive_survival/textures/item/stone_hammer.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "62C5F60E47A0947BDBF31C5D4B29145E975CECE894783C7543C92D91C945711E"
+  },
+  {
+    "source": "art/source/stone_knife.png",
+    "height": 16,
+    "item": "stone_knife",
+    "texture": "assets/primitive_survival/textures/item/stone_knife.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "E580AD79E981FA1B5D28E0EF221E7B7A281C37A74800C64D89D117FB3FE006D1"
+  },
+  {
+    "source": "art/source/stone_pebble.png",
+    "height": 16,
+    "item": "stone_pebble",
+    "texture": "assets/primitive_survival/textures/item/stone_pebble.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "4FE2955F10F54CF2058005FD9EC07752A91BB62E31BB6C1B8C17F92067B83C1F"
+  },
+  {
+    "source": "art/source/sunflower_seeds.png",
+    "height": 16,
+    "item": "sunflower_seeds",
+    "texture": "assets/primitive_survival/textures/item/sunflower_seeds.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "D496AFAC766A4328F58EDE1B1F6C8447087EF055EFF545E40E999F229EC0DE15"
+  },
+  {
+    "source": "art/source/thick_branch.png",
+    "height": 16,
+    "item": "thick_branch",
+    "texture": "assets/primitive_survival/textures/item/thick_branch.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "67A5E2B97BBB1F589BAB757C19F719DDC31C638E132553D5C117D10C3DDC6671"
+  },
+  {
+    "source": "art/source/torch.png",
+    "height": 16,
+    "item": "torch",
+    "texture": "assets/primitive_survival/textures/item/torch.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "40CC6496C8FD41F63438698EF6885FFAB86F67EE816BD343F1974D3F063E1B98"
+  },
+  {
+    "source": "art/source/venison.png",
+    "height": 16,
+    "item": "venison",
+    "texture": "assets/primitive_survival/textures/item/venison.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "F1C3C2BBEA1822EDB0D956A9B80A2149372FA1DEDC8B8DD9E44EFC6C40D73EFF"
+  },
+  {
+    "source": "art/source/wooden_wedge.png",
+    "height": 16,
+    "item": "wooden_wedge",
+    "texture": "assets/primitive_survival/textures/item/wooden_wedge.png",
+    "transparent": true,
+    "width": 16,
+    "sha256": "552AC6980B7B54FF931BEC8CDCF875D9E2834A5FAD5E93FB349752C9BD5BC1C4"
+  },
+  {
+    "transparent": true,
+    "sha256": "9C0C2029FCFE09AFF7A159917C4ECBB6FC1234C5A10372379B7689C62124F19C",
+    "width": 16,
+    "source": "art/source/fiber_bed.png",
+    "texture": "assets/primitive_survival/textures/item/fiber_bed.png",
+    "item": "fiber_bed",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "51801A8E1A93E9117A0D3DFDCF6055C20113598A964A21464CDD7FD89EA44196",
+    "width": 16,
+    "source": "art/source/hornfels_flake.png",
+    "texture": "assets/primitive_survival/textures/item/hornfels_flake.png",
+    "item": "hornfels_flake",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "50849BCC7ED2D144900CB07214970804FC8F9DC5284D47998ECA545E9A25CBEB",
+    "width": 16,
+    "source": "art/source/large_hearth.png",
+    "texture": "assets/primitive_survival/textures/item/large_hearth.png",
+    "item": "large_hearth",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "A95209AD1E6E4ED3902D95AD587DEE460F55740A045306133FF1E6DCFF048604",
+    "width": 16,
+    "source": "art/source/obsidian_axe.png",
+    "texture": "assets/primitive_survival/textures/item/obsidian_axe.png",
+    "item": "obsidian_axe",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "4BA0191B5623635D6CA19A67DDCD1A9E457738E86B2FC8CA3C2D9454CBB9F289",
+    "width": 16,
+    "source": "art/source/obsidian_flake.png",
+    "texture": "assets/primitive_survival/textures/item/obsidian_flake.png",
+    "item": "obsidian_flake",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "7E9C242B359E92B5EE64C67A570AC111AD44F085358ABCFABA407E6A8E249612",
+    "width": 16,
+    "source": "art/source/obsidian_knife.png",
+    "texture": "assets/primitive_survival/textures/item/obsidian_knife.png",
+    "item": "obsidian_knife",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "047B1100455CD9006BBC9EADEB3447BA8E667640850EA833D7541E3019601599",
+    "width": 16,
+    "source": "art/source/obsidian_spear.png",
+    "texture": "assets/primitive_survival/textures/item/obsidian_spear.png",
+    "item": "obsidian_spear",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "86056D2C555C3950F0DD20D6760DF5CE3790336669FE705E6534EEC83A0E8E74",
+    "width": 16,
+    "source": "art/source/primitive_shield.png",
+    "texture": "assets/primitive_survival/textures/item/primitive_shield.png",
+    "item": "primitive_shield",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "A3140F4FCFF9FBB150469193BB90EFF8EB41FE7C6DBD35435F34613F10E364E3",
+    "width": 16,
+    "source": "art/source/quartzite_flake.png",
+    "texture": "assets/primitive_survival/textures/item/quartzite_flake.png",
+    "item": "quartzite_flake",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "1E9139213429BA95E434B22B04315ACD4804C5BD86582541376F7B1BF4E7C903",
+    "width": 16,
+    "source": "art/source/small_hearth.png",
+    "texture": "assets/primitive_survival/textures/item/small_hearth.png",
+    "item": "small_hearth",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "sha256": "3D3F4B61DFBECF0C087F18124B4AC04D25A34AA6514C7084E69122AB8E987878",
+    "width": 16,
+    "source": "art/source/stone_spear.png",
+    "texture": "assets/primitive_survival/textures/item/stone_spear.png",
+    "item": "stone_spear",
+    "height": 16
+  },
+  {
+    "transparent": true,
+    "width": 16,
+    "item": "unlit_torch",
+    "sha256": "0AE32FF505FB9FA4A604D674B4DAB020A46EA96BCAF7032AC773D7894E3B86F2",
+    "texture": "assets/primitive_survival/textures/item/unlit_torch.png",
+    "height": 16,
+    "source": "art/source/unlit_torch.png"
+  },
+  {
+    "item": "iron_knife_blade",
+    "source": "art/source/iron_knife_blade.png",
+    "texture": "assets/primitive_survival/textures/item/iron_knife_blade.png",
+    "height": 16,
+    "sha256": "C16B6B7EC8FBFF15C3D99D711099FE289266B048FA008C60050A825D46406A72",
+    "width": 16,
+    "transparent": true
+  },
+  {
+    "height": 16,
+    "item": "iron_axe_head",
+    "sha256": "0049BB0D694F4070FEAD2916597317B1BA9CD07BC81D827C33904DA0AF53A618",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/item/iron_axe_head.png",
+    "source": "art/source/iron_axe_head.png",
+    "transparent": true
+  },
+  {
+    "height": 16,
+    "item": "iron_axe",
+    "sha256": "DDC4FA823DF966912FBDD77E91453185333C87E7ED1957159D4577B07DD7BE79",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/item/iron_axe.png",
+    "source": "art/source/iron_axe.png",
+    "transparent": true
+  },
+  {
+    "height": 16,
+    "item": "iron_hammer_head",
+    "sha256": "19495A23D2DDB1A7EBA747E087D9935AED3AE44C08FB1AD797A26CC31031BDD1",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/item/iron_hammer_head.png",
+    "source": "art/source/iron_hammer_head.png",
+    "transparent": true
+  },
+  {
+    "height": 16,
+    "item": "iron_pickaxe_head",
+    "sha256": "3F6D8D7E0E173F8F874232438E5186F4ABDE769B01DC6D8BD543D6AC2AF1DB65",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/item/iron_pickaxe_head.png",
+    "source": "art/source/iron_pickaxe_head.png",
+    "transparent": true
+  },
+  {
+    "height": 16,
+    "item": "iron_pickaxe",
+    "sha256": "9E0CD5090308F5E98679A4C127305A69579AA20E1B29B07158FDB809CE3A7005",
+    "width": 16,
+    "texture": "assets/primitive_survival/textures/item/iron_pickaxe.png",
+    "source": "art/source/iron_pickaxe.png",
+    "transparent": true
+  }
+]

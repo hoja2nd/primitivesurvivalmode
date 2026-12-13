@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "primitive_survival:block/bloomery_lit"
+    },
+    "lit=false": {
+      "model": "primitive_survival:block/bloomery"
+    }
+  }
+}

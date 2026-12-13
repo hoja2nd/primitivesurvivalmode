@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:chert_flake",
+    "primitive_survival:quartzite_flake",
+    "primitive_survival:hornfels_flake"
+  ]
+}

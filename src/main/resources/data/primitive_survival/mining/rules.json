@@ -1,0 +1,178 @@
+{
+  "stone_hammer_blocked": [
+    "primitive_survival:granite",
+    "primitive_survival:quartzite",
+    "primitive_survival:basalt",
+    "primitive_survival:hornfels",
+    "minecraft:granite",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:polished_basalt"
+  ],
+  "iron_hammer": {
+    "speed": 8.0,
+    "durability": 2500
+  },
+  "iron_pickaxe": {
+    "durability": 1250
+  },
+  "rocks": {
+    "primitive_survival:chert": "primitive_survival:chert_pebble",
+    "primitive_survival:shale": "primitive_survival:shale_pebble",
+    "primitive_survival:hornfels": "primitive_survival:hornfels_pebble",
+    "primitive_survival:obsidian": "primitive_survival:obsidian_pebble",
+    "primitive_survival:quartzite": "primitive_survival:quartzite_pebble",
+    "primitive_survival:granite": "primitive_survival:granite_pebble",
+    "primitive_survival:basalt": "primitive_survival:basalt_pebble",
+    "primitive_survival:limestone": "primitive_survival:limestone_pebble",
+    "primitive_survival:sandstone": "primitive_survival:sandstone_pebble",
+    "minecraft:stone": "primitive_survival:stone_pebble",
+    "minecraft:cobblestone": "primitive_survival:stone_pebble",
+    "minecraft:mossy_cobblestone": "primitive_survival:stone_pebble",
+    "minecraft:smooth_stone": "primitive_survival:stone_pebble",
+    "minecraft:andesite": "primitive_survival:stone_pebble",
+    "minecraft:diorite": "primitive_survival:stone_pebble",
+    "minecraft:deepslate": "primitive_survival:stone_pebble",
+    "minecraft:cobbled_deepslate": "primitive_survival:stone_pebble",
+    "minecraft:tuff": "primitive_survival:stone_pebble",
+    "minecraft:dripstone_block": "primitive_survival:stone_pebble",
+    "minecraft:blackstone": "primitive_survival:stone_pebble",
+    "minecraft:netherrack": "primitive_survival:stone_pebble",
+    "minecraft:end_stone": "primitive_survival:stone_pebble",
+    "minecraft:granite": "primitive_survival:granite_pebble",
+    "minecraft:basalt": "primitive_survival:basalt_pebble",
+    "minecraft:obsidian": "primitive_survival:obsidian_pebble",
+    "minecraft:sandstone": "primitive_survival:sandstone_pebble",
+    "primitive_survival:fine_sandstone": "primitive_survival:sandstone_pebble",
+    "minecraft:smooth_basalt": "primitive_survival:basalt_pebble",
+    "minecraft:polished_basalt": "primitive_survival:basalt_pebble",
+    "minecraft:red_sandstone": "primitive_survival:red_sandstone_pebble"
+  },
+  "host_pebbles": {
+    "chert": "primitive_survival:chert_pebble",
+    "shale": "primitive_survival:shale_pebble",
+    "hornfels": "primitive_survival:hornfels_pebble",
+    "obsidian": "primitive_survival:obsidian_pebble",
+    "quartzite": "primitive_survival:quartzite_pebble",
+    "granite": "primitive_survival:granite_pebble",
+    "basalt": "primitive_survival:basalt_pebble",
+    "limestone": "primitive_survival:limestone_pebble",
+    "sandstone": "primitive_survival:sandstone_pebble",
+    "stone": "primitive_survival:stone_pebble"
+  },
+  "ores": {
+    "minecraft:coal_ore": {
+      "host": "shale"
+    },
+    "minecraft:copper_ore": {
+      "host": "basalt",
+      "fragment": "minecraft:copper_nugget"
+    },
+    "minecraft:gold_ore": {
+      "host": "quartzite",
+      "fragment": "minecraft:gold_nugget"
+    },
+    "minecraft:lapis_ore": {
+      "host": "limestone"
+    },
+    "minecraft:diamond_ore": {
+      "host": "stone"
+    },
+    "minecraft:emerald_ore": {
+      "host": "hornfels"
+    },
+    "primitive_survival:hematite_ore": {
+      "host": "shale",
+      "regional": true,
+      "host_drop": false
+    },
+    "primitive_survival:cassiterite_ore": {
+      "host": "granite"
+    },
+    "primitive_survival:galena_ore": {
+      "host": "limestone"
+    },
+    "primitive_survival:sphalerite_ore": {
+      "host": "limestone"
+    },
+    "primitive_survival:halite_ore": {
+      "host": "shale",
+      "regional": true,
+      "host_drop": false
+    },
+    "primitive_survival:cinnabar_ore": {
+      "host": "basalt"
+    },
+    "primitive_survival:quartz_vein": {
+      "host": "granite"
+    },
+    "primitive_survival:ruby_ore": {
+      "host": "hornfels"
+    },
+    "primitive_survival:sapphire_ore": {
+      "host": "basalt"
+    },
+    "primitive_survival:garnet_ore": {
+      "host": "hornfels"
+    },
+    "primitive_survival:opal_ore": {
+      "host": "sandstone"
+    },
+    "minecraft:nether_gold_ore": {
+      "host": "stone"
+    },
+    "minecraft:nether_quartz_ore": {
+      "host": "stone"
+    }
+  },
+  "obsidian_hardness": 0.3,
+  "stone_hammer_rocks": [
+    "minecraft:stone",
+    "primitive_survival:chert",
+    "minecraft:obsidian",
+    "primitive_survival:obsidian",
+    "primitive_survival:limestone",
+    "minecraft:sandstone",
+    "primitive_survival:sandstone",
+    "primitive_survival:shale",
+    "primitive_survival:fine_sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:calcite",
+    "minecraft:amethyst_block",
+    "primitive_survival:quartz_geode_block"
+  ],
+  "stone_hammer_speeds": {
+    "fast": 1.0,
+    "normal": 0.6,
+    "slow": 0.3,
+    "iron": 0.33,
+    "very_slow": 0.15
+  },
+  "stone_hammer_ores": {
+    "primitive_survival:galena_ore": "fast",
+    "primitive_survival:halite_ore": "fast",
+    "minecraft:coal_ore": "fast",
+    "minecraft:sulfur": "fast",
+    "minecraft:potent_sulfur": "fast",
+    "minecraft:copper_ore": "normal",
+    "primitive_survival:copper_vein": "normal",
+    "primitive_survival:sphalerite_ore": "normal",
+    "primitive_survival:opal_ore": "normal",
+    "primitive_survival:hematite_ore": "iron",
+    "minecraft:iron_ore": "iron",
+    "primitive_survival:cassiterite_ore": "slow",
+    "minecraft:gold_ore": "slow",
+    "primitive_survival:quartz_vein": "slow",
+    "minecraft:nether_quartz_ore": "slow",
+    "primitive_survival:garnet_ore": "slow",
+    "minecraft:diamond_ore": "slow",
+    "primitive_survival:ruby_ore": "very_slow",
+    "primitive_survival:sapphire_ore": "very_slow",
+    "minecraft:emerald_ore": "very_slow"
+  },
+  "hammer_no_drop": [
+    "minecraft:calcite",
+    "minecraft:amethyst_block",
+    "primitive_survival:quartz_geode_block"
+  ]
+}

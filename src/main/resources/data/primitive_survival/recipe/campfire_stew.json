@@ -1,0 +1,10 @@
+{
+  "type": "primitive_survival:campfire_stew",
+  "cookingtime": 600,
+  "experience": 0.0,
+  "category": "food",
+  "ingredient": "primitive_survival:stew",
+  "result": {
+    "id": "primitive_survival:stew"
+  }
+}

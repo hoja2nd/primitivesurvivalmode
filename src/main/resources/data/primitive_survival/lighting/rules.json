@@ -1,0 +1,6 @@
+{
+  "torch_lifetime_millis": 1200000,
+  "torch_light": 14,
+  "lantern_lifetime_millis": 2400000,
+  "lantern_light": 15
+}

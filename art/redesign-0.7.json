@@ -1,0 +1,62 @@
+[
+  {
+    "id": "obsidian_knife",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-d796a81e-6143-4058-8aec-bf17e9d4dbd9.png",
+    "prompt": "Use case: historical-scene. Asset type: Minecraft primitive survival item sprite. Primary request: ONE obsidian knife inventory icon. Strictly 16 by 16 logical pixels, each logical pixel enlarged as a crisp identical square; transparent background. A chipped black volcanic-glass knife blade with subtle dark-violet highlights, wood handle tied with tan rope. Strong one-logical-pixel dark outline, limited 8-color palette, no antialiasing or soft edges, no text or grid. Diagonal bottom-left to top-right, uses at least 14 of the 16 pixel rows/columns, one-cell margin at most, Minecraft default16 style. Single asset only. Deliver an exactly square enlarged sprite whose entire layout corresponds to precisely16x16 source pixels."
+  },
+  {
+    "id": "quartzite_flake",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-1d4182af-6909-42b9-974d-9dcc5884965c.png",
+    "prompt": "Minecraft survival mod inventory icon: a single angular ivory and pale honey quartzite flake, chipped sharp edge, chunky broad triangle. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "hornfels_flake",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-b9181c1d-ea53-41eb-9950-40e3d79ef00d.png",
+    "prompt": "Minecraft survival mod inventory icon: a single angular charcoal and warm slate gray hornfels flake, tough chipped triangular stone. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "obsidian_flake",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-f6d1c0cb-e380-4b40-9d24-1ea6bda56d85.png",
+    "prompt": "Minecraft survival mod inventory icon: a single jet black volcanic glass flake with muted violet glints, sharp irregular chipped triangular stone. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "stone_spear",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-bf700a2e-1d7a-4a00-b516-10d597b21e0a.png",
+    "prompt": "Minecraft survival mod inventory icon: a primitive spear diagonal bottom left to top right, long brown wooden shaft and cord tied broad gray flaked stone tip. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "obsidian_axe",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-6294abda-7e0c-4843-a00c-6ac433b1580f.png",
+    "prompt": "Minecraft survival mod inventory icon: a primitive hand axe diagonal, brown short wooden haft and cord binding supporting a broad chipped black obsidian head with violet glints. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "obsidian_spear",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-283a7c69-d728-43fe-9f32-5c5731e55fba.png",
+    "prompt": "Minecraft survival mod inventory icon: a primitive spear diagonal bottom left to top right, long wooden shaft and tan cord tied black obsidian pointed head with subtle violet glints. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "primitive_shield",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3b807b33-b779-4e99-8e2b-1c8e29fc410f.png",
+    "prompt": "Minecraft survival mod inventory icon: a broad rustic wood plank shield front view, three vertical warm brown planks, two dark iron nail heads, rounded stepped bottom, no heraldry. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "fiber_bed",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-39bfdcd2-b180-4543-ac69-abcc26f79b30.png",
+    "prompt": "Minecraft survival mod inventory icon: a primitive low straw and plant fiber bed in Minecraft inventory isometric view, pale tan bundled fiber mattress with rope bindings on simple brown plank legs, no pillow. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "small_hearth",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a0346cde-5561-4196-99bf-2bf3e2d06e2e.png",
+    "prompt": "Minecraft survival mod inventory icon: a small squat primitive clay hearth in Minecraft inventory isometric view, warm reddish brown clay cuboid walls surrounding a dark central fire opening, no metal, unlit. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "large_hearth",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-faaf16b2-fdc7-47d8-962e-d09cba301e76.png",
+    "prompt": "Minecraft survival mod inventory icon: a large primitive brick hearth in Minecraft inventory isometric view, warm orange brown bricks, dark square front fire opening, clay mortar, broad sturdy brick walls, unlit. ONE item only, no text, no panel, no floor, no shadow beyond the object. Transparent background. Strict logical 16 by 16 pixel art grid, shown enlarged with nearest neighbor. Use only chunky hard square pixels with no antialiasing, no gradients, no blur. Dark one logical pixel outline fully defining silhouette, 6 to 9 flat colors, classic vanilla Minecraft item texture aesthetic. Strong simple recognizable silhouette occupying 14 to 15 pixels of the 16 pixel square canvas, no excessive empty margin. Pixel perfect low resolution sprite, not a smooth illustration."
+  },
+  {
+    "id": "unlit_torch",
+    "prompt": "Minecraft primitive survival inventory icon of ONE UNLIT torch: a brown wooden stick with a thick tan rope wrapped resin-soaked dark brown fiber head, no fire, no glow, no sparks. Diagonal bottom left to upper right. Strict logical 16x16 pixel art grid shown enlarged nearest neighbor, hard chunky square pixels, dark one pixel outline, 6 flat warm earth colors, object fills 14 to15 pixels of square canvas. Transparent background, no text or panel or floor, classic vanilla Minecraft item style, no gradients no blur no antialiasing.",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a2cb91be-2fe6-4902-8988-a9c374fbc08c.png"
+  }
+]

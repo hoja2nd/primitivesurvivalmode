@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/bow_drill"
+  },
+  "parent": "minecraft:item/generated"
+}

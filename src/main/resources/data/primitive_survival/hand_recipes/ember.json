@@ -1,0 +1,33 @@
+{
+  "category": "primitive",
+  "station": "hand",
+  "materials": [
+    {
+      "items": [
+        "primitive_survival:plant_fiber",
+        "minecraft:leaf_litter",
+        "minecraft:shelf_mushroom"
+      ],
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "bow_drill": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:ember",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "shapeless": true
+}

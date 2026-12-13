@@ -1,0 +1,8 @@
+{
+  "feature": "primitive_survival:beta_camp",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

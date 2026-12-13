@@ -1,0 +1,17 @@
+{
+  "netherite_upgrade_smithing_template.png": {
+    "source": "Minecraft26.3 native assets",
+    "sha256": "c87c27232353eb8841c92ffa584534c4d32e521d68363da07c95ea9a8edacd01",
+    "use": "outline reference only; tablet authored directly at32px"
+  },
+  "chiseled_bookshelf_empty.png": {
+    "source": "Minecraft26.3 native assets",
+    "sha256": "a756e5f993f698a566b73b24c0610b9832781d4a5f20358f38442b77d028841d",
+    "use": "native16 front-face geometry/color mapping reference"
+  },
+  "vindicator.png": {
+    "source": "Minecraft26.3 native assets",
+    "sha256": "a82d0f7012c464b9421708bd9b4fc1d742c8149512c3be47a315bc67466d0618",
+    "use": "Fixed gray face palette reference; pale humanoid atlas authored directly at64px"
+  }
+}

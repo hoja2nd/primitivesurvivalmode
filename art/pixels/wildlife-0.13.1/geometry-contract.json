@@ -1,0 +1,17 @@
+{
+  "minecraft": "26.3",
+  "modelForm": "Archived cuboid wildlife rig, UVs and animation. The 0.28.82 runtime replaces only the mouflon horn branch with the recurved horn mesh.",
+  "animatedPoses": 45,
+  "coincidentOutwardFaces": 0,
+  "sourceSHA256": {
+    "src/client/java/dev/primitivesurvival/client/WildlifeModels.java": "b6a5a492ec68a6b3c39ca19518ef5a50c03b86df7c29f1250e1310e412bc94db",
+    "src/client/java/dev/primitivesurvival/client/AurochsModel.java": "bbf1da0815e1e0e372dc59ec7c416be3d80362a8dcc382fc73cdc71b4e7c7410",
+    "src/client/java/dev/primitivesurvival/client/WildAnimalRenderer.java": "71a2ecf933ae0038d66388c3982919e0d8d461899c9c74b97a86a831cfecb8ed",
+    "src/client/java/dev/primitivesurvival/client/MouflonHornMesh.java": "d57d748a0bbed854e1a32fb5c2fc2c8014b125bc7ac09349257c166af60599ce"
+  },
+  "exportSHA256": {
+    "wildlife-faces.json": "90b67b319e9e429e4243f8d67c22c3b5658c8cada64482a61108f20488fb1811",
+    "wildlife-animated-faces.json": "55c8025b35b78be5246ab5c47d5baea60b04fa5b2ce2bdf3b069f8e4af0752ad"
+  },
+  "mouflonHornExportSHA256": "641e651f2fe4eecc0abdbd871a37357ea5ce638473f975f159811ac684f629c4"
+}

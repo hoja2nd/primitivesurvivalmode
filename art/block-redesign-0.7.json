@@ -1,0 +1,53 @@
+[
+  {
+    "id": "small_hearth_side",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a056d979-ccf4-4c5b-b9af-e99226714b53.png",
+    "prompt": "ONE square Minecraft block texture tile: earthy red-brown rough fired clay, slightly irregular handmade clay surface with subtle dark flecks. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "small_hearth_top",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-de83181f-3181-482d-a299-39697efb58c8.png",
+    "prompt": "ONE square Minecraft block texture tile: top face of a small squared clay hearth, thick red-brown clay rim enclosing a dark black central square fire pit. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "small_hearth_front",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-512ec815-c5a8-4713-a34c-d841d9365b02.png",
+    "prompt": "ONE square Minecraft block texture tile: front face of a small fired clay hearth, red-brown thick clay wall with one wide black rectangular fire opening in lower center. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "large_hearth_side",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-54d1a9bf-b825-448c-ac70-db37cbe1df80.png",
+    "prompt": "ONE square Minecraft block texture tile: warm burnt orange brick masonry, three clear courses of staggered large rustic bricks and thin dark gray clay mortar. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "large_hearth_top",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-5a530e36-45ab-42a7-a256-db54a236a5a9.png",
+    "prompt": "ONE square Minecraft block texture tile: top face of a large brick hearth, burnt orange thick brick rim enclosing a dark square central fire chamber. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "large_hearth_front",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-750f51be-7bba-46ec-8d2f-7a4ec605e310.png",
+    "prompt": "ONE square Minecraft block texture tile: front face of a large rustic brick hearth, burnt orange masonry and dark gray clay mortar, one large black rectangular fire chamber opening in lower center. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "fiber_bed_mat",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3572da3e-9f2a-49cb-9798-0069b90b43c8.png",
+    "prompt": "ONE square Minecraft block texture tile: woven pale golden plant fiber and straw bedding, bundled coarse fiber rows held by two brown rope strips. Strict logical 16x16 pixel grid enlarged nearest neighbor. Edge-to-edge texture filling square, opaque, front orthographic flat surface, no perspective, no background outside tile, no text. Classic vanilla Minecraft pixel art, chunky hard square pixels, dark outlines, 5 to 8 flat colors, no blur, no gradients, no antialiasing. Seamless outer edges."
+  },
+  {
+    "id": "small_hearth_front_on",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-40e94f6c-5d13-415f-8d5e-220670e87b43.png",
+    "prompt": "Edit only the black fire chamber opening of this Minecraft block texture to show a lit fire with chunky orange, red and pale yellow square pixels, black coal below. Preserve the clay/brick wall and outer texture exactly. Flat orthographic seamless opaque block tile, strict logical 16x16 pixel art shown enlarged, no antialiasing or blur, no perspective or text."
+  },
+  {
+    "id": "large_hearth_front_on",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-fbba0003-831e-4490-95ad-ea51b9973f75.png",
+    "prompt": "Edit only the black fire chamber opening of this Minecraft block texture to show a lit fire with chunky orange, red and pale yellow square pixels, black coal below. Preserve the clay/brick wall and outer texture exactly. Flat orthographic seamless opaque block tile, strict logical 16x16 pixel art shown enlarged, no antialiasing or blur, no perspective or text."
+  },
+  {
+    "prompt": "Transparent amber resin overlay. See pine-resin-0.7.1.json for full prompts.",
+    "id": "pine_log_resin",
+    "path": "C:/Users/Home/.codex/generated_images/01a1299c-f214-7563-a258-8d6c90a05228/exec-cfd9e224-8ead-424d-aeb5-5a283f78445b.png",
+    "composition": "resin_over_existing_bark"
+  }
+]

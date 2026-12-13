@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/stone_axe"
+  },
+  "parent": "primitive_survival:item/axe_grip"
+}

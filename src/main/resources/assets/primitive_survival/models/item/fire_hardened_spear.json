@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/fire_hardened_spear"
+  },
+  "parent": "minecraft:item/handheld"
+}

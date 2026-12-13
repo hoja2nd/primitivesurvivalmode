@@ -1,0 +1,52 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:clay_tablet",
+      "count": 1
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "count": 4
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:unfired_paint_palette",
+    "count": 1
+  },
+  "operation": "make_paint_palette",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

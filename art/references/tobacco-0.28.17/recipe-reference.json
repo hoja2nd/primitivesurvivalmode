@@ -1,0 +1,14 @@
+{
+  "source": "C:\\Users\\Home\\AppData\\Local\\Temp\\codex-clipboard-d7eaa7a1-4bac-4625-9e90-fe13f75c13ed.png",
+  "sha256": "c56a327088d66ae024cd8c96fe62b2010dd7173c2ffc38a707dd3045382af2c7",
+  "recipe": {
+    "minecraft:clay_ball": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "result": "primitive_survival:unfired_clay_pipe",
+  "count": 1
+}

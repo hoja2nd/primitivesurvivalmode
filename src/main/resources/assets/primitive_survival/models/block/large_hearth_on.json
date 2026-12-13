@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "primitive_survival:block/large_hearth_top",
+    "front": "primitive_survival:block/large_hearth_front_on",
+    "side": "primitive_survival:block/large_hearth_side"
+  }
+}

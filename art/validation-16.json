@@ -1,0 +1,770 @@
+[
+  {
+    "category": "item",
+    "sha256": "19790AC4AE1F78F6CF7B7E4CE54714BF1C742A3747AA94D2DF6566D1C6D1E0EC",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "antler"
+  },
+  {
+    "category": "item",
+    "sha256": "6D5A47077A31DC9748839F349DACBBE498C0F6F58A7DD4924261A4CE33527727",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "basalt_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "B82516720B5294DF5906A52E3545DC5429FD38E11DD40ECCE60AA6D122F24DCC",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "bellows"
+  },
+  {
+    "category": "item",
+    "sha256": "D35D7AAAEF45BB1920D4DC4C2D81B56A1274DCABBAC155381D1A1C541532A9C7",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "bow_drill"
+  },
+  {
+    "category": "item",
+    "sha256": "1CDE6DE788CBD47DF5617B87AE372034DD0199DDAB3CCF48949D809D40B780A6",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "branch"
+  },
+  {
+    "category": "item",
+    "sha256": "C5E976A11BC33DF1D65A9E835A98E2266C9E6E2DC5A426EBA7AA3355D9C42D5E",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "chert_flake"
+  },
+  {
+    "category": "item",
+    "sha256": "B132B48E5810A5E92D05835B92581EFA7B064298990FE94E71E9D179C6764922",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "chert_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "2D2652B5CE5293B3C32F9D8B5F5422A5049582774965BC5D87E4381610188988",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "clay_bowl"
+  },
+  {
+    "category": "item",
+    "sha256": "B27F59542A3A12708774B1E2BC24135B71257C41457B6B87E93C0091B85AC7A3",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "clay_pot"
+  },
+  {
+    "category": "item",
+    "sha256": "0DF972E594D2688D118221E9A632610E17855E5F7C67ACFCB42B859DF7596B09",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "cooked_game_meat"
+  },
+  {
+    "category": "item",
+    "sha256": "87DB307F97F0A2BB88B5FB73281D86B6327C1B3B828D1360D807D7AF54C085C6",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "cooked_venison"
+  },
+  {
+    "category": "item",
+    "sha256": "102CED207CB4A6C34305F12016F05CA8960559F2063D3729D6DBB94B7B20201B",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "ember"
+  },
+  {
+    "category": "item",
+    "sha256": "9C0C2029FCFE09AFF7A159917C4ECBB6FC1234C5A10372379B7689C62124F19C",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "fiber_bed"
+  },
+  {
+    "category": "item",
+    "sha256": "1BE5E4D4E44543E19EA37F0DF5C3E8CA7C48FDF1A1E716F9DDBC4843922381AB",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "fire_hardened_spear"
+  },
+  {
+    "category": "item",
+    "sha256": "21EEC13B15DA8BEF99C2B5E082DF6AA26A49EB93F206290B5E4B4FF0360FF0F5",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "fired_pot"
+  },
+  {
+    "category": "item",
+    "sha256": "38FA3C88B1835B00EBF9DFB21C13FEACE8C1C25C6F230984DBD3D039FE9A0ED4",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "game_meat"
+  },
+  {
+    "category": "item",
+    "sha256": "BCF55C2F94B65551B0C7DC1A146F0A1F77E9C4851C2B8348240F6E21C04E67F3",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "granite_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "186A8BE2EE676B544F66851F4DC7D0235E5537C3CDF242E1AB42500265375379",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hematite"
+  },
+  {
+    "category": "item",
+    "sha256": "51801A8E1A93E9117A0D3DFDCF6055C20113598A964A21464CDD7FD89EA44196",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hornfels_flake"
+  },
+  {
+    "category": "item",
+    "sha256": "1283FA3F97F0CF48C8C4C828A57CF9FC53BF209E8734485F7B00A6AB51B52E2B",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hornfels_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "0049BB0D694F4070FEAD2916597317B1BA9CD07BC81D827C33904DA0AF53A618",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_axe_head"
+  },
+  {
+    "category": "item",
+    "sha256": "DDC4FA823DF966912FBDD77E91453185333C87E7ED1957159D4577B07DD7BE79",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_axe"
+  },
+  {
+    "category": "item",
+    "sha256": "59A6355E9D037A222A10516A966913FC6D26EE587A04AEE886BC66E71322594C",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_bloom"
+  },
+  {
+    "category": "item",
+    "sha256": "19495A23D2DDB1A7EBA747E087D9935AED3AE44C08FB1AD797A26CC31031BDD1",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_hammer_head"
+  },
+  {
+    "category": "item",
+    "sha256": "6B75A118902EA87B5A489403D3510B5A07DBC45143E36AE043A3B5C153895A5E",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_hammer"
+  },
+  {
+    "category": "item",
+    "sha256": "C16B6B7EC8FBFF15C3D99D711099FE289266B048FA008C60050A825D46406A72",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_knife_blade"
+  },
+  {
+    "category": "item",
+    "sha256": "2F6B41B10065404E8A674903CA174A439363419398940595F7780D448B74295F",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_knife"
+  },
+  {
+    "category": "item",
+    "sha256": "3F6D8D7E0E173F8F874232438E5186F4ABDE769B01DC6D8BD543D6AC2AF1DB65",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_pickaxe_head"
+  },
+  {
+    "category": "item",
+    "sha256": "9E0CD5090308F5E98679A4C127305A69579AA20E1B29B07158FDB809CE3A7005",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_pickaxe"
+  },
+  {
+    "category": "item",
+    "sha256": "8D59BC3141E9EF2FBECDAB417F101AE840FD125957B518A31406DB05DCA39BE7",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_piece"
+  },
+  {
+    "category": "item",
+    "sha256": "E2722415BAE8EE79F1CF7F1BF62BCBF1DEE9F16E61EED4B2F2B6994FF190AC7F",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "iron_sand"
+  },
+  {
+    "category": "item",
+    "sha256": "066356FF3B561236788ED21F63D113A00841085999EE905E6AB2F1D0A39722E4",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "kindling"
+  },
+  {
+    "category": "item",
+    "sha256": "50849BCC7ED2D144900CB07214970804FC8F9DC5284D47998ECA545E9A25CBEB",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "large_hearth"
+  },
+  {
+    "category": "item",
+    "sha256": "D425C57D852CB6CCAB254C8DC7B388B7255DAB81B477AC93FA7E1D7CEE185223",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "limestone_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "8548E9C9D3A59E370DA2ADD2EB0FBFBC10A5749C9CFC428AC62D2EC38353DFA1",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "metal_nail"
+  },
+  {
+    "category": "item",
+    "sha256": "A95209AD1E6E4ED3902D95AD587DEE460F55740A045306133FF1E6DCFF048604",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian_axe"
+  },
+  {
+    "category": "item",
+    "sha256": "4BA0191B5623635D6CA19A67DDCD1A9E457738E86B2FC8CA3C2D9454CBB9F289",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian_flake"
+  },
+  {
+    "category": "item",
+    "sha256": "7E9C242B359E92B5EE64C67A570AC111AD44F085358ABCFABA407E6A8E249612",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian_knife"
+  },
+  {
+    "category": "item",
+    "sha256": "7D793A67E068278EDE56B870BA78D4834B1880394B77DA6D1B2769063F889F76",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "047B1100455CD9006BBC9EADEB3447BA8E667640850EA833D7541E3019601599",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian_spear"
+  },
+  {
+    "category": "item",
+    "sha256": "E8BD8881D3276318779EFA95EA1F9230541AAD2E841F2A81BE28D68AC1F493CC",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "plant_fiber"
+  },
+  {
+    "category": "item",
+    "sha256": "86056D2C555C3950F0DD20D6760DF5CE3790336669FE705E6534EEC83A0E8E74",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "primitive_shield"
+  },
+  {
+    "category": "item",
+    "sha256": "A3140F4FCFF9FBB150469193BB90EFF8EB41FE7C6DBD35435F34613F10E364E3",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "quartzite_flake"
+  },
+  {
+    "category": "item",
+    "sha256": "6218F55F23DCCE5BCC40215B450DA59DF45E225AEF31D9831EC969776647D259",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "quartzite_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "7AA2C03D29494DBCC365553E2450691E288EF44885126D1AD6AA975BA316E961",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "resin"
+  },
+  {
+    "category": "item",
+    "sha256": "31F0930B81771958D9240311C10D0B16FFD57643CE62B7068410307A64BF567F",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "rope"
+  },
+  {
+    "category": "item",
+    "sha256": "F4D88811FC4044A1C3A946C623623D0782384C44FB6B52C610F8566210CBF247",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "sand_separator"
+  },
+  {
+    "category": "item",
+    "sha256": "9B4131A5094FDF2ABCD55207C8DB7A82CD8823D9FF27703B27FAE4C40224E5BE",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "sandstone_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "A0BC7183B788DF24B39C738AA17E55DCC65024FDAEF7D17680279B777FBFB19D",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "shale_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "4A4AA7E5090B2A4E63851D0E335DCBEA803BF584FB8E274A4B08CEF8B7569AA2",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_branch"
+  },
+  {
+    "category": "item",
+    "sha256": "1E9139213429BA95E434B22B04315ACD4804C5BD86582541376F7B1BF4E7C903",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_hearth"
+  },
+  {
+    "category": "item",
+    "sha256": "58F80CA8DCA45C2ABF7BD007798C55D03E0A26FE25AFDC122B54939A973B4DD3",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "stone_axe"
+  },
+  {
+    "category": "item",
+    "sha256": "62C5F60E47A0947BDBF31C5D4B29145E975CECE894783C7543C92D91C945711E",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "stone_hammer"
+  },
+  {
+    "category": "item",
+    "sha256": "E580AD79E981FA1B5D28E0EF221E7B7A281C37A74800C64D89D117FB3FE006D1",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "stone_knife"
+  },
+  {
+    "category": "item",
+    "sha256": "4FE2955F10F54CF2058005FD9EC07752A91BB62E31BB6C1B8C17F92067B83C1F",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "stone_pebble"
+  },
+  {
+    "category": "item",
+    "sha256": "3D3F4B61DFBECF0C087F18124B4AC04D25A34AA6514C7084E69122AB8E987878",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "stone_spear"
+  },
+  {
+    "category": "item",
+    "sha256": "D496AFAC766A4328F58EDE1B1F6C8447087EF055EFF545E40E999F229EC0DE15",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "sunflower_seeds"
+  },
+  {
+    "category": "item",
+    "sha256": "67A5E2B97BBB1F589BAB757C19F719DDC31C638E132553D5C117D10C3DDC6671",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "thick_branch"
+  },
+  {
+    "category": "item",
+    "sha256": "40CC6496C8FD41F63438698EF6885FFAB86F67EE816BD343F1974D3F063E1B98",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "torch"
+  },
+  {
+    "category": "item",
+    "sha256": "0AE32FF505FB9FA4A604D674B4DAB020A46EA96BCAF7032AC773D7894E3B86F2",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "unlit_torch"
+  },
+  {
+    "category": "item",
+    "sha256": "F1C3C2BBEA1822EDB0D956A9B80A2149372FA1DEDC8B8DD9E44EFC6C40D73EFF",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "venison"
+  },
+  {
+    "category": "item",
+    "sha256": "552AC6980B7B54FF931BEC8CDCF875D9E2834A5FAD5E93FB349752C9BD5BC1C4",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "wooden_wedge"
+  },
+  {
+    "category": "block",
+    "sha256": "64416D501E68F49775D6C9A41F745637C14C6A39437CDA11E8EF931B9E0466A2",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "basalt"
+  },
+  {
+    "category": "block",
+    "sha256": "1B395E8910F90C2C3FEF83477FF68AF32150A641225015DCEA4304C15610D18A",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "bloomery_clay"
+  },
+  {
+    "category": "block",
+    "sha256": "2E2A989520829FC9BAB87C9697750490DEA846B709216219B790363BF7D5B0CB",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "chert"
+  },
+  {
+    "category": "block",
+    "sha256": "A776C885437B91D6BEC1E8AA581F3DEB4D5D51A93E7739BE34BEA15AA3891325",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "copper_vein"
+  },
+  {
+    "category": "block",
+    "sha256": "B84C57EBB4D972EA1EB6CC9931DFC9CE60C87569CF085F8B6F2BE6193C32AFC7",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "dry_plant"
+  },
+  {
+    "category": "block",
+    "sha256": "FD3B9129A841BBF572B8415966343CDE3E533DCC13B12927D0A143769B333CA2",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "fiber_bed_mat"
+  },
+  {
+    "category": "block",
+    "sha256": "58D6DEA3A6F5003C96A825E54B2195576CF87A0084E377A6CD35CAA941CA024E",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "forge_stone"
+  },
+  {
+    "category": "block",
+    "sha256": "BA0637C3E5929498508C10E9C67A0EF2BF69943B5392B622ED240BE8125C40B8",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "granite"
+  },
+  {
+    "category": "block",
+    "sha256": "E16751B7E1C3C25CD6EAF6B5E03D12AF77FC3549EFA2E1652AC7A71C40A85F93",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hardened_resin"
+  },
+  {
+    "category": "block",
+    "sha256": "734E610A556E272D488B29320985D977461C5CD3185288B2C8788E31039F6844",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hearth_lit"
+  },
+  {
+    "category": "block",
+    "sha256": "045F86DF6E80D5C24FF50143258E90DA8C6BDE5B4786C0D41513CAD610E5AB2B",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hearth"
+  },
+  {
+    "category": "block",
+    "sha256": "1606EF5B52F9C326365AA3C51C6D7B3255F3029F15B0E0839653540B92D3BA7D",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hematite_ore"
+  },
+  {
+    "category": "block",
+    "sha256": "51CB25C8C130FAF5779AB9D394099BE32AABEE3979657DEED617BF35BBB31BCD",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "hornfels"
+  },
+  {
+    "category": "block",
+    "sha256": "3AF68DFA780B176D9FE6056DC8D692262737339B146B249D437F58F3FB6FCE86",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "kiln_clay"
+  },
+  {
+    "category": "block",
+    "sha256": "8DD893464499D8663900F708B5C13A15BD6F5481A0BE5D99972358205FA50DEA",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "large_hearth_front_on"
+  },
+  {
+    "category": "block",
+    "sha256": "32EDFE270480FA1888C18FC0C8AE4347532015C130C8CE43B5863D9B27926EE6",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "large_hearth_front"
+  },
+  {
+    "category": "block",
+    "sha256": "DF1E40748B23A7D2993568A770DEDCC33441D053AF9E25BBEDF8371C1FC8309A",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "large_hearth_side"
+  },
+  {
+    "category": "block",
+    "sha256": "22739EEC35D06D29F433DFEED06552823BAC240647BAF7DA6B582808FA9984C5",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "large_hearth_top"
+  },
+  {
+    "category": "block",
+    "sha256": "FB27EB13DDB062559326B17181938C743E2969D07FC2191A77480D30651B6EEB",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "limestone"
+  },
+  {
+    "category": "block",
+    "sha256": "7BF3D2F0845CC695972B440911EA809E1E7D455E21A35F729CA93436B8FAED7A",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "obsidian"
+  },
+  {
+    "category": "block",
+    "sha256": "793605919F392074AD06AB5021EE8ED4A8FABACB54432BA10BDACB2AB3CFDFDF",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_leaves"
+  },
+  {
+    "category": "block",
+    "sha256": "AE86D5460D94E2337AB6C3552B8EB5E14BEEC64FFA463D247C53FA3F90AE1AA2",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_log_resin"
+  },
+  {
+    "category": "block",
+    "sha256": "B7D36FA8E7B1DE34F5C149AC760472994A632C7D069D9DFD6F43255578F7B404",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_log_top"
+  },
+  {
+    "category": "block",
+    "sha256": "C9C84C53672AE0FCF9ACE54DAE2EE329AB4DD511ACD556B68A363CB48BCCC700",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_log"
+  },
+  {
+    "category": "block",
+    "sha256": "54E97FD111E12C06BF685494B00B92CDFBF0E686EAB0602EA49AA2BE93123FB0",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_planks"
+  },
+  {
+    "category": "block",
+    "sha256": "FE1C467B2C2EC430E88EC1C9309987DEEB170B87C8661116095B1AF62565179D",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "pine_sapling"
+  },
+  {
+    "category": "block",
+    "sha256": "FB6D374BD28A8E2F48D864176FDEB8AD8647DC034E0ABFDCC1FC063D838C399D",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "quartzite"
+  },
+  {
+    "category": "block",
+    "sha256": "8A53EC456E7087D7D31F1AD551BCC09A50E9416E8ED8695CD8A3A5FA12D4C1E0",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "sandstone"
+  },
+  {
+    "category": "block",
+    "sha256": "4028B989CFF4B2C29228CC5E5C03B30E1A8D4FE65753506FCCF0A70253C64989",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "shale"
+  },
+  {
+    "category": "block",
+    "sha256": "000BFF2A971520D999F1AE6A37EAA465350BF945D2AEEBBBE942552A1ABC34EE",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_hearth_front_on"
+  },
+  {
+    "category": "block",
+    "sha256": "DF09EABD220D833A6C4EF52F7A581DDD1432403174FACD70EA1316C481BE5542",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_hearth_front"
+  },
+  {
+    "category": "block",
+    "sha256": "F07D3727FB5FF63DDAEABBC2BA8FA9B0E18160C4EE45AF40EFDDC421B218F60F",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_hearth_side"
+  },
+  {
+    "category": "block",
+    "sha256": "F3DC0C6D68E4375ECA3C237B6BAABA64F0E775F67B585322470B4A4252744D85",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "small_hearth_top"
+  },
+  {
+    "category": "block",
+    "sha256": "BD707465425F7501CB6FCC43FD0C8A23AF19FF936A0FAE2DC9A18190D192B930",
+    "semiTransparent": 0,
+    "width": 16,
+    "height": 16,
+    "id": "torch_block"
+  }
+]

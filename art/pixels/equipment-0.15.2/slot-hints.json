@@ -1,0 +1,26 @@
+{
+  "bottle": {
+    "source": "src/main/resources/assets/primitive_survival/textures/item/glass_bottle.png",
+    "sourceAlphaSHA256": "98b9d4630c7933a837cef9eb855689c2bdf2161d94fa38cf2c47b8a051683326",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "pot": {
+    "source": "src/main/resources/assets/primitive_survival/textures/item/fired_pot.png",
+    "sourceAlphaSHA256": "c30d54ee3b3fafce95c542fd1646a02a73585d024991bcface35e0c1707df0de",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "bellows": {
+    "source": "src/main/resources/assets/primitive_survival/textures/item/bellows.png",
+    "sourceAlphaSHA256": "c53d5d2a9ed392770f513a00df159f20df78bf7f1b2a262600f371002bb8945e",
+    "size": [
+      32,
+      32
+    ]
+  }
+}

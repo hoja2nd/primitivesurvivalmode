@@ -1,0 +1,457 @@
+{
+  "date": "2026-10-12",
+  "method": "built-in imagegen",
+  "itemPrompt": "Use case: stylized-concept. Production Minecraft inventory sprite. EXACTLY 16 by 16 logical pixel cells, optionally enlarged as solid square pixels. ONE item. A clearly readable silhouette with a continuous ONE logical pixel dark brown/charcoal outline, high-contrast interior facets, at most 8 muted colors. The item fills 14 to 16 cells of the square along its longest dimension, only 0–1 pixel outer margins. Centered and uncropped. Genuine transparent background. Absolutely no antialiasing, gradients, tiny subpixels, soft transparency, glow halo, shadows outside silhouette, text, grid lines, border frame or extra objects. Match vanilla Minecraft item art at native sixteen pixel resolution. ",
+  "blockPrompt": "Use case: stylized-concept. Single seamless full opaque Minecraft block texture. EXACT 16 by 16 logical pixel grid, enlarged as flat hard square pixel cells. No border, no frame, no perspective, no transparency, no antialiasing, no gradients, no tiny detail. Restrained geological natural colors and vanilla stone-like pixel clusters, 6–9 colors, medium contrast. Tile fills entire image edge to edge. Different directional mineral grain, not decorative mosaic. ",
+  "itemSubjects": [
+    [
+      "stone_axe",
+      "A primitive stone axe: chipped blue-gray broad asymmetrical stone axe head lashed with pale plant fiber cord to a bent medium oak branch handle, diagonal bottom-left to top-right. Distinct from a modern steel axe."
+    ],
+    [
+      "stone_knife",
+      "A primitive stone knife: small sharply knapped dark gray chert blade, triangular angular pointed edge, bound with tan fiber cord onto a short brown wooden handle. Diagonal inventory silhouette."
+    ],
+    [
+      "wooden_wedge",
+      "A single hand-carved wooden splitting wedge: a chunky golden oak triangular tapered wedge, visible dark grain and flat broad striking top, entirely WOOD, no stone and no metal. Three-quarter diagonal view."
+    ],
+    [
+      "chert_flake",
+      "A single knapped chert flake: angular asymmetrical charcoal-gray stone chip, extremely thin sharp lighter cutting edge, visible broad conchoidal flaking facets. No handle and no cord."
+    ],
+    [
+      "small_branch",
+      "One tiny crooked dry twig with one thin fork and chipped bark; clearly a small worthless kindling twig, not a log."
+    ],
+    [
+      "branch",
+      "One medium straight oak branch suitable as a tool handle, bark retained, trimmed ends and one short side nub; narrower than a log."
+    ],
+    [
+      "rope",
+      "A compact coil of hand-twisted tan plant-fiber rope with visible braiding and one loose end, no modern hardware."
+    ],
+    [
+      "thick_branch",
+      "One thick bark-covered large natural tree branch with one short blunt fork and a pale broken end, diagonal, no bindings. Not a fashioned club or wedge."
+    ],
+    [
+      "chert_pebble",
+      "One palm-sized dark charcoal-gray chert nodule, rounded irregular oval, pale gray chalky rind patches, one shallow smooth chipped face; compact stone, no handle."
+    ],
+    [
+      "granite_pebble",
+      "One palm-sized rounded heavy granite cobble, warm pink-gray stone with clearly visible black and white mineral speckles, compact squat oval; no handle."
+    ],
+    [
+      "quartzite_pebble",
+      "One palm-sized heavy rounded quartzite cobble, pale ivory-gray with a little pink hue and a dense crystalline edge, compact oval; no handle."
+    ],
+    [
+      "shale_pebble",
+      "One flat small shale stone, dark muted slate-brown layered rectangular irregular slab with thin horizontal lamination and chipped stacked edges; no handle."
+    ],
+    [
+      "plant_fiber",
+      "A loose small tuft of dry pale straw plant fibers, several frayed thin strands splayed from one end, clearly unprocessed fiber and NOT rope."
+    ],
+    [
+      "kindling",
+      "A small compact pile of three irregular broken wooden tool scraps and short splinters, dry rough tan hardwood, no flame, no metal."
+    ],
+    [
+      "ember",
+      "One small black charcoal ember with a few red-orange glowing cracks and a tiny warm orange center, no large flame or smoke, compact dark chip with clear hot core."
+    ],
+    [
+      "iron_hammer",
+      "A primitive forged iron hammer with a simple rectangular rough dark iron head, small flat striking faces, warm brown wooden handle and plain tan binding, diagonal inventory tool."
+    ],
+    [
+      "metal_nail",
+      "Three short rough hand-forged dark iron nails, square blunt heads and thin pointed shafts, staggered diagonally."
+    ],
+    [
+      "sunflower_seeds",
+      "A small handful of five edible sunflower seeds, dark pointed teardrop shells with two pale stripes per seed."
+    ],
+    [
+      "iron_sand",
+      "A small compact heap of black magnetic iron sand with charcoal-gray sparkling grains, no bowl or tools."
+    ],
+    [
+      "sand_separator",
+      "A primitive small shallow terracotta clay pan used to separate iron sand in water, round wide lip, tiny drain holes, empty."
+    ],
+    [
+      "bellows",
+      "Primitive wooden-and-leather hand bellows: two flattened oak paddles squeezing a brown leather pouch, one narrow short clay nozzle, tan cord binding."
+    ],
+    [
+      "clay_bowl",
+      "One plain handmade shallow unglazed clay bowl, warm muted terracotta, uneven lip and visible hollow interior, no handles, empty."
+    ],
+    [
+      "resin",
+      "One small hard translucent amber pine resin lump, irregular honey-orange chunk with simple warm highlights and tiny dark bark fleck."
+    ],
+    [
+      "torch",
+      "One primitive burning torch made of a medium brown twig wrapped near its tip with beige braided rope and amber resin, one compact orange-yellow flame, diagonal inventory silhouette."
+    ],
+    [
+      "stone_hammer",
+      "A primitive blunt stone mining hammer, square gray stone head lashed with tan rope to a short brown branch handle, diagonal. No pickaxe points."
+    ],
+    [
+      "hematite",
+      "Compact dark rusty red-brown hematite ore chunk with two charcoal-gray facets."
+    ],
+    [
+      "iron_piece",
+      "Three small irregular dull gray raw iron fragments, clearly not an ingot."
+    ],
+    [
+      "iron_bloom",
+      "One rough porous dark gray iron bloom with two black slag cavities and a rusty edge."
+    ],
+    [
+      "iron_knife",
+      "Slim forged dark iron knife with a pale cutting edge and short oak handle."
+    ],
+    [
+      "fire_hardened_spear",
+      "One long unadorned brown wooden spear, pointed black fire-hardened end, no stone or rope."
+    ],
+    [
+      "clay_pot",
+      "One unfired round brown clay pot with narrow open mouth and rolled rim, no handle."
+    ],
+    [
+      "fired_pot",
+      "One fired red terracotta pot with narrow dark mouth, golden rim and darker base, no handle."
+    ],
+    [
+      "bow_drill",
+      "One wooden bow drill firestarter, bent bow with string and central spindle on a small horizontal fireboard. All together as ONE compact tool. Recognizable simple bow silhouette."
+    ],
+    [
+      "venison",
+      "One small raw red venison meat cut, thin pale fat edge. Simple compact steak silhouette."
+    ],
+    [
+      "cooked_venison",
+      "One cooked venison meat cut, dark brown center, golden-brown edges. Simple compact steak silhouette."
+    ],
+    [
+      "game_meat",
+      "One raw crimson wild game meat cut, narrow pale bone at one end."
+    ],
+    [
+      "cooked_game_meat",
+      "One cooked wild game meat cut, muted brown surface and pale bone at one end."
+    ],
+    [
+      "antler",
+      "One forked pale tan deer antler, central long curved stem and two short pointed tines. Strong sparse silhouette."
+    ]
+  ],
+  "blockSubjects": [
+    [
+      "chert",
+      "seamless dark cool grey chert rock, irregular small flinty angular patches, no mortar"
+    ],
+    [
+      "shale",
+      "seamless charcoal bluish grey shale thin horizontal strata, natural rock, no bricks"
+    ],
+    [
+      "hornfels",
+      "seamless dense dark brown-grey hornfels fine rugged mottling"
+    ],
+    [
+      "obsidian",
+      "seamless near black purple volcanic glass rock with a few jagged purple highlights"
+    ],
+    [
+      "quartzite",
+      "seamless warm white quartzite with cream grey crystalline angular speckles"
+    ],
+    [
+      "granite",
+      "seamless pinkish grey granite with black and white crystalline speckles"
+    ],
+    [
+      "basalt",
+      "seamless near-black warm grey basalt subtle fractured natural rock"
+    ],
+    [
+      "limestone",
+      "seamless pale beige limestone, broad subdued natural mottling, no bricks"
+    ],
+    [
+      "sandstone",
+      "seamless ochre tan sandstone fine horizontal wavy geological bands"
+    ],
+    [
+      "hematite_ore",
+      "seamless grey natural rock with several dark red rusty hematite angular veins through the entire tile"
+    ],
+    [
+      "copper_vein",
+      "seamless grey natural rock with copper orange and turquoise mineral streaks across the tile"
+    ]
+  ],
+  "assets": [
+    {
+      "id": "thick_branch",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-cbe12990-2b3d-41b3-8cb2-845e5033ed0b.png",
+      "type": "item"
+    },
+    {
+      "id": "stone_axe",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-20af2776-bf74-4fa2-8702-f83340301b11.png",
+      "type": "item"
+    },
+    {
+      "id": "small_branch",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-9d5fe55d-915c-4552-a951-539be9c8bb2b.png",
+      "type": "item"
+    },
+    {
+      "id": "stone_knife",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-39811279-3fa8-434e-a7b3-b4ca76df9867.png",
+      "type": "item"
+    },
+    {
+      "id": "branch",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-bd984b38-4b36-446f-94a5-85ed7ba4ff56.png",
+      "type": "item"
+    },
+    {
+      "id": "wooden_wedge",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-2caa5d0e-0a08-4ceb-8bef-345d3efaac74.png",
+      "type": "item"
+    },
+    {
+      "id": "rope",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3dfaf349-ecab-4cbe-9aff-d9c44f499d50.png",
+      "type": "item"
+    },
+    {
+      "id": "chert_flake",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-764251f7-627a-4cf8-989f-d20473996c38.png",
+      "type": "item"
+    },
+    {
+      "id": "chert_pebble",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3a7c0e6a-862f-470a-ae3c-3c51c7e6f3e2.png",
+      "type": "item"
+    },
+    {
+      "id": "shale_pebble",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-d6c44263-16e4-4d60-896a-e5555a530a19.png",
+      "type": "item"
+    },
+    {
+      "id": "granite_pebble",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-9672e05c-b61d-4b09-a269-57f063605040.png",
+      "type": "item"
+    },
+    {
+      "id": "kindling",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-082b8b43-c714-4af1-8e3a-df3e5b6a28e0.png",
+      "type": "item"
+    },
+    {
+      "id": "quartzite_pebble",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-c8084144-8a53-4472-9338-2fe0133b9779.png",
+      "type": "item"
+    },
+    {
+      "id": "plant_fiber",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-1403f77b-db7d-4637-bf04-47a5e85ae2a1.png",
+      "type": "item"
+    },
+    {
+      "id": "ember",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-d026d2dc-34fe-4b40-ba50-269ad51a58cc.png",
+      "type": "item"
+    },
+    {
+      "id": "sunflower_seeds",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-3c09f489-e120-443c-9145-516da2c86935.png",
+      "type": "item"
+    },
+    {
+      "id": "iron_hammer",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-52307049-0ff0-4b8d-b796-dd2b640c973a.png",
+      "type": "item"
+    },
+    {
+      "id": "iron_sand",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-856736f4-8c8e-42b8-ba0b-4c84f5cc2e7d.png",
+      "type": "item"
+    },
+    {
+      "id": "sand_separator",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-79d5a51a-afbf-47e5-b67e-29b015794295.png",
+      "type": "item"
+    },
+    {
+      "id": "metal_nail",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-771940ac-657b-46cd-b6d4-814fc2ab8da2.png",
+      "type": "item"
+    },
+    {
+      "id": "bellows",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-f2a87d53-69fb-40b0-83e3-aa078fbc2663.png",
+      "type": "item"
+    },
+    {
+      "id": "clay_bowl",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-f8711014-e164-474a-9ab1-c4c2fef9cb25.png",
+      "type": "item"
+    },
+    {
+      "id": "hematite",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-b94d4864-f84a-4c1d-b987-83201a121920.png",
+      "type": "item"
+    },
+    {
+      "id": "resin",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-31e4fe4d-a314-46f0-bcbb-e3294da04911.png",
+      "type": "item"
+    },
+    {
+      "id": "iron_piece",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-33ad9477-1e99-4648-a165-d5a5ee481a32.png",
+      "type": "item"
+    },
+    {
+      "id": "torch",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-42c2750f-3095-4059-a287-463ee1f653e2.png",
+      "type": "item"
+    },
+    {
+      "id": "iron_knife",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-0227e9f3-4e4d-4dbc-8f22-a20bfaa984b3.png",
+      "type": "item"
+    },
+    {
+      "id": "iron_bloom",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-7fec7a4b-2fd0-495c-ab5e-5e5e023f18ae.png",
+      "type": "item"
+    },
+    {
+      "id": "fired_pot",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-5e32e256-eb0e-4f2d-b193-df1250cad9ba.png",
+      "type": "item"
+    },
+    {
+      "id": "stone_hammer",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-060eb390-7ca0-4f17-8a17-8afc1da21583.png",
+      "type": "item"
+    },
+    {
+      "id": "fire_hardened_spear",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-dfd2cc1e-8d60-480f-a661-47061e8a1e87.png",
+      "type": "item"
+    },
+    {
+      "id": "clay_pot",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a16fb13a-0346-4b44-af3a-cbb6b5e6ea16.png",
+      "type": "item"
+    },
+    {
+      "id": "bow_drill",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-bae2d22a-aca1-4a06-a954-e44b3e5b7ac4.png",
+      "type": "item"
+    },
+    {
+      "id": "game_meat",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-2a9980bf-5bdb-427f-ac2a-9d8814085d9f.png",
+      "type": "item"
+    },
+    {
+      "id": "venison",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-ab000801-1f12-4ee0-9610-114d125ef078.png",
+      "type": "item"
+    },
+    {
+      "id": "cooked_game_meat",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-0d879697-34ab-4dba-85e7-d61dc6843c86.png",
+      "type": "item"
+    },
+    {
+      "id": "chert",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-86e955b2-a597-4e0b-b866-469c2d8285a5.png",
+      "type": "block"
+    },
+    {
+      "id": "cooked_venison",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-894a7959-fe7b-4ddb-aa2f-f5cc43fc056d.png",
+      "type": "item"
+    },
+    {
+      "id": "shale",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-99b4c609-e073-480f-8f02-688117dcd9ca.png",
+      "type": "block"
+    },
+    {
+      "id": "hornfels",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-6036bc7b-7763-407c-b466-9025eeed5d73.png",
+      "type": "block"
+    },
+    {
+      "id": "antler",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-cceb787b-475b-4a91-a2ef-3d6f84baa70b.png",
+      "type": "item"
+    },
+    {
+      "id": "obsidian",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-5e8a74b8-3564-4e71-bb5e-0dba887ae16f.png",
+      "type": "block"
+    },
+    {
+      "id": "basalt",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a6418dfe-41b6-46bd-993f-5845f677f38d.png",
+      "type": "block"
+    },
+    {
+      "id": "quartzite",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-a049a8b8-4936-454b-8d0b-ed15dd46c844.png",
+      "type": "block"
+    },
+    {
+      "id": "limestone",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-cdc5adcc-408c-404b-b37d-629455007c31.png",
+      "type": "block"
+    },
+    {
+      "id": "granite",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-efd0e222-b1db-47b5-9207-802fb87b3270.png",
+      "type": "block"
+    },
+    {
+      "id": "sandstone",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-1843682c-065f-41f6-a30a-f434606e3508.png",
+      "type": "block"
+    },
+    {
+      "id": "hematite_ore",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-98e69e00-67d7-4531-9701-1b5ff49594af.png",
+      "type": "block"
+    },
+    {
+      "id": "copper_vein",
+      "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-74f6a9ca-c8d0-49a7-8e8a-e61485132910.png",
+      "type": "block"
+    }
+  ],
+  "resinRevision": {
+    "prompt": "Use case: stylized-concept. Production Minecraft inventory sprite. EXACTLY 16 by 16 logical pixel cells, optionally enlarged as solid square pixels. ONE item. A clearly readable silhouette with a continuous ONE logical pixel dark brown/charcoal outline, high-contrast interior facets, at most 8 muted colors. The item fills 14 to 16 cells of the square along its longest dimension, only 0–1 pixel outer margins. Centered and uncropped. Genuine transparent background. Absolutely no antialiasing, gradients, tiny subpixels, soft transparency, glow halo, shadows outside silhouette, text, grid lines, border frame or extra objects. Match vanilla Minecraft item art at native sixteen pixel resolution. Subject: ONE solid hardened pine resin nugget, squat angular amber and honey-brown crystal lump with dark brown bark inclusion, a continuous dark brown outline. NOT a flame. NOT yellow glow. Muted solid warm amber faces and one small pale highlight; 6 colors only. Fill fourteen of sixteen logical cells.",
+    "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-61186344-5058-44d4-95c4-20b9f4d0842b.png"
+  }
+}

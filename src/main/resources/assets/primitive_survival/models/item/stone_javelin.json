@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/atlatl_grip_loaded",
+  "textures": {
+    "layer0": "primitive_survival:item/stone_javelin"
+  }
+}

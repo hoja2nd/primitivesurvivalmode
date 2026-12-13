@@ -1,0 +1,13 @@
+{
+  "scan_ticks": 20,
+  "activity_ticks": 240,
+  "feed_ticks": 1200,
+  "hunt_rest_ticks": 1200,
+  "raid_min_ticks": 36000,
+  "raid_max_ticks": 72000,
+  "raid_duration_ticks": 1800,
+  "raid_protection_ticks": 72000,
+  "raid_distance": 192,
+  "concurrent_raids": 1,
+  "combatants_per_camp": 6
+}

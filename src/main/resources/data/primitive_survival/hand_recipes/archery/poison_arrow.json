@@ -1,0 +1,27 @@
+{
+  "category": "combat",
+  "station": "hand",
+  "shapeless": true,
+  "materials": [
+    {
+      "item": "primitive_survival:poison_bowl",
+      "count": 1
+    },
+    {
+      "items": [
+        "primitive_survival:stone_arrow",
+        "minecraft:arrow"
+      ],
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "book_hidden_ingredients": ["minecraft:arrow"],
+  "poison_doses": 1,
+  "result": {
+    "item": "primitive_survival:poison_arrow",
+    "count": 1
+  }
+}

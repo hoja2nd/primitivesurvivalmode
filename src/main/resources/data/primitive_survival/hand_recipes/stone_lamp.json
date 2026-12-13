@@ -1,0 +1,25 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "duration": 200,
+  "materials": [
+    {
+      "tag": "primitive_survival:lamp_stones",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "knife": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:stone_lamp",
+    "count": 1
+  },
+  "shapeless": true
+}

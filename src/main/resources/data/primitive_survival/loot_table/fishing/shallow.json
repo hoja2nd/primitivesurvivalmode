@@ -1,0 +1,138 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:warm_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:tropical_fish", "weight": 100}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:lukewarm_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 35},
+                {"type": "minecraft:item", "name": "minecraft:tropical_fish", "weight": 65}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:deep_lukewarm_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 55},
+                {"type": "minecraft:item", "name": "minecraft:tropical_fish", "weight": 45}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 70},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 30}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:deep_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 80},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 20}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:cold_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 30},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 70}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:deep_cold_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 45},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 55}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:frozen_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 5},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 95}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "condition": {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "minecraft:deep_frozen_ocean"
+                }
+              },
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:cod", "weight": 15},
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 85}
+              ]
+            },
+            {
+              "type": "minecraft:group",
+              "children": [
+                {"type": "minecraft:item", "name": "minecraft:salmon", "weight": 25},
+                {"type": "minecraft:item", "name": "minecraft:tropical_fish", "weight": 2}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

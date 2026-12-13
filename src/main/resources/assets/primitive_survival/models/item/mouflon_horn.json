@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/goat_horn",
+  "textures": {
+    "layer0": "primitive_survival:item/mouflon_horn"
+  }
+}

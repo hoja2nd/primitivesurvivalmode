@@ -1,0 +1,5 @@
+{
+  "prompt": "Edit this exact Minecraft pine bark texture by adding a few golden amber resin streaks running downward on the bark. Resin is painted FLAT onto the bark surface, not a separate object, not a protruding lump. Preserve overall reddish brown pine bark background. This is ONE opaque seamless block side texture, strict 16x16 logical pixel grid enlarged nearest neighbor. Use chunky hard square pixels, no gradients, no antialiasing, no shadow outside tile, no text. Amber streaks should be distinct and readily visible, cover about one fifth of the tile.",
+  "id": "pine_log_resin",
+  "path": "C:\\Users\\Home\\.codex\\generated_images\\01a1299c-f214-7563-a258-8d6c90a05228\\exec-959154bf-9eec-4e2a-a77e-e70a7e4e81e7.png"
+}

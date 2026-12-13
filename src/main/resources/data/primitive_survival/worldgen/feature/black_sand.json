@@ -1,0 +1,7 @@
+{
+  "type": "primitive_survival:black_sand",
+  "cell_rarity": 3,
+  "minimum_radius": 2,
+  "maximum_radius": 4,
+  "maximum_depth": 2
+}

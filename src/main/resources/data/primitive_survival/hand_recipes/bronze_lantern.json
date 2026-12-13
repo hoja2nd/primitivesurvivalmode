@@ -1,0 +1,70 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:bronze_nugget",
+      "count": 6
+    },
+    {
+      "item": "minecraft:glass_bottle",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_lantern",
+    "count": 1
+  },
+  "mirror": true,
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

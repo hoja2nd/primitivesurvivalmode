@@ -1,0 +1,53 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "primitive_survival:item/paint_box"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "primitive_survival_test:item/palette_broken_wells",
+        "tints": [
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 0
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 1
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 2
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 3
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 4
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 5
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 6
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 7
+          },
+          {
+            "type": "primitive_survival:palette_well",
+            "index": 8
+          }
+        ]
+      }
+    ]
+  }
+}

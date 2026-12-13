@@ -1,0 +1,8 @@
+{
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ],
+  "feature": "primitive_survival:geology"
+}

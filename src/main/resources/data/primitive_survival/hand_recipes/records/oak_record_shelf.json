@@ -1,0 +1,66 @@
+{
+  "book_linked_variants": true,
+  "category": "building",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 6
+    },
+    {
+      "item": "primitive_survival:metal_nail",
+      "count": 2
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:oak_record_shelf",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 0,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

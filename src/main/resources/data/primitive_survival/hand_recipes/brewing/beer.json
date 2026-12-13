@@ -1,0 +1,28 @@
+{
+  "station": "fermentation_vat",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:emmer_wort",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:emmer_beer",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ],
+  "duration": 2400,
+  "legacy": true
+}

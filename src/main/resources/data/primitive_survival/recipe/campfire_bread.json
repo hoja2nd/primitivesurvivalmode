@@ -1,0 +1,9 @@
+{
+  "type": "primitive_survival:campfire_bread",
+  "category": "food",
+  "ingredient": "primitive_survival:bread_dough",
+  "result": {
+    "id": "minecraft:bread"
+  },
+  "cookingtime": 600
+}

@@ -1,0 +1,195 @@
+{
+  "format": "Native GUI 16x16; direct integer coordinates; binary alpha; orthogonal one-pixel white outline",
+  "palette": {
+    ".": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "W": "#ffffff",
+    "d": "#352f36",
+    "r": "#b64836",
+    "R": "#e07847",
+    "b": "#8f633b",
+    "B": "#ce9c59",
+    "y": "#f1cf65",
+    "Y": "#fff2a2",
+    "g": "#477a3b",
+    "G": "#8ec85a",
+    "c": "#477c98",
+    "C": "#91d6e4",
+    "s": "#777b86",
+    "S": "#bdc2c8"
+  },
+  "icons": {
+    "home": {
+      "sha256": "a59719d16686adbdc20d4c0a28c9517a7363923f40163b6a5f33e8d3447e6242",
+      "grid": [
+        "................",
+        "........W.......",
+        ".......WrW......",
+        "......WrRrW.....",
+        ".....WrRrRrW....",
+        "....WrRrrrRrW...",
+        "...WrRrrrrrRrW..",
+        "..WrrrrrrrrrrrW.",
+        "...WdBBBBBBBdW..",
+        "...WdBBddBCBdW..",
+        "...WdBBddBBBdW..",
+        "...WdBBddBBBdW..",
+        "...WdBBddBBBdW..",
+        "...WdddddddddW..",
+        "....WWWWWWWWW...",
+        "................"
+      ]
+    },
+    "danger": {
+      "sha256": "4d62d8dde375294eb0c447bc9994b41aafa09adc4538e757b29a4890529a6bf9",
+      "grid": [
+        "................",
+        "........W.......",
+        ".......WdW......",
+        "......WdddW.....",
+        "......WdrdW.....",
+        ".....WddrddW....",
+        ".....WdYYrdW....",
+        "....WddYYrddW...",
+        "....WdrYYrrdW...",
+        "...WddrYYrrddW..",
+        "...WdrrrrrrrdW..",
+        "..WddrrYYrrrddW.",
+        "..WdrrrrrrrrrdW.",
+        ".WdddddddddddddW",
+        "..WWWWWWWWWWWWW.",
+        "................"
+      ]
+    },
+    "treasure": {
+      "sha256": "0c8f3992dfdd36975b468bb6c03c4aaccfdce5a6d336c4354f334f00f9475aaf",
+      "grid": [
+        "................",
+        "................",
+        "................",
+        "....WWWWWWWW....",
+        "...WBBBBBBBBW...",
+        "..WdByBBBByBdW..",
+        "..WdByBBBByBdW..",
+        "..WdByBYYByBdW..",
+        "..WddyddYdyddW..",
+        "..WdbybYYbybdW..",
+        "..WdbybbbbybdW..",
+        "..WdbybbbbybdW..",
+        "..WddddddddddW..",
+        "...WWWWWWWWWW...",
+        "................",
+        "................"
+      ]
+    },
+    "mine": {
+      "sha256": "8c4832f4d776242b56ea8b773f41087365aedd822668a05789ac6ba33050d3eb",
+      "grid": [
+        "........WW......",
+        "....WWWWddW.....",
+        "...WdddddddWW...",
+        "...WSCCCCSdddW..",
+        "...WSSSSSSSdddW.",
+        "....WWWWdbSSSdW.",
+        "......WddbdSSdW.",
+        ".....WddbdWWSSdW",
+        "....WddbddWWdddW",
+        "....WdbddW..WWW.",
+        "...WddbdW.......",
+        "..WddbdW........",
+        "...WbddW........",
+        "....WdW.........",
+        ".....W..........",
+        "................"
+      ]
+    },
+    "cave": {
+      "sha256": "95e3a49e2b8a5a966610b1e458adb64de04a5edbb47c302417175998012018bb",
+      "grid": [
+        "................",
+        "................",
+        "......WWWWW.....",
+        ".....WsssssW....",
+        "....WsSSSSSsW...",
+        "...WsSssssssW...",
+        "..WsSssdddsssW..",
+        "..WsssdddddsssW.",
+        "..WssddddddsssW.",
+        "..WssdddddddSsW.",
+        ".WsssdddddddsssW",
+        ".WsssdddddddsssW",
+        ".WsssdddddddsssW",
+        "..WWWWWWWWWWWWW.",
+        "................",
+        "................"
+      ]
+    },
+    "camp": {
+      "sha256": "c44ba621224bff41d2a5e51d984e917f0c70b8baaf003df8629df1671af10bcd",
+      "grid": [
+        "................",
+        ".......W.W......",
+        "......WbWbW.....",
+        "......WdbdW.....",
+        ".....WddBddW....",
+        ".....WdBBBdW....",
+        "....WddBdBddW...",
+        "....WdBBdBBdW...",
+        "...WddBdddBddW..",
+        "...WdBBdddBBdW..",
+        "..WddBdddddBddW.",
+        "..WdBBdddddBBdW.",
+        ".WdbbbbbbbbbbbdW",
+        "..WWWWWWWWWWWWW.",
+        "................",
+        "................"
+      ]
+    },
+    "farm": {
+      "sha256": "286e46f24f629e88c7dec842328a7e83cb93d4c478a31bfd0d4a2c13e2242e52",
+      "grid": [
+        "................",
+        "................",
+        ".......WW.......",
+        "......WYBW.W....",
+        "....W.WyBWWyW...",
+        "...WGWWyBWyyW...",
+        "...WGGGyByyyW...",
+        "...WGGGyByyGW...",
+        "...WgWGyByGGW...",
+        "...WgggyBGGGW...",
+        "...WgggyBGGW....",
+        "...WWWgyBGWWW...",
+        "..WbbbbbbbbbbW..",
+        "..WbbbbbbbbbbW..",
+        "...WWWWWWWWWW...",
+        "................"
+      ]
+    },
+    "water": {
+      "sha256": "c078ea8cce2088f96b77bf262dd7e21eaf27c2d6f75ca8591112041b5c192ad8",
+      "grid": [
+        "................",
+        "........W.......",
+        ".......WcW......",
+        "......WcccW.....",
+        "......WcCcW.....",
+        ".....WccCccW....",
+        "....WccCCCccW...",
+        "....WccCCCccW...",
+        "...WccYCCCCccW..",
+        "...WccYCCCCccW..",
+        "...WccYCCCCccW..",
+        "...WccCCCCCccW..",
+        "....WcccCcccW...",
+        ".....WcccccW....",
+        "......WWWWW.....",
+        "................"
+      ]
+    }
+  }
+}

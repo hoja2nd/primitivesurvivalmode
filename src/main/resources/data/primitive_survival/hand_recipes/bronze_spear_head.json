@@ -1,0 +1,30 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "primitive_survival:bronze_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 2
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_spear_head",
+    "count": 1
+  },
+  "duration": 200,
+  "completion_sound": "minecraft:block.anvil.use",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

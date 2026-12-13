@@ -1,0 +1,19 @@
+{
+  "category": "materials",
+  "station": "hand",
+  "duration": 200,
+  "tools": [
+    {}
+  ],
+  "materials": [
+    {
+      "item": "minecraft:hay_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:plant_fiber",
+    "count": 9
+  },
+  "shapeless": true
+}

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:bronze_helmet",
+    "primitive_survival:bronze_chestplate",
+    "primitive_survival:brass_helmet",
+    "primitive_survival:brass_chestplate",
+    "primitive_survival:meteoric_iron_helmet",
+    "primitive_survival:meteoric_iron_chestplate"
+  ]
+}

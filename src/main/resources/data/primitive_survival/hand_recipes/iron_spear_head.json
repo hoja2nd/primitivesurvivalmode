@@ -1,0 +1,28 @@
+{
+  "station": "hearth",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:iron_spear_head",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ],
+  "requires_book_selection": true,
+  "duration": 200
+}

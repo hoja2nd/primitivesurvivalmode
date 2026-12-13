@@ -1,0 +1,47 @@
+{
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:bellows",
+    "count": 1
+  },
+  "materials": [
+    {
+      "item": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "count": 4,
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 2
+    }
+  ],
+  "tools": [
+    {
+      "knife": 1
+    }
+  ],
+  "category": "technology",
+  "station": "hand",
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "count": 4,
+        "ingredient": 1
+      },
+      {
+        "slot": 4,
+        "count": 4,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 2,
+        "ingredient": 2
+      }
+    ]
+  ]
+}

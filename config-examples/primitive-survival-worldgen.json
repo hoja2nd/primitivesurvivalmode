@@ -1,0 +1,8 @@
+{
+  "dormantChance": 0.30,
+  "activeChance": 0.06,
+  "dormantDensity": 0.025,
+  "activeDensity": 0.12,
+  "minimumHeight": 110,
+  "minimumRockFraction": 0.55
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "all": "primitive_survival:block/pine_planks"
+  },
+  "parent": "minecraft:block/cube_all"
+}

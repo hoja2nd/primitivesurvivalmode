@@ -1,0 +1,45 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "materials": [
+    {
+      "tag": "minecraft:sand",
+      "count": 3
+    },
+    {
+      "item": "primitive_survival:ash",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:limestone_powder",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:glass_batch",
+    "count": 3
+  },
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 3
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ],
+  "shapeless": true
+}

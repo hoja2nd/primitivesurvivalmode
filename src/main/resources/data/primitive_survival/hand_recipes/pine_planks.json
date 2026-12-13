@@ -1,0 +1,35 @@
+{
+  "tools": [
+    {
+      "hammer": 1,
+      "axe": 1
+    }
+  ],
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:pine_planks",
+    "count": 4
+  },
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "items": [
+        "primitive_survival:pine_log",
+        "primitive_survival:stripped_pine_log"
+      ],
+      "count": 1
+    }
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "allow_translation": true,
+  "shapeless": true
+}

@@ -1,0 +1,29 @@
+{
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "primitive_survival:iron_piece",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:metal_nail",
+    "count": 4
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "shapeless": true
+}

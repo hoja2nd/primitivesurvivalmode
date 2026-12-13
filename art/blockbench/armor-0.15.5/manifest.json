@@ -1,0 +1,22 @@
+{
+  "bronze": {
+    "textureSHA256": "351472128da2d682bedca5e821444502b256cba0e6b39eed2f51352fbf085975",
+    "exactUserGeometry": true,
+    "project": "bronze_armor.bbmodel"
+  },
+  "brass": {
+    "textureSHA256": "55fb48b4ad5d2cdec349a2a1674f0cf4a4efc57bbb5001ddcf6ed64b39c965f6",
+    "exactUserGeometry": true,
+    "project": "brass_armor.bbmodel"
+  },
+  "iron": {
+    "textureSHA256": "629220ed172e4c708d3369231fec2ab9e0ab68b9e8b51650fc691cae79b1c6d4",
+    "exactUserGeometry": true,
+    "project": "iron_armor.bbmodel"
+  },
+  "gold": {
+    "textureSHA256": "b3b29f691a546f3b7cc17c34fb599d9ecd23914d502e87de04746bd58ee19dc0",
+    "exactUserGeometry": true,
+    "project": "gold_armor.bbmodel"
+  }
+}

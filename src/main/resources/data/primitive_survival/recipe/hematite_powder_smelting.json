@@ -1,0 +1,10 @@
+{
+  "result": {
+    "count": 1,
+    "id": "primitive_survival:iron_piece"
+  },
+  "experience": 0.7,
+  "cookingtime": 200,
+  "ingredient": "primitive_survival:hematite_powder",
+  "type": "minecraft:smelting"
+}

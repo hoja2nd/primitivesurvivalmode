@@ -1,0 +1,542 @@
+{
+  "minecraft:rabbit": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 2.2,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:sheep": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:horse": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:donkey": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:mule": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:cow": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:mooshroom": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:pig": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:chicken": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "primitive_survival:deer": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "primitive_survival:boar": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "territorial",
+    "attacks_in_peaceful": true
+  },
+  "primitive_survival:aurochs": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "territorial",
+    "attacks_in_peaceful": true,
+    "step_height": 1.0
+  },
+  "minecraft:wolf": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:rabbit",
+      "minecraft:sheep",
+      "minecraft:chicken",
+      "minecraft:pig",
+      "minecraft:cow",
+      "primitive_survival:deer",
+      "primitive_survival:mouflon"
+    ],
+    "roles": [
+      "predator"
+    ],
+    "players": "hostile",
+    "attacks_in_peaceful": true
+  },
+  "primitive_survival:bear": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:rabbit",
+      "minecraft:sheep",
+      "minecraft:chicken",
+      "minecraft:pig",
+      "minecraft:cow",
+      "primitive_survival:deer",
+      "primitive_survival:mouflon"
+    ],
+    "roles": [
+      "territorial",
+      "predator"
+    ],
+    "players": "territorial",
+    "attacks_in_peaceful": true
+  },
+  "minecraft:polar_bear": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:salmon",
+      "minecraft:cod",
+      "minecraft:fox"
+    ],
+    "roles": [
+      "territorial",
+      "predator"
+    ],
+    "players": "territorial",
+    "attacks_in_peaceful": true
+  },
+  "primitive_survival:mouflon": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:parrot": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:bat": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:sniffer": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "prey"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:fox": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:rabbit",
+      "minecraft:chicken"
+    ],
+    "roles": [
+      "prey",
+      "predator"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:ocelot": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:rabbit",
+      "minecraft:chicken"
+    ],
+    "roles": [
+      "prey",
+      "predator"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:cat": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [
+      "minecraft:rabbit",
+      "minecraft:chicken"
+    ],
+    "roles": [
+      "prey",
+      "predator"
+    ],
+    "players": "avoid",
+    "attacks_in_peaceful": false
+  },
+  "minecraft:goat": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "retaliate",
+    "attacks_in_peaceful": true
+  },
+  "minecraft:llama": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "retaliate",
+    "attacks_in_peaceful": true
+  },
+  "minecraft:trader_llama": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "retaliate",
+    "attacks_in_peaceful": true
+  },
+  "minecraft:camel": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 2.5,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "retaliate",
+    "attacks_in_peaceful": true,
+    "attack_damage": 2
+  },
+  "minecraft:panda": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "territorial",
+    "attacks_in_peaceful": true
+  },
+  "minecraft:bee": {
+    "flee": 40,
+    "safe": 60,
+    "warn": 25,
+    "attack": 20,
+    "hunt": 40,
+    "scan_ticks": 20,
+    "unseen_ticks": 100,
+    "rest_ticks": 1200,
+    "flee_speed": 1.6,
+    "chase_speed": 1.2,
+    "prey": [],
+    "roles": [
+      "territorial"
+    ],
+    "players": "retaliate",
+    "attacks_in_peaceful": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "primitive_survival:bronze_ingot",
+      "count": 3
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 2
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:bronze_axe_head",
+    "count": 1
+  },
+  "duration": 300,
+  "completion_sound": "minecraft:block.anvil.use",
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

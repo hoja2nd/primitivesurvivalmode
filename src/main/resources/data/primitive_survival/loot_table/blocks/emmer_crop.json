@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:emmer_grain"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primitive_survival:emmer_crop",
+        "state": {
+          "age": "0"
+        }
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:emmer_malt"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primitive_survival:emmer_crop",
+        "state": {
+          "age": "1"
+        }
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:plant_fiber"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primitive_survival:emmer_crop",
+        "state": {
+          "age": "7"
+        }
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:emmer_grain",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:emmer_grain",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 2
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "primitive_survival:emmer_crop",
+        "state": {
+          "age": "7"
+        }
+      }
+    }
+  ]
+}

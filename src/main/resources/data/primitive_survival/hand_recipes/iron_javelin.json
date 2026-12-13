@@ -1,0 +1,72 @@
+{
+  "station": "hand",
+  "category": "tools",
+  "tools": [
+    {}
+  ],
+  "materials": [
+    {
+      "item": "primitive_survival:atlatl",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    },
+    {
+      "item": "minecraft:feather",
+      "count": 3
+    },
+    {
+      "item": "minecraft:iron_spear",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:iron_javelin",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 6,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 2,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 3,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 3,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 3,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 4,
+        "count": 1
+      }
+    ]
+  ]
+}

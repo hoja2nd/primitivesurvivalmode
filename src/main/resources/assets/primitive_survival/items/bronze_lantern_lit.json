@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "primitive_survival:block/bronze_lantern_lit"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "primitive_survival:block/bronze_lantern_lit",
+              "model": {
+                "type": "primitive_survival:bronze_lantern_flame",
+                "first_person": true
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "primitive_survival:block/bronze_lantern_lit"
+        },
+        {
+          "type": "minecraft:special",
+          "base": "primitive_survival:block/bronze_lantern_lit",
+          "model": {
+            "type": "primitive_survival:bronze_lantern_flame",
+            "first_person": false
+          }
+        }
+      ]
+    }
+  }
+}

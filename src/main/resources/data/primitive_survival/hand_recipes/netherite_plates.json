@@ -1,0 +1,22 @@
+{
+  "category": "technology",
+  "station": "hearth",
+  "materials": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "iron_hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:netherite_plate",
+    "count": 4
+  },
+  "auto_process": true,
+  "duration": 200,
+  "completion_sound": "minecraft:block.anvil.use"
+}

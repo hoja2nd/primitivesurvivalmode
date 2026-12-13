@@ -1,0 +1,21 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "minecraft:sulfur",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:sulfur",
+    "count": 4
+  },
+  "shapeless": true
+}

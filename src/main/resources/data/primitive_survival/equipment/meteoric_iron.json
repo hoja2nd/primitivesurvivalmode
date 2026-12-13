@@ -1,0 +1,16 @@
+{
+  "knife": {
+    "base_damage": 3,
+    "speed_delta": -1.2,
+    "durability": 375
+  },
+  "armor": {
+    "durability_factor": 20,
+    "helmet_defense": 5,
+    "chest_defense": 14,
+    "enchantability": 12,
+    "toughness": 4,
+    "knockback_resistance": 0.05
+  },
+  "whetstone_uses": 4096
+}

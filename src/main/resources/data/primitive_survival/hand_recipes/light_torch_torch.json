@@ -1,0 +1,30 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "materials": [
+    {
+      "item": "primitive_survival:unlit_torch",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "ignition": 0
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:torch",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ],
+  "shapeless": true,
+  "book_method": "primitive.torch.method.relight"
+}

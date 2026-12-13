@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "all": "primitive_survival:block/limestone"
+  },
+  "parent": "minecraft:block/cube_all"
+}

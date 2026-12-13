@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "primitive_survival:fur_hat_anchor"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "primitive_survival:fur_hat_anchor"
+      }
+    ]
+  }
+}

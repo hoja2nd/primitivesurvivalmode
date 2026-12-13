@@ -1,0 +1,24 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:emmer_flour",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:water_clay_bowl",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:bread_dough",
+    "count": 1
+  },
+  "shapeless": true,
+  "operation": "bread_dough"
+}

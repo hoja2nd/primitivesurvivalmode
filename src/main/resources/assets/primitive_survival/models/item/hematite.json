@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/hematite"
+  },
+  "parent": "minecraft:item/generated"
+}

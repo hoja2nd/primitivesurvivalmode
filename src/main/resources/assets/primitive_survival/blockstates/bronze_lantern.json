@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "hanging=false,lit=false": {
+      "model": "primitive_survival:block/bronze_lantern"
+    },
+    "hanging=false,lit=true": {
+      "model": "primitive_survival:block/bronze_lantern_lit"
+    },
+    "hanging=true,lit=false": {
+      "model": "primitive_survival:block/bronze_lantern_hanging"
+    },
+    "hanging=true,lit=true": {
+      "model": "primitive_survival:block/bronze_lantern_hanging_lit"
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "burn_stage=0,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=0,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=0,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=0,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=1,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=1,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=1,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=1,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=2,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=2,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=2,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=2,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=3,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=3,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=3,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=3,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=4,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=4,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=4,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=4,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=5,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=5,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=5,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=5,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=6,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=6,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=6,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=6,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=7,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=7,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=7,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=7,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=8,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=8,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=8,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=8,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=9,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=9,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=9,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=9,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=10,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=10,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=10,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=10,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    },
+    "burn_stage=11,facing=south": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 90
+    },
+    "burn_stage=11,facing=west": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 180
+    },
+    "burn_stage=11,facing=east": {
+      "model": "primitive_survival:block/wall_torch"
+    },
+    "burn_stage=11,facing=north": {
+      "model": "primitive_survival:block/wall_torch",
+      "y": 270
+    }
+  }
+}

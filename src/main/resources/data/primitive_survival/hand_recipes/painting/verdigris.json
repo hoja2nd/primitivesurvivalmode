@@ -1,0 +1,31 @@
+{
+  "station": "hand",
+  "category": "materials",
+  "duration": 1,
+  "materials": [
+    {
+      "item": "primitive_survival:filled_pot",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:halite",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:copper_plate",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:verdigris",
+    "count": 1
+  },
+  "shapeless": true,
+  "operation": "verdigris",
+  "pot_slots": {
+    "4": "vinegar"
+  }
+}

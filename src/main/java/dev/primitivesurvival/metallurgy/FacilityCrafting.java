@@ -1,0 +1,85 @@
+package dev.primitivesurvival.metallurgy;
+
+import com.google.gson.*;
+import java.util.*;
+import java.util.stream.IntStream;
+import dev.primitivesurvival.*;
+import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.storage.MaterialPouch;
+import dev.primitivesurvival.network.HandPayloads;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.*;
+
+public final class FacilityCrafting {
+    public static String select(ServerPlayer player,FacilityMenu menu,String id) {
+        RecipeKnowledge.discover(player);
+        id=RecipeCatalog.bookChoice(id,menu.facility.selected,v->{var option=RecipeCatalog.all().get(v);return option!=null&&menu.facility.supports(option)&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.facility,menu.facility.materials(),Set.of());});
+        var row=RecipeCatalog.all().get(id); var be=menu.facility;
+        if(row == null || !be.supports(row)) return "missing_station";
+        if(!be.apparatusReady(row))return "distiller_required";
+        RecipeKnowledge.discover(player); if(!RecipeKnowledge.known(player).contains(id)) return "locked_recipe";
+        boolean same=id.equals(be.selected);
+        var recipe=RecipeCatalog.resolve(id,row,true);
+        boolean gridPrepared=same&&be.batch>0&&RecipeLayout.forGrid(row,recipe,be)!=null;
+        int wanted=gridPrepared?Math.min(64,be.batch+1):1;
+        if(gridPrepared && be.batch==64) return "";
+        var copies=new ArrayList<ItemStack>();
+        for(int i=0;i<FacilityBlockEntity.SIZE;i++) copies.add(be.getItem(i).copy());
+        for(int i=0;i<36;i++) copies.add(player.getInventory().getItem(i).copy());
+        for(int i=0;i<54;i++) copies.add(MaterialPouch.get(player).getItem(i).copy());
+        copies.add(player.getOffhandItem().copy());copies.add(ItemStack.EMPTY);
+        // The working tool stays in the player's inventory/pouch/offhand.
+        boolean toolReady=false;Set<Integer> reserved=new HashSet<>();
+        for(var alternative:recipe.alternatives()) {
+            if(alternative.isEmpty()) { toolReady=true; break; }
+            int chosen=-1;
+            for(int i=22;i<copies.size();i++) {
+                var s=copies.get(i);
+                if(ToolFunctions.of(s).containsAll(alternative.keySet()) && (ToolFunctions.fragile(s)||ToolWear.maximum(s)==0||ToolWear.maximum(s)>ToolWear.damage(s))) { chosen=i; break; }
+            }
+            if(chosen<0) continue;
+            reserved.add(chosen);
+            toolReady=true; break;
+        }
+        if(!toolReady) return "missing_materials_tools_or_space";
+        var snapshots=copies.stream().map(s -> new CraftingEngine.Stack(BuiltInRegistries.ITEM.getKey(s.getItem()).toString(),s.getCount(),ToolWear.damage(s),ToolWear.maximum(s),s.getMaxStackSize(),
+            ToolFunctions.of(s),ToolFunctions.fragile(s),true)).toList();
+        var options=recipe.materialOptions().stream().map(option -> RecipeCatalysts.scale(row,option,wanted)).toList();
+        var scaled=new CraftingEngine.Recipe(recipe.id(),recipe.category(),options.getFirst(),recipe.alternatives(),recipe.station(),recipe.result(),options);
+        Set<Integer> sources=new HashSet<>();
+        sources.addAll(be.materials()); IntStream.range(22,114).forEach(sources::add);
+        sources.removeIf(i->!dev.primitivesurvival.brewing.BrewingItems.validMaterial(row,copies.get(i)));
+        int[] amounts=new CraftingEngine().prepareMaterials(snapshots,scaled,sources,reserved);
+        if(amounts==null) return same && be.batch>0 ? "" : "missing_materials_tools_or_space";
+        var prepared=new ArrayList<ItemStack>();
+        for(int i:sources)if(amounts[i]>0)prepared.add(copies.get(i).split(amounts[i]));
+        var positioned=RecipeLayout.place(row,recipe,prepared,wanted);
+        if(positioned==null || !be.large() && java.util.stream.IntStream.range(0,9).anyMatch(i->i!=4&&!positioned.get(i).isEmpty()))return same&&be.batch>0?"":"missing_materials_tools_or_space";
+        var grid=new SimpleContainer(positioned.toArray(ItemStack[]::new));
+        if(!dev.primitivesurvival.brewing.BrewingItems.validInputs(row,grid))return "missing_materials_tools_or_space";
+        var normal=new SimpleContainer(copies.subList(22,58).toArray(ItemStack[]::new));
+        var bag=new SimpleContainer(copies.subList(58,112).toArray(ItemStack[]::new));
+        for(int i=0;i<9;i++) { var left=copies.get(i); MaterialPouch.insert(normal,left); if(!MaterialPouch.insert(bag,left)) return "missing_materials_tools_or_space"; }
+        for(int i=0;i<9;i++) be.setItem(i,grid.getItem(i));be.bind(player);
+        for(int i=0;i<36;i++) player.getInventory().setItem(i,normal.getItem(i));
+        for(int i=0;i<54;i++) MaterialPouch.get(player).setItem(i,bag.getItem(i));
+        player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,copies.get(112));// Cell113 is retired.
+        if(!same) be.progress=0;
+        be.selected=id; be.batch=wanted; be.setChanged(); player.getInventory().setChanged(); menu.broadcastChanges(); return "";
+    }
+    public static void request(ServerPlayer player,JsonObject request) {
+        if(!player.isAlive() || player.isSpectator() || !(player.containerMenu instanceof FacilityMenu menu) || !menu.stillValid(player)) return;
+        String status=request.has("select") ? select(player,menu,request.get("select").getAsString()) : "";
+        RecipeKnowledge.discover(player); var message=new JsonObject(); message.addProperty("station",menu.stationName());
+        message.addProperty("selected",RecipeKnowledge.permits(player,menu.facility.selected)?RecipeCatalog.bookGroup(menu.facility.selected):""); message.addProperty("status",status); var rows=new JsonArray();
+        RecipeCatalog.bookEntries().forEach(e -> {
+            if(!menu.facility.supports(e.getValue()) || RecipeCatalog.bookVariants(e.getKey()).stream().noneMatch(RecipeKnowledge.known(player)::contains)) return;
+            String active=RecipeCatalog.bookChoice(e.getKey(),menu.facility.selected,v->RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.all().get(v),true),menu.facility,menu.facility.materials(),Set.of()));
+            var row=RecipeCatalog.bookRow(e.getKey(),active,variant->RecipeKnowledge.permits(player,variant));var recipe=RecipeCatalog.resolve(active,row,true);row.addProperty("available",HandCrafting.canPrepare(player,recipe,menu.facility,menu.facility.materials(),Set.of())); row.addProperty("tools_available",HandCrafting.toolsAvailable(player,recipe,menu.facility,Set.of()));row.add("missing_tools",HandCrafting.missingTools(player,recipe,menu.facility,Set.of())); rows.add(row);
+        });
+        message.add("recipes",rows); ServerPlayNetworking.send(player,new HandPayloads.Sync(message.toString()));
+    }
+}

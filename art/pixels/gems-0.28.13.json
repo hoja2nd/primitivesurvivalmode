@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rough_ruby",
+    "colors": 11,
+    "sameSilhouette": true,
+    "changedPixels": 117
+  },
+  {
+    "id": "rough_sapphire",
+    "colors": 11,
+    "sameSilhouette": true,
+    "changedPixels": 112
+  },
+  {
+    "id": "rough_garnet",
+    "colors": 9,
+    "sameSilhouette": true,
+    "changedPixels": 105
+  },
+  {
+    "id": "rough_opal",
+    "colors": 22,
+    "sameSilhouette": true,
+    "changedPixels": 255
+  },
+  {
+    "id": "diamond",
+    "colors": 11,
+    "sameSilhouette": true,
+    "changedPixels": 84
+  },
+  {
+    "id": "emerald",
+    "colors": 10,
+    "sameSilhouette": true,
+    "changedPixels": 134
+  },
+  {
+    "id": "amethyst_shard",
+    "colors": 12,
+    "sameSilhouette": true,
+    "changedPixels": 89
+  },
+  {
+    "id": "quartz",
+    "colors": 11,
+    "sameSilhouette": true,
+    "changedPixels": 87
+  },
+  {
+    "id": "lapis_lazuli",
+    "colors": 13,
+    "sameSilhouette": true,
+    "changedPixels": 125
+  }
+]

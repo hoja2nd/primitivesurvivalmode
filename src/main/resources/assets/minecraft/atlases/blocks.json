@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet","sprite":"primitive_survival:block/record_shelf/clay_tablet"},
+    {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_written","sprite":"primitive_survival:block/record_shelf/clay_tablet_written"},
+    {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_fired","sprite":"primitive_survival:block/record_shelf/clay_tablet_fired"},
+    {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_fired_written","sprite":"primitive_survival:block/record_shelf/clay_tablet_fired_written"}
+  ]
+}

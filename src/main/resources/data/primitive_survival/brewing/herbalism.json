@@ -1,0 +1,203 @@
+{
+  "herbs": {
+    "chili": {
+      "item": "primitive_survival:chili",
+      "family": "stimulant",
+      "effects": [
+        {
+          "id": "primitive_survival:herbal_attack_speed",
+          "ticks": 1200,
+          "amplifier": 2
+        }
+      ]
+    },
+    "tea": {
+      "item": "primitive_survival:tea_leaves",
+      "family": "stimulant",
+      "effects": [
+        {
+          "id": "primitive_survival:herbal_speed",
+          "ticks": 1200,
+          "amplifier": 2
+        }
+      ]
+    },
+    "coca": {
+      "item": "primitive_survival:coca_leaves",
+      "family": "stimulant",
+      "effects": [
+        {
+          "id": "primitive_survival:herbal_strength",
+          "ticks": 1200,
+          "amplifier": 0
+        },
+        {
+          "id": "primitive_survival:herbal_speed",
+          "ticks": 1200,
+          "amplifier": 0
+        },
+        {
+          "id": "primitive_survival:herbal_attack_speed",
+          "ticks": 1200,
+          "amplifier": 0
+        }
+      ]
+    },
+    "ginseng": {
+      "item": "primitive_survival:ginseng",
+      "family": "restorative",
+      "effects": [
+        {
+          "id": "minecraft:regeneration",
+          "ticks": 1200,
+          "amplifier": 0
+        }
+      ]
+    },
+    "willow": {
+      "item": "primitive_survival:willow_bark",
+      "family": "restorative",
+      "effects": [
+        {
+          "id": "primitive_survival:damage_delay",
+          "ticks": 1200,
+          "amplifier": 0
+        }
+      ]
+    },
+    "reishi": {
+      "item": "minecraft:shelf_mushroom",
+      "family": "restorative",
+      "effects": [
+        {
+          "id": "minecraft:absorption",
+          "ticks": 1200,
+          "amplifier": 0
+        }
+      ]
+    }
+  },
+  "habitats": {
+    "emmer": {
+      "species": "Triticum turgidum subsp. dicoccoides",
+      "biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:forest"
+      ],
+      "rarity": 2,
+      "min_y": -64,
+      "max_y": 160
+    },
+    "chili": {
+      "species": "Capsicum annuum var. aviculare (syn. glabriusculum)",
+      "biomes": [
+        "minecraft:savanna",
+        "minecraft:savanna_plateau",
+        "minecraft:sparse_jungle"
+      ],
+      "rarity": 3,
+      "min_y": -64,
+      "max_y": 160
+    },
+    "tea": {
+      "species": "Camellia sinensis wild populations",
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle",
+        "minecraft:sparse_jungle"
+      ],
+      "rarity": 3,
+      "min_y": 80,
+      "max_y": 220
+    },
+    "coca": {
+      "species": "Erythroxylum gracilipes (wild coca relative)",
+      "biomes": [
+        "minecraft:jungle",
+        "minecraft:bamboo_jungle"
+      ],
+      "rarity": 4,
+      "min_y": 65,
+      "max_y": 200
+    },
+    "ginseng": {
+      "species": "Panax ginseng",
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:dark_forest"
+      ],
+      "rarity": 4,
+      "min_y": -64,
+      "max_y": 180,
+      "shade": true
+    },
+    "willow": {
+      "species": "Salix alba",
+      "biomes": [
+        "minecraft:river",
+        "minecraft:swamp",
+        "minecraft:plains",
+        "minecraft:forest"
+      ],
+      "rarity": 18,
+      "min_y": -64,
+      "max_y": 100,
+      "water_radius": 4
+    },
+    "reishi": {
+      "species": "Ganoderma lucidum species complex",
+      "biomes": [
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:dark_forest",
+        "minecraft:swamp"
+      ],
+      "rarity": 3,
+      "min_y": -64,
+      "max_y": 180,
+      "shade": true
+    }
+  },
+  "damage_delay_ticks": 100,
+  "caps": {
+    "primitive_survival:herbal_attack_speed": 2,
+    "primitive_survival:herbal_speed": 2,
+    "primitive_survival:herbal_strength": 0,
+    "primitive_survival:damage_delay": 0,
+    "minecraft:regeneration": 0,
+    "minecraft:absorption": 0
+  },
+  "pot_brewing": {
+    "mash_ticks": 600,
+    "ferment_ticks": 2400,
+    "vinegar_time_multiplier": 10,
+    "distill_ticks": 600,
+    "bottles_per_pot": 8
+  },
+  "trees": {
+    "tea": {
+      "min_height": 5,
+      "height_variation": 2,
+      "radius": 3
+    },
+    "coca": {
+      "min_height": 4,
+      "height_variation": 2,
+      "radius": 3
+    },
+    "willow": {
+      "min_height": 15,
+      "height_variation": 3,
+      "radius": 7,
+      "droop_depth": 6
+    }
+  },
+  "ginseng_growth": {
+    "random_tick_chance": 6
+  }
+}

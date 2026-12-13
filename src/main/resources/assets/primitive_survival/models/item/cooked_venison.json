@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/cooked_venison"
+  },
+  "parent": "minecraft:item/generated"
+}

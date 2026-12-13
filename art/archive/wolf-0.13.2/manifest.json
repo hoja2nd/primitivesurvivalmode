@@ -1,0 +1,24 @@
+{
+  "minecraft": "26.3",
+  "sourceJarSHA256": "e1a167f3d6cb39e1fac77594a695872a1c14fc4aa82ab9098461e9b730461378",
+  "textures": {
+    "wolf_angry.png": "f5a62617587106ee18b1876be88919112a8f800776ae7f0d5c97741396bb867d",
+    "wolf_angry_baby.png": "f8943ec86dd5ccdbdfa6ab822536c2beeaf2fcc7593269fd79072030fccb7a35",
+    "wolf_ashen_angry.png": "8b5558f3463cac5a9ba5fccae1cc265335168d623beaba9086b9d62c234d871d",
+    "wolf_ashen_angry_baby.png": "f84b215b4a7a7de39a7da085e33a86a81cde779704d7e65b62e00953966bc8ea",
+    "wolf_black_angry.png": "9ab2982b28485aca6743200ae139ea0bebdcd71cf3262f577a4e48c5a1f13daa",
+    "wolf_black_angry_baby.png": "f0127732808c4576b3793c5e31022760f20563b3e4d6b441e72b4cb3e9adf3ba",
+    "wolf_chestnut_angry.png": "7b301c46c03d22647109eb0d53943380bd67f59324c692eeaec2aca91d08babb",
+    "wolf_chestnut_angry_baby.png": "3b7e12acd6b8c0f619e5bd20d407dbe1a38c6fabb3404330958b7d444076c91d",
+    "wolf_rusty_angry.png": "c5f7bf9b4611285bc1314759e9fc396ceb13a69646844b373c5345c972a24c59",
+    "wolf_rusty_angry_baby.png": "895de50788b1ceaea598793d27116658b7cf5642d6e4e2cae6b34b6e1fe52900",
+    "wolf_snowy_angry.png": "1645f563b0cb3d300811d01f61337f4812c327c4c1b5522f77deb31003eac736",
+    "wolf_snowy_angry_baby.png": "cc1343abdd72f94347cdce5da010e1809614c48e672c9269fc7fb426c9bd7e92",
+    "wolf_spotted_angry.png": "48ce3a89e7f87b494c864375feb847efd0d6e172ac2a3535f31714bf159b0ccd",
+    "wolf_spotted_angry_baby.png": "97782f210656244efbcb94e20a289b4caf600efbfd5bcd611c2c46ff33161c8d",
+    "wolf_striped_angry.png": "feec9ee9f24332110ddc7cf0a0f00c5ec6b21aaf47e29653141057e16511a7c2",
+    "wolf_striped_angry_baby.png": "26e42e4fbd4e87f2aa507eaa220fd98f1ba1b0aec9fc9eb329d19a60c1e98cd1",
+    "wolf_woods_angry.png": "39e8bfb68eb337c0befb1cecc7e65af287b35510414d29e28ceb39b620610a97",
+    "wolf_woods_angry_baby.png": "e1b436c9689d10f93c963ebfe25f8f1d81d9f4bdf7605c6960ecfeff73fef9a9"
+  }
+}

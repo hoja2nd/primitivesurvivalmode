@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "primitive_survival:block/stripped_willow_log_top",
+    "side": "primitive_survival:block/willow_stripped"
+  }
+}

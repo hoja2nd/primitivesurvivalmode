@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/metal_nail"
+  },
+  "parent": "minecraft:item/generated"
+}

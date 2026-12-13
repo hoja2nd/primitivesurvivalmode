@@ -1,0 +1,40 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "novoatlas:image_map",
+        "map_info": "primitive_survival:earth_test",
+        "settings": "minecraft:overworld",
+        "underground_density_function": "novoatlas:caves",
+        "enable_carvers": true,
+        "biome_source": {
+          "type": "novoatlas:biome_cell_color_map",
+          "map_info": "primitive_survival:earth_test_biomes",
+          "default_biome": "minecraft:plains"
+        }
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:nether",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "minecraft:end",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        }
+      }
+    }
+  }
+}

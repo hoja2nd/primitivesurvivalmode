@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "primitive_survival:bronze_lantern",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "primitive_survival:lantern_fuel",
+              "primitive_survival:lantern_deadline",
+              "minecraft:item_model"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

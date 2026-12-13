@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "burn_stage=0": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=1": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=2": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=3": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=4": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=5": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=6": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=7": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=8": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=9": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=10": {
+      "model": "primitive_survival:block/torch"
+    },
+    "burn_stage=11": {
+      "model": "primitive_survival:block/torch"
+    }
+  }
+}

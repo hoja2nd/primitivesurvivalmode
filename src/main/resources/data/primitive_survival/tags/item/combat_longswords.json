@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:bronze_longsword",
+    "primitive_survival:iron_longsword",
+    "primitive_survival:meteoric_iron_longsword"
+  ]
+}

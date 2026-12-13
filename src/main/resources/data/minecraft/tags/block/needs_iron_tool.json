@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:ruby_ore",
+    "primitive_survival:sapphire_ore",
+    "primitive_survival:garnet_ore",
+    "primitive_survival:opal_ore"
+  ]
+}

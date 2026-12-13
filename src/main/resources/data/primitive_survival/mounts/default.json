@@ -1,0 +1,17 @@
+{
+  "capture_ticks": 200,
+  "throw_range": 20.0,
+  "throw_speed": 1.2,
+  "tame_min_ticks": 400,
+  "tame_max_ticks": 800,
+  "path_ticks": 12,
+  "buck_speed": 2.4,
+  "horse_speed_multiplier": 1.18,
+  "donkey_speed_multiplier": 1.2,
+  "mule_speed_multiplier": 1.12,
+  "donkey_cargo_columns": 6,
+  "impact_speed": 0.35,
+  "impact_scale": 10,
+  "impact_max_damage": 8,
+  "impact_cooldown_ticks": 20
+}

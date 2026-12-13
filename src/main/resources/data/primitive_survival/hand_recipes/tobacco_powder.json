@@ -1,0 +1,18 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:dried_tobacco_leaf",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:tobacco_powder",
+    "count": 1
+  },
+  "shapeless": true
+}

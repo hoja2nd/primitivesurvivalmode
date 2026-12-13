@@ -1,0 +1,346 @@
+{
+  "ingredients": {
+    "minecraft:apple": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:beef": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:blue_egg": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "add_raw_food": true
+    },
+    "minecraft:brown_egg": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "add_raw_food": true
+    },
+    "minecraft:brown_mushroom": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 1.2,
+      "add_raw_food": true,
+      "poison": 0.2
+    },
+    "minecraft:chicken": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:cocoa_beans": {
+      "stew": false,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:cod": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:dried_kelp": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:egg": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "add_raw_food": true
+    },
+    "minecraft:glow_berries": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:honey_bottle": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:kelp": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:melon_slice": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:mutton": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:porkchop": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:potion": {
+      "stew": false,
+      "nutrition": 0,
+      "saturation": 0
+    },
+    "minecraft:pufferfish": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:pumpkin": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4
+    },
+    "minecraft:rabbit": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:red_mushroom": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 1.2,
+      "add_raw_food": true,
+      "poison": 0.8
+    },
+    "minecraft:salmon": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:sea_pickle": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:seagrass": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "add_raw_food": true
+    },
+    "minecraft:shelf_mushroom": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "reishi"
+    },
+    "minecraft:sugar": {
+      "stew": false,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:sugar_cane": {
+      "stew": false,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "add_raw_food": true
+    },
+    "minecraft:sweet_berries": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "minecraft:tropical_fish": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:animal_fat": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 4
+    },
+    "primitive_survival:chili": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "chili"
+    },
+    "primitive_survival:coca_leaves": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "coca"
+    },
+    "primitive_survival:cooked_brown_mushroom": {
+      "stew": true,
+      "nutrition": 4,
+      "saturation": 2.4,
+      "cooked": true,
+      "raw": "minecraft:brown_mushroom",
+      "poison": 0.2
+    },
+    "primitive_survival:cooked_egg": {
+      "stew": true,
+      "nutrition": 4,
+      "saturation": 2.4,
+      "cooked": true,
+      "raw": "minecraft:egg"
+    },
+    "primitive_survival:cooked_game_meat": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:cooked_pufferfish": {
+      "stew": true,
+      "nutrition": 3,
+      "saturation": 1.2,
+      "cooked": true,
+      "raw": "minecraft:pufferfish"
+    },
+    "primitive_survival:cooked_red_mushroom": {
+      "stew": true,
+      "nutrition": 4,
+      "saturation": 2.4,
+      "cooked": true,
+      "raw": "minecraft:red_mushroom",
+      "poison": 0.8
+    },
+    "primitive_survival:cooked_sea_pickle": {
+      "stew": true,
+      "nutrition": 3,
+      "saturation": 1.2,
+      "cooked": true,
+      "raw": "minecraft:sea_pickle"
+    },
+    "primitive_survival:cooked_seafood_meat": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:cooked_tropical_fish": {
+      "stew": true,
+      "nutrition": 5,
+      "saturation": 6.0,
+      "cooked": true,
+      "raw": "minecraft:tropical_fish"
+    },
+    "primitive_survival:cooked_venison": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:dried_seagrass": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "cooked": true,
+      "raw": "minecraft:seagrass"
+    },
+    "primitive_survival:emmer_grain": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.6
+    },
+    "primitive_survival:emmer_malt": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.6
+    },
+    "primitive_survival:game_meat": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:ginseng": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "ginseng"
+    },
+    "primitive_survival:halite": {
+      "stew": true,
+      "nutrition": 0,
+      "saturation": 2
+    },
+    "primitive_survival:honeycomb_piece": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4
+    },
+    "primitive_survival:roasted_chili": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "cooked": true,
+      "raw": "primitive_survival:chili",
+      "herb": "chili"
+    },
+    "primitive_survival:roasted_cocoa_beans": {
+      "stew": false,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "cooked": true,
+      "raw": "minecraft:cocoa_beans"
+    },
+    "primitive_survival:roasted_emmer": {
+      "stew": true,
+      "nutrition": 4,
+      "saturation": 2.4,
+      "cooked": true,
+      "raw": "primitive_survival:emmer_grain"
+    },
+    "primitive_survival:roasted_pumpkin": {
+      "stew": true,
+      "nutrition": 4,
+      "saturation": 2.4,
+      "cooked": true,
+      "raw": "minecraft:pumpkin"
+    },
+    "primitive_survival:roasted_sunflower_seeds": {
+      "stew": true,
+      "nutrition": 2,
+      "saturation": 0.4,
+      "cooked": true,
+      "raw": "primitive_survival:sunflower_seeds"
+    },
+    "primitive_survival:seafood_meat": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:sunflower_seeds": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:tea_leaves": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "tea"
+    },
+    "primitive_survival:venison": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2
+    },
+    "primitive_survival:vinegar": {
+      "stew": true,
+      "nutrition": 0,
+      "saturation": 0,
+      "item": "primitive_survival:filled_pot"
+    },
+    "primitive_survival:willow_bark": {
+      "stew": true,
+      "nutrition": 1,
+      "saturation": 0.2,
+      "herb": "willow"
+    }
+  },
+  "herbal_duration_scale": 0.2,
+  "herbal_amplifier_reduction": 1,
+  "nutrition_cap": 20,
+  "saturation_cap": 20
+}

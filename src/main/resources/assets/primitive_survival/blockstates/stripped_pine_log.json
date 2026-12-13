@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "primitive_survival:block/stripped_pine_log"
+    },
+    "axis=z": {
+      "model": "primitive_survival:block/stripped_pine_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "primitive_survival:block/stripped_pine_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

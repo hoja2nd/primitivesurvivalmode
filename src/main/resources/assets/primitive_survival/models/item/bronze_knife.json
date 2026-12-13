@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/knife_grip",
+  "textures": {
+    "layer0": "primitive_survival:item/bronze_knife"
+  }
+}

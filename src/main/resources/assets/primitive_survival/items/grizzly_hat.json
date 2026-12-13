@@ -1,0 +1,23 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:special",
+          "base": "primitive_survival:item/fur_hat_gui",
+          "model": {
+            "type": "primitive_survival:fur_hat",
+            "kind": "grizzly"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/grizzly_hat"
+    }
+  }
+}

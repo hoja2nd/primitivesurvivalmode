@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:stone_knife",
+    "primitive_survival:stone_axe",
+    "primitive_survival:stone_spear",
+    "primitive_survival:chert_flake",
+    "primitive_survival:quartzite_flake",
+    "primitive_survival:hornfels_flake"
+  ]
+}

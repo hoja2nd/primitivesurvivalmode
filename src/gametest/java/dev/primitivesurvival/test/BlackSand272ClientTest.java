@@ -1,0 +1,54 @@
+package dev.primitivesurvival.test;
+
+import dev.primitivesurvival.*;
+import dev.primitivesurvival.metallurgy.*;
+import dev.primitivesurvival.storage.MaterialPouch;
+import dev.primitivesurvival.world.BlackSand;
+import java.util.*;
+import java.util.concurrent.atomic.*;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.Vec3;
+
+public final class BlackSand272ClientTest implements FabricClientGameTest {
+    private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static void aim(ClientGameTestContext c,Vec3 at){c.waitTicks(4);float[] a=new float[2];c.runOnClient(mc->{var d=at.subtract(mc.player.getEyePosition());a[0]=(float)Math.toDegrees(Math.atan2(-d.x,d.z));a[1]=(float)-Math.toDegrees(Math.atan2(d.y,Math.hypot(d.x,d.z)));});c.getInput().lookAt(a[0],a[1]);c.waitTicks(4);}
+    private static long seed(boolean red){var r=RandomSource.create(0);for(long s=0;s<100000;s++){r.setSeed(s);double a=r.nextDouble();if((red?a<.05:a>=.20&&a<.30)&&r.nextDouble()>=.04&&r.nextDouble()>=.01)return s;}throw new AssertionError();}
+    private static int count(ServerPlayer p,Item item){return p.getInventory().getNonEquipmentItems().stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum()+MaterialPouch.get(p).items.stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum()+p.level().getEntitiesOfClass(ItemEntity.class,p.getBoundingBox().inflate(8),e->e.getItem().is(item)).stream().mapToInt(e->e.getItem().getCount()).sum();}
+    private static void pixels(ClientGameTestContext c){c.runOnClient(mc->{try{
+        String[] paths={"minecraft:textures/block/sand.png","primitive_survival:textures/block/black_sand.png","primitive_survival:textures/item/limestone_powder.png","primitive_survival:textures/item/hematite_powder.png"};var images=new ArrayList<java.awt.image.BufferedImage>();for(String path:paths)try(var in=mc.getResourceManager().getResourceOrThrow(Identifier.parse(path)).open()){images.add(javax.imageio.ImageIO.read(in));}
+        int[][] colors={{0xff1c1e20,0xff24272a,0xff2d3135,0xff373b3f,0xff41454a,0xff4d5156},{0xff401b18,0xff6f2b22,0xff973e2b,0xffb85739,0xffd2734e}};
+        for(int pair=0;pair<2;pair++){var a=images.get(pair*2);var b=images.get(pair*2+1);check(a.getWidth()==(pair==0?16:32)&&a.getWidth()==b.getWidth()&&a.getHeight()==b.getHeight(),"Actual native resource dimensions match");var palette=new TreeSet<Integer>();for(int y=0;y<a.getHeight();y++)for(int x=0;x<a.getWidth();x++)if((a.getRGB(x,y)>>>24)!=0)palette.add(a.getRGB(x,y)&0xffffff);var map=new HashMap<Integer,Integer>();int i=0;for(int v:palette)map.put(v|0xff000000,colors[pair][i++]);for(int y=0;y<a.getHeight();y++)for(int x=0;x<a.getWidth();x++)check(b.getRGB(x,y)==map.getOrDefault(a.getRGB(x,y),0),"Every rendered-source pixel is an exact color-only substitution");}
+    }catch(Exception e){throw new AssertionError(e);}});}
+    @Override public void runTest(ClientGameTestContext c){
+        var player=new AtomicReference<ServerPlayer>();var roll=new AtomicLong(seed(false));ServerTickEvents.START_SERVER_TICK.register(s->{var p=player.get();if(p!=null&&p.level().getServer()==s)p.getRandom().setSeed(roll.get());});var origin=new AtomicReference<BlockPos>();var hearth=new AtomicReference<BlockPos>();TestWorldSave save;
+        try(var world=c.worldBuilder().adjustSettings(ui->{ui.setName("Three sand materials0.27.2");ui.setAllowCommands(true);}).create()){
+            save=world.getWorldSave();world.getConnection().waitForChunksRender();Consumer<Consumer<ServerPlayer>> server=a->world.getServer().runOnServer(s->a.accept(world.getConnection().getServerPlayer()));
+            server.accept(p->{p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();MaterialPouch.get(p).clearContent();var at=p.blockPosition().above(20);origin.set(at);for(int x=-6;x<=6;x++)for(int z=-6;z<=6;z++){p.level().setBlock(at.offset(x,-1,z),Blocks.STONE.defaultBlockState(),2);for(int y=0;y<=5;y++)p.level().setBlock(at.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);}for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)p.level().setBlock(at.offset(x,0,z),Blocks.WATER.defaultBlockState(),2);for(int x=-4;x<=5;x++)for(int y=0;y<3;y++)p.level().setBlock(at.offset(x,y,4),(x<0?Blocks.SAND:x<3?Blocks.RED_SAND:BlackSand.BLOCK).defaultBlockState(),2);p.teleportTo(at.getX()+.5,at.getY()+.1,at.getZ()+.5);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.SAND_SEPARATOR));p.getInventory().setItem(5,new ItemStack(Items.SAND));MaterialPouch.get(p).setItem(0,new ItemStack(BlackSand.ITEM));MaterialPouch.get(p).setItem(1,new ItemStack(Items.RED_SAND));p.inventoryMenu.broadcastChanges();player.set(p);});c.waitTicks(25);pixels(c);aim(c,Vec3.atCenterOf(origin.get().offset(1,1,4)));c.takeScreenshot("ordinary-red-black-native-sand-color-only-wall");
+            for(int phase=0;phase<3;phase++){
+                int stage=phase;roll.set(seed(phase==2));c.getInput().holdMouse(3);c.waitFor(mc->mc.player.isUsingItem());c.waitTicks(12);c.takeScreenshot("actual-panning-source-"+phase);world.getServer().waitFor(s->world.getConnection().getServerPlayer().getUseItem().getDamageValue()==stage+1||world.getConnection().getServerPlayer().getMainHandItem().getDamageValue()==stage+1||world.getConnection().getServerPlayer().getOffhandItem().getDamageValue()==stage+1);c.getInput().releaseMouse(3);c.waitTicks(3);
+                server.accept(p->{check(count(p,ModItems.IRON_SAND)==(stage==0?0:1)&&count(p,ModItems.HEMATITE_POWDER)==(stage==2?1:0),"Actual source table selects ordinary20, black30, then red hematite5, without iron from red; stage="+stage);if(stage==0){var pan=p.getMainHandItem();p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);p.setItemInHand(InteractionHand.OFF_HAND,pan);p.inventoryMenu.broadcastChanges();}});
+            }
+            server.accept(p->{check(MaterialPouch.get(p).isEmpty()&&p.getOffhandItem().getDamageValue()==3,"Last black and red units are consumed once with exact native wear");MaterialPouch.get(p).setItem(0,new ItemStack(BlackSand.ITEM,2));p.inventoryMenu.broadcastChanges();});c.getInput().holdMouse(3);c.waitTicks(12);c.getInput().releaseMouse(3);c.waitTicks(4);server.accept(p->check(p.getOffhandItem().getDamageValue()==3&&MaterialPouch.get(p).getItem(0).getCount()==2,"Early cancellation preserves black sand and pan wear"));
+            server.accept(p->{p.level().setBlock(origin.get().offset(4,3,0),Blocks.STONE.defaultBlockState(),2);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(BlackSand.ITEM,2));p.inventoryMenu.broadcastChanges();});aim(c,new Vec3(origin.get().getX()+4,origin.get().getY()+3.5,origin.get().getZ()+.5));c.getInput().pressMouse(3);world.getServer().waitFor(s->world.getConnection().getServerPlayer().level().getBlockState(origin.get().offset(3,0,0)).is(BlackSand.BLOCK));server.accept(p->check(p.getMainHandItem().getCount()==1,"Actual C2S placement spends one black-sand block and its native falling entity settles"));aim(c,Vec3.atCenterOf(origin.get().offset(3,0,0)));c.takeScreenshot("native-black-sand-placement-and-falling");
+            server.accept(p->{var at=origin.get().offset(-4,0,2);hearth.set(at);p.level().setBlock(at,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState(),3);var be=(FacilityBlockEntity)p.level().getBlockEntity(at);ItemStack powder=ItemStack.EMPTY;for(var stack:p.getInventory().getNonEquipmentItems())if(stack.is(ModItems.HEMATITE_POWDER)){powder=stack.copyWithCount(1);stack.shrink(1);break;}if(powder.isEmpty())for(var drop:p.level().getEntitiesOfClass(ItemEntity.class,p.getBoundingBox().inflate(8),e->e.getItem().is(ModItems.HEMATITE_POWDER))){powder=drop.getItem().copyWithCount(1);drop.getItem().shrink(1);if(drop.getItem().isEmpty())drop.discard();break;}check(!powder.isEmpty(),"The exact earned hematite powder is moved into the hearth once");be.setItem(4,powder);be.setItem(10,new ItemStack(ModItems.EMBER));be.setItem(11,new ItemStack(Items.CHARCOAL));p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);p.inventoryMenu.broadcastChanges();p.teleportTo(origin.get().getX()-2.5,origin.get().getY(),origin.get().getZ()+.5);});aim(c,Vec3.atCenterOf(hearth.get()));c.getInput().pressMouse(3);c.waitFor(mc->mc.player.containerMenu instanceof FacilityMenu);c.takeScreenshot("earned-hematite-powder-in-actual-large-hearth");world.getServer().waitFor(s->((FacilityBlockEntity)world.getConnection().getServerPlayer().level().getBlockEntity(hearth.get())).getItem(9).is(ModItems.IRON_PIECE));c.takeScreenshot("hematite-powder-produces-the-same-iron-fragment");c.runOnClient(mc->mc.player.closeContainer());
+            var reload=new AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->reload.set(mc.reloadResourcePacks()));c.waitFor(mc->reload.get().isDone()&&mc.gui.overlay()==null);pixels(c);c.takeScreenshot("new-sand-and-powder-after-resource-reload");
+        }finally{player.set(null);}
+        try(var world=save.open()){world.getConnection().waitForChunksRender();world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();check(p.level().getBlockState(origin.get().offset(3,0,0)).is(BlackSand.BLOCK)&&MaterialPouch.get(p).getItem(0).is(BlackSand.ITEM)&&MaterialPouch.get(p).getItem(0).getCount()==2&&p.getOffhandItem().getDamageValue()==3&&((FacilityBlockEntity)p.level().getBlockEntity(hearth.get())).getItem(9).is(ModItems.IRON_PIECE),"Actual disk reopen preserves placed black sand, pouch, exact wear and smelted output");});pixels(c);}
+        if(FabricLoader.getInstance().isModLoaded("iris"))c.runOnClient(mc->{try{var api=Class.forName("net.irisshaders.iris.api.v0.IrisApi");check((boolean)api.getMethod("isShaderPackInUse").invoke(api.getMethod("getInstance").invoke(null)),"Iris actually uses its shader pack");}catch(Exception e){throw new AssertionError(e);}});
+        PrimitiveSurvival.LOGGER.info("PRIMITIVE_BLACK_SAND272_OK pixels1280=true threeActualPanningSources=true mainOffhand=true lastUnits=true cancel=true nativeC2SPlacementAndFall=true earnedPowderSmelted=true resourceReload=true diskReopen=true graphics={}",FabricLoader.getInstance().isModLoaded("iris"));
+    }
+}

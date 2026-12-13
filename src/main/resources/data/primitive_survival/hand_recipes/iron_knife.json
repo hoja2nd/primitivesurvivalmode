@@ -1,0 +1,37 @@
+{
+  "result": {
+    "item": "primitive_survival:iron_knife",
+    "count": 1
+  },
+  "materials": [
+    {
+      "item": "primitive_survival:iron_knife_blade",
+      "count": 1
+    },
+    {
+      "tag": "primitive_survival:medium_branch_materials",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "category": "tools",
+  "station": "hand",
+  "allow_translation": true,
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 1
+      }
+    ]
+  ],
+  "shapeless": true
+}

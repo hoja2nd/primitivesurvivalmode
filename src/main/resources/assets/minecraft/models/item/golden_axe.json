@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/native_axe_grip",
+  "textures": {
+    "layer0": "minecraft:item/golden_axe"
+  }
+}

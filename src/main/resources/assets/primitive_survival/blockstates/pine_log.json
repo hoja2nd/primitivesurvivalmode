@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis=y,resin_level=0": {
+      "model": "primitive_survival:block/pine_log"
+    },
+    "axis=y,resin_level=1": {
+      "model": "primitive_survival:block/pine_log"
+    },
+    "axis=y,resin_level=2": {
+      "model": "primitive_survival:block/pine_log"
+    },
+    "axis=y,resin_level=3": {
+      "model": "primitive_survival:block/pine_log_resin"
+    },
+    "axis=x,resin_level=0": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,resin_level=1": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,resin_level=2": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,resin_level=3": {
+      "model": "primitive_survival:block/pine_log_resin",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,resin_level=0": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90
+    },
+    "axis=z,resin_level=1": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90
+    },
+    "axis=z,resin_level=2": {
+      "model": "primitive_survival:block/pine_log",
+      "x": 90
+    },
+    "axis=z,resin_level=3": {
+      "model": "primitive_survival:block/pine_log_resin",
+      "x": 90
+    }
+  }
+}

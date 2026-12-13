@@ -1,0 +1,81 @@
+package dev.primitivesurvival.test;
+
+import dev.primitivesurvival.ModItems;
+import dev.primitivesurvival.mounts.*;
+import dev.primitivesurvival.tribes.*;
+import java.util.*;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.*;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.inventory.HorseInventoryMenu;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.storage.*;
+
+public final class Revision2847GameTests {
+    static void check(GameTestHelper h,boolean ok,String why){h.assertTrue(ok,why);}
+    static final List<Integer> SEEDS=List.of(0,256,4096,6144);
+    static final List<String> CULTURES=List.of("woodland","river","steppe","arid","pale","neanderthal");
+    static CampPlan slope(String culture,int seed,BlockPos home,boolean latest){
+        var flat=new CampPlan(home,culture,seed,false);var heights=new HashMap<String,Integer>();
+        for(int x=-28;x<=28;x++)for(int z=-28;z<=28;z++)heights.put(CampPlan.column(home.getX()+x,home.getZ()+z),home.getY());
+        if(!flat.barbarian)for(var b:flat.buildings){int half=b.use().equals("archive")?5:b.use().equals("laboratory")?4:3;for(int x=0;x<2;x++){var p=flat.buildingAt(b,x,0,half+1);heights.put(CampPlan.column(p.getX(),p.getZ()),home.getY()+1);}}
+        return new CampPlan(home,culture,seed,false,heights,true,flat.troughWood,true,true,true,latest);
+    }
+    static Direction out(CampPlan p,CampPlan.Building b){var a=p.buildingAt(b,0,0,0);var f=p.buildingAt(b,0,0,1);return Direction.getApproximateNearest(f.getX()-a.getX(),0,f.getZ()-a.getZ());}
+    @GameTest public void slopedPorchesCannotBeOverwrittenByLaterRoadsAndAllStorageFacesFollowFourRotations(GameTestHelper h){
+        int reproduced=0,faces=0,porches=0;var rotations=new HashSet<Integer>();
+        for(String culture:CULTURES)for(int seed:SEEDS){var p=slope(culture,seed,new BlockPos(0,221,0),true);var old=slope(culture,seed,p.home,false);rotations.add(p.turns);
+            check(h,p.organizedStorage&&!old.organizedStorage&&old.sites().version()==(p.barbarian?3:9),"Version9/3 plans remain explicitly old");
+            for(var b:p.buildings){int half=p.barbarian?2:b.use().equals("archive")?5:b.use().equals("laboratory")?4:3;var facing=out(p,b);
+                for(var e:p.blocks().entrySet())if((e.getValue().is(Blocks.BARREL)||e.getValue().is(Blocks.CHEST))&&e.getKey().distSqr(p.buildingAt(b,0,0,0))<36){var key=e.getValue().is(Blocks.BARREL)?BarrelBlock.FACING:ChestBlock.FACING;check(h,e.getValue().getValue(key)==facing,"Room storage opens toward its actual rotated interior: "+culture+"/"+p.turns);check(h,p.blocks().getOrDefault(e.getKey().relative(facing),Blocks.AIR.defaultBlockState()).isAir(),"Storage front has room to open: "+culture+"/"+seed+" at="+e.getKey()+" front="+p.blocks().get(e.getKey().relative(facing)));faces++;}
+                if(!p.barbarian)for(int x=0;x<2;x++){var at=p.buildingAt(b,x,0,half+1);var standing=new BlockPos(at.getX(),p.home.getY(),at.getZ());check(h,p.blocks().get(standing).isAir()&&p.blocks().get(standing.above()).isAir(),"Two blocks of doorway clearance survive cross-road generation");if(old.blocks().get(standing).is(Blocks.DIRT_PATH))reproduced++;porches++;}
+            }
+            for(var at:p.sites().places().getOrDefault("stock_meat",List.of()))check(h,p.blocks().get(at).is(Blocks.DECORATED_POT),"Every initial meat store is a large pot");
+        }check(h,rotations.size()==4&&reproduced>0&&faces>100&&porches>100,"Real old road obstruction reproduced and all rotations checked");dev.primitivesurvival.PrimitiveSurvival.LOGGER.info("REVISION2847_PLAN rotations={} oldBlocked={} inwardFaces={} clearPorches={}",rotations.size(),reproduced,faces,porches);h.succeed();
+    }
+    @GameTest public void existingRepairsKeepInventoriesOpenStateAndPlayerBlocksAndRunOnlyOnce(GameTestHelper h){
+        var w=h.getLevel();var centre=h.absolutePos(new BlockPos(4,150,4));for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)w.getChunk((centre.getX()>>4)+x,(centre.getZ()>>4)+z);
+        var barrel=centre.north(2).east(2);var chest=centre.north().west();var door=centre.south(3);var porch=door.south();var kept=door.south(2);
+        w.setBlock(barrel,Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.OPEN,true),2);w.setBlock(chest,Blocks.CHEST.defaultBlockState(),2);w.setBlock(door,Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH),2);w.setBlock(porch.below(),Blocks.OAK_PLANKS.defaultBlockState(),2);w.setBlock(porch,Blocks.DIRT_PATH.defaultBlockState(),2);w.setBlock(kept.below(),Blocks.OAK_PLANKS.defaultBlockState(),2);w.setBlock(kept,Blocks.DIAMOND_BLOCK.defaultBlockState(),2);
+        var b=(Container)w.getBlockEntity(barrel);var c=(Container)w.getBlockEntity(chest);b.setItem(3,new ItemStack(Items.DIAMOND,7));c.setItem(9,new ItemStack(Items.BEEF,23));
+        var sites=new CampSites(9,24,1,Map.of("home",List.of(centre),"door",List.of(door),"stock",List.of(barrel,chest)),Map.of(),CampSites.Raid.EMPTY);var camp=new CampLedger.Camp(w.dimension().identifier().toString(),centre.south(17),"woodland",false,Map.of(),List.of(),Map.of(),sites);var result=CampAccess.repair(w,camp);
+        check(h,result!=null&&w.getBlockState(barrel).getValue(BarrelBlock.FACING)==Direction.SOUTH&&w.getBlockState(chest).getValue(ChestBlock.FACING)==Direction.SOUTH,"Existing reverse storage repaired");check(h,w.getBlockState(barrel).getValue(BarrelBlock.OPEN)&&w.getBlockEntity(barrel)==b&&w.getBlockEntity(chest)==c&&b.getItem(3).getCount()==7&&c.getItem(9).getCount()==23,"Same native entities, all contents and OPEN state preserved");check(h,w.isEmptyBlock(porch)&&w.getBlockState(kept).is(Blocks.DIAMOND_BLOCK),"Only dirt path over intact porch removed; player block preserved");
+        w.setBlock(barrel,w.getBlockState(barrel).setValue(BarrelBlock.FACING,Direction.WEST),2);var after=new CampLedger.Camp(camp.dimension(),camp.home(),camp.culture(),false,camp.members(),camp.hostiles(),camp.sales(),result);check(h,CampAccess.repair(w,after)==result&&w.getBlockState(barrel).getValue(BarrelBlock.FACING)==Direction.WEST,"Later player facing is not reset");h.succeed();
+    }
+    @GameTest public void plentifulCategorizedSuppliesAndNpcDepositsNeverMixMeatStoneOrHerbs(GameTestHelper h){
+        var w=h.getLevel();var at=h.absolutePos(new BlockPos(4,165,4));var places=new HashMap<String,List<BlockPos>>();int index=0;
+        for(String category:List.of("meat","stone","herbs","materials")){for(int seed=0;seed<24;seed++){var a=new SimpleContainer(27);a.setItem(0,new ItemStack(Items.DIAMOND,2));CampSupplies.fill(a,seed,"woodland",Items.SPRUCE_LOG,category);int occupied=0;for(int i=1;i<27;i++)if(!a.getItem(i).isEmpty()){check(h,CampSupplies.category(a.getItem(i).getItem()).equals(category),"Only the assigned category is generated");occupied++;}check(h,occupied>=8&&occupied<=14&&a.getItem(0).getCount()==2,"Plentiful categories leave existing slots intact");}var pos=at.east(index++*2);w.setBlock(pos,Blocks.DECORATED_POT.defaultBlockState(),2);places.put("stock_"+category,List.of(pos));}
+        var id=UUID.randomUUID();var sites=new CampSites(10,24,0,places,Map.of(),CampSites.Raid.EMPTY);CampLedger.get(w).generated(id,w,at,"woodland",sites);var n=Tribes.TYPES.get("tribesman").create(w,EntitySpawnReason.COMMAND);n.configure(id,"woodland",at,false);n.setNoAi(true);n.cargo.setItem(0,new ItemStack(Items.BEEF,17));n.cargo.setItem(1,new ItemStack(ModItems.STONE_PEBBLE,31));n.cargo.setItem(2,new ItemStack(dev.primitivesurvival.brewing.BrewingItems.GINSENG,9));n.cargo.setItem(3,new ItemStack(ModItems.PLANT_FIBER,22));check(h,CampLife.deposit(n)==79&&n.cargo.isEmpty(),"Real finite NPC cargo is deposited");for(var e:places.entrySet()){var store=(Container)w.getBlockEntity(e.getValue().getFirst());for(int i=0;i<store.getContainerSize();i++)if(!store.getItem(i).isEmpty())check(h,e.getKey().equals("stock_"+CampSupplies.category(store.getItem(i).getItem())),"NPC deposits retain category");}h.succeed();
+    }
+    static net.minecraft.nbt.CompoundTag save(Entity e){var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,e.registryAccess());e.saveWithoutId(out);return out.buildResult();}
+    @GameTest public void secondMountSlotIsRopeOnlyShiftMovesAndLegacyArmorReturnsWithoutLoss(GameTestHelper h){
+        var p=(net.minecraft.server.level.ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);
+        for(var type:List.of(EntityTypes.HORSE,EntityTypes.DONKEY,EntityTypes.MULE,EntityTypes.CAMEL)){p.getInventory().clearContent();var m=(AbstractHorse)type.create(h.getLevel(),EntitySpawnReason.COMMAND);m.setTamed(true);var armor=new ItemStack(Items.IRON_HORSE_ARMOR);if(type==EntityTypes.HORSE)m.setItemSlot(EquipmentSlot.BODY,armor.copy());var contents=((MountAccess)m).primitive$cargo();var menu=new HorseInventoryMenu(2,p.getInventory(),contents,m,m.getInventoryColumns());var slot=menu.getSlot(1);int start=2+contents.getContainerSize();
+            check(h,menu.slots.size()==start+36&&slot.index==1&&slot.x==8&&slot.y==36&&slot.isActive()&&slot.getMaxStackSize()==1,"Exactly two equipment slots; rope occupies original armor coordinates");check(h,slot.mayPlace(new ItemStack(ModItems.ROPE))&&!slot.mayPlace(armor)&&!slot.mayPlace(new ItemStack(Items.LEAD)),"Armor and lead cannot enter rope slot");if(type==EntityTypes.HORSE)check(h,m.getItemBySlot(EquipmentSlot.BODY).isEmpty()&&p.getInventory().countItem(Items.IRON_HORSE_ARMOR)==1,"Old equipped armor recovered exactly once");
+            var source=menu.getSlot(start+8);source.setByPlayer(new ItemStack(ModItems.ROPE,4));menu.quickMoveStack(p,start+8);check(h,slot.getItem().getCount()==1&&source.getItem().getCount()==3,"Shift-click installs exactly one rope");menu.quickMoveStack(p,1);check(h,slot.getItem().isEmpty()&&p.getInventory().countItem(ModItems.ROPE)==4,"Shift-click recovers the same rope");m.discard();
+        }h.succeed();
+    }
+    @GameTest public void campMountsHaveOneTimePersistentReinsPreservingSaddlesAndWildHorses(GameTestHelper h){
+        for(var type:List.of(EntityTypes.HORSE,EntityTypes.DONKEY,EntityTypes.MULE,EntityTypes.CAMEL)){var m=(AbstractHorse)type.create(h.getLevel(),EntitySpawnReason.COMMAND);check(h,Mounts.state(m).reins.isEmpty(),"Wild mount has no generated equipment");CampLivestock.assign(m,UUID.randomUUID(),h.absolutePos(new BlockPos(4,180,4)));check(h,m.isTamed()&&Mounts.state(m).reins.getItem(0).is(ModItems.ROPE),"Owned mount starts with one rope");Mounts.state(m).reins.clearContent();var copy=(AbstractHorse)type.create(h.getLevel(),EntitySpawnReason.LOAD);copy.load(TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,h.getLevel().registryAccess(),save(m)));CampLivestock.install(copy);check(h,Mounts.state(copy).reins.isEmpty()&&CampLivestock.owner(copy).equals(CampLivestock.owner(m)),"Removed equipment never respawns after native reload");var saddled=(AbstractHorse)type.create(h.getLevel(),EntitySpawnReason.COMMAND);saddled.setItemSlot(EquipmentSlot.SADDLE,new ItemStack(Items.SADDLE));CampLivestock.assign(saddled,UUID.randomUUID(),m.blockPosition());check(h,saddled.isSaddled()&&Mounts.state(saddled).reins.isEmpty(),"Existing saddle retained without a redundant generated rope");m.discard();copy.discard();saddled.discard();}h.succeed();
+    }
+    @GameTest public void tobaccoCanReplaceSavannaGrassWithoutDamagingCropsOrSandAndDhNullCacheIsSafe(GameTestHelper h)throws Exception{
+        var w=h.getLevel();var at=h.absolutePos(new BlockPos(4,200,4));long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextInt(2)!=0)seed++;
+        for(var grass:List.of(Blocks.AIR,Blocks.SHORT_GRASS,Blocks.TALL_GRASS,Blocks.DEAD_BUSH)){w.setBlock(at.below(),Blocks.GRASS_BLOCK.defaultBlockState(),2);w.setBlock(at,grass.defaultBlockState(),2);if(grass==Blocks.TALL_GRASS)w.setBlock(at.above(),grass.defaultBlockState().setValue(DoublePlantBlock.HALF,DoubleBlockHalf.UPPER),2);check(h,new dev.primitivesurvival.tobacco.TobaccoPlants.Wild().place(w,w.getChunkSource().getGenerator(),net.minecraft.util.RandomSource.create(seed),at),"Natural grass no longer excludes tobacco: "+grass+" at="+at+" height="+w.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,at)+" below="+w.getBlockState(at.below())+" light="+w.getRawBrightness(at,0)+" canSurvive="+dev.primitivesurvival.tobacco.TobaccoPlants.CROP.defaultBlockState().canSurvive(w,at)+" seed="+seed);check(h,w.getBlockState(at).is(dev.primitivesurvival.tobacco.TobaccoPlants.CROP)&&w.isEmptyBlock(at.above()),"Mature tobacco replaces only the grass and clears its upper half");}
+        w.setBlock(at.below(),Blocks.SAND.defaultBlockState(),2);w.setBlock(at,Blocks.AIR.defaultBlockState(),2);check(h,!new dev.primitivesurvival.tobacco.TobaccoPlants.Wild().place(w,w.getChunkSource().getGenerator(),net.minecraft.util.RandomSource.create(seed),at),"Sand remains excluded");w.setBlock(at.below(),Blocks.DIRT.defaultBlockState(),2);w.setBlock(at,Blocks.CHEST.defaultBlockState(),2);check(h,!new dev.primitivesurvival.tobacco.TobaccoPlants.Wild().place(w,w.getChunkSource().getGenerator(),net.minecraft.util.RandomSource.create(seed),at)&&w.getBlockState(at).is(Blocks.CHEST),"Existing solid player block is untouched");
+        var collect=CampClearings.class.getDeclaredMethod("collect",net.minecraft.world.level.chunk.ChunkAccess.class,Set.class);collect.setAccessible(true);collect.invoke(null,null,new HashSet<CampPlan>());h.succeed();
+    }
+    @GameTest public void knifeHoneyHarvestDropsOutsideHiveTowardPlayerOnEverySideWithoutChangingYieldOrWear(GameTestHelper h){
+        var w=h.getLevel();var p=Molar2812GameTests.player(h);p.setGameMode(GameType.SURVIVAL);var at=h.absolutePos(new BlockPos(4,180,4));var centre=net.minecraft.world.phys.Vec3.atCenterOf(at);int samples=0;
+        var directions=new ArrayList<net.minecraft.world.phys.Vec3>();for(var direction:Direction.values())directions.add(net.minecraft.world.phys.Vec3.atLowerCornerOf(direction.getUnitVec3i()));directions.add(new net.minecraft.world.phys.Vec3(1,0,1).normalize());directions.add(new net.minecraft.world.phys.Vec3(-1,0,-1).normalize());
+        for(var block:List.of(Blocks.BEE_NEST,Blocks.BEEHIVE))for(var direction:directions)for(var hand:List.of(InteractionHand.MAIN_HAND,InteractionHand.OFF_HAND)){
+            for(var drop:w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(at).inflate(4)))drop.discard();w.setBlock(at,Blocks.AIR.defaultBlockState(),2);var state=block.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL,3);w.setBlock(at,state,2);p.setPos(centre.add(direction.scale(3)).add(0,-1,0));var knife=new ItemStack(ModItems.IRON_KNIFE);p.setItemInHand(hand,knife);var result=state.useItemOn(knife,w,p,hand,new net.minecraft.world.phys.BlockHitResult(centre,Direction.NORTH,at,false));var drops=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new net.minecraft.world.phys.AABB(at).inflate(4));check(h,result.consumesAction()&&drops.size()==1,"One authoritative knife harvest drop");var drop=drops.getFirst();var toward=p.getEyePosition().add(0,-.3,0).subtract(centre);var offset=drop.position().subtract(centre);check(h,offset.dot(toward)>0&&drop.getDeltaMovement().dot(toward)>0&&Math.max(Math.abs(offset.x),Math.max(Math.abs(offset.y),Math.abs(offset.z)))>.65,"Both spawn and impulse face the player outside the hive collision, including diagonals/above/below");check(h,drop.getItem().is(dev.primitivesurvival.bees.Honey.COMB)&&drop.getItem().getCount()==3&&knife.getDamageValue()==1&&w.getBlockState(at).getValue(BeehiveBlock.HONEY_LEVEL)==0,"Same honey yield, one knife wear and native honey reset");samples++;
+        }dev.primitivesurvival.PrimitiveSurvival.LOGGER.info("REVISION2847_HONEY directionalHarvests={} yieldWearAndResetPreserved=true",samples);h.succeed();
+    }
+}

@@ -1,0 +1,63 @@
+{
+  "tools": [
+    {
+      "axe": 1
+    }
+  ],
+  "category": "building",
+  "station": "hand",
+  "materials": [
+    {
+      "tag": "minecraft:planks",
+      "count": 8
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "minecraft:chest"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 2,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 6,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

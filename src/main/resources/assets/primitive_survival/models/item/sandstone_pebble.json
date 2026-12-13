@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/sandstone_pebble"
+  },
+  "parent": "minecraft:item/generated"
+}

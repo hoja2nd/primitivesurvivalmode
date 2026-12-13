@@ -1,0 +1,173 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "primitive_survival:item/paint_box"
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 0,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_0",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 0
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 1,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_1",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 1
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 2,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_2",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 2
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 3,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_3",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 3
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 4,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_4",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 4
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 5,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_5",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 5
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 6,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_6",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 6
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 7,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_7",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 7
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "property": "primitive_survival:palette_well_present",
+        "index": 8,
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "primitive_survival:item/paint_palette_well_8",
+          "tints": [
+            {
+              "type": "primitive_survival:palette_well",
+              "index": 8
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

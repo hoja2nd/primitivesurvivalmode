@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:cassiterite_ore",
+    "primitive_survival:galena_ore",
+    "primitive_survival:sphalerite_ore",
+    "primitive_survival:halite_ore",
+    "primitive_survival:cinnabar_ore",
+    "primitive_survival:quartz_vein"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:cobblestone",
+    "primitive_survival:chert",
+    "primitive_survival:shale",
+    "primitive_survival:hornfels",
+    "primitive_survival:obsidian",
+    "primitive_survival:quartzite",
+    "primitive_survival:granite",
+    "primitive_survival:basalt",
+    "primitive_survival:limestone",
+    "primitive_survival:sandstone"
+  ],
+  "replace": false
+}

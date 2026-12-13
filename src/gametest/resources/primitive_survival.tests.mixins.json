@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "package": "dev.primitivesurvival.test.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MapMarkerProbeMixin",
+    "MapTooltipProbeMixin",
+    "GraphicsTestShutdownMixin",
+    "FirstPersonPassCaptureMixin",
+    "JavelinGrip2711ProbeMixin",
+    "DrinkSoundProbeMixin",
+    "EffectHudProbeMixin",
+    "MeteoricGlintComparisonMixin",
+    "GuiFlameProbeMixin",
+    "PlacedLampProbeMixin",
+    "Pipe2820PoseProbeMixin",
+    "Cigar2820GuiProbeMixin",
+    "Smoking2821ProjectionProbeMixin",
+    "Smoking2821SkinProbeMixin"
+  ],
+  "mixins": [
+    "Tobacco2848ProbeMixin",
+    "PanningUseAccess",
+    "LeavesStepAccess",
+    "GeologyPlacementProbeMixin",
+    "NaturalFeatureProbeMixin",
+    "Gallop2810PathProbeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

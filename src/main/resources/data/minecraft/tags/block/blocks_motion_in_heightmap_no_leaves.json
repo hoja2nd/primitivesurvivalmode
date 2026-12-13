@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "primitive_survival:chert",
+    "primitive_survival:shale",
+    "primitive_survival:hornfels",
+    "primitive_survival:obsidian",
+    "primitive_survival:quartzite",
+    "primitive_survival:granite",
+    "primitive_survival:basalt",
+    "primitive_survival:limestone",
+    "primitive_survival:sandstone",
+    "primitive_survival:hematite_ore",
+    "primitive_survival:copper_vein",
+    "primitive_survival:cassiterite_ore",
+    "primitive_survival:galena_ore",
+    "primitive_survival:sphalerite_ore",
+    "primitive_survival:halite_ore",
+    "primitive_survival:cinnabar_ore",
+    "primitive_survival:ruby_ore",
+    "primitive_survival:sapphire_ore",
+    "primitive_survival:garnet_ore",
+    "primitive_survival:opal_ore",
+    "primitive_survival:quartz_vein",
+    "primitive_survival:fine_sandstone"
+  ]
+}

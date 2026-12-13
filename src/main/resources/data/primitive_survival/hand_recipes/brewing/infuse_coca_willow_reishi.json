@@ -1,0 +1,61 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "materials": [
+    {
+      "item": "primitive_survival:neutral_spirit",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:coca_leaves",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:willow_bark",
+      "count": 1
+    },
+    {
+      "item": "minecraft:shelf_mushroom",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:stimulant_liquor",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 0,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 2,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 3,
+        "count": 1
+      }
+    ]
+  ],
+  "herbs": [
+    "coca",
+    "willow",
+    "reishi"
+  ],
+  "shapeless": true,
+  "duration": 600,
+  "legacy_station": "fermentation_vat"
+}

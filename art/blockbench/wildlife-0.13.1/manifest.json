@@ -1,0 +1,64 @@
+{
+  "version": "0.13.1",
+  "source": {
+    "WildlifeModels.java": "e26abbe3a21eb819bc5df7031c3f54e09d3a8eb76d8745c8f74d5caaa4129ad2",
+    "AurochsModel.java": "bbf1da0815e1e0e372dc59ec7c416be3d80362a8dcc382fc73cdc71b4e7c7410"
+  },
+  "animals": {
+    "deer": {
+      "label": "사슴",
+      "file": "deer.bbmodel",
+      "sha256": "531804f8437d8bbdae7670677587f97215ef836370745ab754102d5f14d0b947",
+      "texture_sha256": "216443831f19b30b23271d48af512166d8bace5dfdb962f91b9b1a1e7174e9c1",
+      "cubes": 26,
+      "native_faces": 156,
+      "max_vertex_error_px": 1.37264435284834e-06,
+      "textured_faces": 156,
+      "max_textured_corner_error_px": 4.266666664420882e-06
+    },
+    "boar": {
+      "label": "멧돼지",
+      "file": "boar.bbmodel",
+      "sha256": "0f540ee5dece8db7a040775b3871523631e590d1432c167afe73e1fc2547d0a1",
+      "texture_sha256": "9c44abab4288421e289800e5acffb22c443537a4c0d3311bbbacdaf58149a6c6",
+      "cubes": 18,
+      "native_faces": 108,
+      "max_vertex_error_px": 1.2203779302666362e-06,
+      "textured_faces": 108,
+      "max_textured_corner_error_px": 4.266666664420882e-06
+    },
+    "bear": {
+      "label": "그리즐리",
+      "file": "bear.bbmodel",
+      "sha256": "ef1adbb3a83a63108bc7035a103298d790df5bfa3daafa093438e7259e4686d9",
+      "texture_sha256": "f449497b41e95105f05781c0abfd735f1d77940cf17214e628c12e03ed07b473",
+      "cubes": 33,
+      "native_faces": 198,
+      "max_vertex_error_px": 2.0000000020559128e-06,
+      "textured_faces": 198,
+      "max_textured_corner_error_px": 4.266666664420882e-06
+    },
+    "aurochs": {
+      "label": "오록스",
+      "file": "aurochs.bbmodel",
+      "sha256": "533a0ab26159b668198780c6a793ba401ea983fa64a8f96936dd335ac87386a7",
+      "texture_sha256": "acb1475ea63695315cb37e751c9e95c64ca712659a8b0631bf8aee283d0ffa76",
+      "cubes": 21,
+      "native_faces": 126,
+      "max_vertex_error_px": 1.5335844700814505e-06,
+      "textured_faces": 126,
+      "max_textured_corner_error_px": 4.266666664420882e-06
+    },
+    "mouflon": {
+      "label": "무플론",
+      "file": "mouflon.bbmodel",
+      "sha256": "e820dff5bf85daf4d4f705019c259bb33745d053bbf3c841c904076269109720",
+      "texture_sha256": "4097cbbe5e47865403306e79d8f485f27e4c84090d5655dcc58e8b030b772a5c",
+      "cubes": 26,
+      "native_faces": 156,
+      "max_vertex_error_px": 1.026262054892868e-06,
+      "textured_faces": 156,
+      "max_textured_corner_error_px": 4.266666664420882e-06
+    }
+  }
+}

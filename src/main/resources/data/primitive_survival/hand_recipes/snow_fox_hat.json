@@ -1,0 +1,22 @@
+{
+  "category": "combat",
+  "station": "hand",
+  "shapeless": true,
+  "materials": [
+    {
+      "item": "primitive_survival:snow_fox_pelt",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:snow_fox_hat",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "host=0": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=1": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=2": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=3": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=4": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=5": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=6": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=7": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=8": {
+      "model": "primitive_survival:block/ruby_ore"
+    },
+    "host=9": {
+      "model": "primitive_survival:block/ruby_ore"
+    }
+  }
+}

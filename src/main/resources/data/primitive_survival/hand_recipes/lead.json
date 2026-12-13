@@ -1,0 +1,21 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "duration": 200,
+  "materials": [
+    {
+      "item": "minecraft:leather",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "knife": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:lead",
+    "count": 1
+  },
+  "shapeless": true
+}

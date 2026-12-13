@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=south,part=head": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 0
+    },
+    "facing=south,part=foot": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 0
+    },
+    "facing=west,part=head": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 90
+    },
+    "facing=west,part=foot": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 90
+    },
+    "facing=north,part=head": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 180
+    },
+    "facing=north,part=foot": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 180
+    },
+    "facing=east,part=head": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 270
+    },
+    "facing=east,part=foot": {
+      "model": "primitive_survival:block/yew_branches",
+      "y": 270
+    }
+  }
+}

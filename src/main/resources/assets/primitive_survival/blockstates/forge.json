@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "primitive_survival:block/forge_lit"
+    },
+    "lit=false": {
+      "model": "primitive_survival:block/forge"
+    }
+  }
+}

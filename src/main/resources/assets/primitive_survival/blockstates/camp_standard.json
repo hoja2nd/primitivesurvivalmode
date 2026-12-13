@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "culture=0": {
+      "model": "primitive_survival:block/camp_standard_woodland"
+    },
+    "culture=1": {
+      "model": "primitive_survival:block/camp_standard_river"
+    },
+    "culture=2": {
+      "model": "primitive_survival:block/camp_standard_steppe"
+    },
+    "culture=3": {
+      "model": "primitive_survival:block/camp_standard_arid"
+    },
+    "culture=4": {
+      "model": "primitive_survival:block/camp_standard_neanderthal"
+    },
+    "culture=5": {
+      "model": "primitive_survival:block/camp_standard_pale"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "primitive_survival:block/coca_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "primitive_survival:block/coca_log"
+    },
+    "axis=z": {
+      "model": "primitive_survival:block/coca_log",
+      "x": 90
+    }
+  }
+}

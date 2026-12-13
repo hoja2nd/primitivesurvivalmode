@@ -1,0 +1,98 @@
+{
+  "style": "One texture; strict native 16×16 grid enlarged nearest neighbor; hard edges; no antialiasing, gradient, perspective, text, margin, grid lines; max eight flat colors.",
+  "assets": [
+    [
+      "branch",
+      "One medium brown fallen tree branch, diagonal from bottom-left to top-right with two short stubs. Transparent background, clean alpha. No checkerboard or background pattern, no detached specks."
+    ],
+    [
+      "chert",
+      "seamless dark cool grey chert rock, irregular small flinty angular patches, no mortar"
+    ],
+    [
+      "shale",
+      "seamless charcoal bluish grey shale thin horizontal strata, natural rock, no bricks"
+    ],
+    [
+      "hornfels",
+      "seamless dense dark brown-grey hornfels fine rugged mottling"
+    ],
+    [
+      "obsidian",
+      "seamless near black purple volcanic glass rock with a few jagged purple highlights"
+    ],
+    [
+      "quartzite",
+      "seamless warm white quartzite with cream grey crystalline angular speckles"
+    ],
+    [
+      "granite",
+      "seamless pinkish grey granite with black and white crystalline speckles"
+    ],
+    [
+      "basalt",
+      "seamless near-black warm grey basalt subtle fractured natural rock"
+    ],
+    [
+      "limestone",
+      "seamless pale beige limestone, broad subdued natural mottling, no bricks"
+    ],
+    [
+      "sandstone",
+      "seamless ochre tan sandstone fine horizontal wavy geological bands"
+    ],
+    [
+      "hematite_ore",
+      "seamless grey natural rock with several dark red rusty hematite angular veins through the entire tile"
+    ],
+    [
+      "copper_vein",
+      "seamless grey natural rock with copper orange and turquoise mineral streaks across the tile"
+    ],
+    [
+      "pine_log",
+      "seamless rough reddish dark brown pine bark, coarse vertical irregular fissures, flat orthographic texture"
+    ],
+    [
+      "pine_log_top",
+      "flat orthographic square pine log end texture, brown bark rim one pixel, amber wood concentric square growth rings, center knot"
+    ],
+    [
+      "pine_planks",
+      "seamless warm red-brown pine planks with horizontal wood grain and three board seams, square tile"
+    ],
+    [
+      "pine_leaves",
+      "seamless dark forest green dense pine needles, pixel clusters and small transparent one-pixel gaps, flat texture"
+    ],
+    [
+      "pine_sapling",
+      "tiny pine sapling sprite, brown central trunk, three tiers of dark green pine needles, transparent background, no ground or background pattern"
+    ],
+    [
+      "dry_plant",
+      "dry tan grass tuft, 5 thin angular stiff stems and dry narrow leaves, transparent background, no ground or background pattern"
+    ],
+    [
+      "kiln_clay",
+      "seamless rough red ochre handmade fired clay masonry, thick blocks of clay, dark narrow seams"
+    ],
+    [
+      "bloomery_clay",
+      "seamless charcoal brown heat scorched rough clay masonry, primitive furnace material"
+    ],
+    [
+      "forge_stone",
+      "seamless rough dark grey stone masonry with warm soot stains, primitive forge masonry"
+    ],
+    [
+      "hearth",
+      "flat square furnace opening, a near-black arched central hole surrounded by ochre rough clay stone border, unlit cold interior"
+    ],
+    [
+      "hearth_lit",
+      "flat square furnace opening, a near-black arched central hole surrounded by ochre rough clay stone border, vivid orange coals and two small golden flames inside"
+    ]
+  ],
+  "torch": "Minecraft block TORCH TEXTURE, STRICT exactly 16 by 16 native pixel grid perfectly enlarged without smoothing. Flat straight vertical torch texture centered in columns 7 and 8, brown wood handle rows 8 through 15, dark rope wrapped head rows 5 through 8, angular orange yellow flame rows 1 through 5, widest flame four pixels. Transparent background. No checkerboard, no detached specks, no gridlines, no shadow, no antialiasing. Maximum eight flat colors. Front orthographic texture, no tilt."
+}

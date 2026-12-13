@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "BBB"
+  ],
+  "key": {
+    "F": "primitive_survival:plant_fiber",
+    "B": "primitive_survival:thick_branch"
+  },
+  "result": {
+    "id": "primitive_survival:campfire",
+    "count": 1
+  }
+}

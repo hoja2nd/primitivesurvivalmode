@@ -1,0 +1,55 @@
+package dev.primitivesurvival.test;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.primitivesurvival.*;
+import dev.primitivesurvival.brewing.*;
+import dev.primitivesurvival.client.*;
+import dev.primitivesurvival.client.map.*;
+import dev.primitivesurvival.client.mixin.ContainerScreenAccessor;
+import dev.primitivesurvival.fire.*;
+import java.util.*;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+
+public final class MapEffects276ClientTest implements FabricClientGameTest {
+    private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static MouseButtonEvent mouse(double x,double y,int button){return new MouseButtonEvent(x,y,new MouseButtonInfo(button,0));}
+    private static void click(WorldMapScreen s,double x,double y){var m=mouse(x,y,1);s.mouseClicked(m,false);s.mouseReleased(m);}
+    private static void close(ClientGameTestContext c){c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(3);}
+    @Override public void runTest(ClientGameTestContext c){
+        TestWorldSave saved;var expected=new ArrayList<MapMarkers.Marker>();long[] deadline={0};
+        try(var world=c.worldBuilder().adjustSettings(ui->{ui.setName("Map markers, effects and torch276");ui.setAllowCommands(true);}).create()){
+            saved=world.getWorldSave();world.getConnection().waitForChunksRender();c.waitFor(mc->WorldMaps.ready());Consumer<Consumer<ServerPlayer>> server=a->world.getServer().runOnServer(s->a.accept(world.getConnection().getServerPlayer()));
+            server.accept(p->{p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();for(int x=-8;x<=8;x++)for(int z=-8;z<=8;z++)p.level().setBlock(new BlockPos(x,300,z),Blocks.STONE.defaultBlockState(),2);p.teleportTo(.5,301,-3.5);p.getFoodData().setFoodLevel(10);p.getInventory().setItem(0,new ItemStack(BrewingItems.COCA,2));p.inventoryMenu.broadcastChanges();});c.waitTicks(8);c.getInput().lookAt(0,-40);c.getInput().holdMouse(3);c.waitTicks(35);c.getInput().releaseMouse(3);
+            world.getServer().waitFor(s->world.getConnection().getServerPlayer().getMainHandItem().getCount()==1);server.accept(p->{check(p.getFoodData().getFoodLevel()==11&&p.getActiveEffects().size()==3,"Actual held right-click consumes one coca leaf, restores half hunger and applies its three medicinal effects");for(var e:p.getActiveEffects())check(e.getDuration()>0&&e.getDuration()<=100,"Actual raw herb effects last at most five seconds");});
+            c.getInput().pressKey(o->o.keyInventory);c.waitFor(mc->mc.gui.screen() instanceof InventoryScreen);c.waitTicks(3);c.runOnClient(mc->{var s=(InventoryScreen)mc.gui.screen();var cells=InventoryEffects.layout(s);var b=(ContainerScreenAccessor)s;check(cells.size()==3&&s.showsActiveEffects(),"Actual E inventory exposes the three server-synchronized effects");for(var cell:cells)check(cell.y()>=0&&cell.y()+cell.size()<=b.primitive$getTop()-4,"Effects occupy only the empty band above armor and hand crafting");var at=cells.getFirst();s.mouseMoved(at.x()+4,at.y()+4);});c.takeScreenshot("276-e-three-herbal-effects-above-armor");
+            c.waitFor(mc->mc.player.getActiveEffects().isEmpty());c.runOnClient(mc->check(InventoryEffects.layout((InventoryScreen)mc.gui.screen()).isEmpty(),"Expired effects also leave the custom inventory band"));close(c);
+            server.accept(p->{for(String id:List.of("speed","slowness","haste","mining_fatigue","strength","jump_boost","resistance","fire_resistance","water_breathing","night_vision","invisibility","luck","regeneration"))p.addEffect(new MobEffectInstance(BrewingEffects.effect("minecraft:"+id),1200));p.getInventory().setItem(0,new ItemStack(Items.KELP,2));p.inventoryMenu.broadcastChanges();});c.waitTicks(4);c.getInput().pressKey(o->o.keyInventory);c.waitFor(mc->mc.gui.screen() instanceof InventoryScreen);c.runOnClient(mc->{var s=(InventoryScreen)mc.gui.screen();var b=(ContainerScreenAccessor)s;var cells=InventoryEffects.layout(s);check(cells.size()==13,"All thirteen effects fit without the former right-side list");for(int i=0;i<cells.size();i++){var a=cells.get(i);check(a.x()>=b.primitive$getLeft()&&a.x()+a.size()<=b.primitive$getLeft()+InventoryTabs.WIDTH&&a.y()>=0&&a.y()+a.size()<=b.primitive$getTop()-4,"Every wrapped effect stays inside the requested upper empty band");for(int j=0;j<i;j++){var other=cells.get(j);check(Math.abs(a.x()-other.x())>=a.size()||Math.abs(a.y()-other.y())>=a.size(),"Effect cells never overlap");}}});c.waitTicks(3);c.takeScreenshot("276-e-thirteen-effects-wrap-in-empty-band");close(c);
+            server.accept(p->{p.removeAllEffects();p.getFoodData().setFoodLevel(10);});c.getInput().holdMouse(3);c.waitTicks(35);c.getInput().releaseMouse(3);server.accept(p->check(p.getMainHandItem().is(Items.KELP)&&p.getMainHandItem().getCount()==1&&p.getFoodData().getFoodLevel()==11,"Actual fresh native kelp is eaten without replacing its planting item"));
+            c.getInput().pressKey(InputConstants.KEY_M);c.waitFor(mc->mc.gui.screen() instanceof WorldMapScreen);c.runOnClient(mc->{var s=(WorldMapScreen)mc.gui.screen();check(MapMarkers.all().isEmpty(),"A new world starts without personal markers");for(var type:MapMarkers.Icon.palette()){int paletteIndex=MapMarkers.Icon.palette().indexOf(type);click(s,22,29+paletteIndex*Math.min(22,s.mapHeight()/MapMarkers.Icon.palette().size())+8);check(s.selected()==type,"Each left pixel icon selects its own marker");click(s,s.mapX()+35+(paletteIndex%4)*28,s.mapY()+35+(paletteIndex/4)*40);}check(MapMarkers.all().size()==MapMarkers.Icon.palette().size(),"Real palette clicks and map clicks place every available icon");expected.addAll(MapMarkers.all());
+                double before=s.centerX();var press=mouse(s.mapX()+70,s.mapY()+60,1);s.mouseClicked(press,false);s.mouseDragged(mouse(press.x()+25,press.y()+6,1),25,6);s.mouseReleased(mouse(press.x()+25,press.y()+6,1));check(MapMarkers.all().equals(expected)&&s.centerX()<before,"Dragging pans without creating accidental markers");double anchorX=s.worldX(s.mapX()+50),anchorZ=s.worldZ(s.mapY()+50);s.mouseScrolled(s.mapX()+50,s.mapY()+50,0,1);check(Math.abs(s.worldX(s.mapX()+50)-anchorX)<1e-6&&Math.abs(s.worldZ(s.mapY()+50)-anchorZ)<1e-6,"Zoom remains anchored to the map cursor after adding the palette");
+            });c.waitTicks(4);c.takeScreenshot("276-map-current-white-outline-pixel-markers");
+            c.runOnClient(mc->{var s=(WorldMapScreen)mc.gui.screen();var first=expected.getFirst();double x=s.mapX()+s.mapWidth()/2.0+(first.x()-s.centerX())/s.scale(),y=s.mapY()+s.mapHeight()/2.0+(first.z()-s.centerZ())/s.scale();s.mouseClicked(mouse(x,y,3),false);check(MapMarkers.all().size()==MapMarkers.Icon.palette().size()-1,"Right-click removes the actual marker under the pointer");expected.removeFirst();try{var f=MapMarkers.class.getDeclaredField("path");f.setAccessible(true);var folder=((java.nio.file.Path)f.get(null)).getParent();String dimension=mc.level.dimension().identifier().toString();MapMarkers.load(folder,"test:other_dimension");check(MapMarkers.all().isEmpty(),"Dimensions have separate personal marker files");MapMarkers.load(folder,dimension);check(MapMarkers.all().equals(expected),"Returning to the original dimension restores its own markers");}catch(Exception e){throw new AssertionError(e);}});c.getInput().pressKey(InputConstants.KEY_M);c.waitFor(mc->mc.gui.screen()==null);
+            server.accept(p->{p.getInventory().clearContent();var torch=new ItemStack(Torches.ITEM);deadline[0]=dev.primitivesurvival.fire.LightingClock.now()-20000;torch.set(ModComponents.TORCH_DEADLINE,deadline[0]);p.getInventory().setItem(0,torch);p.inventoryMenu.broadcastChanges();var at=new BlockPos(0,301,2);p.level().setBlock(at,Torches.STANDING.defaultBlockState(),3);((Torches.TorchEntity)p.level().getBlockEntity(at)).deadline=deadline[0];});c.waitTicks(15);c.getInput().lookAt(0,0);c.runOnClient(mc->{var f=new TorchFlame(false).extractArgument(mc.player.getMainHandItem());check(f.amount()>0&&f.amount()<.6F,"The real submitted hand flame has a partially faded size");});c.takeScreenshot("278-torch-shrinks-halfway-through-forty-seconds");
+            server.accept(p->check(Campfires.ignition(p.getMainHandItem()),"Fading fire remains usable until extinction"));
+        }
+        try(var other=c.worldBuilder().adjustSettings(ui->{ui.setName("Other world marker isolation276");}).create()){other.getConnection().waitForChunksRender();c.waitFor(mc->WorldMaps.ready());c.runOnClient(mc->check(MapMarkers.all().isEmpty(),"A second server world UUID never inherits the first world's personal markers"));}
+        try(var world=saved.open()){
+            world.getConnection().waitForChunksRender();c.waitFor(mc->WorldMaps.ready());c.runOnClient(mc->check(MapMarkers.all().equals(expected),"Actual disk close/reopen preserves all remaining marker types, coordinates and dimension isolation"));c.getInput().pressKey(InputConstants.KEY_M);c.waitFor(mc->mc.gui.screen() instanceof WorldMapScreen);c.takeScreenshot("276-map-personal-markers-after-real-reopen");c.getInput().pressKey(InputConstants.KEY_M);c.waitFor(mc->mc.gui.screen()==null);
+            world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();check(p.getMainHandItem().get(ModComponents.TORCH_DEADLINE)==deadline[0],"Original UTC deadline persists through real player save/reopen");p.getMainHandItem().set(ModComponents.TORCH_DEADLINE,dev.primitivesurvival.fire.LightingClock.now()-40001);p.inventoryMenu.broadcastChanges();});c.waitFor(mc->mc.player.getMainHandItem().is(ModItems.KINDLING));c.takeScreenshot("278-faded-torch-immediately-becomes-low-grade-kindling");c.runOnClient(mc->{if(FabricLoader.getInstance().isModLoaded("iris"))try{check((Boolean)Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("isShaderPackInUse").invoke(Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("getInstance").invoke(null)),"Iris actually renders this run with a shader pack");}catch(ReflectiveOperationException e){throw new AssertionError(e);}});
+        }
+        PrimitiveSurvival.LOGGER.info("MAP_EFFECTS276_CLIENT_OK actualHerbAndKelpConsumption=true effects13=true actualM=true markersAvailable6=true panZoomRemove=true worldDimensionIsolation=true nativeDiskReopen=true continuousTorchFade=true noEmberPhase=true finalKindling=true");
+    }
+}

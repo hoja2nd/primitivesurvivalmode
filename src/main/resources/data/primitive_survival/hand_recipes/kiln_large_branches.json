@@ -1,0 +1,27 @@
+{
+  "duration": 200,
+  "result": {
+    "item": "minecraft:charcoal",
+    "count": 2
+  },
+  "materials": [
+    {
+      "item": "primitive_survival:thick_branch",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "category": "technology",
+  "station": "hearth",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

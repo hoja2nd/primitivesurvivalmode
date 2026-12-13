@@ -1,0 +1,16 @@
+* text=auto
+*.java text eol=lf
+*.json text eol=lf
+*.gradle text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.py text eol=lf
+*.patch text eol=lf
+art/blockbench/user-0.13.2/*.bbmodel binary
+art/blockbench/user-wolf-0.13.3/*.bbmodel binary
+art/blockbench/user-bear-0.13.4/*.bbmodel binary
+art/blockbench/user-armor-0.15.6/*.bbmodel binary
+art/blockbench/trophy-furs-*/*.bbmodel text eol=lf

@@ -1,0 +1,91 @@
+{
+  "category": "combat",
+  "station": "hand",
+  "materials": [
+    {
+      "tag": "minecraft:head_armor",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:aurochs_horn",
+      "count": 2
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:iron_helmet",
+    "count": 1
+  },
+  "operation": "helmet_horns",
+  "horns": "aurochs",
+  "allow_translation": true,
+  "layouts": [
+    [
+      {
+        "slot": 3,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 2,
+        "count": 1
+      }
+    ],
+    [
+      {
+        "slot": 3,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ],
+  "recipe_label": "primitive.helmet_horns.aurochs",
+  "material_options": [
+    [
+      {
+        "tag": "minecraft:head_armor",
+        "count": 1
+      },
+      {
+        "item": "primitive_survival:aurochs_horn",
+        "count": 2
+      },
+      {
+        "item": "primitive_survival:resin",
+        "count": 1
+      }
+    ]
+  ]
+}

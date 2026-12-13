@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "all": "primitive_survival:block/hematite_ore"
+  },
+  "parent": "minecraft:block/cube_all"
+}

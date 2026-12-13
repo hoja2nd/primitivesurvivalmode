@@ -1,0 +1,22 @@
+{
+  "materials": {
+    "bronze": {
+      "damage": 5,
+      "durability": 200,
+      "longsword_damage": 7
+    },
+    "iron": {
+      "damage": 8,
+      "durability": 250
+    },
+    "meteoric_iron": {
+      "damage": 9,
+      "durability": 375
+    }
+  },
+  "longsword_reach": 4.0,
+  "longsword_speed": 1.6,
+  "edge_fraction": 0.1,
+  "edge_damage": 1,
+  "stone_wear": 1
+}

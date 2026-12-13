@@ -1,0 +1,325 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "textures": {
+    "paint": "primitive_survival:misc/paint_pixel",
+    "particle": "primitive_survival:item/paint_box"
+  },
+  "elements": [
+    {
+      "to": [
+        6.5,
+        13.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4.5,
+        11.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        9.5,
+        13.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 1
+        }
+      },
+      "from": [
+        7.5,
+        11.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        12.5,
+        13.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 2
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 2
+        }
+      },
+      "from": [
+        10.5,
+        11.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        6.5,
+        10.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 3
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 3
+        }
+      },
+      "from": [
+        4.5,
+        8.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        9.5,
+        10.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 4
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 4
+        }
+      },
+      "from": [
+        7.5,
+        8.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        12.5,
+        10.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 5
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 5
+        }
+      },
+      "from": [
+        10.5,
+        8.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        6.5,
+        7.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 6
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 6
+        }
+      },
+      "from": [
+        4.5,
+        5.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        9.5,
+        7.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 7
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 7
+        }
+      },
+      "from": [
+        7.5,
+        5.0,
+        7.49
+      ]
+    },
+    {
+      "to": [
+        12.5,
+        7.0,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 8
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#paint",
+          "tintindex": 8
+        }
+      },
+      "from": [
+        10.5,
+        5.0,
+        7.49
+      ]
+    }
+  ]
+}

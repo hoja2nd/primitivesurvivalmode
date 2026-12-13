@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,fueled=false": {
+      "model": "primitive_survival:block/stone_lamp"
+    },
+    "lit=false,fueled=true": {
+      "model": "primitive_survival:block/stone_lamp_filled"
+    },
+    "lit=true,fueled=false": {
+      "model": "primitive_survival:block/stone_lamp_lit"
+    },
+    "lit=true,fueled=true": {
+      "model": "primitive_survival:block/stone_lamp_lit"
+    }
+  }
+}

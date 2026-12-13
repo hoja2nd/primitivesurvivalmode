@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "primitive_survival:sprouted_emmer",
+  "result": {
+    "id": "primitive_survival:emmer_malt"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

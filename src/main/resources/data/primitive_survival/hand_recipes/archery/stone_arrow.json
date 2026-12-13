@@ -1,0 +1,55 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "duration": 200,
+  "materials": [
+    {
+      "tag": "primitive_survival:medium_branch_materials",
+      "count": 1
+    },
+    {
+      "item": "minecraft:feather",
+      "count": 3
+    },
+    {
+      "tag": "primitive_survival:ordinary_flakes",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:stone_arrow",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

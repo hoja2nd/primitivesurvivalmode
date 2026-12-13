@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/torch",
+  "textures": {
+    "torch": "primitive_survival:block/torch_ember"
+  }
+}

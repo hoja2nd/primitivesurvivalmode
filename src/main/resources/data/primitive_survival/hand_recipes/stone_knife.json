@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {}
+  ],
+  "category": "tools",
+  "station": "hand",
+  "materials": [
+    {
+      "count": 1,
+      "tag": "primitive_survival:ordinary_flakes"
+    },
+    {
+      "count": 1,
+      "tag": "primitive_survival:medium_branch_materials"
+    },
+    {
+      "count": 1,
+      "item": "primitive_survival:rope"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "primitive_survival:stone_knife"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 2
+      }
+    ]
+  ]
+}

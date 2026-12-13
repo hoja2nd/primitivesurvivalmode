@@ -1,0 +1,50 @@
+{
+  "category": "tools",
+  "station": "hand",
+  "duration": 200,
+  "materials": [
+    {
+      "item": "primitive_survival:aurochs_horn",
+      "count": 2
+    },
+    {
+      "item": "primitive_survival:resin",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:rope",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:horn_bow",
+    "count": 1
+  },
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "groups": [
+    {
+      "name": "fire_starting",
+      "recipes": [
+        "primitive_survival:hearth_ember"
+      ]
+    },
+    {
+      "name": "food",
+      "recipes": [
+        "primitive_survival:hearth/primitive_survival/cook_game_meat",
+        "primitive_survival:furnace/primitive_survival/cook_game_meat",
+        "primitive_survival:hearth/primitive_survival/cook_venison",
+        "primitive_survival:furnace/primitive_survival/cook_venison",
+        "primitive_survival:hearth/minecraft/cooked_beef",
+        "primitive_survival:furnace/minecraft/cooked_beef",
+        "primitive_survival:hearth/minecraft/cooked_porkchop",
+        "primitive_survival:furnace/minecraft/cooked_porkchop",
+        "primitive_survival:hearth/minecraft/cooked_mutton",
+        "primitive_survival:furnace/minecraft/cooked_mutton",
+        "primitive_survival:hearth/minecraft/cooked_chicken",
+        "primitive_survival:furnace/minecraft/cooked_chicken",
+        "primitive_survival:hearth/minecraft/cooked_rabbit",
+        "primitive_survival:furnace/minecraft/cooked_rabbit",
+        "primitive_survival:hearth/minecraft/cooked_cod",
+        "primitive_survival:furnace/minecraft/cooked_cod",
+        "primitive_survival:hearth/minecraft/cooked_salmon",
+        "primitive_survival:furnace/minecraft/cooked_salmon",
+        "primitive_survival:hearth/minecraft/baked_potato",
+        "primitive_survival:furnace/minecraft/baked_potato",
+        "primitive_survival:hearth/minecraft/dried_kelp_from_smelting",
+        "primitive_survival:furnace/minecraft/dried_kelp_from_smelting"
+      ]
+    },
+    {
+      "name": "pottery_and_first_firings",
+      "recipes": [
+        "primitive_survival:fired_pot",
+        "primitive_survival:food/stew_cook",
+        "primitive_survival:hearth/primitive_survival/large_pot",
+        "primitive_survival:coin_mold",
+        "primitive_survival:hearth/primitive_survival/sand_separator_firing",
+        "primitive_survival:furnace/primitive_survival/sand_separator_firing",
+        "primitive_survival:hearth/primitive_survival/fire_hardened_spear",
+        "primitive_survival:furnace/primitive_survival/fire_hardened_spear",
+        "primitive_survival:hearth/primitive_survival/dry_emmer",
+        "primitive_survival:furnace/primitive_survival/dry_emmer",
+        "primitive_survival:hearth/minecraft/brick",
+        "primitive_survival:furnace/minecraft/brick"
+      ]
+    },
+    {
+      "name": "fuel",
+      "recipes": [
+        "primitive_survival:kiln_medium_branches",
+        "primitive_survival:kiln_large_branches",
+        "primitive_survival:kiln_logs",
+        "primitive_survival:furnace/primitive_survival/medium_branch_charcoal",
+        "primitive_survival:furnace/primitive_survival/large_branch_charcoal",
+        "primitive_survival:hearth/minecraft/charcoal",
+        "primitive_survival:furnace/minecraft/charcoal"
+      ]
+    },
+    {
+      "name": "smelting",
+      "recipes": [
+        "primitive_survival:smelt_cassiterite",
+        "primitive_survival:smelt_galena",
+        "primitive_survival:hearth/primitive_survival/hematite_smelting",
+        "primitive_survival:furnace/primitive_survival/hematite_smelting",
+        "primitive_survival:hearth/primitive_survival/iron_sand_smelting",
+        "primitive_survival:furnace/primitive_survival/iron_sand_smelting",
+        "primitive_survival:hearth/primitive_survival/placer_gold_smelting",
+        "primitive_survival:furnace/primitive_survival/placer_gold_smelting",
+        "primitive_survival:hearth/minecraft/copper_ingot_from_smelting_copper_ore",
+        "primitive_survival:furnace/minecraft/copper_ingot_from_smelting_copper_ore",
+        "primitive_survival:hearth/minecraft/copper_ingot_from_smelting_raw_copper",
+        "primitive_survival:furnace/minecraft/copper_ingot_from_smelting_raw_copper",
+        "primitive_survival:hearth/minecraft/iron_ingot_from_smelting_raw_iron",
+        "primitive_survival:furnace/minecraft/iron_ingot_from_smelting_raw_iron",
+        "primitive_survival:hearth/minecraft/gold_ingot_from_smelting_gold_ore",
+        "primitive_survival:furnace/minecraft/gold_ingot_from_smelting_gold_ore",
+        "primitive_survival:hearth/minecraft/gold_ingot_from_smelting_raw_gold",
+        "primitive_survival:furnace/minecraft/gold_ingot_from_smelting_raw_gold",
+        "primitive_survival:hearth/minecraft/gold_ingot_from_smelting_nether_gold_ore",
+        "primitive_survival:furnace/minecraft/gold_ingot_from_smelting_nether_gold_ore"
+      ]
+    },
+    {
+      "name": "ingots_and_alloys",
+      "recipes": [
+        "primitive_survival:copper_ingot",
+        "primitive_survival:refine_iron_pieces",
+        "primitive_survival:refine_bloom",
+        "primitive_survival:tin_ingot",
+        "primitive_survival:lead_ingot",
+        "primitive_survival:zinc_ingot",
+        "primitive_survival:bronze_ingot",
+        "primitive_survival:brass_ingot",
+        "primitive_survival:gold_ingot",
+        "primitive_survival:bronze_ingot_from_nuggets",
+        "primitive_survival:meteoric_iron/refine"
+      ]
+    },
+    {
+      "name": "tool_parts",
+      "recipes": [
+        "primitive_survival:iron_knife_blade",
+        "primitive_survival:iron_spear_head",
+        "primitive_survival:iron_hammer_head",
+        "primitive_survival:bronze_shovel_head",
+        "primitive_survival:iron_shovel_head",
+        "primitive_survival:iron_pickaxe_head",
+        "primitive_survival:iron_axe_head",
+        "primitive_survival:meteoric_iron/knife",
+        "primitive_survival:meteoric_iron_knife_blade",
+        "primitive_survival:meteoric_iron_longsword_blade",
+        "primitive_survival:bronze_spear_head",
+        "primitive_survival:bronze_axe_head",
+        "primitive_survival:weapons/iron_longsword",
+        "primitive_survival:weapons/bronze_longsword",
+        "primitive_survival:weapons/bronze_knife"
+      ]
+    },
+    {
+      "name": "metal_plates",
+      "recipes": [
+        "primitive_survival:bronze_plates",
+        "primitive_survival:brass_plates",
+        "primitive_survival:iron_plates",
+        "primitive_survival:gold_plates",
+        "primitive_survival:copper_plates",
+        "primitive_survival:tin_plates",
+        "primitive_survival:lead_plates",
+        "primitive_survival:zinc_plates",
+        "primitive_survival:netherite_plates"
+      ]
+    },
+    {
+      "name": "armor",
+      "recipes": [
+        "primitive_survival:bronze_helmet",
+        "primitive_survival:bronze_chestplate",
+        "primitive_survival:brass_helmet",
+        "primitive_survival:brass_chestplate",
+        "primitive_survival:iron_helmet",
+        "primitive_survival:iron_chestplate",
+        "primitive_survival:gold_helmet",
+        "primitive_survival:gold_chestplate",
+        "primitive_survival:meteoric_iron/helmet",
+        "primitive_survival:meteoric_iron/chestplate"
+      ]
+    },
+    {
+      "name": "glass_and_distilling",
+      "recipes": [
+        "primitive_survival:glass_bottles",
+        "primitive_survival:glass",
+        "primitive_survival:metal_distiller",
+        "primitive_survival:distill_zinc",
+        "primitive_survival:distill_mercury",
+        "primitive_survival:brewing/mash_in_pot",
+        "primitive_survival:hearth/minecraft/glass",
+        "primitive_survival:furnace/minecraft/glass"
+      ]
+    },
+    {
+      "name": "coin_casting",
+      "recipes": [
+        "primitive_survival:counterfeit_gold_coin",
+        "primitive_survival:gold_coin"
+      ]
+    }
+  ],
+  "hidden": [
+    "primitive_survival:hearth/primitive_survival/medium_branch_charcoal",
+    "primitive_survival:hearth/primitive_survival/large_branch_charcoal"
+  ]
+}

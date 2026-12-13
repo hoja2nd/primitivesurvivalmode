@@ -1,0 +1,596 @@
+{
+  "minecraft:acacia_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:birch_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:cherry_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:copper_ingot": {
+    "minecraft:copper_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "minecraft:copper_nugget": {
+    "minecraft:copper_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "minecraft:dark_oak_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:gold_ingot": {
+    "minecraft:gold_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "minecraft:gold_nugget": {
+    "minecraft:gold_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "minecraft:golden_chestplate": {
+    "minecraft:gold_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "minecraft:golden_helmet": {
+    "minecraft:gold_nugget": {
+      "numerator": 45,
+      "denominator": 4
+    }
+  },
+  "minecraft:iron_axe": {
+    "minecraft:iron_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_chestplate": {
+    "minecraft:iron_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_helmet": {
+    "minecraft:iron_nugget": {
+      "numerator": 45,
+      "denominator": 4
+    }
+  },
+  "minecraft:iron_ingot": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_nugget": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_pickaxe": {
+    "minecraft:iron_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_shovel": {
+    "minecraft:iron_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "minecraft:iron_spear": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "minecraft:jungle_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:mangrove_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:oak_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:pale_oak_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:poplar_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:spruce_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:acacia_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:bamboo_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:birch_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:brass_chestplate": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:brass_helmet": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 45,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:brass_ingot": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:brass_nugget": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:brass_plate": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:bronze_axe": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_axe_head": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_chestplate": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_fishing_hook": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_helmet": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 45,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:bronze_ingot": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_javelin": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_knife": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_lantern": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 6,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_longsword": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_nugget": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_plate": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:bronze_shovel": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_shovel_head": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_spear": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_spear_head": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:cherry_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:copper_plate": {
+    "minecraft:copper_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:copper_still": {
+    "minecraft:copper_nugget": {
+      "numerator": 27,
+      "denominator": 2
+    }
+  },
+  "primitive_survival:counterfeit_gold_coin": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:crimson_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:dark_oak_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:gold_coin": {
+    "minecraft:gold_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:gold_plate": {
+    "minecraft:gold_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:iron_axe_head": {
+    "minecraft:iron_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_bloom": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:iron_fishing_hook": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_hammer": {
+    "minecraft:iron_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_hammer_head": {
+    "minecraft:iron_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_javelin": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_knife": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_knife_blade": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_longsword": {
+    "minecraft:iron_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_pickaxe_head": {
+    "minecraft:iron_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_piece": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:iron_plate": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:iron_shovel_head": {
+    "minecraft:iron_nugget": {
+      "numerator": 18,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_spear_head": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:jungle_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:lead_ingot": {
+    "primitive_survival:lead_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:lead_nugget": {
+    "primitive_survival:lead_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:lead_plate": {
+    "primitive_survival:lead_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:mangrove_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:metal_nail": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 16
+    }
+  },
+  "primitive_survival:meteoric_iron": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 16,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_chestplate": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 8,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_chunk": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_helmet": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 5,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_knife": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_knife_blade": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_longsword": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 2,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_longsword_blade": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 2,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:oak_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:pale_oak_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:pine_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:poplar_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:primitive_shield": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:spruce_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:tin_ingot": {
+    "primitive_survival:tin_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:tin_nugget": {
+    "primitive_survival:tin_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:tin_plate": {
+    "primitive_survival:tin_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  },
+  "primitive_survival:warped_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:willow_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:yew_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 8
+    }
+  },
+  "primitive_survival:zinc_ingot": {
+    "primitive_survival:zinc_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:zinc_nugget": {
+    "primitive_survival:zinc_nugget": {
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:zinc_plate": {
+    "primitive_survival:zinc_nugget": {
+      "numerator": 9,
+      "denominator": 4
+    }
+  }
+}
