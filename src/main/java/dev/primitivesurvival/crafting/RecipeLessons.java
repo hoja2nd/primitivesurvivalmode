@@ -14,6 +14,13 @@ import net.minecraft.world.item.ItemStack;
 
 /** Each inscription teaches a group of recipes to anyone who reads it. */
 public enum RecipeLessons {
+    NETHER_FLASK("nether_flask", 30, """
+        nether flask
+        potent sulfur
+        diamond
+        mercury bottle
+        down the middle
+        """),
     HORN_BOW("horn_bow", 8, """
         horn bow
         two aurochs horns
@@ -49,6 +56,8 @@ public enum RecipeLessons {
     }
 
     public boolean soldBy(TribeNpc seller) {
+        if (this == NETHER_FLASK) return seller.pale() && !seller.barbarian()
+            && Math.floorMod(seller.getUUID().hashCode(),20) == 0;
         return !seller.barbarian() && seller.pale() == (this == METEORIC_IRON);
     }
 
@@ -79,6 +88,7 @@ public enum RecipeLessons {
 
     public static RecipeLessons required(String recipe) {
         return switch (recipe) {
+            case "primitive_survival:nether_flask" -> NETHER_FLASK;
             case "primitive_survival:archery/horn_bow" -> HORN_BOW;
             case "primitive_survival:bronze_lantern",
                 "primitive_survival:light_lantern_ember", "primitive_survival:light_lantern_flame" -> LANTERN;

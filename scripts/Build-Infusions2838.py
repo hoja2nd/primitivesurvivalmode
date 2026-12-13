@@ -10,6 +10,12 @@ def expected():
             herbs=[HERBS[i] for i in indices];name='ultimate' if n==6 else 'infuse_'+'_'.join(herbs)
             row=dict(station='hand',category='technology',materials=[dict(item=P+'neutral_spirit',count=1)]+[dict(item=ITEMS[i],count=1) for i in indices],tools=[{}],result=dict(item=P+('ultimate_potion' if n==6 else 'stimulant_liquor'),count=1),layouts=[[dict(slot=slot,ingredient=i,count=1) for i,slot in enumerate([4,0,1,2,3,5,6][:n+1])]],herbs=herbs,shapeless=True)
             if n<6:row.update(duration=600,legacy_station='fermentation_vat')
+            if name=='ultimate':
+                yield 'nether_wart',dict(station='hand',category='technology',
+                    materials=[dict(item=P+'neutral_spirit',count=1),dict(item='minecraft:nether_wart',count=1)],
+                    tools=[{}],result=dict(item=P+'stimulant_liquor',count=1),
+                    layouts=[[dict(slot=4,ingredient=0,count=1),dict(slot=0,ingredient=1,count=1)]],
+                    herbs=['nether_wart'],shapeless=True,duration=600,legacy_station='fermentation_vat')
             yield name,row
 def build(check=False):
     ids=[]
@@ -27,6 +33,6 @@ def build(check=False):
             if check:assert data[key]==name
             else:data[key]=name
         if not check:path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('INFUSIONS2838_OK 62 direct raw-herb infusions + one six-herb ultimate; finished medicine never an input')
+    print('INFUSIONS2838_OK 63 direct raw-herb infusions + one six-herb ultimate; finished medicine never an input')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');build(p.parse_args().check)

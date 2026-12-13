@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Convenience276GameTests {
     private static void check(GameTestHelper h,boolean ok,String why){h.assertTrue(ok,Component.literal(why));}
     private static ServerPlayer player(GameTestHelper h){var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));return p;}
-    @GameTest public void sixNativeHerbsEachFeedOnePointAndApplyEveryHerbEffectForExactlyFiveSeconds(GameTestHelper h){
+    @GameTest public void sevenNativeHerbsEachFeedOnePointAndApplyEveryHerbEffectForExactlyFiveSeconds(GameTestHelper h){
         var p=player(h);int herbs=0,effects=0;
         for(var entry:BrewingData.data().getAsJsonObject("herbs").entrySet()){
             p.removeAllEffects();p.getFoodData().setFoodLevel(10);var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(entry.getValue().getAsJsonObject().get("item").getAsString()));var stack=new ItemStack(item,2);
@@ -37,7 +37,7 @@ public final class Convenience276GameTests {
             var expected=BrewingData.dose(List.of(entry.getKey()));check(h,p.getActiveEffects().size()==expected.effects().size(),"Raw herbs do not add unrelated potion effects");
             for(var effect:expected.effects()){var applied=p.getEffect(BrewingEffects.effect(effect.id()));check(h,applied!=null&&applied.getDuration()==100&&applied.getAmplifier()==effect.amplifier(),"Each native herb effect uses the existing strength and exactly100 ticks");effects++;}herbs++;
         }
-        check(h,herbs==6&&effects==8,"All six herbs, including coca's three effects, were consumed");h.succeed();
+        check(h,herbs==7&&effects==9,"All seven herbs, including coca's three effects, were consumed");h.succeed();
     }
     @GameTest public void freshKelpFeedsOnePointWhileKeepingItsOriginalPlacementAndDriedKelp(GameTestHelper h){
         var p=player(h);p.getFoodData().setFoodLevel(10);var kelp=new ItemStack(Items.KELP,2);var dried=new ItemStack(Items.DRIED_KELP);var old=dried.get(DataComponents.FOOD);

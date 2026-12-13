@@ -13,7 +13,7 @@ import net.minecraft.world.item.component.Consumables;
 /** Native food components preserve the original planting/placement items and consumption. */
 public final class EdibleHerbs {
     public static void initialize(){
-        for(String id:List.of("primitive_survival:chili","primitive_survival:tea_leaves","primitive_survival:coca_leaves","primitive_survival:ginseng","primitive_survival:willow_bark","minecraft:shelf_mushroom","minecraft:kelp")){
+        for(String id:List.of("primitive_survival:chili","primitive_survival:tea_leaves","primitive_survival:coca_leaves","primitive_survival:ginseng","primitive_survival:willow_bark","minecraft:nether_wart","minecraft:shelf_mushroom","minecraft:kelp")){
             BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM,Identifier.parse(id)),(components,context,key)->{
                 components.set(DataComponents.FOOD,new FoodProperties(1,.2F,!id.equals("minecraft:kelp")));
                 components.set(DataComponents.CONSUMABLE,Consumables.DEFAULT_FOOD);

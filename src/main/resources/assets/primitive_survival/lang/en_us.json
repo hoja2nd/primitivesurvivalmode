@@ -1,4 +1,10 @@
 {
+  "item.primitive_survival.nether_flask": "Nether Flask",
+  "item.primitive_survival.lit_nether_flask": "Lit Nether Flask",
+  "primitive.trade.lesson.nether_flask": "Nether Flask Recipe Tablet",
+  "primitive.herb.nether_wart": "Nether Wart",
+  "block.primitive_survival.portal_flame": "Portal Flame",
+  "primitive.culture.piglin": "Piglin",
   "item.primitive_survival.branch": "Medium Branch",
   "item.primitive_survival.thick_branch": "Large Branch",
   "item.primitive_survival.plant_fiber": "Plant Fiber",

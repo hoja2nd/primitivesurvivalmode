@@ -64,6 +64,6 @@ public final class BrewingData {
         }
         return new HerbalDose(herbs.stream().distinct().sorted(Comparator.comparingInt(BrewingData::order)).toList(),List.copyOf(effects.values()));
     }
-    private static int order(String id){return List.of("chili","tea","coca","ginseng","willow","reishi").indexOf(id);}
+    private static int order(String id){return List.of("chili","tea","coca","ginseng","willow","reishi","nether_wart").indexOf(id);}
     public static List<String> herbs(JsonObject row){return row.has("herbs")?row.getAsJsonArray("herbs").asList().stream().map(JsonElement::getAsString).toList():List.of();}
 }

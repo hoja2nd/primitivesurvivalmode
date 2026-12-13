@@ -1,0 +1,36 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:ender_eye",
+    "count": 1
+  },
+  "shapeless": true,
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 1,
+        "count": 1
+      }
+    ]
+  ]
+}

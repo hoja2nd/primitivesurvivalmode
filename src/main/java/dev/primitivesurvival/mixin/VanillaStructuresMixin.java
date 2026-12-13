@@ -15,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class VanillaStructuresMixin {
     @Inject(method="tryGenerateStructure",at=@At("HEAD"),cancellable=true)
     private void primitive$noVanillaStructureStarts(StructureSet.StructureSelectionEntry selected,StructureManager manager,RegistryAccess registries,RandomState random,StructureTemplateManager templates,long seed,ChunkAccess chunk,ChunkPos source,ResourceKey<Level> level,Climate.Sampler climate,CallbackInfoReturnable<Boolean> cir){
-        if(selected.structure().unwrapKey().map(key->key.identifier().getNamespace().equals("minecraft")).orElse(false))cir.setReturnValue(false);
+        if(selected.structure().unwrapKey().map(key->!dev.primitivesurvival.dimensions.DimensionStructures.allowed(key,level)).orElse(false))cir.setReturnValue(false);
     }
 }

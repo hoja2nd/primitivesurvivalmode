@@ -1,0 +1,27 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:blaze_powder",
+    "count": 2
+  },
+  "shapeless": true,
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

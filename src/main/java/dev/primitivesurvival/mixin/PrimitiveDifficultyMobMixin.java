@@ -12,5 +12,5 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Mob.class)
 public abstract class PrimitiveDifficultyMobMixin {
     @ModifyExpressionValue(method="checkDespawn",at=@At(value="INVOKE",target="Lnet/minecraft/world/level/Level;getDifficulty()Lnet/minecraft/world/Difficulty;"))
-    private Difficulty primitive$despawn(Difficulty original){return ((Mob)(Object)this).level() instanceof ServerLevel level&&PrimitiveDifficulty.active(level)?Difficulty.PEACEFUL:original;}
+    private Difficulty primitive$despawn(Difficulty original){return ((Mob)(Object)this).level() instanceof ServerLevel level&&PrimitiveDifficulty.active(level)&&!dev.primitivesurvival.dimensions.DimensionRules.allowed(level,((Mob)(Object)this).getType())?Difficulty.PEACEFUL:original;}
 }

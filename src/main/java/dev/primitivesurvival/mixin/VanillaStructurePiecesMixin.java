@@ -1,19 +1,24 @@
 package dev.primitivesurvival.mixin;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraft.world.level.levelgen.structure.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.chunk.ChunkGenerator;
+
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.primitivesurvival.dimensions.DimensionStructures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.*;
+import org.spongepowered.asm.mixin.Mixin;
+
 @Mixin(StructureStart.class)
 public abstract class VanillaStructurePiecesMixin {
-    @Shadow public abstract Structure getStructure();
-    @Inject(method="placeInChunk",at=@At("HEAD"),cancellable=true)
-    private void primitive$noOldStructureSpillover(WorldGenLevel level,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox box,ChunkPos chunk,CallbackInfo ci){
-        var key=level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(getStructure());
-        if(key!=null&&key.getNamespace().equals("minecraft"))ci.cancel();
+    @WrapMethod(method="placeInChunk")
+    private void primitive$place(WorldGenLevel level,StructureManager manager,ChunkGenerator generator,RandomSource random,
+                                 BoundingBox bounds,ChunkPos chunk,Operation<Void> original) {
+        var start=(StructureStart)(Object)this;
+        var key=manager.registryAccess().lookupOrThrow(Registries.STRUCTURE).getResourceKey(start.getStructure()).orElse(null);
+        if (key!=null && !DimensionStructures.allowed(key,level.getLevel().dimension())) return;
+        DimensionStructures.place(key,()->original.call(level,manager,generator,random,bounds,chunk));
+        if (key==BuiltinStructures.FORTRESS) DimensionStructures.residents(start,level,bounds);
     }
 }

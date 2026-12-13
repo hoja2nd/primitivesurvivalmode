@@ -1,4 +1,10 @@
 {
+  "item.primitive_survival.nether_flask": "네더 화염병",
+  "item.primitive_survival.lit_nether_flask": "점화된 네더 화염병",
+  "primitive.trade.lesson.nether_flask": "네더 화염병 제작법 점토판",
+  "primitive.herb.nether_wart": "네더 사마귀",
+  "block.primitive_survival.portal_flame": "차원 불꽃",
+  "primitive.culture.piglin": "피글린",
   "item.primitive_survival.branch": "중간 나뭇가지",
   "item.primitive_survival.thick_branch": "큰 나뭇가지",
   "item.primitive_survival.plant_fiber": "식물 섬유",

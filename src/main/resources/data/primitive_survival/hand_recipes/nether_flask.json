@@ -1,0 +1,45 @@
+{
+  "category": "technology",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:potent_sulfur",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    },
+    {
+      "item": "primitive_survival:mercury_bottle",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:nether_flask",
+    "count": 1
+  },
+  "shapeless": false,
+  "layouts": [
+    [
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 2,
+        "count": 1
+      }
+    ]
+  ]
+}

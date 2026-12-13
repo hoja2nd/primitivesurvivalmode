@@ -204,6 +204,7 @@
         "primitive_survival:brewing/infuse_chili_tea_ginseng_willow_reishi",
         "primitive_survival:brewing/infuse_chili_coca_ginseng_willow_reishi",
         "primitive_survival:brewing/infuse_tea_coca_ginseng_willow_reishi",
+        "primitive_survival:brewing/nether_wart",
         "primitive_survival:brewing/ultimate"
       ]
     },
@@ -420,6 +421,7 @@
         "primitive_survival:brewing/infuse_tea_willow_reishi",
         "primitive_survival:brewing/infuse_willow",
         "primitive_survival:brewing/infuse_willow_reishi",
+        "primitive_survival:brewing/nether_wart",
         "primitive_survival:brewing/ultimate"
       ],
       "cycle_layout": true

@@ -191,7 +191,7 @@ public final class RecipeLessons2867GameTests {
                     .filter(stack->RecipeLessons.onTablet(stack)!=null).count();
                 if (tablets>0) {
                     sellers++;
-                    check(h,tablets==(npc.pale()?1:2),"Rare sellers carry only their tribe's recipe tablets");
+                    check(h,tablets==(npc.pale() && index%20!=0 ? 1 : 2),"Rare sellers carry only their tribe's recipe tablets");
                 }
                 var loaded=Mercenary288Cases.reload(npc);
                 check(h,IntStream.range(0,stock.getContainerSize()).allMatch(i->ItemStack.matches(stock.getItem(i),loaded.stock().getItem(i))),

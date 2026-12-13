@@ -27,9 +27,20 @@ public final class TradeMenu extends AbstractContainerMenu {
         for(int i=0;i<18;i++)addSlot(new Slot(npcStock,i,246+i%6*18,35+i/6*18){@Override public boolean mayPlace(ItemStack s){return false;}});
         for(int i=0;i<10;i++)addSlot(new Slot(give,i,250+i%5*18,130+i/5*18));
         for(int i=0;i<10;i++)addSlot(new Slot(take,i,40+i%5*18,130+i/5*18){@Override public boolean mayPlace(ItemStack s){return false;}});
+        if (locked && npc instanceof dev.primitivesurvival.dimensions.PiglinMarket.Partner pig)
+            pig.primitive$inventory().menu=this;
         data.set(2,npc instanceof TribeNpc?1:0);addDataSlots(data);if(!locked)data.set(0,7);
     }
     public boolean holds(TradePartner target){return npc==target&&locked&&!closed;}
+    /** Autosaves must include goods temporarily held by the merchant's tray or cursor. */
+    public SimpleContainer ownedStock() {
+        var copy=new SimpleContainer(npcStock.getContainerSize());
+        for (int i=0;i<copy.getContainerSize();i++) copy.setItem(i,npcStock.getItem(i).copy());
+        for (int i=0;i<take.getContainerSize();i++) MaterialPouch.insert(copy,take.getItem(i).copy());
+        if (npcCursor) MaterialPouch.insert(copy,getCarried().copy());
+        return copy;
+    }
+    public void closeTrade(){if (!closed && owner.containerMenu==this && owner instanceof ServerPlayer p) p.closeContainer();}
     public Container npcStock(){return npcStock;}
     public boolean canRecruit(){return data.get(2)==1;}
     public int status(){return data.get(0);}

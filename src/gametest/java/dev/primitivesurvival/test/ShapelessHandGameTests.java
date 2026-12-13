@@ -42,7 +42,7 @@ public final class ShapelessHandGameTests {
                 check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Unrelated extra cell rejects "+entry.getKey());
             }
         }
-        check(h,recipes==179,"The free-position catalog includes the eight hats and omits pale oak planks");
+        check(h,recipes==182,"The free-position catalog includes the eight hats and omits pale oak planks");
         PrimitiveSurvival.LOGGER.info("PRIMITIVE_SHAPELESS_CATALOG recipes={} scatteredPlacements={} extrasRejected={}",recipes,placements,placements);h.succeed();
     }
     @GameTest public void hematiteGrindingAcceptsEveryHammerAndConsumesOneUse(GameTestHelper h) {

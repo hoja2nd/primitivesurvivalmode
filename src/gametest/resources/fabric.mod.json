@@ -9,6 +9,7 @@
   ],
   "entrypoints": {
     "fabric-gametest": [
+      "dev.primitivesurvival.test.DimensionGameTests",
       "dev.primitivesurvival.test.TrophyFursGameTests",
       "dev.primitivesurvival.test.ShovelsAndHorns2880GameTests",
       "dev.primitivesurvival.test.BambooPanda2867GameTests",

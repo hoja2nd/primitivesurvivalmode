@@ -32,6 +32,10 @@ public final class FireTransfer {
     public static InteractionResult use(Player player,Level world,InteractionHand hand,BlockHitResult hit){
         if(player.isSpectator()||!player.isAlive())return InteractionResult.PASS;
         var source=player.getItemInHand(hand);var at=hit.getBlockPos();var state=world.getBlockState(at);
+        if(source.is(dev.primitivesurvival.dimensions.NetherFlask.BOTTLE)&&lit(world,at)){
+            if(world instanceof ServerLevel server)dev.primitivesurvival.dimensions.NetherFlask.light(server,player,hand);
+            return InteractionResult.SUCCESS;
+        }
         if(source.is(ModItems.UNLIT_TORCH)&&lit(world,at)){
             if(world instanceof ServerLevel server){
                 var torch=Torches.igniteUnlit(source,LightingClock.now());

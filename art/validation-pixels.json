@@ -2720,6 +2720,22 @@
     "sha256": "612C767C90A7B7282B5DE58FFF20D1228553E342CF5C89686787B89D8B53A994"
   },
   {
+    "id": "lit_nether_flask",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 24,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      0,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "814504FB421EDA3D98CCF7A8BD62E251C7F1576E7A513947FE11755F80182000"
+  },
+  {
     "id": "longbow",
     "category": "item",
     "width": 32,
@@ -3054,6 +3070,22 @@
     ],
     "seamless_edges": false,
     "sha256": "7DEF470261BF14E831A8046A591C69052F628E82D84593D6245E980B0131B21F"
+  },
+  {
+    "id": "nether_flask",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 20,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "5DB875CC15BBC3ABE8B14498FEB52196712436EA525B3A371AD80A2E1A592754"
   },
   {
     "id": "netherite_ingot",

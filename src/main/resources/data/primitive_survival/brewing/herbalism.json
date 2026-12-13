@@ -1,5 +1,10 @@
 {
   "herbs": {
+    "nether_wart": {
+      "item": "minecraft:nether_wart",
+      "family": "restorative",
+      "effects": [{"id": "minecraft:fire_resistance", "ticks": 1200, "amplifier": 0}]
+    },
     "chili": {
       "item": "primitive_survival:chili",
       "family": "stimulant",
@@ -165,6 +170,7 @@
   },
   "damage_delay_ticks": 100,
   "caps": {
+    "minecraft:fire_resistance": 0,
     "primitive_survival:herbal_attack_speed": 2,
     "primitive_survival:herbal_speed": 2,
     "primitive_survival:herbal_strength": 0,

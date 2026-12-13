@@ -219,6 +219,7 @@ tasks.named('processGametestResources') {
         if(project.hasProperty('beta1Test')) {
             def metadata=new File(destinationDir,'fabric.mod.json')
             def data=new groovy.json.JsonSlurper().parse(metadata)
+            if(project.findProperty('beta1Server')=='dimensions') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.DimensionGameTests']
             if(project.findProperty('beta1Server')=='water2853') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.WaterVillage2853GameTests']
             if(project.findProperty('beta1Server')=='palette2858') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Palette2858GameTests']
             if(project.findProperty('beta1Server')=='paint2856') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Paint2856GameTests']
@@ -241,6 +242,7 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Server')=='trader2815') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Trader2815GameTests']
             if(project.findProperty('beta1Server')=='fire2814') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.FireRoaming2814GameTests']
             data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Beta1ClientTest']
+            if(project.findProperty('beta1Test')=='dimensions') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.DimensionClientTest']
     if(project.findProperty('beta1Test')=='mount2818') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Mount2818ClientTest']
     if(project.findProperty('beta1Test')=='worldgen') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Beta1WorldgenClientTest']
             if(project.findProperty('beta1Test')=='refinement') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRefinementClientTest']

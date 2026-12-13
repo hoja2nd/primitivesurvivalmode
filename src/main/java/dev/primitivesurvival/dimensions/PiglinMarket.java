@@ -1,0 +1,166 @@
+package dev.primitivesurvival.dimensions;
+
+import com.google.gson.*;
+import dev.primitivesurvival.tribes.*;
+import dev.primitivesurvival.carcass.Carcasses;
+import dev.primitivesurvival.world.Geology;
+import java.util.*;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.*;
+import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.monster.piglin.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
+import net.minecraft.world.level.storage.*;
+
+public final class PiglinMarket {
+    private static final Map<Item,Double> prices = new LinkedHashMap<>();
+    private static final List<Item> goods = new ArrayList<>();
+    private static int min,max,quantity;
+
+    public static void initialize() {
+        try (var reader = new java.io.InputStreamReader(Objects.requireNonNull(PiglinMarket.class
+                .getResourceAsStream("/data/primitive_survival/settlements/piglins.json")),java.nio.charset.StandardCharsets.UTF_8)) {
+            var config = JsonParser.parseReader(reader).getAsJsonObject();
+            min=config.get("min_types").getAsInt();
+            max=config.get("max_types").getAsInt();
+            quantity=config.get("max_count").getAsInt();
+            for (String section : List.of("goods","payments")) {
+                for (var entry : config.getAsJsonObject(section).entrySet()) {
+                    Item item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(entry.getKey())).orElseThrow();
+                    double value = entry.getValue().getAsDouble();
+                    if (!Double.isFinite(value) || value<=0 || prices.put(item,value)!=null)
+                        throw new IllegalArgumentException("Invalid piglin price for "+entry.getKey());
+                    if (section.equals("goods")) goods.add(item);
+                }
+            }
+            if (goods.size()!=18 || min<1 || max<min || max>=goods.size() || quantity<1 || quantity>64)
+                throw new IllegalArgumentException("Invalid piglin inventory bounds");
+        } catch (java.io.IOException e) {throw new IllegalStateException(e);}
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity,level)->{
+            if (entity instanceof Partner pig) pig.primitive$inventory();
+        });
+        UseEntityCallback.EVENT.register((player,level,hand,target,hit) -> {
+            if (!(target instanceof AbstractPiglin pig) || player.isSpectator()) return InteractionResult.PASS;
+            if (player instanceof ServerPlayer server) TribeTrade.open(server,(TradePartner)pig);
+            return InteractionResult.SUCCESS;
+        });
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim,source,base,damage,blocked)->{
+            if (damage>0) attacked(victim,source);
+        });
+        ServerLivingEntityEvents.AFTER_DEATH.register(PiglinMarket::attacked);
+    }
+
+    public static List<Item> candidates() {return List.copyOf(goods);}
+    public static double price(ItemStack item) {
+        if (item.is(Items.OBSIDIAN)) return prices.get(Geology.ROCKS.get("obsidian").asItem());
+        if (item.is(Items.NETHER_WART)) return CampMarket.baseValue(item);
+        if (dev.primitivesurvival.metallurgy.Minerals.RETIRED_GEMS.containsKey(item.getItem()))
+            return CampMarket.baseValue(item);
+        return prices.getOrDefault(item.getItem(),0D);
+    }
+
+    public static boolean safe(AbstractPiglin pig,Player player) {
+        return (player.isCreative() || PiglinAi.isWearingSafeArmor(player))
+            && pig.getTarget()!=player && !pig.getBrain().getMemory(MemoryModuleType.ANGRY_AT).filter(player.getUUID()::equals).isPresent()
+            && !pig.getBrain().hasMemoryValue(MemoryModuleType.UNIVERSAL_ANGER);
+    }
+
+    private static void attacked(LivingEntity victim,DamageSource source) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || !(victim.level() instanceof ServerLevel level)) return;
+        if (victim instanceof AbstractPiglin || victim.getType()==EntityTypes.BLAZE &&
+            level.structureManager().getStructureWithPieceAt(victim.blockPosition(),s->s.is(BuiltinStructures.FORTRESS)).isValid())
+            anger(level,player,victim.getBoundingBox(),false);
+    }
+
+    public static void anger(ServerLevel level,ServerPlayer player,net.minecraft.world.phys.AABB area,boolean sight) {
+        if (player.isCreative() || player.isSpectator()) return;
+        for (var pig : level.getEntitiesOfClass(AbstractPiglin.class,area.inflate(16))) {
+            if (!pig.isAdult() || sight && !pig.hasLineOfSight(player)) continue;
+            pig.getBrain().eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+            pig.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT,player.getUUID(),600);
+            pig.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET,player);
+        }
+    }
+
+    public static final class Inventory {
+        public final SimpleContainer stock = new SimpleContainer(18);
+        // Retain purchased gold and jewels for the corpse without advertising them for resale.
+        public final SimpleContainer savings = new SimpleContainer(9);
+        public UUID trader;
+        public TradeMenu menu;
+        public boolean transferred;
+        public Inventory(AbstractPiglin pig) {
+            if (pig.level().isClientSide()) return;
+            var random = new Random(pig.getUUID().getLeastSignificantBits() ^ pig.getUUID().getMostSignificantBits());
+            var choices = new ArrayList<>(goods);
+            Collections.shuffle(choices,random);
+            int count = random.nextInt(min,max+1);
+            for (int i=0;i<count;i++) {
+                var item=choices.get(i);
+                int limit = prices.get(item)>=9 ? 1 : quantity;
+                stock.setItem(i,new ItemStack(item,random.nextInt(1,limit+1)));
+            }
+        }
+        public void save(ValueOutput out) {
+            write(out,"PrimitivePiglinStock",menu==null?stock:menu.ownedStock());
+            write(out,"PrimitivePiglinSavings",savings);
+            out.putBoolean("PrimitivePiglinTransferred",transferred);
+        }
+        private static void write(ValueOutput out,String name,SimpleContainer bag) {
+            out.store(name,ItemStack.OPTIONAL_CODEC.listOf(),java.util.stream.IntStream.range(0,bag.getContainerSize()).mapToObj(bag::getItem).toList());
+        }
+        public void load(ValueInput in) {
+            read(in,"PrimitivePiglinStock",stock);
+            read(in,"PrimitivePiglinSavings",savings);
+            transferred=in.getBooleanOr("PrimitivePiglinTransferred",false);
+        }
+        private static void read(ValueInput in,String name,SimpleContainer bag) {
+            in.read(name,ItemStack.OPTIONAL_CODEC.listOf()).ifPresent(list->{
+                bag.clearContent();
+                for(int i=0;i<Math.min(list.size(),bag.getContainerSize());i++) bag.setItem(i,list.get(i));
+            });
+        }
+    }
+
+    public interface Partner extends TradePartner {
+        Inventory primitive$inventory();
+        @Override default SimpleContainer stock(){return primitive$inventory().stock;}
+        @Override default boolean acquireTrader(UUID player) {
+            var inv=primitive$inventory();
+            if (inv.trader!=null && !inv.trader.equals(player)) return false;
+            inv.trader=player;
+            return true;
+        }
+        @Override default void releaseTrader(UUID player) {
+            if (player.equals(primitive$inventory().trader)) {
+                primitive$inventory().trader=null;
+                primitive$inventory().menu=null;
+            }
+        }
+        @Override default boolean tradeAllowed(Player p) {
+            var pig=(AbstractPiglin)entity();
+            var inv=primitive$inventory();
+            return pig.isAlive() && pig.isAdult() && p.isAlive() && !p.isSpectator() && pig.level()==p.level()
+                && (inv.trader==null || inv.trader.equals(p.getUUID())) && safe(pig,p);
+        }
+        @Override default String culture(){return "piglin";}
+        @Override default void caught(ServerPlayer p){anger(p.level(),p,entity().getBoundingBox(),false);}
+        @Override default void sold(ServerPlayer p){entity().setPersistenceRequired();}
+        default void corpse(ServerLevel world) {
+            var inv=primitive$inventory();
+            if (inv.transferred) return;
+            inv.transferred=true;
+            if (inv.menu!=null) inv.menu.closeTrade();
+            Carcasses.createHumanoid(world,entity(),List.of(stock(),inv.savings),ItemStack.EMPTY);
+        }
+    }
+}

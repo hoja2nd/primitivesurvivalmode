@@ -62,6 +62,8 @@ def designs():
     result['item'].update(shovel_items())
     result['item'].update(fishing_items())
     result['item'].update(trophy_fur_items())
+    from pixel_art.nether_flask import flasks
+    result['item'].update(flasks())
     horn = native_recolor('mouflon_horn')
     horn.note = 'Original 16px horn silhouette and shading positions with the mouflon palette.'
     horn.pixel_source = 'scripts/pixel_art/mouflon_horn.py'

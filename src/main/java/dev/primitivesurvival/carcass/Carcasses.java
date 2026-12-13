@@ -61,7 +61,7 @@ public final class Carcasses {
     public static CarcassEntity create(ServerLevel world,net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader npc,net.minecraft.world.Container stock,ItemStack reserve){
         return createHumanoid(world,npc,List.of(stock,npc.getInventory()),reserve);
     }
-    private static CarcassEntity createHumanoid(ServerLevel world,LivingEntity npc,List<? extends net.minecraft.world.Container> bags,ItemStack reserve){
+    public static CarcassEntity createHumanoid(ServerLevel world,LivingEntity npc,List<? extends net.minecraft.world.Container> bags,ItemStack reserve){
         var corpse=blank(world,npc);corpse.appearance(npc);
         var gear=new EquipmentSlot[]{EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND,EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
         int[] cells={0,3,4,5,6,7};for(int i=0;i<gear.length;i++){corpse.setItem(cells[i],npc.getItemBySlot(gear[i]).copy());npc.setItemSlot(gear[i],ItemStack.EMPTY);}
@@ -79,7 +79,7 @@ public final class Carcasses {
         if(!animal.isBaby()){
             String kind=BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).getPath();
             var profile=WildlifeConfig.get(kind);int meat=animal instanceof WildAnimal?profile.meat():4,hide=animal instanceof WildAnimal?profile.hide():2,bones=CarcassYields.bones(animal),antlers=animal instanceof WildAnimal?profile.antlers():0;
-            Item food=switch(kind){case "deer"->animal.isOnFire()?ModItems.COOKED_VENISON:ModItems.VENISON;case "cow","mooshroom","aurochs"->animal.isOnFire()?Items.COOKED_BEEF:Items.BEEF;case "boar","pig"->animal.isOnFire()?Items.COOKED_PORKCHOP:Items.PORKCHOP;case "sheep","mouflon"->animal.isOnFire()?Items.COOKED_MUTTON:Items.MUTTON;case "rabbit"->animal.isOnFire()?Items.COOKED_RABBIT:Items.RABBIT;case "chicken"->animal.isOnFire()?Items.COOKED_CHICKEN:Items.CHICKEN;default->animal.isOnFire()?ModItems.COOKED_GAME_MEAT:ModItems.GAME_MEAT;};
+            Item food=switch(kind){case "deer"->animal.isOnFire()?ModItems.COOKED_VENISON:ModItems.VENISON;case "cow","mooshroom","aurochs"->animal.isOnFire()?Items.COOKED_BEEF:Items.BEEF;case "boar","pig","hoglin"->animal.isOnFire()?Items.COOKED_PORKCHOP:Items.PORKCHOP;case "sheep","mouflon"->animal.isOnFire()?Items.COOKED_MUTTON:Items.MUTTON;case "rabbit"->animal.isOnFire()?Items.COOKED_RABBIT:Items.RABBIT;case "chicken"->animal.isOnFire()?Items.COOKED_CHICKEN:Items.CHICKEN;default->animal.isOnFire()?ModItems.COOKED_GAME_MEAT:ModItems.GAME_MEAT;};
             Item skin=kind.equals("rabbit")?Items.RABBIT_HIDE:(kind.equals("chicken")||kind.equals("parrot"))?Items.FEATHER:Items.LEATHER;
             if(animal instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep){skin=Items.WOOL.pick(sheep.getColor());hide=sheep.isSheared()?0:2;}
             if(kind.equals("mouflon"))skin=Items.WOOL.pick(DyeColor.BROWN);

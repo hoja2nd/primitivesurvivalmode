@@ -15,6 +15,7 @@ public final class PrimitiveSurvival implements ModInitializer {
         ModComponents.initialize();
         dev.primitivesurvival.appearance.PlayerAppearance.initialize();
         ModItems.initialize();
+        dev.primitivesurvival.dimensions.NetherFlask.initialize();
         dev.primitivesurvival.equipment.TrophyFurs.initialize();
         dev.primitivesurvival.painting.Paints.initialize();
         dev.primitivesurvival.painting.PaintBoxes.initialize();
@@ -60,6 +61,8 @@ public final class PrimitiveSurvival implements ModInitializer {
         dev.primitivesurvival.carcass.Carcasses.initialize();
         dev.primitivesurvival.tribes.MolarReputation.initialize();
         dev.primitivesurvival.tribes.Tribes.initialize();
+        dev.primitivesurvival.dimensions.PiglinMarket.initialize();
+        dev.primitivesurvival.dimensions.DimensionStructures.initialize();
         dev.primitivesurvival.tribes.CampDoors.initialize();
         dev.primitivesurvival.tribes.CampProperty.initialize();
         dev.primitivesurvival.fire.LightingClock.initialize();

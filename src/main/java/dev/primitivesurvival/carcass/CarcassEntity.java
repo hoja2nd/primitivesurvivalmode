@@ -90,7 +90,7 @@ public final class CarcassEntity extends Mob implements Container {
     public boolean sheared(){return entityData.get(SHEARED);}
     public void woolTaken(){if(species().equals("minecraft:sheep"))entityData.set(SHEARED,true);}
     public String species(){return entityData.get(SPECIES);}public void species(String value){entityData.set(SPECIES,value.equals("primitive_survival:wild_wolf")?"minecraft:wolf":value);if(humanoid()&&items.size()==4){var old=items;items=NonNullList.withSize(36,ItemStack.EMPTY);for(int i=0;i<4;i++)items.set(i,old.get(i));}}
-    public boolean humanoid(){return species().equals("minecraft:wandering_trader")||(species().equals("primitive_survival:tribesman")||species().equals("primitive_survival:pale_tribesman"))||species().equals("primitive_survival:neanderthal")||species().startsWith("primitive_survival:tribe_");}
+    public boolean humanoid(){return species().equals("minecraft:piglin")||species().equals("minecraft:piglin_brute")||species().equals("minecraft:wandering_trader")||(species().equals("primitive_survival:tribesman")||species().equals("primitive_survival:pale_tribesman"))||species().equals("primitive_survival:neanderthal")||species().startsWith("primitive_survival:tribe_");}
     public boolean toothAvailable(){return species().equals("primitive_survival:neanderthal")&&!entityData.get(TOOTH_TAKEN);}
     public boolean collectTooth(ServerPlayer player){
         if(!toothAvailable()||!getItem(35).isEmpty()||!stillValid(player)||!player.isAlive()||player.isSpectator()||player.level()!=level()||!(player.containerMenu instanceof CorpseInventoryMenu menu)||!menu.holds(this))return false;

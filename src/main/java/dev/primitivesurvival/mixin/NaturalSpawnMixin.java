@@ -14,6 +14,12 @@ public abstract class NaturalSpawnMixin {
         boolean natural=reason==EntitySpawnReason.NATURAL||reason==EntitySpawnReason.CHUNK_GENERATION;
         var profile=dev.primitivesurvival.entities.AnimalAIConfig.get(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
         if(natural&&profile!=null&&profile.has("territorial")&&world.getLevel().getServer().isSameThread()&&!dev.primitivesurvival.tribes.CampTerritories.clear(world.getLevel(),net.minecraft.world.phys.Vec3.atBottomCenterOf(pos),profile.warn()+type.getDimensions().width()/2+2)){cir.setReturnValue(false);return;}
+        if(dev.primitivesurvival.dimensions.DimensionRules.deny(world.getLevel(),type,reason)){cir.setReturnValue(false);return;}
+        if(dev.primitivesurvival.dimensions.DimensionRules.allowed(world.getLevel(),type)){
+            if(natural && type==EntityTypes.ENDERMAN && world.getLevel().dimension()==net.minecraft.world.level.Level.NETHER
+                && !world.getBiome(pos).is(net.minecraft.world.level.biome.Biomes.WARPED_FOREST))cir.setReturnValue(false);
+            return;
+        }
         if(type.getCategory()==MobCategory.MONSTER&&dev.primitivesurvival.difficulty.PrimitiveDifficulty.active(world.getLevel())){cir.setReturnValue(false);return;}
         if(!Tribes.fantasySpawnAllowed(type,reason)||!dev.primitivesurvival.entities.Wildlife.naturalSpawnAllowed(type,reason)||natural&&type==EntityTypes.GLOW_SQUID)cir.setReturnValue(false);
     }
