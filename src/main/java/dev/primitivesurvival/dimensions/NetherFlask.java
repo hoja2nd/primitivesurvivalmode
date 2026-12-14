@@ -7,6 +7,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import dev.primitivesurvival.storage.MaterialPouch;
 import net.minecraft.sounds.*;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
@@ -54,13 +56,17 @@ public final class NetherFlask extends ThrowableItemProjectile {
             .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true)) {
             @Override public InteractionResult use(Level level,Player player,InteractionHand hand) {
                 var stack = player.getItemInHand(hand);
-                var other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-                if (stack.is(BOTTLE) && Campfires.ignition(other)) {
-                    if (level instanceof ServerLevel server) {
-                        light(server,player,hand);
-                        if (Embers.is(other)) other.consume(1,player);
+                if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+                var source = stack.is(BOTTLE) ? Campfires.ignitionSource(player,hand) : ItemStack.EMPTY;
+                if (!source.isEmpty()) {
+                    light(server,player,hand);
+                    if (Embers.is(source)) {
+                        source.consume(1,player);
+                        player.getInventory().setChanged();
+                        if (player instanceof ServerPlayer owner) MaterialPouch.get(owner).setChanged();
                     }
-                } else if (level instanceof ServerLevel server) {
+                    player.inventoryMenu.broadcastChanges();
+                } else {
                     Projectile.spawnProjectileFromRotation(NetherFlask::new,server,stack,player,-10,.85F,1F);
                     server.playSound(null,player.blockPosition(),SoundEvents.SPLASH_POTION_THROW,SoundSource.PLAYERS,.55F,1F);
                     stack.consume(1,player);

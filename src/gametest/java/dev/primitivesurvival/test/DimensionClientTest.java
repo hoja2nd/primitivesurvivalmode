@@ -500,6 +500,28 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.waitTicks(10);
             c.takeScreenshot("nether-fire-bottles");
             c.runOnClient(mc->mc.player.closeContainer());
+            c.waitTicks(4);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                p.getInventory().clearContent();
+                p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(NetherFlask.BOTTLE));
+                var torch=new ItemStack(dev.primitivesurvival.fire.Torches.ITEM);
+                dev.primitivesurvival.fire.Torches.start(torch);
+                p.getInventory().setItem(35,torch);
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitFor(mc->mc.player.getMainHandItem().is(NetherFlask.BOTTLE) && mc.player.getOffhandItem().isEmpty()
+                && mc.player.getInventory().getItem(35).is(dev.primitivesurvival.fire.Torches.ITEM),100);
+            c.runOnClient(mc->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+            c.waitFor(mc->mc.player.getMainHandItem().is(NetherFlask.LIT),100);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var torch=p.getInventory().getItem(35);
+                check(p.getMainHandItem().is(NetherFlask.LIT) && torch.is(dev.primitivesurvival.fire.Torches.ITEM)
+                    && torch.getCount()==1,"Real inventory ignition, held="+p.getMainHandItem()+" source="+torch);
+                PrimitiveSurvival.LOGGER.info("FLASK_INVENTORY_OK slot=35 torches=1");
+            });
         }
     }
 }

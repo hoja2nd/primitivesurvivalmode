@@ -2772,7 +2772,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 18,
+    "colors": 24,
     "semiTransparent": 0,
     "occupiedBounds": [
       6,
@@ -2781,7 +2781,7 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "9913A568D44C6ACDEDBBADC5FC1466F7CA32C0C8B5EDAAE3CE885A20C5D22EBD"
+    "sha256": "97D4FB293D26FE00A3C6AE27786038FD8EF70B7705158FC0080AC14E5508C66D"
   },
   {
     "id": "longbow",
@@ -3124,7 +3124,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 15,
+    "colors": 21,
     "semiTransparent": 0,
     "occupiedBounds": [
       6,
@@ -3133,7 +3133,7 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "988CE65A6069155FE52E0568B42B6A709A629C0E22AB2DBC6A92354D5BAD57D5"
+    "sha256": "AFBAAF85F56E4F072F1DF0C43F870E75038A3FDD829FA0217E1992F99F7772E4"
   },
   {
     "id": "netherite_ingot",

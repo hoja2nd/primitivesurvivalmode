@@ -95,12 +95,8 @@ public final class Tobacco {
         if(ticks>0&&p.isAlive()){p.addEffect(new MobEffectInstance(EFFECT,PipeFuel.effectTicks(ticks),0,false,true,true));EXHALE.put(p,PipeFuel.exhaleTicks(ticks));calmHive(p);}
     }
     private static void smoke(ServerPlayer p,int age){var look=p.getLookAngle();var at=p.getEyePosition().add(look.scale(.42)).add(0,-.12,0);p.level().sendParticles(ParticleTypes.WHITE_SMOKE,at.x,at.y,at.z,age>10?6:3,.07,.035,.07,.022);if(age%4==0)p.level().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,at.x,at.y,at.z,1,.025,.02,.025,.006);}
-    private static boolean ignition(ItemStack source,Player p){return !source.isEmpty()&&Campfires.ignition(source)&&(!dev.primitivesurvival.Embers.is(source)||source.getOrDefault(dev.primitivesurvival.ModComponents.EMBER_DEADLINE,p.level().getGameTime()+1)>p.level().getGameTime());}
     public static ItemStack ignitionSource(Player p,InteractionHand hand){
-        var other=p.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);if(ignition(other,p))return other;
-        for(int i=0;i<p.getInventory().getContainerSize();i++){var s=p.getInventory().getItem(i);if(ignition(s,p))return s;}
-        if(p instanceof ServerPlayer server)for(var s:dev.primitivesurvival.storage.MaterialPouch.get(server).items)if(ignition(s,p))return s;
-        return ItemStack.EMPTY;
+        return Campfires.ignitionSource(p,hand);
     }
     public static ItemStack powderSource(Player p,InteractionHand hand){
         var other=p.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);if(other.is(POWDER))return other;

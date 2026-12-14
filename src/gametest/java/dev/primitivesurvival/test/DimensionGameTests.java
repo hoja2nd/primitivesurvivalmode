@@ -69,6 +69,52 @@ public final class DimensionGameTests {
         h.succeed();
     }
 
+    @GameTest public void carriedFlaskIgnition(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var w=h.getLevel();
+        var bag=p.getInventory();
+        var pouch=dev.primitivesurvival.storage.MaterialPouch.get(p);
+        var main=InteractionHand.MAIN_HAND;
+        var off=InteractionHand.OFF_HAND;
+        var spent=new ItemStack(dev.primitivesurvival.ModItems.EMBER);
+        spent.set(dev.primitivesurvival.ModComponents.EMBER_DEADLINE,w.getGameTime());
+        bag.setItem(9,spent);
+        bag.setItem(10,new ItemStack(dev.primitivesurvival.fire.Lanterns.ITEM));
+        check(h,dev.primitivesurvival.fire.Campfires.ignitionSource(p,main).isEmpty(),"Cold lamp and expired ember ignored");
+        bag.setItem(35,new ItemStack(Items.TORCH,3));
+        p.setItemInHand(main,new ItemStack(NetherFlask.BOTTLE));
+        p.getMainHandItem().use(w,p,main);
+        check(h,p.getMainHandItem().is(NetherFlask.LIT) && bag.getItem(35).getCount()==3 && spent.getCount()==1,"Last inventory slot lights without consuming torch");
+        check(h,w.getEntitiesOfClass(NetherFlask.class,p.getBoundingBox().inflate(2)).isEmpty(),"First use only lights");
+        p.getMainHandItem().use(w,p,main);
+        var thrown=w.getEntitiesOfClass(NetherFlask.class,p.getBoundingBox().inflate(2));
+        check(h,thrown.size()==1 && thrown.getFirst().getItem().is(NetherFlask.LIT) && p.getMainHandItem().isEmpty(),"Second use throws with ignition still carried");
+        thrown.getFirst().discard();
+        bag.setItem(35,ItemStack.EMPTY);
+        var ember=new ItemStack(dev.primitivesurvival.ModItems.EMBER);
+        dev.primitivesurvival.Embers.resume(ember,w);
+        bag.setItem(17,ember);
+        p.setItemInHand(off,new ItemStack(NetherFlask.BOTTLE));
+        p.getOffhandItem().use(w,p,off);
+        check(h,p.getOffhandItem().is(NetherFlask.LIT) && bag.getItem(17).isEmpty() && !spent.isEmpty(),"Offhand bottle consumes only the live inventory ember");
+        p.setItemInHand(off,ItemStack.EMPTY);
+        long now=dev.primitivesurvival.fire.LightingClock.now();
+        var lamp=dev.primitivesurvival.fire.Lanterns.ignite(dev.primitivesurvival.fire.Lanterns.refill(bag.getItem(10),now),now);
+        bag.setItem(5,lamp);
+        p.setItemInHand(main,new ItemStack(NetherFlask.BOTTLE));
+        p.getMainHandItem().use(w,p,main);
+        check(h,p.getMainHandItem().is(NetherFlask.LIT) && dev.primitivesurvival.fire.Lanterns.burning(bag.getItem(5),now),"Hotbar lamp remains lit");
+        bag.setItem(5,ItemStack.EMPTY);
+        var reserve=new ItemStack(dev.primitivesurvival.ModItems.EMBER);
+        dev.primitivesurvival.Embers.resume(reserve,w);
+        pouch.setItem(1,reserve);
+        p.setItemInHand(main,new ItemStack(NetherFlask.BOTTLE));
+        p.getMainHandItem().use(w,p,main);
+        check(h,p.getMainHandItem().is(NetherFlask.LIT) && pouch.getItem(1).isEmpty(),"Pouch source charged once");
+        p.discard();
+        h.succeed();
+    }
+
     @GameTest public void flaskImpactAndRevalidation(GameTestHelper h) {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);

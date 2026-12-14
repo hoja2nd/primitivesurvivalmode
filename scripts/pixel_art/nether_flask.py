@@ -9,7 +9,7 @@ def vessel(lit):
     rim, glass, edge, shine = '#293f4b', '#537482', '#91b6c1', '#e4f4f1'
     deep, shade, mid, light, silver = '#424854', '#636d7a', '#8e98a3', '#b8c1c7', '#e0e3df'
     ochre, amber, yellow = '#815219', '#df9f20', '#ffdf48'
-    blue, ice = '#429ac7', '#91f4ff'
+    ice = '#91f4ff'
 
     # Preserve the mercury bottle's stepped shoulders, broad foot and narrow neck.
     p.poly([(12,6),(20,6),(21,12),(26,16),(26,26),(22,30),(10,30),(6,26),(6,16),(11,12)], rim)
@@ -33,15 +33,12 @@ def vessel(lit):
     p.dot(9,22,shine)
     p.line([(23,22),(23,24)], silver)
 
-    # Each grain has a single bright face. No gemstone or colored stopper.
-    for x,y in [(13,18),(20,19),(16,22),(11,24),(20,26)]:
-        p.dot(x,y+1,ochre)
-        p.dot(x+1,y,amber)
-        p.dot(x,y,yellow)
-    for x,y in [(17,18),(12,21),(19,23)]:
-        p.dot(x,y+1,blue)
-        p.dot(x+1,y,blue)
-        p.dot(x,y,ice)
+    # One isolated texel per grain. Contrast the pale dust against the darker metal.
+    for x,y,color in [(12,18,'#ffd52c'), (20,19,'#ffeba0'), (16,21,'#ffe756'),
+                      (11,24,'#ffef71'), (20,26,'#ffc52e')]:
+        p.dot(x,y,color)
+    for x,y,color in [(17,18,'#65d5ff'), (12,21,ice), (19,23,'#c4f6ff')]:
+        p.dot(x,y,color)
 
     # Glass lip, short plug and bent sulfur-coated wick.
     p.rect((10,5,22,8),rim)
