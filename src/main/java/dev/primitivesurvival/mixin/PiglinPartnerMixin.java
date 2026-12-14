@@ -22,6 +22,9 @@ public abstract class PiglinPartnerMixin implements PiglinMarket.Partner {
     @Inject(method="customServerAiStep",at=@At("TAIL"))
     private void primitive$garden(ServerLevel level,CallbackInfo ci) {
         var pig=(AbstractPiglin)(Object)this;
+        if ((pig.tickCount+pig.getId())%80==0 && pig.hasHome() && primitive$inventory().trader==null
+            && level.dimension()==net.minecraft.world.level.Level.NETHER)
+            dev.primitivesurvival.dimensions.NetherPopulation.returnToPost(pig);
         if (pig.isAdult() && (pig.tickCount+pig.getId())%200==0 && pig.getTarget()==null
             && primitive$inventory().trader==null) dev.primitivesurvival.dimensions.DimensionStructures.garden(level,pig);
     }

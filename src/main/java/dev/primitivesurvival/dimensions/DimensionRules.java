@@ -26,6 +26,9 @@ public final class DimensionRules {
             builder->builder.persistent(BlockPos.CODEC));
     private static final Set<ServerLevel> READY=Collections.newSetFromMap(new WeakHashMap<>());
 
+    private static final Map<ServerLevel,BlockPos> ACTIVE_EXIT=new WeakHashMap<>();
+    public static BlockPos exitPosition(ServerLevel level){return ACTIVE_EXIT.get(level);}
+
     public static void initialize() {
         BiomeModifications.create(Identifier.parse("primitive_survival:dimension_ecology"))
             .add(ModificationPhase.REMOVALS,BiomeSelectors.all(),context->{
@@ -50,7 +53,7 @@ public final class DimensionRules {
         ServerTickEvents.END_LEVEL_TICK.register(level->{
             if (level.dimension()==Level.END && !level.players().isEmpty() && !READY.contains(level)) ensureExit(level);
         });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server->READY.clear());
+        ServerLifecycleEvents.SERVER_STOPPED.register(server->{READY.clear(); ACTIVE_EXIT.clear();});
     }
 
     public static boolean allowed(Level level,EntityType<?> type) {
@@ -71,14 +74,15 @@ public final class DimensionRules {
         // Arrival is at x=100. With short view distances the origin chunk may not yet be loaded.
         var central=level.getChunkAt(BlockPos.ZERO);
         var saved=central.getAttached(EXIT);
-        if (saved!=null && level.getBlockState(saved.east()).is(Blocks.END_PORTAL)) return;
+        if (saved!=null && level.getBlockState(saved.east()).is(Blocks.END_PORTAL)) {ACTIVE_EXIT.put(level,saved);return;}
         var origin=saved==null?BlockPos.ZERO:saved;
         var top=origin.atY(level.getChunkAt(origin).getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,origin.getX(),origin.getZ()));
         for(int y=top.getY();y>=level.getMinY()+1;y--) {
             var center=origin.atY(y);
-            if (level.getBlockState(center.east()).is(Blocks.END_PORTAL)) return;
+            if (level.getBlockState(center.east()).is(Blocks.END_PORTAL)) {ACTIVE_EXIT.put(level,center);return;}
             if (level.getBlockState(center).is(Blocks.BEDROCK) && level.getBlockState(center.east(3)).is(Blocks.BEDROCK)
                 && level.getBlockState(center.west(3)).is(Blocks.BEDROCK)) {
+                ACTIVE_EXIT.put(level,center);
                 for(var p:BlockPos.betweenClosed(center.offset(-2,0,-2),center.offset(2,0,2)))
                     if (p.closerThan(center,2.5) && level.isEmptyBlock(p)) level.setBlockAndUpdate(p,Blocks.END_PORTAL.defaultBlockState());
                 return;
@@ -95,6 +99,7 @@ public final class DimensionRules {
             if (clear) {
                 new EndPodiumFeature(true).place(level,level.getChunkSource().getGenerator(),level.getRandom(),site);
                 central.setAttached(EXIT,site);
+                ACTIVE_EXIT.put(level,site);
                 dev.primitivesurvival.PrimitiveSurvival.LOGGER.info("Active End return portal at {}",site);
                 return;
             }
@@ -107,6 +112,7 @@ public final class DimensionRules {
         if (fallback.getY()+4<=level.getMaxY()) {
             new EndPodiumFeature(true).place(level,level.getChunkSource().getGenerator(),level.getRandom(),fallback);
             central.setAttached(EXIT,fallback);
+            ACTIVE_EXIT.put(level,fallback);
         } else dev.primitivesurvival.PrimitiveSurvival.LOGGER.warn("No room for an End podium near {}",top);
     }
 }

@@ -68,7 +68,7 @@ public final class Beta1GameTests {
     }
     @GameTest public void chickensHaveExactlyFourFeathersInPersistentCarcass(GameTestHelper h){
         var chicken=EntityTypes.CHICKEN.create(h.getLevel(),EntitySpawnReason.COMMAND);var body=Carcasses.create(h.getLevel(),chicken);
-        check(h,body.getItem(1).is(Items.FEATHER)&&body.getItem(1).getCount()==4&&body.getItem(0).getCount()==1,"Adult chicken gives4 feathers and one meat for its small body");var loaded=reload(body);check(h,loaded.getItem(1).getCount()==4,"Feathers persist");chicken.setBaby(true);var baby=Carcasses.create(h.getLevel(),chicken);check(h,baby.getItem(1).getCount()==4&&baby.getItem(0).isEmpty(),"Every chicken gives4 feathers; baby meat remains absent");h.succeed();
+        check(h,body.getItem(1).is(Items.FEATHER)&&body.getItem(1).getCount()==4&&body.getItem(0).getCount()==1,"Adult chicken gives4 feathers and one meat for its small body");var loaded=reload(body);check(h,loaded.getItem(1).getCount()==4,"Feathers persist");chicken.setBaby(true);var baby=Carcasses.create(h.getLevel(),chicken);check(h,baby.getItem(1).getCount()==2&&baby.getItem(0).getCount()==1,"Chick has one meat, half the feathers and no mature materials");h.succeed();
     }
     @GameTest public void oneDropClearsTimedAndOrdinaryItemsWithoutSecondConsumption(GameTestHelper h){
         var p=player(h);

@@ -3,6 +3,8 @@ package dev.primitivesurvival.test;
 import dev.primitivesurvival.brewing.*;
 import dev.primitivesurvival.carcass.CarcassEntity;
 import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.combat.Archery;
+import dev.primitivesurvival.combat.MetalWeapons;
 import dev.primitivesurvival.dimensions.*;
 import dev.primitivesurvival.metallurgy.Minerals;
 import dev.primitivesurvival.tribes.*;
@@ -88,6 +90,77 @@ public final class DimensionGameTests {
         });
     }
 
+    @GameTest public void babyCarcassesAndPiglinNuggets(GameTestHelper h) {
+        var w=h.getLevel();
+        for(var type:List.of(EntityTypes.COW,EntityTypes.CHICKEN,EntityTypes.PIG,EntityTypes.TURTLE,EntityTypes.SHEEP,EntityTypes.PIGLIN)) {
+            var mob=(Mob)type.create(w,EntitySpawnReason.COMMAND);
+            mob.setBaby(true);
+            mob.setPos(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,2,2))));
+            w.addFreshEntity(mob);
+            mob.hurtServer(w,mob.damageSources().genericKill(),10000);
+            var bodies=w.getEntitiesOfClass(CarcassEntity.class,mob.getBoundingBox().inflate(3),e->mob.getUUID().equals(e.source()));
+            check(h,bodies.size()==1,"One real baby body "+type);
+            var body=bodies.getFirst();
+            var loaded=Mercenary288Cases.reload(body);
+            check(h,loaded.baby() && loaded.clientVisual() instanceof LivingEntity visual && visual.isBaby(),"Baby visual persists "+type);
+            if(mob instanceof Piglin) {
+                int gold=loaded.countItem(Items.GOLD_NUGGET);
+                check(h,loaded.getBbWidth()<1.3F && gold<=9 && body.countItem(Items.GOLD_NUGGET)==gold,"Small piglin body and saved gold roll");
+                for(int i=0;i<loaded.getContainerSize();i++)
+                    check(h,loaded.getItem(i).isEmpty() || loaded.getItem(i).is(Items.GOLD_NUGGET),"No adult trade stock");
+            } else {
+                var adult=(Mob)type.create(w,EntitySpawnReason.COMMAND);
+                var full=dev.primitivesurvival.carcass.Carcasses.create(w,adult);
+                check(h,!loaded.getItem(0).isEmpty() && portions(loaded)<portions(full),"Reduced young animal loot "+type);
+                adult.discard();full.discard();
+            }
+            loaded.discard();body.discard();mob.discard();
+        }
+        h.succeed();
+    }
+
+    private static int portions(CarcassEntity body){
+        return IntStream.range(0,body.getContainerSize()).map(i->body.getItem(i).getCount()).sum();
+    }
+
+    @GameTest public void piglinLimitedStoneArrowsAndGoldLoot(GameTestHelper h) {
+        var w=h.getLevel();
+        for(String kind:List.of("axe","longsword","spear")) {
+            var item=new ItemStack(MetalWeapons.ITEMS.get("gold_"+kind));
+            var bronze=new ItemStack(MetalWeapons.ITEMS.get("bronze_"+kind));
+            check(h,dev.primitivesurvival.CombatRules.damage(item)==dev.primitivesurvival.CombatRules.damage(bronze)-1 && item.getMaxDamage()==32,"Loot stats "+kind);
+        }
+        var archer=EntityTypes.PIGLIN.create(w,EntitySpawnReason.COMMAND);
+        archer.setPos(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,3,2))));
+        archer.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.CROSSBOW));
+        PiglinArchery.equip(archer);
+        var bag=archer.getInventory();
+        check(h,bag.countItem(Archery.ARROW)>=6 && bag.countItem(Archery.ARROW)<=16 && bag.countItem(MetalWeapons.goldSword())==1,"One finite kit");
+        bag.removeItemType(Archery.ARROW,bag.countItem(Archery.ARROW)-2);
+        var target=EntityTypes.COW.create(w,EntitySpawnReason.COMMAND);
+        target.setPos(archer.position().add(0,0,4));
+        for(int shot=1;shot<=2;shot++) {
+            var bow=archer.getMainHandItem();
+            bow.getItem().onUseTick(w,archer,bow,0);
+            check(h,CrossbowItem.isCharged(bow) && archer.getInventory().countItem(Archery.ARROW)==2-shot,"One real arrow moved to chamber");
+            var next=Mercenary288Cases.reload(archer);
+            archer.discard();archer=next;
+            check(h,archer.getInventory().countItem(Archery.ARROW)==2-shot && archer.getMainHandItem().is(Items.CROSSBOW),"Loaded last arrow survives reload");
+            archer.performRangedAttack(target,1);
+            var shooter=archer;
+            var arrows=w.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.AbstractArrow.class,archer.getBoundingBox().inflate(3),e->e.getOwner()==shooter);
+            check(h,arrows.size()==1 && arrows.getFirst() instanceof Archery.StoneArrow,"Exactly one mod arrow");
+            arrows.forEach(Entity::discard);
+        }
+        check(h,archer.getMainHandItem().is(MetalWeapons.goldSword()) && archer.getInventory().countItem(Items.CROSSBOW)==1,"Sword immediately after final shot");
+        w.addFreshEntity(archer);
+        archer.hurtServer(w,archer.damageSources().genericKill(),10000);
+        var id=archer.getUUID();
+        var body=w.getEntitiesOfClass(CarcassEntity.class,archer.getBoundingBox().inflate(3),e->id.equals(e.source())).getFirst();
+        check(h,body.countItem(MetalWeapons.goldSword())==1 && body.countItem(Items.CROSSBOW)==1 && body.countItem(Archery.ARROW)==0,"Spent ammunition stays spent in loot");
+        body.discard();target.discard();h.succeed();
+    }
+
     @GameTest public void piglinEscrowDeathAndReload(GameTestHelper h) {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);
@@ -121,7 +194,7 @@ public final class DimensionGameTests {
             check(h,IntStream.range(0,18).allMatch(i->ItemStack.matches(stock.getItem(i),copy.stock().getItem(i)))
                 && copy.primitive$inventory().savings.countItem(Items.DIAMOND)==4,"NBT preserves exact balance");
             copy.entity().discard();
-            var held=new ItemStack(Items.GOLDEN_AXE);
+            var held=new ItemStack(pig instanceof PiglinBrute ? MetalWeapons.goldAxe() : MetalWeapons.goldSword());
             held.setDamageValue(7);
             pig.setItemSlot(EquipmentSlot.MAINHAND,held.copy());
             var left=stock.getItem(1).copy();
@@ -171,6 +244,63 @@ public final class DimensionGameTests {
         check(h,HandCrafting.craft(p,"primitive_survival:ender_eye",1,Map.of(),false).equals("crafted:1")
             && p.inventoryMenu.getCarried().is(Items.ENDER_EYE),"Native eye");
         p.discard();
+        h.succeed();
+    }
+
+    @GameTest public void piglinSpawnArmor(GameTestHelper h) {
+        var level=h.getLevel();
+        var pos=h.absolutePos(new BlockPos(1,2,1));
+        int upper=0;
+        for(var reason:List.of(EntitySpawnReason.STRUCTURE,EntitySpawnReason.NATURAL)) for(int i=0;i<96;i++){
+            var pig=EntityTypes.PIGLIN.create(level,reason);
+            pig.setPos(Vec3.atBottomCenterOf(pos));
+            pig.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),reason,null);
+            if(reason==EntitySpawnReason.NATURAL && pig.isAdult()) {
+                var hand=pig.getMainHandItem();
+                check(h,hand.is(MetalWeapons.goldSpear()) || hand.is(MetalWeapons.goldSword()) ||
+                    (hand.is(Items.CROSSBOW) && pig.getInventory().countItem(Archery.ARROW)>=6),"Natural adult loadout");
+            }
+            check(h,pig.getItemBySlot(EquipmentSlot.LEGS).isEmpty() && pig.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
+                "No gold leggings or boots at spawn");
+            check(h,pig.getItemBySlot(EquipmentSlot.HEAD).isEmpty(),"No helmet at spawn");
+            if(pig.getItemBySlot(EquipmentSlot.CHEST).is(Items.GOLDEN_CHESTPLATE)) upper++;
+            if(i==0){
+                pig.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.GOLDEN_HELMET));
+                pig.setItemSlot(EquipmentSlot.FEET,new ItemStack(Items.GOLDEN_BOOTS));
+                var loaded=Mercenary288Cases.reload(pig);
+                check(h,loaded.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && loaded.getInventory().countItem(Items.GOLDEN_HELMET)==1,"Old helmet stored once");
+                check(h,loaded.getItemBySlot(EquipmentSlot.FEET).is(Items.GOLDEN_BOOTS),"Previously saved gear is preserved");
+                loaded.discard();
+            }
+            pig.discard();
+        }
+        check(h,upper>0,"Native upper armor remains");
+        h.succeed();
+    }
+
+    @GameTest public void ghastCooldownAndCitadelRoutes(GameTestHelper h) {
+        var ghast=EntityTypes.GHAST.create(h.getLevel(),EntitySpawnReason.COMMAND);
+        check(h,ghast.ambientSoundTime<=-400 && ghast.ambientSoundTime>=-600,"No immediate call after load");
+        for(int i=0;i<100;i++) {
+            int wait=ghast.getAmbientSoundInterval();
+            check(h,wait>=400 && wait<=600,"Staggered ghast ambient calls");
+        }
+        ghast.discard();
+        for(int z=-4;z<=3;z++) for(int clear=1;clear<=2;clear++) {
+            check(h,PiglinCitadel.masonry(7,z+5+clear,z)==null,"Lower flight clearance");
+            check(h,PiglinCitadel.masonry(8,12-z+clear,z)==null,"Upper flight clearance");
+        }
+        for(int side:new int[]{-1,1}) {
+            for(int d=6;d<=32;d++) for(int y=1;y<=3;y++) {
+                check(h,PiglinCitadel.masonry(side*d,y,0)==null && PiglinCitadel.masonry(0,y,side*d)==null,
+                    "All four gates lead to the keep");
+            }
+            for(int i=0;i<8;i++){
+                int z=12+i;
+                check(h,PiglinCitadel.masonry(10,i+1,side*z).is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS)
+                    && PiglinCitadel.masonry(10,i+3,side*z)==null,"Wall stairs and clearance");
+            }
+        }
         h.succeed();
     }
 

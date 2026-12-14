@@ -4,6 +4,7 @@
     "#minecraft:axes",
     "primitive_survival:stone_axe",
     "primitive_survival:obsidian_axe",
-    "primitive_survival:bronze_axe"
+    "primitive_survival:bronze_axe",
+    "primitive_survival:gold_axe"
   ]
 }

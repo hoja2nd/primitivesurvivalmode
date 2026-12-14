@@ -1,6 +1,9 @@
 package dev.primitivesurvival.test;
 
 import dev.primitivesurvival.PrimitiveSurvival;
+import dev.primitivesurvival.client.map.*;
+import net.minecraft.world.effect.*;
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.primitivesurvival.dimensions.*;
 import java.util.*;
 import dev.primitivesurvival.tribes.TradeMenu;
@@ -109,6 +112,10 @@ public final class DimensionClientTest implements FabricClientGameTest {
             reset.run();
         };
         reset.run();
+        var observer=EntityTypes.BLAZE.create(w,EntitySpawnReason.COMMAND);
+        observer.setPos(p.position().add(1,1,0));
+        w.addFreshEntity(observer);
+        check(observer.getTarget()==null,"Neutral on arrival");
         check(!trader.wantsToPickUp(w,new ItemStack(Items.GOLD_INGOT)),"No barter");
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));
         var test=p.blockPosition().east(2);
@@ -127,43 +134,83 @@ public final class DimensionClientTest implements FabricClientGameTest {
         alarm.accept("Open chest");
         p.gameMode.destroyBlock(test);
         alarm.accept("Break chest");
+        check(observer.getTarget()==null,"Blaze ignores property crimes");
         var blaze=EntityTypes.BLAZE.create(w,EntitySpawnReason.COMMAND);
         blaze.setPos(Vec3.atBottomCenterOf(brick));
         w.addFreshEntity(blaze);
         blaze.hurtServer(w,p.damageSources().playerAttack(p),2);
         alarm.accept("Defend Blaze");
+        check(blaze.getTarget()==p && observer.getTarget()==null,"Only struck Blaze retaliates");
+        var another=EntityTypes.BLAZE.create(w,EntitySpawnReason.COMMAND);
+        another.setPos(Vec3.atBottomCenterOf(brick.above()));
+        w.addFreshEntity(another);
+        check(!NetherPopulation.hasRoom(w,EntityTypes.BLAZE,EntitySpawnReason.SPAWNER,brick,w.getRandom()),"Blaze crowd limit");
+        another.discard();
         blaze.discard();
-        var masonry=BlockPos.withinManhattan(brick,4).iterator();
-        while(masonry.hasNext()) {
-            var pos=masonry.next();
-            if (!pos.equals(brick) && w.getBlockState(pos).is(Blocks.NETHER_BRICKS) && DimensionStructures.owned(w.getChunkAt(pos),pos)) {
-                p.gameMode.destroyBlock(pos);
-                break;
-            }
+        var random=net.minecraft.util.RandomSource.create(301);
+        int accepted=0;
+        for(int n=0;n<1000;n++) if(NetherPopulation.hasRoom(w,EntityTypes.GHAST,EntitySpawnReason.NATURAL,brick,random))accepted++;
+        check(accepted>200 && accepted<300,"Ghast thinning");
+        var ghast=EntityTypes.GHAST.create(w,EntitySpawnReason.COMMAND);
+        ghast.setPos(Vec3.atBottomCenterOf(brick.above(12)));
+        w.addFreshEntity(ghast);
+        for(int n=0;n<100;n++) check(!NetherPopulation.hasRoom(w,EntityTypes.GHAST,EntitySpawnReason.NATURAL,brick,random),"Nearby Ghast");
+        ghast.discard();
+        PrimitiveSurvival.LOGGER.info("NETHER_SPAWN_OK ghastPass={}/1000 blazeCap=true",accepted);
+        var shield=p.blockPosition().west();
+        var hidden=p.blockPosition().west(2).below();
+        var visible=p.blockPosition().east().below();
+        for(var pos:List.of(hidden,visible)){
+            check(w.getBlockState(pos).is(Blocks.NETHER_BRICKS) && DimensionStructures.owned(w.getChunkAt(pos),pos),"Original bridge deck "+pos);
         }
-        alarm.accept("Structure damage");
+        w.setBlockAndUpdate(shield,Blocks.STONE.defaultBlockState());
+        w.setBlockAndUpdate(shield.above(),Blocks.STONE.defaultBlockState());
+        check(p.gameMode.destroyBlock(hidden),"Break hidden masonry");
+        check(pair.stream().allMatch(mob->PiglinMarket.safe(mob,p)),"Wall hides damage");
+        check(p.gameMode.destroyBlock(visible),"Break visible masonry");
+        alarm.accept("Visible structure damage");
+        check(observer.getTarget()==null,"Blaze ignores visible building damage");
         guard.hurtServer(w,p.damageSources().playerAttack(p),2);
         alarm.accept("Attack brute");
+        check(observer.getTarget()==p,"Blaze protects Piglin Brute");
+        observer.discard();
+        PrimitiveSurvival.LOGGER.info("WITNESSES_OK occluded=false visible=true BLAZE_NEUTRAL_OK");
         guard.discard();
         p.setGameMode(GameType.CREATIVE);
         PrimitiveSurvival.LOGGER.info("DIMENSION_PROTECTION_OK gold chest blaze masonry group=true");
     }
 
-    private static void checkNetherSites(ServerLevel w) {
+    private static BlockPos checkNetherSites(ServerLevel w) {
         var bastion=locate(w,BASTION_REMNANT,BlockPos.ZERO);
         var fossil=locate(w,NETHER_FOSSIL,BlockPos.ZERO);
         int protectedBlocks=0;
+        var citadel=(PiglinCitadel)bastion.getPieces().getFirst();
+        var base=citadel.base();
+        int damaged=0,foreign=0;
         for(var start:List.of(bastion,fossil)) for(var piece:start.getPieces()) {
             var cells=BlockPos.betweenClosedStream(piece.getBoundingBox()).iterator();
             while(cells.hasNext()) {
                 var pos=cells.next();
                 var state=w.getBlockState(pos);
                 check(!state.is(Blocks.CRYING_OBSIDIAN) && !state.is(Blocks.DRIED_GHAST),"Excluded structure block");
-                if(start==bastion && DimensionStructures.owned(w.getChunkAt(pos),pos))protectedBlocks++;
+                if(start==bastion){
+                    var local=pos.subtract(base);
+                    var expected=PiglinCitadel.masonry(local.getX(),local.getY(),local.getZ());
+                    if(expected!=null && state.getBlock()!=expected.getBlock()) {
+                        if(damaged++<4)PrimitiveSurvival.LOGGER.warn("MISMATCH {} {} {}",local,expected,state);
+                    }
+                    if(DimensionStructures.owned(w.getChunkAt(pos),pos)){
+                        protectedBlocks++;
+                        if(!state.is(Blocks.CHEST) && !state.is(Blocks.SPAWNER) && !state.is(Blocks.LANTERN)
+                            && !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("blackstone"))foreign++;
+                    }
+                }
             }
         }
-        check(protectedBlocks>0,"Protected bastion");
+        PrimitiveSurvival.LOGGER.info("CITADEL base={} protected={} damaged={} foreign={}",base,protectedBlocks,damaged,foreign);
+        check(protectedBlocks>10000 && damaged==0 && foreign==0,"Whole blackstone bastion");
         PrimitiveSurvival.LOGGER.info("DIMENSION_SITES_OK bastion and fossil checked");
+        return base;
     }
 
     private static BoundingBox ship(ServerLevel w,List<BoundingBox> buildings) {
@@ -185,7 +232,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
 
     @Override public void runTest(ClientGameTestContext c) {
         TestWorldSave save;
-        var positions=new BlockPos[6];
+        var positions=new BlockPos[7];
         var merchant=new UUID[1];
         var shipBox=new BoundingBox[1];
         var buildings=new ArrayList<BoundingBox>();
@@ -221,12 +268,23 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 p.setGameMode(GameType.SPECTATOR);
                 p.teleportTo(10.5,73,10.5);
             });
-            c.waitTicks(44);
+            c.waitTicks(65);
+            c.waitFor(mc->WorldMaps.ready() && MapMarkers.portals().size()==1,120);
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen() instanceof WorldMapScreen);
+            c.waitTicks(4);
+            c.takeScreenshot("nether-map");
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen()==null);
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();
                 var pigs=w.getEntitiesOfClass(AbstractPiglin.class,p.getBoundingBox().inflate(105),e->e.isPersistenceRequired() && e.isAdult());
                 PrimitiveSurvival.LOGGER.info("DIMENSION_MERCHANTS {}",pigs);
+                check(pigs.size()>=6,"Multiple separated posts");
+                check(pigs.stream().allMatch(Mob::hasHome),"Fortress home positions");
+                check(pigs.stream().allMatch(g->g.getItemBySlot(EquipmentSlot.LEGS).isEmpty() &&
+                    g.getItemBySlot(EquipmentSlot.FEET).isEmpty()),"No lower armor on fortress piglins");
                 var pig=pigs.stream().min(Comparator.comparingDouble(e->e.distanceToSqr(p))).orElseThrow();
                 merchant[0]=pig.getUUID();
                 p.getInventory().setItem(0,new ItemStack(Items.DIAMOND,2));
@@ -254,6 +312,88 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 p.closeContainer();
                 var w=p.level();
                 protection(p,(AbstractPiglin)w.getEntity(merchant[0]),positions[1]);
+                positions[6]=checkNetherSites(w);
+                var base=positions[6];
+                p.setGameMode(GameType.SPECTATOR);
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,2000,0,false,false));
+                p.teleportTo(base.getX()+.5,base.getY()+22,base.getZ()+32);
+            });
+            c.waitTicks(12);
+            c.getInput().lookAt(180,21);
+            c.waitTicks(44);
+            world.getConnection().waitForChunksRender();
+            c.takeScreenshot("citadel");
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var base=positions[6];
+                var guards=p.level().getEntitiesOfClass(AbstractPiglin.class,new AABB(base).inflate(29),e->e.isPersistenceRequired());
+                PrimitiveSurvival.LOGGER.info("CITADEL guards={}",guards.size());
+                check(guards.size()>=12,"Residents");
+                check(guards.stream().filter(g->g.hasHome()).allMatch(g->g.getMainHandItem().is(g.getType()==EntityTypes.PIGLIN_BRUTE?
+                    dev.primitivesurvival.combat.MetalWeapons.goldAxe():dev.primitivesurvival.combat.MetalWeapons.goldSword())),"Citadel garrison uses gold gear");
+                check(guards.stream().allMatch(g->g.getItemBySlot(EquipmentSlot.LEGS).isEmpty() &&
+                    g.getItemBySlot(EquipmentSlot.FEET).isEmpty()),"No lower armor on generated piglins");
+                p.teleportTo(base.getX()+.5,base.getY()+3,base.getZ()+17);
+            });
+            c.getInput().lookAt(180,-22);
+            c.waitTicks(15);
+            c.takeScreenshot("keep");
+            world.getServer().runOnServer(server->{
+                var w=server.getLevel(Level.NETHER);
+                var base=positions[6];
+                var p=world.getConnection().getServerPlayer();
+                p.teleportTo(base.getX()+.5,base.getY()+1,base.getZ()+17.5);
+                for(int side:new int[]{-1,1}) {
+                    Mob subject=(side<0?EntityTypes.PIGLIN:EntityTypes.PIGLIN_BRUTE).create(w,EntitySpawnReason.COMMAND);
+                    subject.setPos(base.getX()+.5+side*.85,base.getY()+1,base.getZ()+14.7);
+                    subject.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(side<0?dev.primitivesurvival.combat.MetalWeapons.goldSword():dev.primitivesurvival.combat.MetalWeapons.goldAxe()));
+                    subject.setNoAi(true);
+                    subject.setYRot(0);
+                    subject.setYHeadRot(0);
+                    w.addFreshEntity(subject);
+                }
+            });
+            c.waitTicks(8);
+            c.getInput().lookAt(180,13);
+            c.waitTicks(20);
+            if(net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")){
+                Trough2854ClientTest.shader(c,Trough2854ClientTest.BLISS);
+                c.takeScreenshot("matte-bliss");
+                Palette2858ClientTest.shader(c,"ComplementaryReimagined_r5.9.3.zip");
+                c.waitTicks(25);
+                c.takeScreenshot("matte-complementary");
+            } else c.takeScreenshot("piglins");
+            var youngId=new int[1];
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var w=p.level();
+                var base=positions[6];
+                for(var subject:w.getEntitiesOfClass(AbstractPiglin.class,p.getBoundingBox().inflate(5),mob->mob.isNoAi()))
+                    subject.discard();
+                for(int side:new int[]{-1,1}) {
+                    var pig=EntityTypes.PIGLIN.create(w,EntitySpawnReason.COMMAND);
+                    pig.setBaby(side>0);
+                    pig.setPos(base.getX()+.5+(side<0?-1.55:1.1),base.getY()+1,base.getZ()+14.4);
+                    pig.setNoAi(true);
+                    w.addFreshEntity(pig);
+                    pig.hurtServer(w,pig.damageSources().genericKill(),10000);
+                    var bodies=w.getEntitiesOfClass(dev.primitivesurvival.carcass.CarcassEntity.class,pig.getBoundingBox().inflate(3),b->pig.getUUID().equals(b.source()));
+                    check(bodies.size()==1 && bodies.getFirst().baby()==(side>0),"Real piglin death preserves age");
+                    if(side>0)youngId[0]=bodies.getFirst().getId();
+                }
+            });
+            c.getInput().lookAt(180,26);
+            c.waitTicks(48);
+            c.runOnClient(mc->{
+                var body=(dev.primitivesurvival.carcass.CarcassEntity)mc.level.getEntity(youngId[0]);
+                check(body!=null && body.baby() && body.clientVisual() instanceof AbstractPiglin visual && visual.isBaby(),"Synced baby piglin visual");
+            });
+            c.takeScreenshot("piglin-bodies");
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var w=p.level();
+                p.removeEffect(MobEffects.NIGHT_VISION);
+                p.setGameMode(GameType.CREATIVE);
                 p.setPos(Vec3.atBottomCenterOf(positions[4]));
                 var exit=BlockPos.withinManhattan(p.blockPosition(),4).iterator();
                 while(exit.hasNext()) {
@@ -267,7 +407,6 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(p.level().dimension()==Level.OVERWORLD,"Nether return");
                 PrimitiveSurvival.LOGGER.info("DIMENSION_NETHER_ROUNDTRIP {} {}",positions[0],p.blockPosition());
                 p.teleportTo(positions[0].getX()+4,151,positions[0].getZ()+4);
-                checkNetherSites(w);
             });
             c.waitFor(mc->mc.level!=null && mc.level.dimension()==Level.OVERWORLD && mc.gui.overlay()==null,900);
             world.getServer().runOnServer(server->{
@@ -278,7 +417,14 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(p.level().dimension()==Level.END && p.level().getDragonFight()==null,"Dragonless End");
             });
             c.waitFor(mc->mc.level!=null && mc.level.dimension()==Level.END && mc.gui.overlay()==null,900);
-            c.waitTicks(12);
+            c.waitFor(mc->WorldMaps.ready() && MapMarkers.portals().size()==1 && MapMarkers.portals().getFirst().getX()==0,150);
+            c.waitTicks(56);
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen() instanceof WorldMapScreen);
+            c.waitTicks(4);
+            c.takeScreenshot("end-map");
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen()==null);
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();
@@ -313,6 +459,8 @@ public final class DimensionClientTest implements FabricClientGameTest {
         try(var reopened=save.open()) {
             reopened.getServer().runOnServer(server->{
                 var nether=server.getLevel(Level.NETHER);
+                var restored=locate(nether,BASTION_REMNANT,BlockPos.ZERO);
+                check(restored.getPieces().getFirst() instanceof PiglinCitadel stored && stored.base().equals(positions[6]),"Persistent citadel");
                 check(DimensionStructures.owned(nether.getChunkAt(positions[1]),positions[1]),"Owned on disk");
                 check(server.getLevel(Level.END).getBlockState(positions[3]).is(Blocks.END_PORTAL),"Active exit on disk");
                 check(server.overworld().getBlockState(positions[2]).is(Blocks.END_PORTAL),"Active ruins on disk");
@@ -320,12 +468,18 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 p.teleportTo(nether,positions[5].getX(),positions[5].getY(),positions[5].getZ(),Set.of(),0,0,true);
             });
             c.waitTicks(55);
+            c.waitFor(mc->WorldMaps.ready() && MapMarkers.portals().size()==1,150);
             reopened.getServer().runOnServer(server->{
                 var npc=(PiglinMarket.Partner)server.getLevel(Level.NETHER).getEntity(merchant[0]);
                 check(npc!=null && npc.stock().getItem(0).isEmpty() && npc.primitive$inventory().savings.countItem(Items.DIAMOND)==2,
                     "Actual trade survives world reload");
+                var nether=server.getLevel(Level.NETHER);
+                var marker=reopened.getConnection().getServerPlayer().getAttached(dev.primitivesurvival.map.PortalMarkers.NETHER).getFirst();
+                nether.removeBlock(marker.below(),false);
                 PrimitiveSurvival.LOGGER.info("DIMENSION_DISK_OK inventory=true {}",Arrays.toString(positions));
             });
+            c.waitFor(mc->MapMarkers.portals().isEmpty(),150);
+            PrimitiveSurvival.LOGGER.info("PORTAL_STICKER_REMOVED_OK");
         }
     }
 }

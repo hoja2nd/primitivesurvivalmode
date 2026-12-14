@@ -50,6 +50,8 @@
     "GlowBerryIrisHandMixin",
     "GlowBerryIrisShaderMixin",
     "BlissItemFoilMixin",
+    "MobMaterialIdsMixin",
+    "MatteMobsMixin",
     "PrimitiveDifficultyCycleMixin",
     "PrimitiveDifficultyCreationMixin",
     "PrimitiveDifficultyOptionsMixin",

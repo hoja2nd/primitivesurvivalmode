@@ -11,9 +11,9 @@ def outputs():
     def image(path,size):
         im=Image.new('RGBA',size,(0,0,0,0)); return im,ImageDraw.Draw(im)
     def save(path,im): pictures[path]=im.copy()
-    wood=['stone_knife','obsidian_knife','iron_knife','bronze_knife','meteoric_iron_knife','bronze_longsword','iron_longsword','meteoric_iron_longsword','stone_axe','obsidian_axe','stone_hammer','iron_hammer','stone_spear','obsidian_spear','fire_hardened_spear','bow_drill','bellows','primitive_shield']
+    wood=['stone_knife','obsidian_knife','iron_knife','bronze_knife','meteoric_iron_knife','bronze_longsword','gold_longsword','iron_longsword','meteoric_iron_longsword','stone_axe','obsidian_axe','stone_hammer','iron_hammer','stone_spear','obsidian_spear','fire_hardened_spear','bow_drill','bellows','primitive_shield']
     native=['bow','crossbow','fishing_rod','carrot_on_a_stick','warped_fungus_on_a_stick','brush','shield']+[m+'_'+tool for m in ['wooden','stone','copper','iron','golden','diamond','netherite'] for tool in ['axe','pickaxe','shovel','hoe','sword','spear']]
-    write(D/'tags/item/wooden_tool_remains.json',{'replace':False,'values':['primitive_survival:'+x for x in wood]+[{'id':'minecraft:'+x,'required':False} for x in native]+['primitive_survival:bronze_axe','primitive_survival:bronze_spear','primitive_survival:bronze_shovel']})
+    write(D/'tags/item/wooden_tool_remains.json',{'replace':False,'values':['primitive_survival:'+x for x in wood]+[{'id':'minecraft:'+x,'required':False} for x in native]+['primitive_survival:bronze_axe','primitive_survival:gold_axe','primitive_survival:bronze_spear','primitive_survival:gold_spear','primitive_survival:bronze_shovel']})
     
     # Bola: three rounded, individually shaded stone weights joined by woven rope.
     im,p=image(A/'textures/item/bola.png',(32,32))

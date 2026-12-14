@@ -15,6 +15,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.piglin.*;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -74,8 +78,19 @@ public final class PiglinMarket {
             && !pig.getBrain().hasMemoryValue(MemoryModuleType.UNIVERSAL_ANGER);
     }
 
+    public interface Defender {
+        void primitive$defend(LivingEntity attacker);
+    }
+
     private static void attacked(LivingEntity victim,DamageSource source) {
-        if (!(source.getEntity() instanceof ServerPlayer player) || !(victim.level() instanceof ServerLevel level)) return;
+        if (!(victim instanceof AbstractPiglin || victim instanceof Blaze)
+            || !(source.getEntity() instanceof LivingEntity attacker) || !(victim.level() instanceof ServerLevel level)
+            || attacker instanceof AbstractPiglin || attacker instanceof Blaze || attacker==victim) return;
+        if (victim instanceof Defender blaze) blaze.primitive$defend(attacker);
+        else if (victim instanceof AbstractPiglin)
+            for (var guard:level.getEntitiesOfClass(Blaze.class,victim.getBoundingBox().inflate(16)))
+                ((Defender)guard).primitive$defend(attacker);
+        if (!(attacker instanceof ServerPlayer player)) return;
         if (victim instanceof AbstractPiglin || victim.getType()==EntityTypes.BLAZE &&
             level.structureManager().getStructureWithPieceAt(victim.blockPosition(),s->s.is(BuiltinStructures.FORTRESS)).isValid())
             anger(level,player,victim.getBoundingBox(),false);
@@ -85,10 +100,25 @@ public final class PiglinMarket {
         if (player.isCreative() || player.isSpectator()) return;
         for (var pig : level.getEntitiesOfClass(AbstractPiglin.class,area.inflate(16))) {
             if (!pig.isAdult() || sight && !pig.hasLineOfSight(player)) continue;
-            pig.getBrain().eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
-            pig.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT,player.getUUID(),600);
-            pig.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET,player);
+            angerWitness(pig,player);
         }
+    }
+
+    public static void angerWitness(AbstractPiglin pig,ServerPlayer player) {
+        pig.getBrain().eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+        pig.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT,player.getUUID(),600);
+        pig.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET,player);
+    }
+
+    /** Check before removal. Breaking the last opaque block must not create its own witness. */
+    public static List<AbstractPiglin> witnesses(ServerLevel level,ServerPlayer player,BlockPos pos) {
+        if (player.isCreative() || player.isSpectator()) return List.of();
+        return level.getEntitiesOfClass(AbstractPiglin.class,new AABB(pos).inflate(16),pig->{
+            if(!pig.isAdult() || !pig.hasLineOfSight(player)) return false;
+            var hit=level.clip(new ClipContext(pig.getEyePosition(),Vec3.atCenterOf(pos),
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,pig));
+            return hit.getType()==HitResult.Type.MISS || hit.getBlockPos().equals(pos);
+        });
     }
 
     public static final class Inventory {
@@ -160,7 +190,13 @@ public final class PiglinMarket {
             if (inv.transferred) return;
             inv.transferred=true;
             if (inv.menu!=null) inv.menu.closeTrade();
-            Carcasses.createHumanoid(world,entity(),List.of(stock(),inv.savings),ItemStack.EMPTY);
+            if(entity().isBaby()) {
+                // Babies have no trade inventory. Roll once and persist the result with the body.
+                int gold=entity().getRandom().nextInt(10);
+                Carcasses.createHumanoid(world,entity(),List.of(),gold==0 ? ItemStack.EMPTY : new ItemStack(Items.GOLD_NUGGET,gold));
+            } else if(entity() instanceof net.minecraft.world.entity.monster.piglin.Piglin pig) {
+                Carcasses.createHumanoid(world,pig,List.of(pig.getInventory(),stock(),inv.savings),ItemStack.EMPTY);
+            } else Carcasses.createHumanoid(world,entity(),List.of(stock(),inv.savings),ItemStack.EMPTY);
         }
     }
 }

@@ -42,13 +42,25 @@ def legacy_weapon(metal,dagger=False,etched=False):
     d.line([(2,26),(6,30)],fill=colors[4],width=1);d.point((2,27),fill=colors[5])
     return im
 
+def recolor_longsword(iron, palette):
+    def rgba(c):return tuple(bytes.fromhex(c[1:]+'ff'))
+    tones={rgba(k):rgba(v) for k,v in zip(PALETTES['iron'],palette,strict=True)}
+    result=iron.copy()
+    for y in range(32):
+        for x in range(32):
+            pixel=iron.getpixel((x,y))
+            if pixel[3]:result.putpixel((x,y),tones[pixel])
+    return result
+
+
 def weapon(metal,dagger=False,etched=False):
     if dagger:return legacy_weapon(metal,True,etched)
+    if metal=='bronze':
+        return recolor_longsword(weapon('iron'),PALETTES['bronze'])
     im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);meteor=metal=='meteoric_iron'
     # Every contour is authored at final32px. The meteorite blade is a narrow, gently curved katana.
     outline=([(11,21),(16,16),(21,10),(26,3),(30,0),(29,5),(25,12),(19,19),(13,23)] if meteor else
-             [(11,21),(12,18),(28,2),(31,0),(29,4),(14,22)] if metal=='iron' else
-             [(11,21),(12,18),(23,6),(30,1),(26,9),(15,22)])
+             [(11,21),(12,18),(28,2),(31,0),(29,4),(14,22)])
     dark=['#17191a','#252627','#343536','#494744','#615c54']
     polish=['#30383c','#455055','#606e73','#7d8a8c','#a1aca9','#c4cdc5','#e1e6d6','#f1f2df']
     c=polish if meteor and etched else dark if meteor else PALETTES[metal]
@@ -61,7 +73,7 @@ def weapon(metal,dagger=False,etched=False):
                 if (x+y)%6==0:tone=2
                 elif (x+y)%6==1:tone=6
                 if (x-2*y)%11==0:tone=7
-            else:tone=(2 if x+y<31 else 1) if metal!='bronze' else (4 if x+y<31 else 2)
+            else:tone=2 if x+y<31 else 1
             im.putpixel((x,y),tuple(bytes.fromhex(c[tone][1:]+'ff')))
     if meteor and etched:
         lamellae=Image.new('RGBA',(32,32));ld=ImageDraw.Draw(lamellae)
@@ -88,12 +100,28 @@ def weapon(metal,dagger=False,etched=False):
         for x,y in [(9,26),(7,28)]:d.line([(x-1,y-1),(x+1,y+1)],fill='#b6a17a')
         d.line([(4,29),(6,31)],fill='#302a23');d.point((5,29),fill='#c6b58e')
     else:
-        # Original bronze/iron fittings and hand grip remain at their accepted coordinates.
-        old=legacy_weapon(metal)
-        for y in range(19,32):
-            for x in range(14):
-                px=old.getpixel((x,y))
-                if px[3] and x+y>=26 and (y>=23 or x<=10):im.putpixel((x,y),px)
+        # The guard tapers into a continuous grip with a single diagonal highlight.
+        d.line([(11,18),(27,2),(31,0)],fill=c[1])
+        d.point([(17,19),(22,13),(27,7)],fill=c[1])
+        d.line([(15,22),(20,16),(26,9),(30,4),(31,1)],fill=c[0])
+        rows = [
+            '.......011111',
+            '.......464321',
+            '.......012453',
+            '........03464310',
+            '.......0341240',
+            '......03531050',
+            '.....035310040',
+            '...0035310..10',
+            '..0535310',
+            '.0364310',
+            '.0135410',
+            '..012540',
+            '...0110',
+        ]
+        for y,row in enumerate(rows,19):
+            for x,tone in enumerate(row):
+                if tone!='.':d.point((x,y),fill=c[int(tone)])
     return im
 
 def held_display(meteor=False):
@@ -165,7 +193,7 @@ def main():
         if name!='bronze_knife':model['display']=held_display(name.startswith('meteoric_iron'))
         write(A/f'models/item/{name}.json',model)
         colors=sorted(set(pixels));manifest[name]=dict(size=[32,32],sha256=hashlib.sha256(path.read_bytes()).hexdigest(),palette=[list(c) for c in colors],grid=[[colors.index(im.getpixel((x,y))) for x in range(32)] for y in range(32)])
-    write(ROOT/'art/pixels/metal-weapons-0.26.0/layers.json',manifest)
+    write(ROOT/'art/pixels/metal-weapons-0.30.1/layers.json',manifest)
     def recipe(key,output,materials,tools=None,**extra):
         write(D/f'hand_recipes/{key}.json',dict(category='technology',station='hand',materials=[dict(item=item,count=count) for item,count in materials],tools=[tools or {}],result=dict(item=output,count=1),**extra))
     for metal in ['bronze','iron','meteoric_iron']:
@@ -200,6 +228,6 @@ def main():
         for n,im in enumerate(images().values()):
             # Preview only: nearest-neighbor integer magnification of the actual final PNG.
             out.alpha_composite(im.resize((256,256),Image.Resampling.NEAREST),(n*256,0))
-        out.save(ROOT/'art/preview-metal-weapons-0.26.0.png')
+        out.save(ROOT/'art/preview-metal-weapons-0.30.1.png')
     print('METAL_WEAPONS_OK direct32 slender swords and meteoric katana;25percent larger, grip-preserving axial half-turn; bronze dagger and all combat/recipe values preserved')
 if __name__=='__main__':main()

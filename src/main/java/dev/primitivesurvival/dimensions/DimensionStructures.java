@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.structure.*;
-import net.minecraft.world.level.levelgen.structure.structures.NetherFortressPieces;
 import net.minecraft.world.phys.Vec3;
 import static net.minecraft.world.level.levelgen.structure.BuiltinStructures.*;
 
@@ -26,7 +25,7 @@ public final class DimensionStructures {
             bits->Arrays.stream(bits.toLongArray()))));
     private static final ThreadLocal<ResourceKey<Structure>> active=new ThreadLocal<>();
 
-    public static void initialize(){DimensionRules.initialize();}
+    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register();}
     public static boolean allowed(ResourceKey<Structure> key,ResourceKey<Level> dimension) {
         if (!key.identifier().getNamespace().equals("minecraft")) return true;
         if (dimension==Level.OVERWORLD) return key==STRONGHOLD;
@@ -110,14 +109,6 @@ public final class DimensionStructures {
         }
     }
 
-    public static void residents(StructureStart start,WorldGenLevel level,BoundingBox bounds) {
-        for (var piece:start.getPieces()) {
-            if (!(piece instanceof NetherFortressPieces.CastleStalkRoom || piece instanceof NetherFortressPieces.CastleEntrance
-                || piece instanceof NetherFortressPieces.StartPiece)) continue;
-            var center=piece.getBoundingBox().getCenter();
-            if (bounds.isInside(center)) settle(level,bounds,center,false);
-        }
-    }
     public static void settle(ServerLevelAccessor level,BoundingBox bounds,BlockPos origin,boolean end) {
         for (var at:BlockPos.withinBoxByManhattanDistance(origin,5,6,5)) {
             if (!bounds.isInside(at) || !level.isEmptyBlock(at) || !level.isEmptyBlock(at.above())
@@ -130,9 +121,9 @@ public final class DimensionStructures {
             if (resident==null) return;
             resident.setPos(Vec3.atBottomCenterOf(at));
             resident.finalizeSpawn(level,level.getCurrentDifficultyAt(at),EntitySpawnReason.STRUCTURE,null);
-            if (!end) resident.setBaby(false);
+            if (!end) {resident.setBaby(false); resident.setHomeTo(at.immutable(),8);}
             if (!end && resident.getMainHandItem().isEmpty())
-                resident.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.GOLDEN_SWORD));
+                resident.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(dev.primitivesurvival.combat.MetalWeapons.goldSword()));
             resident.setPersistenceRequired();
             level.addFreshEntity(resident);
             return;

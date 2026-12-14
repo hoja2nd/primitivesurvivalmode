@@ -694,13 +694,14 @@
     "palette": {
       ".": "#00000000",
       "0": "#302517ff",
-      "1": "#856033ff",
-      "2": "#af8643ff",
-      "3": "#cfaa61ff",
-      "4": "#ead08bff",
-      "5": "#fff0b5ff"
+      "1": "#5b4025ff",
+      "2": "#856033ff",
+      "3": "#af8643ff",
+      "4": "#cfaa61ff",
+      "5": "#ead08bff",
+      "6": "#fff0b5ff"
     },
-    "sha256": "889E47730D42CA83FFCBF7606C76B89AD902B389DA27364B77E39C9B4C312A86"
+    "sha256": "3A1ACB0711592D90E69C8B75EF4CA3D846172896878B737B5D8BBD07D4E4183A"
   },
   {
     "item": "bronze_nugget",
@@ -2571,6 +2572,33 @@
     "sha256": "71A62E08091C6CB8BAC70F777309BFE9775E22C7334665DE628062C9E7A2FB63"
   },
   {
+    "item": "gold_axe",
+    "texture": "assets/primitive_survival/textures/item/gold_axe.png",
+    "source": "art/source/gold_axe.png",
+    "pixel_source": "scripts/pixel_art/piglin_gold.py",
+    "pixel_grid": "art/pixels/catalog.json#item/gold_axe",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#231b16ff",
+      "1": "#3b2a1eff",
+      "2": "#4c321cff",
+      "3": "#59402bff",
+      "4": "#805324ff",
+      "5": "#775438ff",
+      "6": "#956f48ff",
+      "7": "#b78735ff",
+      "8": "#b08b60ff",
+      "9": "#d7ab4bff",
+      "A": "#f0cd70ff",
+      "B": "#ffe397ff",
+      "C": "#fff1b5ff"
+    },
+    "sha256": "2018AB46A95A1B77BF0735C3DABA9FD1646A72DB727081F943A53065B80086B2"
+  },
+  {
     "item": "gold_chestplate",
     "texture": "assets/primitive_survival/textures/item/gold_chestplate.png",
     "source": "art/source/gold_chestplate.png",
@@ -2659,6 +2687,27 @@
     "sha256": "4884BC32E682FAAF2E73F5D09BB16D5A5784566B29202BBC45AD6FD60CFA4669"
   },
   {
+    "item": "gold_longsword",
+    "texture": "assets/primitive_survival/textures/item/gold_longsword.png",
+    "source": "art/source/gold_longsword.png",
+    "pixel_source": "scripts/pixel_art/metal_weapons.py",
+    "pixel_grid": "art/pixels/catalog.json#item/gold_longsword",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#4c321cff",
+      "1": "#805324ff",
+      "2": "#b78735ff",
+      "3": "#d7ab4bff",
+      "4": "#f0cd70ff",
+      "5": "#ffe397ff",
+      "6": "#fff1b5ff"
+    },
+    "sha256": "D0781C1AA2189B8E05480C492DBE4E1BDF997F1B88F5F93949A8F6BA7A9B1042"
+  },
+  {
     "item": "gold_nugget",
     "texture": "assets/primitive_survival/textures/item/gold_nugget.png",
     "source": "art/source/gold_nugget.png",
@@ -2698,6 +2747,33 @@
       "5": "#fff1b5ff"
     },
     "sha256": "F26837FA9D10146E2EF2DC4536D879E72C7F6E9A2C87069E8E1D4300C73F6A2A"
+  },
+  {
+    "item": "gold_spear",
+    "texture": "assets/primitive_survival/textures/item/gold_spear.png",
+    "source": "art/source/gold_spear.png",
+    "pixel_source": "scripts/pixel_art/piglin_gold.py",
+    "pixel_grid": "art/pixels/catalog.json#item/gold_spear",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#231b16ff",
+      "1": "#3b2a1eff",
+      "2": "#392e22ff",
+      "3": "#4c321cff",
+      "4": "#59402bff",
+      "5": "#775438ff",
+      "6": "#956f48ff",
+      "7": "#b78735ff",
+      "8": "#b08b60ff",
+      "9": "#b9a071ff",
+      "A": "#d8c395ff",
+      "B": "#ffe397ff",
+      "C": "#fff1b5ff"
+    },
+    "sha256": "F041A108BA6E67863E9CB9AE6CF51F9D27EDEE50D4FBF4979D86FDE1D43F21E7"
   },
   {
     "item": "granite_pebble",
@@ -3392,7 +3468,7 @@
       "5": "#c3d0cbff",
       "6": "#eff6e9ff"
     },
-    "sha256": "9B7655362B796049F64B6BEB268D91B07F9BA89D66C0FC733C47140BCD687A12"
+    "sha256": "E07F42184CAB4D387D5079573BAFD228ABCC7FE49FB71574BD17B1FCC2D65739"
   },
   {
     "item": "iron_nugget",

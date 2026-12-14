@@ -7,6 +7,7 @@
     "primitive_survival:bronze_knife",
     "primitive_survival:meteoric_iron_knife",
     "primitive_survival:bronze_longsword",
+    "primitive_survival:gold_longsword",
     "primitive_survival:iron_longsword",
     "primitive_survival:meteoric_iron_longsword",
     "primitive_survival:stone_axe",
@@ -216,7 +217,9 @@
       "required": false
     },
     "primitive_survival:bronze_axe",
+    "primitive_survival:gold_axe",
     "primitive_survival:bronze_spear",
+    "primitive_survival:gold_spear",
     "primitive_survival:bronze_shovel"
   ]
 }

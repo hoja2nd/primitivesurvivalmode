@@ -9,6 +9,10 @@ import java.util.zip.*;
 public final class MapTiles {
     public static final int LIMIT=65_536, UNKNOWN=0xFF22262C;
     private final LinkedHashMap<Long,int[]> tiles=new LinkedHashMap<>();
+    public static String fileName(String dimension) {
+        if ("minecraft:overworld".equals(dimension)) return Integer.toHexString(dimension.hashCode())+".map.gz";
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(dimension.getBytes(java.nio.charset.StandardCharsets.UTF_8))+".map.gz";
+    }
     public static long key(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
     public void put(int chunkX,int chunkZ,int[] colors){
         if(colors.length!=256)throw new IllegalArgumentException("16x16 terrain tile required");

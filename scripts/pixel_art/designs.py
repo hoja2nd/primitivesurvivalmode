@@ -64,6 +64,8 @@ def designs():
     result['item'].update(trophy_fur_items())
     from pixel_art.nether_flask import flasks
     result['item'].update(flasks())
+    from pixel_art.piglin_gold import gold_drops
+    result['item'].update(gold_drops(result['item']))
     horn = native_recolor('mouflon_horn')
     horn.note = 'Original 16px horn silhouette and shading positions with the mouflon palette.'
     horn.pixel_source = 'scripts/pixel_art/mouflon_horn.py'

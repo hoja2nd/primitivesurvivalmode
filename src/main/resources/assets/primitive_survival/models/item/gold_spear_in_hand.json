@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:item/spear_in_hand",
+  "textures": {
+    "layer0": "primitive_survival:item/gold_spear"
+  }
+}

@@ -26,6 +26,7 @@ public final class WorldMapSync {
         @Override public Type<Info> type(){return TYPE;}
     }
     public static void initialize(){
+        PortalMarkers.initialize();
         PayloadTypeRegistry.clientboundPlay().register(Info.TYPE,Info.CODEC);
         ServerLifecycleEvents.SERVER_STARTED.register(server->{
             var path=server.getWorldPath(LevelResource.ROOT).resolve("primitive-map.id");

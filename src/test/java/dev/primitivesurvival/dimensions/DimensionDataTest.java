@@ -35,6 +35,11 @@ class DimensionDataTest {
         var spawns=fortress.getAsJsonObject("spawn_overrides").getAsJsonObject("monster").getAsJsonArray("spawns");
         assertEquals(List.of("minecraft:blaze","minecraft:piglin","minecraft:magma_cube"),
             spawns.asList().stream().map(e->e.getAsJsonObject().get("type").getAsString()).toList());
+        var blaze=spawns.get(0).getAsJsonObject();
+        assertEquals(10,blaze.get("weight").getAsInt());
+        assertEquals(28,spawns.asList().stream().mapToInt(s->s.getAsJsonObject().get("weight").getAsInt()).sum());
+        assertEquals(2,blaze.getAsJsonObject("count").get("min_inclusive").getAsInt());
+        assertEquals(3,blaze.getAsJsonObject("count").get("max_inclusive").getAsInt());
         for (String name:List.of("nether_bridge","bastion_bridge","bastion_hoglin_stable","bastion_other",
                 "bastion_treasure","end_city_treasure","stronghold_corridor","stronghold_crossing","stronghold_library")){
             var loot=read("minecraft/loot_table/chests/"+name).toString();

@@ -42,6 +42,7 @@
       "primitive_survival:iron_hammer",
       "minecraft:iron_axe",
       "primitive_survival:bronze_axe",
+      "primitive_survival:gold_axe",
       "minecraft:stone_shovel",
       "primitive_survival:bronze_shovel",
       "minecraft:iron_shovel",
@@ -71,6 +72,7 @@
       "primitive_survival:obsidian_spear",
       "minecraft:iron_spear",
       "primitive_survival:bronze_spear",
+      "primitive_survival:gold_spear",
       "primitive_survival:atlatl",
       "primitive_survival:wooden_javelin",
       "primitive_survival:fire_hardened_javelin",
@@ -79,6 +81,7 @@
       "primitive_survival:iron_javelin",
       "primitive_survival:primitive_shield",
       "primitive_survival:bronze_longsword",
+      "primitive_survival:gold_longsword",
       "primitive_survival:iron_longsword"
     ],
     "fire_and_pottery": [

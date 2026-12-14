@@ -13,6 +13,9 @@ import net.minecraft.world.item.component.AttackRange;
 /** New IDs only: existing knife stacks, tool functions and appearances remain compatible. */
 public final class MetalWeapons {
     public static final Map<String,Item> ITEMS=new LinkedHashMap<>();
+    public static Item goldAxe(){return ITEMS.get("gold_axe");}
+    public static Item goldSword(){return ITEMS.get("gold_longsword");}
+    public static Item goldSpear(){return ITEMS.get("gold_spear");}
     private static JsonObject data;
     public static JsonObject data(){return data;}
     private static void add(String name,Item.Properties properties){var id=Identifier.parse("primitive_survival:"+name);ITEMS.put(name,Registry.register(BuiltInRegistries.ITEM,id,new Item(properties.setId(ResourceKey.create(Registries.ITEM,id)))));}
@@ -28,6 +31,17 @@ public final class MetalWeapons {
             add(metal+"_longsword",properties);
             if(metal.equals("bronze"))add("bronze_knife",CombatRules.weapon(damage,2.8F,true).durability(durability).repairable(repair));
         }
+        // Piglin loot only. Use bronze handling, one less damage and gold durability.
+        float reach=data.get("longsword_reach").getAsFloat();
+        add("gold_longsword",new Item.Properties().sword(ToolMaterial.GOLD,2,-2.4F)
+            .attributes(CombatRules.attributes(6,data.get("longsword_speed").getAsFloat()))
+            .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new AttackRange(0,reach,0,reach+2,0,1)));
+        add("gold_axe",new Item.Properties().axe(ToolMaterial.GOLD,3,-3.1F)
+            .attributes(CombatRules.attributes(7,.9F))
+            .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new AttackRange(0,3.5F,0,5.5F,0,1)));
+        add("gold_spear",new Item.Properties().spear(ToolMaterial.GOLD,.95F,.8F,.6F,2.5F,11F,6.75F,5.1F,11.25F,4.6F)
+            .attributes(CombatRules.attributes(5,1/.95F))
+            .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new AttackRange(0,4.5F,0,6.5F,0,1)));
         var bronze=BuiltInRegistries.ITEM.getValue(Identifier.parse("primitive_survival:bronze_ingot"));
         add("bronze_spear_head",new Item.Properties());add("bronze_axe_head",new Item.Properties());
         add("bronze_shovel_head",new Item.Properties());

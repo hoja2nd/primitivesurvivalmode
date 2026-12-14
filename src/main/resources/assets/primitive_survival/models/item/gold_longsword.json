@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "primitive_survival:item/gold_longsword"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        35
+      ],
+      "translation": [
+        0.0,
+        5.405785,
+        0.252122
+      ],
+      "scale": [
+        1.0625,
+        1.0625,
+        1.0625
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        -35
+      ],
+      "translation": [
+        0.0,
+        5.405785,
+        0.252122
+      ],
+      "scale": [
+        1.0625,
+        1.0625,
+        1.0625
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        65
+      ],
+      "translation": [
+        1.13,
+        4.273108,
+        1.520579
+      ],
+      "scale": [
+        0.8500000000000001,
+        0.8500000000000001,
+        0.8500000000000001
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        -65
+      ],
+      "translation": [
+        1.13,
+        4.273108,
+        1.520579
+      ],
+      "scale": [
+        0.8500000000000001,
+        0.8500000000000001,
+        0.8500000000000001
+      ]
+    }
+  }
+}

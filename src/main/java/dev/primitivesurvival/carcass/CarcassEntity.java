@@ -224,6 +224,7 @@ public final class CarcassEntity extends Mob implements Container {
                 for(var slot:new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET})if(!ItemStack.matches(npc.getItemBySlot(slot),getItemBySlot(slot)))npc.setItemSlot(slot,getItemBySlot(slot).copy());
             }
             if(clientVisual instanceof AgeableMob ageable)ageable.setBaby(baby());
+            else if(clientVisual instanceof net.minecraft.world.entity.monster.piglin.Piglin pig && pig.isBaby()!=baby())pig.setBaby(baby());
             if(clientVisual instanceof net.minecraft.world.entity.animal.squid.Squid squid)dev.primitivesurvival.entities.Wildlife.balanceSquid(squid);
             if(clientVisual instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep){sheep.setColor(woolColor());sheep.setSheared(sheared());}}
         return clientVisual;

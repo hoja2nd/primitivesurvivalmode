@@ -15,8 +15,11 @@ public abstract class PiglinProtectionMixin {
     @WrapMethod(method="destroyBlock")
     private boolean primitive$protect(BlockPos pos,Operation<Boolean> original) {
         boolean owned=level.dimension()==Level.NETHER && DimensionStructures.owned(level.getChunkAt(pos),pos);
+        if(!owned) return original.call(pos);
+        var witnesses=PiglinMarket.witnesses(level,player,pos);
         boolean broken=original.call(pos);
-        if (broken && owned) PiglinMarket.anger(level,player,player.getBoundingBox(),false);
+        if (broken && !DimensionStructures.owned(level.getChunkAt(pos),pos))
+            for(var pig:witnesses) PiglinMarket.angerWitness(pig,player);
         return broken;
     }
 }

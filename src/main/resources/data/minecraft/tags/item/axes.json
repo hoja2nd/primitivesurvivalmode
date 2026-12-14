@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "primitive_survival:bronze_axe"
+    "primitive_survival:bronze_axe",
+    "primitive_survival:gold_axe"
   ]
 }

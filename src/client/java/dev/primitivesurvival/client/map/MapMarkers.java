@@ -1,6 +1,9 @@
 package dev.primitivesurvival.client.map;
 
 import com.google.gson.*;
+import dev.primitivesurvival.map.PortalMarkers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import dev.primitivesurvival.PrimitiveSurvival;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -37,7 +40,32 @@ public final class MapMarkers {
         graphics.enableScissor(x,y,x+width,y+height);
         for(var placement:layout(x,y,width,height,centerX,centerZ,scale,size))
             graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,placement.marker().icon().texture(),placement.x(),placement.y(),0,0,size,size,16,16,16,16);
+        // Fixed pins have no edit hitbox and never count against the personal sticker budget.
+        boolean end=net.minecraft.client.Minecraft.getInstance().level.dimension()==Level.END;
+        for(var portal:portals()){
+            int px=x+width/2+(int)Math.round((portal.getX()+.5-centerX)/scale);
+            int py=y+height/2+(int)Math.round((portal.getZ()+.5-centerZ)/scale);
+            if(px<x-8 || px>x+width+8 || py<y-8 || py>y+height+8)continue;
+            drawPortal(graphics,px,py,end);
+        }
         graphics.disableScissor();
+    }
+    public static List<BlockPos> portals(){
+        var client=net.minecraft.client.Minecraft.getInstance();
+        if(!WorldMaps.ready() || client.player==null)return List.of();
+        if(client.level.dimension()==Level.NETHER)return client.player.getAttachedOrElse(PortalMarkers.NETHER,List.of());
+        var exit=client.player.getAttached(PortalMarkers.EXIT);
+        return client.level.dimension()==Level.END && exit!=null ? List.of(exit) : List.of();
+    }
+    private static void drawPortal(net.minecraft.client.gui.GuiGraphicsExtractor g,int x,int y,boolean end){
+        int w=end?7:5,h=end?5:7;
+        g.fill(x-w-1,y-h-1,x+w+2,y+h+2,0xFF140F20);
+        g.fill(x-w,y-h,x+w+1,y+h+1,end?0xFF93FFF0:0xFFF3BCFF);
+        g.fill(x-w+1,y-h+1,x+w,y+h,0xFF25192D);
+        g.fill(x-w+2,y-h+2,x+w-1,y+h-1,end?0xFF125555:0xFF8628D5);
+        g.fill(x-w+2,y-h+2,x-w+3,y+h-2,end?0xFF47B3A8:0xFFBF79FF);
+        g.fill(x+1,y-2,x+3,y,0xFFFFFFFF);
+        g.fill(x-2,y+1,x-1,y+2,0xFFFFFFFF);
     }
     public static void close(){path=null;markers.clear();failedLoad=false;}
     public static void load(Path folder,String dimension){

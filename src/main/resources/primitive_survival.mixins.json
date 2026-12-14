@@ -3,6 +3,12 @@
   "package": "dev.primitivesurvival.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "PiglinCrossbowMixin",
+    "BruteAxeMixin",
+    "NeutralBlazeMixin",
+    "PiglinArmorMixin",
+    "GhastCallsMixin",
+    "CitadelStartMixin",
     "BastionRepairMixin",
     "DimensionWritesMixin",
     "BuildingReplacementMixin",

@@ -19,6 +19,6 @@ public abstract class VanillaStructurePiecesMixin {
         var key=manager.registryAccess().lookupOrThrow(Registries.STRUCTURE).getResourceKey(start.getStructure()).orElse(null);
         if (key!=null && !DimensionStructures.allowed(key,level.getLevel().dimension())) return;
         DimensionStructures.place(key,()->original.call(level,manager,generator,random,bounds,chunk));
-        if (key==BuiltinStructures.FORTRESS) DimensionStructures.residents(start,level,bounds);
+        if (key==BuiltinStructures.FORTRESS) dev.primitivesurvival.dimensions.NetherPopulation.residents(start,level,bounds);
     }
 }

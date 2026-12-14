@@ -18,6 +18,8 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -35,34 +37,40 @@ public final class WorldMaps {
     private static EarthProjection projection;
     private static Object level;
     private static int ticks,scan;
-    private static boolean dirty;
+    private static boolean dirty,miniReady;
     private static double lastX=Double.NaN,lastZ,lastSpanX,lastSpanZ;
     private static int lastRevision=-1;
     public static void initialize(){
         OPEN=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.primitive_survival.map",InputConstants.KEY_M,
             KeyMapping.Category.register(Identifier.parse("primitive_survival:maps"))));
         ClientPlayNetworking.registerGlobalReceiver(WorldMapSync.Info.TYPE,(info,ctx)->configure(info));
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{save();MapMarkers.close();currentMap=null;path=null;projection=null;level=null;tiles=new MapTiles();closeAtlas();});
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{save();miniReady=false;MapMarkers.close();currentMap=null;path=null;projection=null;level=null;tiles=new MapTiles();closeAtlas();});
         ClientTickEvents.END_CLIENT_TICK.register(WorldMaps::tick);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,MINI,(g,delta)->hud(g));
     }
     private static void configure(WorldMapSync.Info info){
         // A same-dimension respawn sends the same map identity. Keep unsaved explored tiles in memory.
         if(info.equals(currentMap))return;
-        save();tiles=new MapTiles();closeAtlas();scan=0;level=null;dirty=false;
+        save();tiles=new MapTiles();closeAtlas();scan=0;level=null;dirty=false;miniReady=false;
         lastX=Double.NaN;lastRevision=-1;
         projection=info.width()==8192&&info.height()==4096?EarthProjection.EARTH:
             info.width()==32768&&info.height()==16384?EarthProjection.LEGACY:
             info.width()==2048&&info.height()==1024?EarthProjection.TEST:null;
         var client=Minecraft.getInstance();
-        // Parse the server UUID; dimension filenames contain only a stable hexadecimal hash.
+        // Preserve the original overworld cache. Use exact identifiers for every other dimension.
         path=client.gameDirectory.toPath().resolve("primitive-maps").resolve(UUID.fromString(info.world()).toString())
-            .resolve(Integer.toHexString(info.dimension().hashCode())+".map.gz");
+            .resolve(MapTiles.fileName(info.dimension()));
         currentMap=info;
         MapMarkers.load(path.getParent(),info.dimension());
         var pending=pendingWrites.get(path);
         if(pending!=null)tiles=pending.copy();
-        else try{tiles=MapTiles.load(path);}catch(java.io.IOException e){PrimitiveSurvival.LOGGER.warn("Map cache could not load: {}",e.getMessage());}
+        else try {
+            var legacy=path.resolveSibling(Integer.toHexString(info.dimension().hashCode())+".map.gz");
+            if (!Files.exists(path) && Files.exists(legacy) && info.dimension().equals("minecraft:the_end")) {
+                tiles=MapTiles.load(legacy);
+                dirty=true;
+            } else tiles=MapTiles.load(path);
+        } catch(java.io.IOException e){PrimitiveSurvival.LOGGER.warn("Map cache could not load: {}",e.getMessage());}
         if(projection!=null)try(var in=WorldMaps.class.getResourceAsStream("/assets/primitive_survival/textures/gui/"+(projection.equals(EarthProjection.EARTH)?"earth_small":projection.equals(EarthProjection.LEGACY)?"earth":"earth_test")+"_map.png")){
             if(in!=null)atlas=NativeImage.read(in);
         }catch(java.io.IOException e){PrimitiveSurvival.LOGGER.warn("Earth atlas could not load",e);}
@@ -70,7 +78,50 @@ public final class WorldMaps {
     private static void closeAtlas(){if(atlas!=null){atlas.close();atlas=null;}}
     public static EarthProjection projection(){return projection;}
     public static int exploredChunks(){return tiles.size();}
-    public static boolean ready(){return path!=null;}
+    private static boolean isNether(){return currentMap!=null && currentMap.dimension().equals("minecraft:the_nether");}
+    public static boolean ready(){
+        var world=Minecraft.getInstance().level;
+        return path!=null && world!=null && world.dimension().identifier().toString().equals(currentMap.dimension());
+    }
+    public static net.minecraft.network.chat.Component title(){
+        var text=net.minecraft.network.chat.Component.translatable("primitive.map.title");
+        if(currentMap!=null && !currentMap.dimension().equals("minecraft:overworld"))
+            text.append(" · ").append(net.minecraft.network.chat.Component.translatableWithFallback(
+                "primitive.map."+currentMap.dimension().replace(':','.'),currentMap.dimension()));
+        return text;
+    }
+    // Look for a floor with headroom near the player, not the inaccessible Nether roof.
+    private static void cavern(LevelChunk chunk,int cx,int cz,int feet,int[] colors) {
+        var pos=new BlockPos.MutableBlockPos();
+        int top=Math.min(124,feet+5),bottom=Math.max(chunk.getMinY()+1,feet-48);
+        for(int z=0;z<16;z++) for(int x=0;x<16;x++) {
+            int open=0, pixel=0xFF39262B;
+            for(int y=top;y>=bottom;y--) {
+                pos.set(cx*16+x,y,cz*16+z);
+                var state=chunk.getBlockState(pos);
+                if(state.isAir() || state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)){open++;continue;}
+                if(state.is(Blocks.NETHER_PORTAL)) {pixel=0xFFBF65FF;break;}
+                if(open>=2) {
+                    int color=state.getMapColor(chunk,pos).col;
+                    if(state.is(Blocks.LAVA)) color=0xFFFF7416;
+                    else if(state.is(Blocks.NETHER_BRICKS)) color=0xFFB75D68;
+                    else if(state.is(Blocks.POLISHED_BLACKSTONE_BRICKS)||state.is(Blocks.POLISHED_BLACKSTONE)
+                        ||state.is(Blocks.BLACKSTONE)) color=0xFF837D96;
+                    else if(state.is(Blocks.NETHERRACK)) color=0xFF94463D;
+                    else if(color==0) color=0xFF633E3F;
+                    pixel=shade(color,Math.clamp(1+(y+1-feet)*.024,.58,1.16));
+                    break;
+                }
+                // Solid rock at eye level is a wall, not a cave hidden beneath it.
+                if(y<=feet+1 && open==0) break;
+                open=0;
+            }
+            colors[z*16+x]=pixel;
+        }
+    }
+    private static int shade(int color,double shade){
+        return 0xFF000000|((int)Math.min(255,((color>>16)&255)*shade)<<16)|((int)Math.min(255,((color>>8)&255)*shade)<<8)|(int)Math.min(255,(color&255)*shade);
+    }
     public static void save(){
         if(path==null||!dirty)return;var snapshot=tiles.copy();var destination=path;dirty=false;
         pendingWrites.put(destination,snapshot);
@@ -83,30 +134,32 @@ public final class WorldMaps {
     }
     private static void tick(Minecraft client){
         if(client.level==null||client.player==null)return;
+        if(!ready())return;
         while(OPEN.consumeClick())if(client.gui.screen()==null)client.gui.setScreen(new WorldMapScreen());
-        if(path==null)return;
-        if(level!=client.level){level=client.level;scan=0;}
+        if(level!=client.level){level=client.level;scan=0;miniReady=false;}
         ticks++;
         // Four already-loaded chunks every two ticks; no server requests and bounded work.
-        if(ticks%2==0){
+        if(!miniReady || ticks%2==0){
             for(int i=0;i<4;i++){
                 int n=scan++%OFFSETS.size(),cx=(client.player.blockPosition().getX()>>4)+OFFSETS.get(n)[0],cz=(client.player.blockPosition().getZ()>>4)+OFFSETS.get(n)[1];
                 var chunk=client.level.getChunkSource().getChunk(cx,cz,ChunkStatus.FULL,false);if(chunk==null)continue;
                 var colors=new int[256];var pos=new BlockPos.MutableBlockPos();
-                for(int z=0;z<16;z++)for(int x=0;x<16;x++){
+                if(isNether()) cavern(chunk,cx,cz,client.player.getBlockY(),colors);
+                else for(int z=0;z<16;z++)for(int x=0;x<16;x++){
                     int y=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,z),north=chunk.getHeight(Heightmap.Types.WORLD_SURFACE,x,Math.max(0,z-1));
+                    if(y<chunk.getMinY()){colors[z*16+x]=0xFF171426;continue;}
                     pos.set(cx*16+x,y,cz*16+z);var state=chunk.getBlockState(pos);
                     int color=state.getMapColor(client.level,pos).col;
                     if(color==0)color=0x6B705A;
                     if(state.is(net.minecraft.tags.BlockTags.LEAVES)||state.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK))color=0x588342;
                     double shade=Math.clamp(1+(north-y)*.05,.65,1.25);
-                    colors[z*16+x]=0xFF000000|((int)Math.min(255,((color>>16)&255)*shade)<<16)|((int)Math.min(255,((color>>8)&255)*shade)<<8)|(int)Math.min(255,(color&255)*shade);
+                    colors[z*16+x]=shade(color,shade);
                 }
                 int storageX=projection==null?cx:(int)projection.foldX(cx*16)>>4;
                 tiles.put(storageX,cz,colors);dirty=true;
             }
         }
-        if(ticks%10==0)updateMini(client);
+        if(!miniReady || ticks%10==0){updateMini(client);miniReady=true;}
         if(ticks%600==0)save();
     }
     public static int color(double x,double z,boolean overview){
@@ -143,7 +196,7 @@ public final class WorldMaps {
         marker(g,x,y,w,h,centerX,centerZ,scale);
     }
     private static void hud(GuiGraphicsExtractor g){
-        var c=Minecraft.getInstance();if(c.player==null||c.level==null||mini==null||!ready()||c.gui.screen() instanceof WorldMapScreen)return;
+        var c=Minecraft.getInstance();if(c.player==null||c.level==null||mini==null||!miniReady||!ready()||c.gui.screen() instanceof WorldMapScreen)return;
         int size=Math.min(96,g.guiHeight()/3),x=g.guiWidth()-size-8,y=8;
         g.fill(x-2,y-2,x+size+2,y+size+16,0xDD25211B);
         g.blit(RenderPipelines.GUI_TEXTURED,MINI,x,y,0,0,size,size,128,128,128,128);

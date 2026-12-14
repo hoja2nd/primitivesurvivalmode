@@ -16,7 +16,7 @@ public abstract class FortressSpawnsMixin {
     private static void primitive$residents(CallbackInfo ci) {
         FORTRESS_ENEMIES=WeightedList.<SpawnerData>builder()
             .add(new SpawnerData(EntityTypes.BLAZE,new UniformInt(2,3)),10)
-            .add(new SpawnerData(EntityTypes.PIGLIN,new UniformInt(2,4)),8)
-            .add(new SpawnerData(EntityTypes.MAGMA_CUBE,new ConstantInt(4)),3).build();
+            .add(new SpawnerData(EntityTypes.PIGLIN,new ConstantInt(1)),15)
+            .add(new SpawnerData(EntityTypes.MAGMA_CUBE,new ConstantInt(1)),3).build();
     }
 }

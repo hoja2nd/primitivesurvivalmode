@@ -21,13 +21,13 @@ public final class Carcasses {
     public static boolean seafood(LivingEntity animal){return !(animal instanceof net.minecraft.world.entity.animal.fish.AbstractFish)&&(animal instanceof net.minecraft.world.entity.animal.fish.WaterAnimal||animal instanceof net.minecraft.world.entity.animal.AgeableWaterCreature||animal instanceof net.minecraft.world.entity.animal.turtle.Turtle||animal instanceof net.minecraft.world.entity.animal.nautilus.AbstractNautilus);}
     public static boolean supported(LivingEntity animal){return !(animal instanceof net.minecraft.world.entity.animal.bee.Bee)&&(animal instanceof Animal||seafood(animal)||animal instanceof net.minecraft.world.entity.ambient.Bat);}
     /** Four portions per standing collision volume, bounded1..16; sitting never changes the yield. */
-    public static int meatCount(LivingEntity animal){if(animal.isBaby())return 0;var size=animal.getDimensions(Pose.STANDING);return Math.clamp(Math.round(size.width()*size.width()*size.height()*4),1,16);}
+    public static int meatCount(LivingEntity animal){var size=animal.getDimensions(Pose.STANDING);return Math.clamp(Math.round(size.width()*size.width()*size.height()*4),1,16);}
     public static CarcassEntity create(ServerLevel world,Animal animal,net.minecraft.world.damagesource.DamageSource source){return create(world,(LivingEntity)animal,source);}
     public static CarcassEntity create(ServerLevel world,Animal animal){return create(world,(LivingEntity)animal);}
     public static CarcassEntity create(ServerLevel world,LivingEntity animal,net.minecraft.world.damagesource.DamageSource source){
         var corpse=create(world,animal);
         // Newly supported marine species keep native non-food loot, including squid ink.
-        if(!(animal instanceof Animal)&&seafood(animal))animal.getLootTable().ifPresent(table->animal.dropFromLootTable(world,source,animal.getLastHurtByPlayer()!=null,table,stack->{
+        if(!animal.isBaby()&&!(animal instanceof Animal)&&seafood(animal))animal.getLootTable().ifPresent(table->animal.dropFromLootTable(world,source,animal.getLastHurtByPlayer()!=null,table,stack->{
             if(animal instanceof net.minecraft.world.entity.animal.dolphin.Dolphin&&(stack.is(Items.COD)||stack.is(Items.COOKED_COD)))return;
             var remaining=stack.copy();for(int slot=1;slot<4&&!remaining.isEmpty();slot++)if(corpse.getItem(slot).isEmpty()){corpse.setItem(slot,remaining);remaining=ItemStack.EMPTY;}
             if(!remaining.isEmpty())animal.spawnAtLocation(world,remaining);
@@ -43,16 +43,16 @@ public final class Carcasses {
         FabricDefaultAttributeRegistry.register(TYPE,Mob.createMobAttributes().add(Attributes.MAX_HEALTH,1).add(Attributes.MOVEMENT_SPEED,0));
     }
     public static CarcassEntity create(ServerLevel world,LivingEntity animal){
-        var corpse=blank(world,animal);corpse.baby(animal.isBaby());
+        var corpse=blank(world,animal);
         corpse.appearance(animal);
         if(animal instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep)corpse.sheepAppearance(sheep.getColor(),sheep.isSheared());
-        fillAnimal(corpse,animal);if(animal.getType()==EntityTypes.CHICKEN)corpse.setItem(1,new ItemStack(Items.FEATHER,4));world.addFreshEntity(corpse);return corpse;
+        fillAnimal(corpse,animal);world.addFreshEntity(corpse);return corpse;
     }
     private static CarcassEntity blank(ServerLevel world,LivingEntity animal){
         var pos=animal.blockPosition();int x=Math.floorDiv(pos.getX(),16)*16,z=Math.floorDiv(pos.getZ(),16)*16;
         var existing=world.getEntitiesOfClass(CarcassEntity.class,new AABB(x,world.getMinY(),z,x+16,world.getMaxY()+1,z+16));
         if(existing.size()>=CHUNK_LIMIT){var oldest=existing.stream().min(Comparator.comparingLong(c->c.expires)).orElseThrow();oldest.dropRemaining(world);oldest.discard();}
-        var corpse=TYPE.create(world,EntitySpawnReason.CONVERSION);if(corpse==null)throw new IllegalStateException("Carcass creation failed");corpse.source(animal.getUUID());
+        var corpse=TYPE.create(world,EntitySpawnReason.CONVERSION);if(corpse==null)throw new IllegalStateException("Carcass creation failed");corpse.source(animal.getUUID());corpse.baby(animal.isBaby());
         corpse.setPos(animal.position());corpse.setYRot(animal.getYRot());corpse.species(BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).toString());corpse.expires=world.getGameTime()+LIFETIME;return corpse;
     }
     public static CarcassEntity create(ServerLevel world,dev.primitivesurvival.tribes.TribeNpc npc){
@@ -76,26 +76,31 @@ public final class Carcasses {
     }
 
     private static void fillAnimal(CarcassEntity corpse,LivingEntity animal){
-        if(!animal.isBaby()){
-            String kind=BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).getPath();
-            var profile=WildlifeConfig.get(kind);int meat=animal instanceof WildAnimal?profile.meat():4,hide=animal instanceof WildAnimal?profile.hide():2,bones=CarcassYields.bones(animal),antlers=animal instanceof WildAnimal?profile.antlers():0;
-            Item food=switch(kind){case "deer"->animal.isOnFire()?ModItems.COOKED_VENISON:ModItems.VENISON;case "cow","mooshroom","aurochs"->animal.isOnFire()?Items.COOKED_BEEF:Items.BEEF;case "boar","pig","hoglin"->animal.isOnFire()?Items.COOKED_PORKCHOP:Items.PORKCHOP;case "sheep","mouflon"->animal.isOnFire()?Items.COOKED_MUTTON:Items.MUTTON;case "rabbit"->animal.isOnFire()?Items.COOKED_RABBIT:Items.RABBIT;case "chicken"->animal.isOnFire()?Items.COOKED_CHICKEN:Items.CHICKEN;default->animal.isOnFire()?ModItems.COOKED_GAME_MEAT:ModItems.GAME_MEAT;};
-            Item skin=kind.equals("rabbit")?Items.RABBIT_HIDE:(kind.equals("chicken")||kind.equals("parrot"))?Items.FEATHER:Items.LEATHER;
-            if(animal instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep){skin=Items.WOOL.pick(sheep.getColor());hide=sheep.isSheared()?0:2;}
-            if(kind.equals("mouflon"))skin=Items.WOOL.pick(DyeColor.BROWN);
-            if(skin==Items.LEATHER&&!CarcassYields.leather(animal))hide=0;
-            if(kind.equals("rabbit")||kind.equals("chicken"))hide=1;
-            meat=meatCount(animal);
-            if(animal instanceof net.minecraft.world.entity.ambient.Bat){food=ModItems.GAME_MEAT;meat=1;hide=0;bones=0;antlers=0;}
-            if(seafood(animal)){food=animal.isOnFire()?ModItems.COOKED_SEAFOOD_MEAT:ModItems.SEAFOOD_MEAT;if(!(animal instanceof Animal)){hide=0;antlers=0;}}
-            if(meat>0)corpse.setItem(0,new ItemStack(food,meat));if(hide>0)corpse.setItem(1,new ItemStack(skin,hide));if(bones>0)corpse.setItem(2,new ItemStack(Items.BONE,bones));if(antlers>0)corpse.setItem(3,new ItemStack(ModItems.ANTLER,antlers));
-            int fat=CarcassYields.fat(animal);if(fat>0)corpse.setItem(4,new ItemStack(ModItems.ANIMAL_FAT,fat));
-            if(kind.equals("horse"))corpse.setItem(5,new ItemStack(ModItems.HORSEHAIR,2));
-            if(kind.equals("aurochs"))corpse.setItem(3,new ItemStack(dev.primitivesurvival.combat.Archery.HORN,2));
-            if(kind.equals("mouflon"))corpse.setItem(3,new ItemStack(ModItems.MOUFLON_HORN,2));
-            var trophy = dev.primitivesurvival.equipment.TrophyFurs.forCarcass(animal);
-            if (!trophy.isEmpty()) corpse.setItem(dev.primitivesurvival.equipment.TrophyFurs.CARCASS_SLOT, trophy);
+        String kind=BuiltInRegistries.ENTITY_TYPE.getKey(animal.getType()).getPath();
+        var profile=WildlifeConfig.get(kind);int meat=animal instanceof WildAnimal?profile.meat():4,hide=animal instanceof WildAnimal?profile.hide():2,bones=CarcassYields.bones(animal),antlers=animal instanceof WildAnimal?profile.antlers():0;
+        Item food=switch(kind){case "deer"->animal.isOnFire()?ModItems.COOKED_VENISON:ModItems.VENISON;case "cow","mooshroom","aurochs"->animal.isOnFire()?Items.COOKED_BEEF:Items.BEEF;case "boar","pig","hoglin"->animal.isOnFire()?Items.COOKED_PORKCHOP:Items.PORKCHOP;case "sheep","mouflon"->animal.isOnFire()?Items.COOKED_MUTTON:Items.MUTTON;case "rabbit"->animal.isOnFire()?Items.COOKED_RABBIT:Items.RABBIT;case "chicken"->animal.isOnFire()?Items.COOKED_CHICKEN:Items.CHICKEN;default->animal.isOnFire()?ModItems.COOKED_GAME_MEAT:ModItems.GAME_MEAT;};
+        Item skin=kind.equals("rabbit")?Items.RABBIT_HIDE:(kind.equals("chicken")||kind.equals("parrot"))?Items.FEATHER:Items.LEATHER;
+        if(animal instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep){skin=Items.WOOL.pick(sheep.getColor());hide=sheep.isSheared()?0:2;}
+        if(kind.equals("mouflon"))skin=Items.WOOL.pick(DyeColor.BROWN);
+        if(skin==Items.LEATHER&&!CarcassYields.leather(animal))hide=0;
+        if(kind.equals("rabbit"))hide=1;
+        if(kind.equals("chicken"))hide=4;
+        meat=meatCount(animal);
+        if(animal instanceof net.minecraft.world.entity.ambient.Bat){food=ModItems.GAME_MEAT;meat=1;hide=0;bones=0;antlers=0;}
+        if(seafood(animal)){food=animal.isOnFire()?ModItems.COOKED_SEAFOOD_MEAT:ModItems.SEAFOOD_MEAT;if(!(animal instanceof Animal)){hide=0;antlers=0;}}
+        // A young animal yields meat at its current size and fewer usable materials.
+        if(animal.isBaby()) {
+            corpse.setItem(0,new ItemStack(food,meat));
+            if(hide>=2)corpse.setItem(1,new ItemStack(skin,hide/2));
+            return;
         }
+        if(meat>0)corpse.setItem(0,new ItemStack(food,meat));if(hide>0)corpse.setItem(1,new ItemStack(skin,hide));if(bones>0)corpse.setItem(2,new ItemStack(Items.BONE,bones));if(antlers>0)corpse.setItem(3,new ItemStack(ModItems.ANTLER,antlers));
+        int fat=CarcassYields.fat(animal);if(fat>0)corpse.setItem(4,new ItemStack(ModItems.ANIMAL_FAT,fat));
+        if(kind.equals("horse"))corpse.setItem(5,new ItemStack(ModItems.HORSEHAIR,2));
+        if(kind.equals("aurochs"))corpse.setItem(3,new ItemStack(dev.primitivesurvival.combat.Archery.HORN,2));
+        if(kind.equals("mouflon"))corpse.setItem(3,new ItemStack(ModItems.MOUFLON_HORN,2));
+        var trophy = dev.primitivesurvival.equipment.TrophyFurs.forCarcass(animal);
+        if (!trophy.isEmpty()) corpse.setItem(dev.primitivesurvival.equipment.TrophyFurs.CARCASS_SLOT, trophy);
     }
     public static ItemStack knife(Player player){
         if(valid(player.getMainHandItem()))return player.getMainHandItem();

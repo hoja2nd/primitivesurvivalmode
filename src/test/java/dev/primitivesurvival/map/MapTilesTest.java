@@ -12,6 +12,19 @@ final class MapTilesTest {
         assertEquals(pixels[255],MapTiles.load(file).sample(-1,47));assertEquals(1,MapTiles.load(file).size());
         assertEquals(0,MapTiles.load(directory.resolve("other-world.map.gz")).size());
     }
+    @Test void dimensionsPersistIndependentPixelsAtIdenticalCoordinates()throws Exception{
+        assertEquals(Integer.toHexString("minecraft:overworld".hashCode())+".map.gz",MapTiles.fileName("minecraft:overworld"));
+        var names=java.util.List.of("minecraft:overworld","minecraft:the_nether","minecraft:the_end");
+        for(int i=0;i<3;i++){
+            var cache=new MapTiles();
+            var pixel=new int[256];
+            pixel[0]=0xffa52450+i;
+            cache.put(0,0,pixel);
+            cache.save(directory.resolve(MapTiles.fileName(names.get(i))));
+        }
+        for(int i=0;i<3;i++)
+            assertEquals(0xffa52450+i,MapTiles.load(directory.resolve(MapTiles.fileName(names.get(i)))).sample(0,0));
+    }
     @Test void cacheEvictsOldTilesAndRejectsMalformedTileDimensions(){
         var tiles=new MapTiles();var colors=new int[256];java.util.Arrays.fill(colors,0xFFABCD12);
         for(int x=0;x<=4096;x++)tiles.put(x,0,colors);

@@ -37,7 +37,7 @@ public final class WorldMapScreen extends Screen {
     }
     private static void icon(GuiGraphicsExtractor g,MapMarkers.Icon icon,int x,int y){g.blit(RenderPipelines.GUI_TEXTURED,icon.texture(),x,y,0,0,16,16,16,16);}
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
-        g.fill(0,0,width,height,0xFF171B20);g.centeredText(font,title,width/2,8,0xFFF0E8D3);
+        g.fill(0,0,width,height,0xFF171B20);g.centeredText(font,WorldMaps.title(),width/2,8,0xFFF0E8D3);
         WorldMaps.drawFull(g,mapX(),mapY(),mapWidth(),mapHeight(),centerX,centerZ,scale);
         g.enableScissor(mapX(),mapY(),mapX()+mapWidth(),mapY()+mapHeight());
         if(selected!=null&&inside(mx,my)&&!dragged)icon(g,selected,mx-8,my-8);
