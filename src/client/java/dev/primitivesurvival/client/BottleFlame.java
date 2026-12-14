@@ -19,7 +19,8 @@ public record BottleFlame(boolean firstPerson,boolean soul) implements SpecialMo
         var tip=soul ? new Vector3f(23.5F/32,27.5F/32,.5F) : new Vector3f(24.5F/32,26.5F/32,.5F);
         // The wick sits higher than the torch cap. Keep the flame below the map in first person.
         float scale=firstPerson ? .65F : 1F;
-        return new HeldCandleFlame(firstPerson,tip,HeldCandleFlame.WIDTH*scale,HeldCandleFlame.HEIGHT*scale,
-            soul ? SOUL : HeldCandleFlame.TEXTURE,soul ? 0xff91cdff : 0xffff6960);
+        float width=HeldCandleFlame.WIDTH*scale, height=HeldCandleFlame.HEIGHT*scale;
+        return soul ? new HeldCandleFlame(firstPerson,tip,width,height,SOUL,0xff91cdff)
+                    : new HeldCandleFlame(firstPerson,tip,width,height);
     }
 }

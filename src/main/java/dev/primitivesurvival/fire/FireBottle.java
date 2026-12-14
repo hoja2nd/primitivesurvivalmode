@@ -16,7 +16,7 @@ import net.minecraft.world.phys.*;
 public final class FireBottle extends ThrownBottle {
     public static Item BOTTLE,LIT;
     public static EntityType<FireBottle> TYPE;
-    private static final DustParticleOptions SPARK = new DustParticleOptions(0xff321c,1.25F);
+    private static final DustParticleOptions SPARK = new DustParticleOptions(0xff6a00,1.25F);
 
     public static void initialize() {
         var id=Identifier.parse("primitive_survival:fire_bottle");

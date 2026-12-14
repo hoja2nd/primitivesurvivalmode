@@ -1,10 +1,10 @@
-"""Pale cream liquid, braided cord and a red flame for the ordinary bottle."""
+"""Pale cream liquid, braided cord and a torch-colored flame for the ordinary bottle."""
 from pixel_art.nether_flask import glass_bottle
 from pixel_art.realistic_items import Pixel
 
 
 def bottle(lit):
-    p = Pixel('Pale cream bottle with braided cord. ' + ('Red flame.' if lit else 'Unlit.'))
+    p = Pixel('Pale cream bottle with braided cord. ' + ('Torch-colored flame.' if lit else 'Unlit.'))
     p.pixel_source = 'scripts/pixel_art/fire_bottle.py'
     glass_bottle(p)
     rim, deep, shade, liquid, cream, light = '#827766', '#baab8d', '#e4d9ba', '#f8efd7', '#fff7e3', '#fffdf5'
@@ -31,11 +31,11 @@ def bottle(lit):
         p.dot(x+1,y+1,twist)
     p.dot(24,5,rim)
     if lit:
-        p.poly([(22,6),(21,3),(24,4),(26,0),(27,4),(29,2),(29,6),(27,9),(24,9)], '#841124')
-        p.poly([(23,6),(22,4),(24,5),(26,2),(27,6),(29,4),(28,7),(26,9),(24,8)], '#ee2421')
-        p.poly([(23,6),(25,7),(25,4),(27,6),(27,8),(24,8)], '#ff6423')
-        p.line([(25,7),(26,8),(26,6)], '#ffcd60')
-        p.dot(30,1,'#ee2421')
+        p.poly([(22,6),(21,3),(24,4),(26,0),(27,4),(29,2),(29,6),(27,9),(24,9)], '#ff0000')
+        p.poly([(23,6),(22,4),(24,5),(26,2),(27,6),(29,4),(28,7),(26,9),(24,8)], '#ff6a00')
+        p.poly([(23,6),(25,7),(25,4),(27,6),(27,8),(24,8)], '#ffd800')
+        p.line([(25,7),(26,8),(26,6)], '#fff5c6')
+        p.dot(30,1,'#ff6a00')
     return p
 
 
