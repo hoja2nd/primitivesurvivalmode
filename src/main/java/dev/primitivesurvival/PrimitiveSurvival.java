@@ -16,6 +16,7 @@ public final class PrimitiveSurvival implements ModInitializer {
         dev.primitivesurvival.appearance.PlayerAppearance.initialize();
         ModItems.initialize();
         dev.primitivesurvival.dimensions.NetherFlask.initialize();
+        dev.primitivesurvival.fire.FireBottle.initialize();
         dev.primitivesurvival.equipment.TrophyFurs.initialize();
         dev.primitivesurvival.painting.Paints.initialize();
         dev.primitivesurvival.painting.PaintBoxes.initialize();

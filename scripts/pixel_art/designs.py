@@ -64,6 +64,8 @@ def designs():
     result['item'].update(trophy_fur_items())
     from pixel_art.nether_flask import flasks
     result['item'].update(flasks())
+    from pixel_art.fire_bottle import bottles
+    result['item'].update(bottles())
     from pixel_art.piglin_gold import gold_drops
     result['item'].update(gold_drops(result['item']))
     horn = native_recolor('mouflon_horn')

@@ -5,6 +5,7 @@ import dev.primitivesurvival.client.map.*;
 import net.minecraft.world.effect.*;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.primitivesurvival.dimensions.*;
+import dev.primitivesurvival.fire.FireBottle;
 import java.util.*;
 import dev.primitivesurvival.tribes.TradeMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -486,10 +487,14 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 p.setInvulnerableTime(200);
                 p.getInventory().setItem(0,new ItemStack(NetherFlask.BOTTLE));
                 p.getInventory().setItem(1,new ItemStack(NetherFlask.LIT));
+                p.getInventory().setItem(2,new ItemStack(FireBottle.BOTTLE));
+                p.getInventory().setItem(3,new ItemStack(FireBottle.LIT));
                 p.inventoryMenu.broadcastChanges();
             });
             c.waitFor(mc->mc.player.getInventory().getItem(0).is(NetherFlask.BOTTLE)
-                && mc.player.getInventory().getItem(1).is(NetherFlask.LIT),100);
+                && mc.player.getInventory().getItem(1).is(NetherFlask.LIT)
+                && mc.player.getInventory().getItem(2).is(FireBottle.BOTTLE)
+                && mc.player.getInventory().getItem(3).is(FireBottle.LIT),100);
             c.runOnClient(mc->{
                 for(int i=0;i<2;i++) {
                     var stack=mc.player.getInventory().getItem(i);
@@ -522,6 +527,74 @@ public final class DimensionClientTest implements FabricClientGameTest {
                     && torch.getCount()==1,"Real inventory ignition, held="+p.getMainHandItem()+" source="+torch);
                 PrimitiveSurvival.LOGGER.info("FLASK_INVENTORY_OK slot=35 torches=1");
             });
+            var wall=new BlockPos(4,110,4);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var w=p.level();
+                p.setGameMode(GameType.CREATIVE);
+                for(int x=-6;x<=6;x++) for(int z=-2;z<=8;z++) {
+                    w.setBlockAndUpdate(wall.offset(x,-2,z),Blocks.STONE_BRICKS.defaultBlockState());
+                    for(int y=-1;y<=4;y++) w.setBlockAndUpdate(wall.offset(x,y,z),Blocks.AIR.defaultBlockState());
+                    w.setBlockAndUpdate(wall.offset(x,5,z),Blocks.SHROOMLIGHT.defaultBlockState());
+                }
+                for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++)
+                    w.setBlockAndUpdate(wall.offset(x,y,0),Blocks.OBSIDIAN.defaultBlockState());
+                p.teleportTo(7.5,109,9.5);
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(FireBottle.LIT));
+                p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(NetherFlask.LIT));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitFor(mc->mc.level!=null && mc.level.dimension()==Level.NETHER && mc.gui.overlay()==null
+                && PortalShape.FRAME.test(mc.level.getBlockState(wall)),100);
+            c.getInput().lookAt(149,9);
+            reopened.getConnection().waitForChunksRender();
+            c.waitTicks(10);
+            c.runOnClient(mc->{
+                for (var hand:InteractionHand.values())
+                    check(dev.primitivesurvival.client.HeldFireWaterClient.point(mc,hand)!=null,"Hand flame at wick "+hand);
+            });
+            c.takeScreenshot("held-bottles");
+            c.runOnClient(mc->mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            c.waitTicks(5);
+            c.takeScreenshot("held-bottles-third");
+            c.runOnClient(mc->mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(NetherFlask.BOTTLE));
+                p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(FireBottle.BOTTLE));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(10);
+            c.runOnClient(mc->{
+                for (var hand:InteractionHand.values())
+                    check(dev.primitivesurvival.client.HeldFireWaterClient.point(mc,hand)==null,"Unlit wick "+hand);
+            });
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var w=p.level();
+                var shot=new NetherFlask(w,p,new ItemStack(NetherFlask.LIT));
+                shot.setPos(Vec3.atCenterOf(wall.south()));
+                shot.setDeltaMovement(0,0,-1);
+                shot.tick();
+            });
+            c.waitFor(mc->mc.level.getBlockState(wall.south()).is(NetherFlask.FLAME),30);
+            c.waitTicks(3);
+            c.takeScreenshot("portal-side");
+            c.waitTicks(12);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var w=p.level();
+                check(w.isEmptyBlock(wall.south()),"Single face expired");
+                var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+                shot.setPos(Vec3.atCenterOf(wall.south(2).below()));
+                shot.setDeltaMovement(0,-1,0);
+                shot.tick();
+            });
+            c.waitFor(mc->mc.level.getBlockState(wall.south(2).below()).is(Blocks.FIRE),50);
+            c.waitTicks(4);
+            c.takeScreenshot("fire-bottle");
+            PrimitiveSurvival.LOGGER.info("BOTTLE_FACES_OK");
+
         }
     }
 }

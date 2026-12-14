@@ -1,5 +1,7 @@
 package dev.primitivesurvival.test;
 
+import dev.primitivesurvival.ModItems;
+import dev.primitivesurvival.fire.FireBottle;
 import dev.primitivesurvival.brewing.*;
 import dev.primitivesurvival.carcass.CarcassEntity;
 import dev.primitivesurvival.crafting.*;
@@ -115,11 +117,96 @@ public final class DimensionGameTests {
         h.succeed();
     }
 
+    @GameTest public void fireBottleRecipes(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var grid=p.inventoryMenu.getCraftSlots();
+        for (boolean fat:List.of(false,true)) {
+            var id=fat ? "primitive_survival:fire_bottle_fat" : "primitive_survival:fire_bottle";
+            grid.setItem(1,new ItemStack(ModItems.ROPE));
+            grid.setItem(4,new ItemStack(fat ? Items.GLASS_BOTTLE : BrewingItems.SPIRIT));
+            if (fat) for(int i:List.of(0,2,3,5,6,7)) grid.setItem(i,new ItemStack(ModItems.ANIMAL_FAT));
+            else grid.setItem(8,new ItemStack(ModItems.ANIMAL_FAT));
+            HandCrafting.refresh(p);
+            check(h,p.inventoryMenu.getResultSlot().getItem().isEmpty(),"Reject mismatched grid "+id);
+            grid.setItem(8,fat ? new ItemStack(ModItems.ANIMAL_FAT) : ItemStack.EMPTY);
+            HandCrafting.refresh(p);
+            check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1") && grid.isEmpty()
+                && p.inventoryMenu.getCarried().is(FireBottle.BOTTLE),"Ordinary grid "+id);
+            p.inventoryMenu.setCarried(ItemStack.EMPTY);
+        }
+        p.discard();
+        h.succeed();
+    }
+
+    @GameTest public void fireBottleImpacts(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var center=p.blockPosition().east(4);
+        for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) w.setBlockAndUpdate(center.offset(x,-1,z),Blocks.STONE.defaultBlockState());
+        var cold=new FireBottle(w,p,new ItemStack(FireBottle.BOTTLE));
+        cold.setPos(Vec3.atCenterOf(center));
+        cold.setDeltaMovement(0,-1,0);
+        cold.tick();
+        check(h,cold.isRemoved() && w.isEmptyBlock(center),"Unlit impact");
+        var cow=EntityTypes.COW.create(w,EntitySpawnReason.COMMAND);
+        cow.setNoAi(true);
+        cow.setPos(Vec3.atBottomCenterOf(center));
+        w.addFreshEntity(cow);
+        for(boolean mob:List.of(true,false)) {
+            p.getInventory().setItem(35,new ItemStack(Items.TORCH));
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(FireBottle.BOTTLE));
+            p.getMainHandItem().use(w,p,InteractionHand.MAIN_HAND);
+            check(h,p.getMainHandItem().is(FireBottle.LIT),"Ordinary bottle lights from inventory");
+            p.getMainHandItem().use(w,p,InteractionHand.MAIN_HAND);
+            var shot=w.getEntitiesOfClass(FireBottle.class,p.getBoundingBox().inflate(2)).getFirst();
+            shot.setPos(Vec3.atBottomCenterOf(center).add(0,mob?2:.6,0));
+            shot.setDeltaMovement(0,-1,0);
+            shot.tick();
+            check(h,shot.isRemoved() && (!mob || cow.isOnFire()),"Impact with mob="+mob);
+            for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) {
+                var cell=center.offset(x,0,z);
+                check(h,w.getBlockState(cell).is(Blocks.FIRE),"Normal fire "+x+","+z+" mob="+mob);
+                w.removeBlock(cell,false);
+            }
+            if (mob) cow.discard();
+        }
+        w.setBlockAndUpdate(center,Blocks.WATER.defaultBlockState());
+        var wet=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+        wet.setPos(Vec3.atCenterOf(center));
+        wet.setDeltaMovement(0,-1,0);
+        wet.tick();
+        check(h,wet.isRemoved() && w.getBlockState(center).is(Blocks.WATER) && w.isEmptyBlock(center.west()),"Water blocks ignition");
+        p.discard();
+        h.succeed();
+    }
+
+    @GameTest public void flaskFaces(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var frame=p.blockPosition().east(4);
+        w.setBlockAndUpdate(frame,Blocks.OBSIDIAN.defaultBlockState());
+        for (var dir:Direction.values()) {
+            var pos=frame.relative(dir);
+            var shot=new NetherFlask(w,p,new ItemStack(NetherFlask.LIT));
+            shot.setPos(Vec3.atCenterOf(pos));
+            shot.setDeltaMovement(Vec3.atCenterOf(frame).subtract(shot.position()));
+            shot.tick();
+            var state=w.getBlockState(pos);
+            check(h,shot.isRemoved() && state.is(NetherFlask.FLAME)
+                && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)==dir.getOpposite(),"Attached "+dir);
+        }
+        h.runAfterDelay(13,()->{
+            for(var dir:Direction.values()) check(h,w.isEmptyBlock(frame.relative(dir)),"Flash expired "+dir);
+            p.discard();
+            h.succeed();
+        });
+    }
+
     @GameTest public void flaskImpactAndRevalidation(GameTestHelper h) {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);
         var origin=p.blockPosition().east(3);
-        for(int i=0;i<4;i++) {
+        for(int i=0;i<5;i++) {
             var base=origin.south(i*5);
             for(int x=0;x<4;x++) for(int y=0;y<5;y++)
                 w.setBlock(base.offset(x,y,0),x==0||x==3||y==0||y==4 ? Blocks.OBSIDIAN.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
@@ -137,12 +224,18 @@ public final class DimensionGameTests {
             var projectile=w.getEntitiesOfClass(NetherFlask.class,p.getBoundingBox().inflate(2)).getFirst();
             projectile.setPos(Vec3.atBottomCenterOf(hit).add(0,.6,0));
             projectile.setDeltaMovement(0,-1,0);
+            if(i==4) {
+                hit=base.above(2).south();
+                projectile.setPos(Vec3.atCenterOf(hit));
+                projectile.setDeltaMovement(0,0,-1);
+            }
             projectile.tick();
-            check(h,projectile.isRemoved() && w.getBlockState(hit).is(NetherFlask.FLAME)==(i==0||i==3),"Impact "+i);
+            check(h,projectile.isRemoved() && w.getBlockState(hit).is(NetherFlask.FLAME)==(i==0||i==3||i==4),"Impact "+i);
             if (i==3) w.removeBlock(base.above(2),false);
         }
         h.runAfterDelay(13,()->{
             check(h,w.getBlockState(origin.offset(1,1,0)).is(Blocks.NETHER_PORTAL),"Complete frame");
+            check(h,w.isEmptyBlock(origin.offset(0,2,21)) && w.getBlockState(origin.offset(1,1,20)).is(Blocks.NETHER_PORTAL),"Outside flash opens interior");
             for (int i=1;i<4;i++) check(h,w.isEmptyBlock(origin.offset(1,1,5*i)),"No flame after invalid impact "+i);
             p.discard();
             h.succeed();

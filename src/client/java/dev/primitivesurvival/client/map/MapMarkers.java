@@ -45,7 +45,7 @@ public final class MapMarkers {
         for(var portal:portals()){
             int px=x+width/2+(int)Math.round((portal.getX()+.5-centerX)/scale);
             int py=y+height/2+(int)Math.round((portal.getZ()+.5-centerZ)/scale);
-            if(px<x-8 || px>x+width+8 || py<y-8 || py>y+height+8)continue;
+            if(px<x-8 || px>x+width+8 || py<y-10 || py>y+height+10)continue;
             drawPortal(graphics,px,py,end);
         }
         graphics.disableScissor();
@@ -57,13 +57,18 @@ public final class MapMarkers {
         var exit=client.player.getAttached(PortalMarkers.EXIT);
         return client.level.dimension()==Level.END && exit!=null ? List.of(exit) : List.of();
     }
+    private static final Identifier NETHER_PIN=Identifier.parse("primitive_survival:textures/gui/map/nether_portal.png");
     private static void drawPortal(net.minecraft.client.gui.GuiGraphicsExtractor g,int x,int y,boolean end){
-        int w=end?7:5,h=end?5:7;
+        if(!end) {
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,NETHER_PIN,x-8,y-10,0,0,16,20,16,20);
+            return;
+        }
+        int w=7,h=5;
         g.fill(x-w-1,y-h-1,x+w+2,y+h+2,0xFF140F20);
-        g.fill(x-w,y-h,x+w+1,y+h+1,end?0xFF93FFF0:0xFFF3BCFF);
+        g.fill(x-w,y-h,x+w+1,y+h+1,0xFF93FFF0);
         g.fill(x-w+1,y-h+1,x+w,y+h,0xFF25192D);
-        g.fill(x-w+2,y-h+2,x+w-1,y+h-1,end?0xFF125555:0xFF8628D5);
-        g.fill(x-w+2,y-h+2,x-w+3,y+h-2,end?0xFF47B3A8:0xFFBF79FF);
+        g.fill(x-w+2,y-h+2,x+w-1,y+h-1,0xFF125555);
+        g.fill(x-w+2,y-h+2,x-w+3,y+h-2,0xFF47B3A8);
         g.fill(x+1,y-2,x+3,y,0xFFFFFFFF);
         g.fill(x-2,y+1,x-1,y+2,0xFFFFFFFF);
     }

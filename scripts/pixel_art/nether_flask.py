@@ -2,15 +2,8 @@
 from pixel_art.realistic_items import Pixel
 
 
-def vessel(lit):
-    p = Pixel('Cloudy silver mercury, yellow sulfur and pale blue diamond dust. '
-              + ('Blue flame at the wick tip.' if lit else 'Unlit sulfur wick.'))
-    p.pixel_source = 'scripts/pixel_art/nether_flask.py'
+def glass_bottle(p):
     rim, glass, edge, shine = '#293f4b', '#537482', '#91b6c1', '#e4f4f1'
-    deep, shade, mid, light, silver = '#424854', '#636d7a', '#8e98a3', '#b8c1c7', '#e0e3df'
-    ochre, amber, yellow = '#815219', '#df9f20', '#ffdf48'
-    ice = '#91f4ff'
-
     # Preserve the mercury bottle's stepped shoulders, broad foot and narrow neck.
     p.poly([(12,6),(20,6),(21,12),(26,16),(26,26),(22,30),(10,30),(6,26),(6,16),(11,12)], rim)
     p.poly([(13,7),(19,7),(20,13),(25,17),(25,25),(21,29),(11,29),(7,25),(7,17),(12,13)], glass)
@@ -19,6 +12,23 @@ def vessel(lit):
     p.line([(19,12),(23,16)], edge)
     p.line([(7,17),(7,24),(10,27)], edge)
     p.line([(25,20),(25,25),(22,28)], edge)
+
+    p.rect((10,5,22,8),rim)
+    p.rect((11,6,21,7),edge)
+    p.line([(12,6),(15,6)],shine)
+    p.line([(19,7),(21,7)],glass)
+
+
+def vessel(lit):
+    p = Pixel('Cloudy silver mercury, yellow sulfur and pale blue diamond dust. '
+              + ('Blue flame at the wick tip.' if lit else 'Unlit sulfur wick.'))
+    p.pixel_source = 'scripts/pixel_art/nether_flask.py'
+    shine = '#e4f4f1'
+    deep, shade, mid, light, silver = '#424854', '#636d7a', '#8e98a3', '#b8c1c7', '#e0e3df'
+    ochre, amber, yellow = '#815219', '#df9f20', '#ffdf48'
+    ice = '#91f4ff'
+
+    glass_bottle(p)
 
     # Broad, opaque bands and a broken meniscus read as metal even at slot size.
     p.poly([(8,17),(13,16),(22,16),(24,18),(24,25),(21,28),(11,28),(8,25)], deep)
@@ -41,10 +51,6 @@ def vessel(lit):
         p.dot(x,y,color)
 
     # Glass lip, short plug and bent sulfur-coated wick.
-    p.rect((10,5,22,8),rim)
-    p.rect((11,6,21,7),edge)
-    p.line([(12,6),(15,6)],shine)
-    p.line([(19,7),(21,7)],glass)
     p.rect((12,3,20,5),deep)
     p.line([(13,4),(19,4)],shade)
     p.line([(14,3),(16,3),(18,5),(21,4),(23,5)],ochre,2)

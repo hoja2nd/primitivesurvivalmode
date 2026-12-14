@@ -1632,6 +1632,22 @@
     "sha256": "FADB2E590B67ECC0639733A1CFC604B0B5203CEB5157FC6B29F7242B0DB44D74"
   },
   {
+    "id": "fire_bottle",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "892CE468A75473916C6572B90E49061F0CF44A6DF22EECF43F8A4FDE90488E7F"
+  },
+  {
     "id": "fire_hardened_dart",
     "category": "item",
     "width": 32,
@@ -2766,6 +2782,22 @@
     ],
     "seamless_edges": false,
     "sha256": "612C767C90A7B7282B5DE58FFF20D1228553E342CF5C89686787B89D8B53A994"
+  },
+  {
+    "id": "lit_fire_bottle",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      0,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "ADACA0FC8DB09A3EA43741C854485957EE2D9570A81A06FF5B71DC37D75EA6A7"
   },
   {
     "id": "lit_nether_flask",

@@ -44,7 +44,11 @@ public final class DynamicTorchLights {
         }
         update(client,next);
     }
-    private static int emission(LivingEntity actor,ItemStack stack){return dev.primitivesurvival.tobacco.Tobacco.is(stack)?dev.primitivesurvival.tobacco.Tobacco.light(actor,stack):emission(stack);}
+    private static int emission(LivingEntity actor,ItemStack stack){
+        if(stack.is(dev.primitivesurvival.fire.FireBottle.LIT) || stack.is(dev.primitivesurvival.dimensions.NetherFlask.LIT))
+            return dev.primitivesurvival.fire.LightingRules.torchLight();
+        return dev.primitivesurvival.tobacco.Tobacco.is(stack)?dev.primitivesurvival.tobacco.Tobacco.light(actor,stack):emission(stack);
+    }
     private static void emit(Minecraft client,Entity actor,Vec3 eye,int brightness,Long2IntOpenHashMap next){
             int x=Mth.floor(eye.x-.5),y=Mth.floor(eye.y-.5),z=Mth.floor(eye.z-.5);
             // Share emission between surrounding cell centers, so sub-block movement changes

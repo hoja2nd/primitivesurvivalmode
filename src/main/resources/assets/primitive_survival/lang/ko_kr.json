@@ -1,4 +1,6 @@
 {
+  "item.primitive_survival.fire_bottle": "화염병",
+  "item.primitive_survival.lit_fire_bottle": "점화된 화염병",
   "item.primitive_survival.nether_flask": "네더 화염병",
   "item.primitive_survival.lit_nether_flask": "점화된 네더 화염병",
   "primitive.trade.lesson.nether_flask": "네더 화염병 제작법 점토판",

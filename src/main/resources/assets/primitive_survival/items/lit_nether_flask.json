@@ -1,6 +1,60 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "primitive_survival:item/lit_nether_flask"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_righthand",
+          "firstperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "primitive_survival:item/held_nether_flask"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "primitive_survival:item/held_nether_flask",
+              "model": {
+                "type": "primitive_survival:bottle_flame",
+                "first_person": true,
+                "soul": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "when": [
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "primitive_survival:item/nether_flask"
+            },
+            {
+              "type": "minecraft:special",
+              "base": "primitive_survival:item/nether_flask",
+              "model": {
+                "type": "primitive_survival:bottle_flame",
+                "first_person": false,
+                "soul": true
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/lit_nether_flask"
+    }
   }
 }

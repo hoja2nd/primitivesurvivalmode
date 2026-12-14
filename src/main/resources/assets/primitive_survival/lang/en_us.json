@@ -1,4 +1,6 @@
 {
+  "item.primitive_survival.fire_bottle": "Fire Bottle",
+  "item.primitive_survival.lit_fire_bottle": "Lit Fire Bottle",
   "item.primitive_survival.nether_flask": "Nether Fire Bottle",
   "item.primitive_survival.lit_nether_flask": "Lit Nether Fire Bottle",
   "primitive.trade.lesson.nether_flask": "Nether Fire Bottle Recipe Tablet",

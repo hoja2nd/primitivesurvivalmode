@@ -26,9 +26,16 @@ public final class HeldCandleFlame implements SpecialModelRenderer<Float> {
     public static final float WIDTH=1.35F,HEIGHT=1.25F;
     private final boolean firstPerson;
     private final ModelPart plane;
+    private final Identifier texture;
+    private final int tint;
     private final Vector3fc root;private final float width,height;
     private HeldCandleFlame(boolean firstPerson){this(firstPerson,ROOT,WIDTH,HEIGHT);}
     public HeldCandleFlame(boolean firstPerson,Vector3fc root,float width,float height){
+        this(firstPerson,root,width,height,TEXTURE,-1);
+    }
+    HeldCandleFlame(boolean firstPerson,Vector3fc root,float width,float height,Identifier texture,int tint){
+        this.texture=texture;
+        this.tint=tint;
         this.firstPerson=firstPerson;
         this.root=new Vector3f(root);this.width=width;this.height=height;
         var mesh=new MeshDefinition();
@@ -39,7 +46,7 @@ public final class HeldCandleFlame implements SpecialModelRenderer<Float> {
             PartPose.rotation(0,side*(float)Math.PI/2,0));
         plane=LayerDefinition.create(mesh,8,8).bakeRoot();
     }
-    @Override public Float extractArgument(ItemStack stack){var client=Minecraft.getInstance();client.getTextureManager().getTexture(TEXTURE);var world=client.level;return world==null?0F:(float)(world.getGameTime()%1000);}
+    @Override public Float extractArgument(ItemStack stack){var client=Minecraft.getInstance();client.getTextureManager().getTexture(texture);var world=client.level;return world==null?0F:(float)(world.getGameTime()%1000);}
     public static void place(PoseStack p,float phase,boolean firstPerson,Matrix4fc activeView,Matrix4fc cameraView){
         placeAt(p,phase,firstPerson,activeView,cameraView,ROOT,WIDTH,HEIGHT);
     }
@@ -68,7 +75,7 @@ public final class HeldCandleFlame implements SpecialModelRenderer<Float> {
         if(amount<=0)return;if(HeldFireWaterClient.capture(p,new Vector3f(anchor),height,amount,phase==null?0:phase))return;
         p.pushPose();var camera=Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
         placeAt(p,phase==null?0:phase,firstPerson,com.mojang.blaze3d.systems.RenderSystem.getModelViewStack(),camera.viewRotationMatrix,anchor,width*amount,height*amount);
-        c.submitModelPart(plane,p,RenderTypes.entityCutout(TEXTURE),15728880,overlay,null,-1,outline);p.popPose();
+        c.submitModelPart(plane,p,RenderTypes.entityCutout(texture),15728880,overlay,null,tint,outline);p.popPose();
     }
     @Override public void getExtents(Consumer<Vector3fc> out){
         // Held-only geometry can turn independently of the body. Bound every upright orientation.

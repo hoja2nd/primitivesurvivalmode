@@ -11,6 +11,40 @@ class DimensionDataTest {
     private static JsonObject read(String path) throws Exception {
         return JsonParser.parseString(Files.readString(DATA.resolve(path+".json"))).getAsJsonObject();
     }
+    @Test void bottlesOnlyAnimateInHands() throws Exception {
+        for(String id:List.of("nether_flask","fire_bottle")) {
+            var model=read("../assets/primitive_survival/items/lit_"+id).getAsJsonObject("model");
+            assertEquals("minecraft:display_context",model.get("property").getAsString());
+            assertEquals("primitive_survival:item/lit_"+id,model.getAsJsonObject("fallback").get("model").getAsString());
+            var contexts=new HashSet<String>();
+            for(var entry:model.getAsJsonArray("cases")) {
+                var parts=entry.getAsJsonObject().getAsJsonObject("model").getAsJsonArray("models");
+                var flame=parts.get(1).getAsJsonObject().getAsJsonObject("model");
+                var body="primitive_survival:item/"+(flame.get("first_person").getAsBoolean()?"held_":"")+id;
+                assertEquals(body,parts.get(0).getAsJsonObject().get("model").getAsString());
+                assertEquals(body,parts.get(1).getAsJsonObject().get("base").getAsString());
+                assertEquals("primitive_survival:bottle_flame",flame.get("type").getAsString());
+                assertEquals(id.equals("nether_flask"),flame.get("soul").getAsBoolean());
+                for (var when:entry.getAsJsonObject().getAsJsonArray("when")) {
+                    contexts.add(when.getAsString());
+                    assertEquals(when.getAsString().startsWith("first"),flame.get("first_person").getAsBoolean());
+                }
+            }
+            assertEquals(Set.of("firstperson_righthand","firstperson_lefthand","thirdperson_righthand","thirdperson_lefthand"),contexts);
+        }
+    }
+    @Test void onlyTheAttachedFaceRendersOnWalls() throws Exception {
+        var parts=read("../assets/primitive_survival/blockstates/portal_flame").getAsJsonArray("multipart");
+        var walls=List.of("north","east","south","west");
+        for (String face:walls) {
+            var matches=parts.asList().stream().map(JsonElement::getAsJsonObject)
+                .filter(part->Arrays.asList(part.getAsJsonObject("when").get("facing").getAsString().split("[|]")).contains(face))
+                .map(part->part.getAsJsonObject("apply")).toList();
+            assertEquals(1,matches.size());
+            assertEquals("minecraft:block/soul_fire_side0",matches.getFirst().get("model").getAsString());
+            assertEquals(90*walls.indexOf(face),matches.getFirst().get("y").getAsInt());
+        }
+    }
     @Test void finitePositiveStockAndMetalWhitelist() throws Exception {
         var market=read("primitive_survival/settlements/piglins");
         var stock=market.getAsJsonObject("goods");

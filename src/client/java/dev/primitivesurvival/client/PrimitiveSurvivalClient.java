@@ -45,6 +45,7 @@ public final class PrimitiveSurvivalClient implements ClientModInitializer {
         TutorialWorldInstaller.initialize();
         net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(net.minecraft.client.color.block.BlockTintSources.water()),dev.primitivesurvival.world.LogTroughs.BY_LOG.values().toArray(net.minecraft.world.level.block.Block[]::new));
         net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(net.minecraft.resources.Identifier.parse("primitive_survival:torch_flame"),TorchFlame.Unbaked.CODEC);
+        net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(net.minecraft.resources.Identifier.parse("primitive_survival:bottle_flame"),BottleFlame.CODEC);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(dev.primitivesurvival.fire.Torches.TYPE,TorchRenderer::new);
         net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(net.minecraft.resources.Identifier.parse("primitive_survival:held_candle_flame"),HeldCandleFlame.Unbaked.CODEC);
         net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(net.minecraft.resources.Identifier.parse("primitive_survival:stone_lamp_flame"),StoneLampFlame.Unbaked.CODEC);
@@ -79,6 +80,7 @@ public final class PrimitiveSurvivalClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(this::syncMercenaryView);
         // The opaque bola is 27/32 of the sprite, and the ground transform is half scale.
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.primitivesurvival.dimensions.NetherFlask.TYPE,net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.primitivesurvival.fire.FireBottle.TYPE,net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.primitivesurvival.mounts.Mounts.BOLA_TYPE,context->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context,64F/27F,false));
         net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(dev.primitivesurvival.carcass.Carcasses.TYPE,CarcassRenderer::new);
         net.minecraft.client.gui.screens.MenuScreens.register(dev.primitivesurvival.ModMenus.CARCASS,CarcassScreen::new);

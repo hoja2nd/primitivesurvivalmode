@@ -2251,6 +2251,33 @@
     "sha256": "FADB2E590B67ECC0639733A1CFC604B0B5203CEB5157FC6B29F7242B0DB44D74"
   },
   {
+    "item": "fire_bottle",
+    "texture": "assets/primitive_survival/textures/item/fire_bottle.png",
+    "source": "art/source/fire_bottle.png",
+    "pixel_source": "scripts/pixel_art/fire_bottle.py",
+    "pixel_grid": "art/pixels/catalog.json#item/fire_bottle",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#293f4bff",
+      "1": "#73502fff",
+      "2": "#537482ff",
+      "3": "#827766ff",
+      "4": "#bc8749ff",
+      "5": "#baab8dff",
+      "6": "#91b6c1ff",
+      "7": "#ffdb91ff",
+      "8": "#e4d9baff",
+      "9": "#f8efd7ff",
+      "A": "#e4f4f1ff",
+      "B": "#fff7e3ff",
+      "C": "#fffdf5ff"
+    },
+    "sha256": "892CE468A75473916C6572B90E49061F0CF44A6DF22EECF43F8A4FDE90488E7F"
+  },
+  {
     "item": "fire_hardened_dart",
     "texture": "assets/primitive_survival/textures/item/fire_hardened_dart.png",
     "source": "art/source/fire_hardened_dart.png",
@@ -3862,6 +3889,37 @@
       "4": "#f5eddaff"
     },
     "sha256": "612C767C90A7B7282B5DE58FFF20D1228553E342CF5C89686787B89D8B53A994"
+  },
+  {
+    "item": "lit_fire_bottle",
+    "texture": "assets/primitive_survival/textures/item/lit_fire_bottle.png",
+    "source": "art/source/lit_fire_bottle.png",
+    "pixel_source": "scripts/pixel_art/fire_bottle.py",
+    "pixel_grid": "art/pixels/catalog.json#item/lit_fire_bottle",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#293f4bff",
+      "1": "#841124ff",
+      "2": "#73502fff",
+      "3": "#ee2421ff",
+      "4": "#537482ff",
+      "5": "#827766ff",
+      "6": "#ff6423ff",
+      "7": "#bc8749ff",
+      "8": "#baab8dff",
+      "9": "#91b6c1ff",
+      "A": "#ffcd60ff",
+      "B": "#ffdb91ff",
+      "C": "#e4d9baff",
+      "D": "#f8efd7ff",
+      "E": "#e4f4f1ff",
+      "F": "#fff7e3ff",
+      "G": "#fffdf5ff"
+    },
+    "sha256": "ADACA0FC8DB09A3EA43741C854485957EE2D9570A81A06FF5B71DC37D75EA6A7"
   },
   {
     "item": "lit_nether_flask",
