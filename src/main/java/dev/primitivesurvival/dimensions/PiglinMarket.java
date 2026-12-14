@@ -192,8 +192,8 @@ public final class PiglinMarket {
             if (inv.menu!=null) inv.menu.closeTrade();
             if(entity().isBaby()) {
                 // Babies have no trade inventory. Roll once and persist the result with the body.
-                int gold=entity().getRandom().nextInt(10);
-                Carcasses.createHumanoid(world,entity(),List.of(),gold==0 ? ItemStack.EMPTY : new ItemStack(Items.GOLD_NUGGET,gold));
+                int gold=1+entity().getRandom().nextInt(3);
+                Carcasses.createHumanoid(world,entity(),List.of(),new ItemStack(Items.GOLD_NUGGET,gold));
             } else if(entity() instanceof net.minecraft.world.entity.monster.piglin.Piglin pig) {
                 Carcasses.createHumanoid(world,pig,List.of(pig.getInventory(),stock(),inv.savings),ItemStack.EMPTY);
             } else Carcasses.createHumanoid(world,entity(),List.of(stock(),inv.savings),ItemStack.EMPTY);

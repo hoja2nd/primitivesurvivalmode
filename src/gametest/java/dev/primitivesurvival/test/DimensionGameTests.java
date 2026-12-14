@@ -27,6 +27,19 @@ import net.minecraft.world.phys.*;
 public final class DimensionGameTests {
     private static void check(GameTestHelper h,boolean ok,String reason){h.assertTrue(ok,Component.literal(reason));}
 
+    @GameTest public void flaskFinishAndGoldTrade(GameTestHelper h) {
+        for(var item:List.of(NetherFlask.BOTTLE,NetherFlask.LIT)){
+            var stack=new ItemStack(item);
+            check(h,stack.getRarity()==Rarity.EPIC && stack.hasFoil() && stack.getMaxStackSize()==1,"Both bottle finishes");
+        }
+        for(var entry:Map.of(MetalWeapons.goldAxe(),27,MetalWeapons.goldSword(),27,MetalWeapons.goldSpear(),9).entrySet()){
+            var stack=new ItemStack(entry.getKey());
+            check(h,CampMarket.baseValue(stack)==entry.getValue() && PiglinMarket.price(stack)==entry.getValue(),"Gold tool payment "+stack);
+            check(h,!PiglinMarket.candidates().contains(entry.getKey()),"No new stock "+stack);
+        }
+        h.succeed();
+    }
+
     @GameTest public void paleLessonAndGrid(GameTestHelper h) {
         var p=Molar2812GameTests.player(h);
         var lesson=RecipeLessons.NETHER_FLASK;
@@ -105,7 +118,7 @@ public final class DimensionGameTests {
             check(h,loaded.baby() && loaded.clientVisual() instanceof LivingEntity visual && visual.isBaby(),"Baby visual persists "+type);
             if(mob instanceof Piglin) {
                 int gold=loaded.countItem(Items.GOLD_NUGGET);
-                check(h,loaded.getBbWidth()<1.3F && gold<=9 && body.countItem(Items.GOLD_NUGGET)==gold,"Small piglin body and saved gold roll");
+                check(h,loaded.getBbWidth()<1.3F && gold>=1 && gold<=3 && body.countItem(Items.GOLD_NUGGET)==gold,"Small piglin body and saved gold roll");
                 for(int i=0;i<loaded.getContainerSize();i++)
                     check(h,loaded.getItem(i).isEmpty() || loaded.getItem(i).is(Items.GOLD_NUGGET),"No adult trade stock");
             } else {

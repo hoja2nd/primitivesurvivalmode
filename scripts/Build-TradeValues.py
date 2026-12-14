@@ -42,6 +42,9 @@ METALS={M+'copper_ingot':2,M+'iron_ingot':4,M+'gold_ingot':9,P+'tin_ingot':2,P+'
 ROOTS=['iron','copper','gold','tin','zinc','lead','bronze','brass']
 # Preserve the metal in previously crafted blocks after their recipes are withdrawn.
 LEGACY_NAILS={M+'pale_oak_door':4,P+'pale_oak_record_shelf':2}
+# No crafting outputs for piglin loot. Use the metal quantities of the matching bronze tools.
+PIGLIN_GOLD_INGOTS = {P+'gold_axe':3, P+'gold_longsword':3, P+'gold_spear':1}
+
 def build():
  units={k:F(v) for k,v in METALS.items()};basis={k:'금속 기준 단가' for k in units}
  # Native26.3 spear consumes one ingot (VanillaRecipeProvider), and remains obtainable in trader equipment.
@@ -70,6 +73,8 @@ def build():
   if not changed:break
  for item,nails in LEGACY_NAILS.items():
   units[item]=units[P+'metal_nail']*nails;basis[item]='기존 물건의 금속 성분'
+ for item,ingots in PIGLIN_GOLD_INGOTS.items():
+  units[item]=units[M+'gold_ingot']*ingots;basis[item]='피글린 노획품 금 함량'
  values={**{k:float(v) for k,v in units.items()},**FIXED}
  values[P+'placer_gold']=values[M+'gold_nugget'];values[P+'iron_sand']=values[M+'iron_nugget']
  for name in ['stimulant_liquor','restorative_liquor','ultimate_potion']:values[P+name]=values[P+'neutral_spirit']
@@ -81,6 +86,8 @@ def metal_content():
  contents={root:{fragment:F(1 if root==fragment else 9)} for root,fragment in FRAGMENTS.items()}
  contents.update({fragment:{fragment:F(1)} for fragment in FRAGMENTS.values()})
  contents[M+'iron_spear']={M+'iron_nugget':F(9)}
+ for item,ingots in PIGLIN_GOLD_INGOTS.items():
+  contents[item]={M+'gold_nugget':F(9*ingots)}
  rows=[]
  for path in sorted((D/'hand_recipes').rglob('*.json')):
   row=json.loads(path.read_text(encoding='utf8'));out=row['result']['item'];mats=row.get('materials',[])

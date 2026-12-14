@@ -1,10 +1,10 @@
-# Primitive Survival 0.30.1 차원 업데이트
+# Primitive Survival 0.30.2 차원 업데이트
 
 ## 생존에서 시작하기
 
 1. 일반 거래를 하는 창백한 부족민 중 약 **5%**가 **네더 화염병 제작법 점토판**을 판다. 기준가는 **30골드**다. 실제 교환량에는 기존 부족민의 성향과 명성 보정이 적용된다. 같은 상인의 거래 창을 다시 열어도 판매 여부가 바뀌지 않는다.
 2. 구운 점토판을 읽은 뒤 손제작 3×3 가운데 열에 위에서부터 독한 유황, 다이아몬드, 수은 병을 하나씩 넣는다. 나머지 칸은 비운다. 일반 유황으로는 만들 수 없다.
-3. 네더 화염병을 들고 켜진 모닥불이나 가동 중인 화로에 사용한다. 반대 손에 불붙은 횃불이나 불씨를 들고 사용해도 된다. 불씨는 1개 소모된다. 병 윗부분이 빛나면 완성된 흑요석 틀의 안쪽 가장자리를 향해 던진다. 점화하지 않은 병도 던지면 깨진다.
+3. 네더 화염병을 들고 켜진 모닥불이나 가동 중인 화로에 사용한다. 반대 손에 불붙은 횃불이나 불씨를 들고 사용해도 된다. 불씨는 1개 소모된다. 심지 끝에 파란 불꽃이 보이면 완성된 흑요석 틀의 안쪽 가장자리를 향해 던진다. 점화하지 않은 병도 던지면 깨진다.
 4. 네더에서는 금 방어구를 한 부위 이상 착용하고 성체 피글린 또는 브루트에게 상호작용한다. 보호받는 보관함을 열거나 부수기, 금 블록 채굴, 주민이 목격한 요새·보루 훼손, 주민이나 요새 블레이즈 공격은 금 방어구를 착용해도 적대를 부른다.
 5. 뒤틀린 숲에서 엔더 진주를 구한다. 블레이즈 막대 1개로 가루 2개를 만들고 가루와 진주를 하나씩 손제작해 엔더의 눈을 얻는다. 오버월드에서 눈을 던져 유적을 찾고 포탈 방의 빈 틀을 채운다.
 6. 엔드 중앙 섬에서 출구 차원문을 바로 이용할 수 있다. 외곽 도시로 가려면 공허에 직접 다리를 놓을 블록을 충분히 준비한다. 관문과 드래곤 전투는 없다.
@@ -17,6 +17,8 @@
 | 투척 엔티티 / 차원 불꽃 블록 | `primitive_survival:nether_flask` / `primitive_survival:portal_flame` |
 | 제작법 | 기존 `primitive_survival:clay_tablet`에 `TABLET_LESSON` 값 `nether_flask` |
 | 기존 재료 | `minecraft:potent_sulfur`, `minecraft:diamond`, `primitive_survival:mercury_bottle` |
+
+[네더 화염병](art/preview-nether-flask-0.30.2.png)은 수은에 독한 유황 가루와 다이아 가루를 섞은 연금 병이다. 은회색 액체 속 노란 알갱이는 유황, 청백색 세 점은 다이아 가루다. 두 상태 모두 운철과 같은 보라색 이름과 보석 광택이 있으므로 점화 여부는 심지 끝의 파란 불꽃으로 확인한다. 기존 재료를 따로 가루로 만들 필요는 없다.
 
 점화 상태는 별개 아이템으로 저장한다. 병은 겹치지 않으며 서버가 생존 투척 시 하나를 소비한다. 기존 투척체 물리와 유리병 소리, 아이템 파편을 사용한다. 일반 흑요석과 모드 흑요석에만 파란 불꽃을 놓는다. 바닥과 옆면은 영혼 불꽃 모델과 애니메이션을 참조한다. **10틱(정상 속도 0.5초)** 후 불꽃을 지우고 틀을 다시 검사한다. 반짝임이 보이도록 짧게 유지하며 직접 피해·폭발·연소 확산은 없다. 틀을 그 사이에 부수면 열리지 않는다.
 
@@ -47,9 +49,10 @@
 
 - [새 피글린과 브루트](art/preview-piglins-0.30.1.png)는 투구·금 각반·금 장화를 착용하지 않는다. 금 흉갑은 나올 수 있다. 기존 피글린의 투구는 불러올 때 소지품으로 옮긴다. 플레이어의 금 방어구 거래 조건은 유지된다.
 - 생존에서 금 무기는 피글린과 브루트에게서 노획한다. 제작법은 없다. 금 도끼의 기본 피해는 7, 금 장검은 6, 금 창은 5다. 각각 청동보다 1 낮고 내구도는 32다. [청동·철·금 장검](art/preview-longswords-0.30.1.png)은 철 장검의 모양과 명암 위치를 공유한다. [도끼와 창을 포함한 비교표](art/preview-piglin-gold-0.30.1.png)에서 세 재질을 볼 수 있다.
+- 금 도끼와 금 장검의 기준가는 각각 27골드, 금 창은 9골드다. 같은 종류의 청동 장비 금속량을 기준으로 금 주괴 3개·3개·1개로 계산했다. 사용한 장비에는 기존 내구도 보정이 적용된다. 피글린은 대금으로만 받고 판매품으로 내놓지 않는다.
 - 등록 ID는 금 도끼 `primitive_survival:gold_axe`, 금 장검 `primitive_survival:gold_longsword`, 금 창 `primitive_survival:gold_spear`다. 금속 무기의 외형은 [픽셀 제작 코드](scripts/Build-MetalWeaponsResources.py)와 [금색 팔레트](scripts/pixel_art/piglin_gold.py)에서 관리한다.
 - [석궁 피글린](src/main/java/dev/primitivesurvival/dimensions/PiglinArchery.java)은 기존 부족 사냥꾼과 같은 6~16개의 돌화살과 예비 금 장검을 가진다. 한 번 장전할 때 화살 한 개를 석궁으로 옮긴다. 마지막 발을 쏘면 금 장검을 꺼내고 석궁을 보관한다. 장전 중인 화살과 나머지 소지품은 저장 후에도 유지된다.
-- 새끼 피글린은 [작은 사체](art/preview-piglin-bodies-0.30.1.png)를 남긴다. 성체의 거래 재고는 없으며 금 조각은 사망 시 0~9개 중 하나로 정해진다. 기존에 사체를 남기는 동물의 새끼도 작은 사체가 남는다. 고기는 몸 크기에 따라 최소 한 조각, 가죽·털·깃털은 성체의 절반으로 내림하며 뼈·지방·뿔·전리품 모피는 나오지 않는다. 몹 전리품을 끄면 사체도 생기지 않는다.
+- 새끼 피글린은 [작은 사체](art/preview-piglin-bodies-0.30.1.png)를 남긴다. 성체의 거래 재고는 없으며 금 조각은 사망 시 1~3개 중 하나로 정해진다. 기존에 사체를 남기는 동물의 새끼도 작은 사체가 남는다. 고기는 몸 크기에 따라 최소 한 조각, 가죽·털·깃털은 성체의 절반으로 내림하며 뼈·지방·뿔·전리품 모피는 나오지 않는다. 몹 전리품을 끄면 사체도 생기지 않는다.
 
 ## 지도와 그래픽
 
@@ -86,7 +89,7 @@
 - [PiglinMarket.java](src/main/java/dev/primitivesurvival/dimensions/PiglinMarket.java), [CampMarket.java](src/main/java/dev/primitivesurvival/tribes/CampMarket.java), [TradeMenu.java](src/main/java/dev/primitivesurvival/tribes/TradeMenu.java), [Carcasses.java](src/main/java/dev/primitivesurvival/carcass/Carcasses.java)가 거래와 사체를 연결한다.
 - [DimensionRules.java](src/main/java/dev/primitivesurvival/dimensions/DimensionRules.java), [DimensionStructures.java](src/main/java/dev/primitivesurvival/dimensions/DimensionStructures.java), [믹스인 목록](src/main/resources/primitive_survival.mixins.json)이 구조물·생물·출구·소유권을 제어한다. [보루](src/main/java/dev/primitivesurvival/dimensions/PiglinCitadel.java)는 별도의 구조물 조각으로 저장한다.
 - [손제작 데이터](src/main/resources/data/primitive_survival/hand_recipes), [약재](src/main/resources/data/primitive_survival/brewing/herbalism.json), [요새 생성](src/main/resources/data/minecraft/worldgen/structure/fortress.json), [전리품](src/main/resources/data/minecraft/loot_table), 제작책·크리에이티브 순서와 한·영 이름을 갱신했다.
-- [직접 그린 두 상태의 32×32 픽셀 좌표](scripts/pixel_art/nether_flask.py), [아이콘 비교](art/preview-nether-flask-0.30.0.png), [리소스](src/main/resources/assets/primitive_survival)에 병 모델·텍스처 2종과 차원 불꽃 블록 상태를 추가했다.
+- [직접 그린 두 상태의 32×32 픽셀 좌표](scripts/pixel_art/nether_flask.py), [아이콘 비교](art/preview-nether-flask-0.30.2.png), [리소스](src/main/resources/assets/primitive_survival)에 병 모델·텍스처 2종과 차원 불꽃 블록 상태를 추가했다.
 
 ## 호환성 및 검증 범위
 

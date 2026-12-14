@@ -1,7 +1,7 @@
 {
-  "item.primitive_survival.nether_flask": "Nether Flask",
-  "item.primitive_survival.lit_nether_flask": "Lit Nether Flask",
-  "primitive.trade.lesson.nether_flask": "Nether Flask Recipe Tablet",
+  "item.primitive_survival.nether_flask": "Nether Fire Bottle",
+  "item.primitive_survival.lit_nether_flask": "Lit Nether Fire Bottle",
+  "primitive.trade.lesson.nether_flask": "Nether Fire Bottle Recipe Tablet",
   "primitive.herb.nether_wart": "Nether Wart",
   "block.primitive_survival.portal_flame": "Portal Flame",
   "primitive.culture.piglin": "Piglin",

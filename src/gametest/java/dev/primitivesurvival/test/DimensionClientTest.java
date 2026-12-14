@@ -480,6 +480,26 @@ public final class DimensionClientTest implements FabricClientGameTest {
             });
             c.waitFor(mc->MapMarkers.portals().isEmpty(),150);
             PrimitiveSurvival.LOGGER.info("PORTAL_STICKER_REMOVED_OK");
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                p.setGameMode(GameType.SURVIVAL);
+                p.setInvulnerableTime(200);
+                p.getInventory().setItem(0,new ItemStack(NetherFlask.BOTTLE));
+                p.getInventory().setItem(1,new ItemStack(NetherFlask.LIT));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitFor(mc->mc.player.getInventory().getItem(0).is(NetherFlask.BOTTLE)
+                && mc.player.getInventory().getItem(1).is(NetherFlask.LIT),100);
+            c.runOnClient(mc->{
+                for(int i=0;i<2;i++) {
+                    var stack=mc.player.getInventory().getItem(i);
+                    check(stack.hasFoil() && stack.getRarity()==Rarity.EPIC,"Synced bottle glint and name color");
+                }
+            });
+            c.setScreen(()->new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+            c.waitTicks(10);
+            c.takeScreenshot("nether-fire-bottles");
+            c.runOnClient(mc->mc.player.closeContainer());
         }
     }
 }

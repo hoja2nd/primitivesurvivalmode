@@ -323,9 +323,21 @@
       "denominator": 8
     }
   },
+  "primitive_survival:gold_axe": {
+    "minecraft:gold_nugget": {
+      "numerator": 27,
+      "denominator": 1
+    }
+  },
   "primitive_survival:gold_coin": {
     "minecraft:gold_nugget": {
       "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:gold_longsword": {
+    "minecraft:gold_nugget": {
+      "numerator": 27,
       "denominator": 1
     }
   },
@@ -333,6 +345,12 @@
     "minecraft:gold_nugget": {
       "numerator": 9,
       "denominator": 4
+    }
+  },
+  "primitive_survival:gold_spear": {
+    "minecraft:gold_nugget": {
+      "numerator": 9,
+      "denominator": 1
     }
   },
   "primitive_survival:iron_axe_head": {

@@ -49,7 +49,9 @@ public final class NetherFlask extends ThrowableItemProjectile {
 
     private static Item register(Identifier id) {
         return Registry.register(BuiltInRegistries.ITEM,id,new Item(new Item.Properties()
-            .setId(ResourceKey.create(Registries.ITEM,id)).stacksTo(1)) {
+            .setId(ResourceKey.create(Registries.ITEM,id)).stacksTo(1)
+            .rarity(Rarity.EPIC)
+            .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true)) {
             @Override public InteractionResult use(Level level,Player player,InteractionHand hand) {
                 var stack = player.getItemInHand(hand);
                 var other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);

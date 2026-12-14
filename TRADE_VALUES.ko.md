@@ -1,4 +1,4 @@
-# 거래 가치 기준표 — 0.30.1
+# 거래 가치 기준표 — 0.30.2
 
 금화1개=가치1. 아래는 개당 기본값이며 부족민·창백한 부족민·떠돌이 상인이 함께 사용한다. 게임 화면에는 물품별 가격을 표시하지 않는다. 일반 부족민과 창백한 부족민의 가격은 귀속 어금니 수에 비례해 정가에 가까워지며 128개부터 매입·판매 모두 100%다.
 
@@ -117,7 +117,7 @@
 
 ## 전체 명시 항목
 
-아이템/태그 254항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
+아이템/태그 257항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
 
 | 물품/범위 | 개당 기본값 | 아이템/태그 ID |
 |---|---:|---|
@@ -278,8 +278,11 @@
 | 구운 토기 | 0.2 | `primitive_survival:fired_pot` |
 | 부표 | 0.15 | `primitive_survival:fishing_float` |
 | 야생 고기 | 0.2 | `primitive_survival:game_meat` |
+| 금 도끼 | 27 | `primitive_survival:gold_axe` |
 | 금화 | 1 | `primitive_survival:gold_coin` |
+| 금 장검 | 27 | `primitive_survival:gold_longsword` |
 | 금 판 | 2.25 | `primitive_survival:gold_plate` |
+| 금 창 | 9 | `primitive_survival:gold_spear` |
 | 화강암 돌멩이 | 0.005 | `primitive_survival:granite_pebble` |
 | 암염 가루 | 0.25 | `primitive_survival:halite` |
 | 각궁 | 4.5 | `primitive_survival:horn_bow` |
