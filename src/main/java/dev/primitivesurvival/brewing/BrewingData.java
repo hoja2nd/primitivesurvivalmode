@@ -10,6 +10,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 
 public final class BrewingData {
+    public static final List<String> ULTIMATE_HERBS=List.of("chili","tea","coca","ginseng","willow","reishi","nether_wart");
     private static volatile JsonObject data;
     public static JsonObject data(){if(data==null)throw new IllegalStateException("Brewing data not loaded");return data;}
     public static void initialize(){
@@ -64,6 +65,6 @@ public final class BrewingData {
         }
         return new HerbalDose(herbs.stream().distinct().sorted(Comparator.comparingInt(BrewingData::order)).toList(),List.copyOf(effects.values()));
     }
-    private static int order(String id){return List.of("chili","tea","coca","ginseng","willow","reishi","nether_wart").indexOf(id);}
+    private static int order(String id){return ULTIMATE_HERBS.indexOf(id);}
     public static List<String> herbs(JsonObject row){return row.has("herbs")?row.getAsJsonArray("herbs").asList().stream().map(JsonElement::getAsString).toList():List.of();}
 }

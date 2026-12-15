@@ -29,11 +29,14 @@ public final class PiglinMarket {
     private static final Map<Item,Double> prices = new LinkedHashMap<>();
     private static final List<Item> goods = new ArrayList<>();
     private static int min,max,quantity;
+    private static double rareChance;
 
     public static void initialize() {
         try (var reader = new java.io.InputStreamReader(Objects.requireNonNull(PiglinMarket.class
                 .getResourceAsStream("/data/primitive_survival/settlements/piglins.json")),java.nio.charset.StandardCharsets.UTF_8)) {
             var config = JsonParser.parseReader(reader).getAsJsonObject();
+            rareChance=config.get("netherite_chance").getAsDouble();
+            if (!(rareChance>=0 && rareChance<=1)) throw new IllegalArgumentException("Invalid netherite probability");
             min=config.get("min_types").getAsInt();
             max=config.get("max_types").getAsInt();
             quantity=config.get("max_count").getAsInt();
@@ -46,7 +49,7 @@ public final class PiglinMarket {
                     if (section.equals("goods")) goods.add(item);
                 }
             }
-            if (goods.size()!=18 || min<1 || max<min || max>=goods.size() || quantity<1 || quantity>64)
+            if (goods.size()!=18 || min<2 || max<min || max>goods.size()-2 || quantity<1 || quantity>64)
                 throw new IllegalArgumentException("Invalid piglin inventory bounds");
         } catch (java.io.IOException e) {throw new IllegalStateException(e);}
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity,level)->{
@@ -70,6 +73,13 @@ public final class PiglinMarket {
         if (dev.primitivesurvival.metallurgy.Minerals.RETIRED_GEMS.containsKey(item.getItem()))
             return CampMarket.baseValue(item);
         return prices.getOrDefault(item.getItem(),0D);
+    }
+
+    public static Optional<LivingEntity> unarmoredTribesperson(AbstractPiglin pig) {
+        if (!pig.isAdult() || ((Partner)pig).primitive$inventory().trader!=null) return Optional.empty();
+        return pig.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)
+            .flatMap(visible->visible.findClosest(e->e instanceof TribeNpc && !PiglinAi.isWearingSafeArmor(e)
+                && pig.canAttack(e)));
     }
 
     public static boolean safe(AbstractPiglin pig,Player player) {
@@ -132,8 +142,14 @@ public final class PiglinMarket {
             if (pig.level().isClientSide()) return;
             var random = new Random(pig.getUUID().getLeastSignificantBits() ^ pig.getUUID().getMostSignificantBits());
             var choices = new ArrayList<>(goods);
+            choices.remove(Items.ANCIENT_DEBRIS);
+            choices.remove(Items.NETHERITE_SCRAP);
             Collections.shuffle(choices,random);
             int count = random.nextInt(min,max+1);
+            // Each rare material rolls independently, replacing an ordinary slot on success.
+            int rare=0;
+            for (var item:List.of(Items.ANCIENT_DEBRIS,Items.NETHERITE_SCRAP))
+                if (random.nextDouble()<rareChance) choices.set(rare++,item);
             for (int i=0;i<count;i++) {
                 var item=choices.get(i);
                 int limit = prices.get(item)>=9 ? 1 : quantity;

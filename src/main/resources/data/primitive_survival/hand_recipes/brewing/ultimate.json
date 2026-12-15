@@ -29,6 +29,10 @@
     {
       "item": "minecraft:shelf_mushroom",
       "count": 1
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "count": 1
     }
   ],
   "tools": [
@@ -74,6 +78,11 @@
         "slot": 6,
         "ingredient": 6,
         "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 7,
+        "count": 1
       }
     ]
   ],
@@ -83,7 +92,8 @@
     "coca",
     "ginseng",
     "willow",
-    "reishi"
+    "reishi",
+    "nether_wart"
   ],
   "shapeless": true
 }

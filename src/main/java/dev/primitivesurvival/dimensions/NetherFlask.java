@@ -25,8 +25,8 @@ public final class NetherFlask extends ThrownBottle {
 
     public static void initialize() {
         var id = Identifier.parse("primitive_survival:nether_flask");
-        BOTTLE = register(id,finish(),()->LIT,NetherFlask::new);
-        LIT = register(Identifier.parse("primitive_survival:lit_nether_flask"),finish(),null,NetherFlask::new);
+        BOTTLE = register(id,finish(),false,()->LIT,NetherFlask::new);
+        LIT = register(Identifier.parse("primitive_survival:lit_nether_flask"),finish(),true,()->BOTTLE,NetherFlask::new);
         TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE,id,EntityType.Builder.<NetherFlask>of(
             NetherFlask::new,MobCategory.MISC).sized(.25F,.25F).clientTrackingRange(6).updateInterval(2)
             .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
@@ -46,14 +46,14 @@ public final class NetherFlask extends ThrownBottle {
     @Override protected Item getDefaultItem(){return BOTTLE;}
     @Override protected Item litItem(){return LIT;}
 
-    @Override protected void onLitHit(ServerLevel world,HitResult hit,Player player) {
-        if (!(hit instanceof BlockHitResult block) || (world.dimension()!=Level.OVERWORLD && world.dimension()!=Level.NETHER)) return;
+    @Override protected boolean onLitHit(ServerLevel world,HitResult hit,Player player) {
+        if (!(hit instanceof BlockHitResult block) || (world.dimension()!=Level.OVERWORLD && world.dimension()!=Level.NETHER)) return false;
         var frame=block.getBlockPos();
-        if (!world.mayInteract(player,frame) || !PortalShape.FRAME.test(world.getBlockState(frame))) return;
+        if (!world.mayInteract(player,frame) || !PortalShape.FRAME.test(world.getBlockState(frame))) return false;
         var pos=frame.relative(block.getDirection());
-        if (!world.isEmptyBlock(pos) || !world.mayInteract(player,pos)) return;
+        if (!world.isEmptyBlock(pos) || !world.mayInteract(player,pos)) return false;
         var inside=interior(world,frame);
-        if (inside!=null && !world.mayInteract(player,inside)) return;
+        if (inside!=null && !world.mayInteract(player,inside)) return false;
         // The attachment points back at the struck block, never at a different side of the frame.
         var face=block.getDirection().getOpposite();
         var state=FLAME.defaultBlockState().setValue(BlockStateProperties.FACING,face);
@@ -62,7 +62,9 @@ public final class NetherFlask extends ThrownBottle {
             world.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,at.x,at.y,at.z,14,
                 face.getStepX()==0?.2:.025,face.getStepY()==0?.2:.025,face.getStepZ()==0?.2:.025,.02);
             world.scheduleTick(pos,FLAME,FLAME_TICKS);
+            return true;
         }
+        return false;
     }
 
     private static BlockPos interior(ServerLevel world,BlockPos frame) {

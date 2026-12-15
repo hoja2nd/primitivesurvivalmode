@@ -20,11 +20,11 @@ public final class Revision2840GameTests {
         var seen=new HashSet<Set<String>>();int ultimate=0;
         for(int i=0;i<512;i++){
             var n=Tribes.TYPES.get("pale_tribesman").create(h.getLevel(),EntitySpawnReason.COMMAND);n.setUUID(new UUID(i*9137L,2840+i));n.configure(UUID.randomUUID(),"pale",BlockPos.ZERO,false);var bag=n.stock();int count=0;var distinct=new HashSet<Set<String>>();
-            for(int s=0;s<bag.getContainerSize();s++){var item=bag.getItem(s);if(!item.has(ModComponents.HERBAL_DOSE))continue;var dose=item.get(ModComponents.HERBAL_DOSE);var herbs=Set.copyOf(dose.herbs());check(h,item.getCount()==1&&distinct.add(herbs),"Bottles are real distinct combinations, without duplicate slots or extra units");check(h,dose.equals(BrewingData.dose(dose.herbs())),"All effects come from the actual direct-infusion ingredients");check(h,item.is(BrewingItems.ULTIMATE)==(herbs.size()==6),"Only six herbs produce ultimate");if(item.is(BrewingItems.ULTIMATE))ultimate++;seen.add(herbs);count++;}
+            for(int s=0;s<bag.getContainerSize();s++){var item=bag.getItem(s);if(!item.has(ModComponents.HERBAL_DOSE))continue;var dose=item.get(ModComponents.HERBAL_DOSE);var herbs=Set.copyOf(dose.herbs());check(h,item.getCount()==1&&distinct.add(herbs),"Bottles are real distinct combinations, without duplicate slots or extra units");check(h,dose.equals(BrewingData.dose(dose.herbs())),"All effects come from the actual direct-infusion ingredients");check(h,item.is(BrewingItems.ULTIMATE)==(herbs.size()==7 && herbs.contains("nether_wart")),"Only seven herbs produce ultimate");if(item.is(BrewingItems.ULTIMATE))ultimate++;seen.add(herbs);count++;}
             check(h,count>=1&&count<=3,"Original finite one-to-three bottle allowance is preserved");
             if(i<8){var copy=Mercenary288Cases.reload(n);for(int s=0;s<bag.getContainerSize();s++)check(h,ItemStack.matches(bag.getItem(s),copy.stock().getItem(s)),"Save/load never rerolls merchant-owned stock");copy.discard();}n.discard();
         }
-        check(h,seen.size()==63&&ultimate>0,"Every one-, two-, three-, four-, five- and six-herb combination is reachable");h.succeed();
+        check(h,seen.size()==63&&ultimate>0,"All 63 stock variants, including the seven-herb ultimate, are reachable");h.succeed();
     }
     @GameTest public void fullBuildingsFaceLongCampfireStreetAcrossCulturesAndAllRotations(GameTestHelper h){
         var rotations=new HashSet<Integer>();for(String culture:List.of("woodland","river","steppe","arid","pale","neanderthal"))for(int seed=0;seed<16;seed++){

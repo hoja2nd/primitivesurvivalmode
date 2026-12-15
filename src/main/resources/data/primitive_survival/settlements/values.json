@@ -40,6 +40,7 @@
   "minecraft:glass": 0.1,
   "minecraft:glass_bottle": 0.1,
   "minecraft:glass_pane": 0.1,
+  "minecraft:gold_block": 81.0,
   "minecraft:gold_ingot": 9.0,
   "minecraft:gold_nugget": 1.0,
   "minecraft:golden_chestplate": 18.0,

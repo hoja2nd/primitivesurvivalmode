@@ -42,7 +42,7 @@ public final class ShapelessHandGameTests {
                 check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Unrelated extra cell rejects "+entry.getKey());
             }
         }
-        check(h,recipes==182,"The free-position catalog includes the eight hats and omits pale oak planks");
+        check(h,recipes==184,"The free-position catalog includes the six-herb infusion and gold block breakdown");
         PrimitiveSurvival.LOGGER.info("PRIMITIVE_SHAPELESS_CATALOG recipes={} scatteredPlacements={} extrasRejected={}",recipes,placements,placements);h.succeed();
     }
     @GameTest public void hematiteGrindingAcceptsEveryHammerAndConsumesOneUse(GameTestHelper h) {
@@ -114,7 +114,7 @@ public final class ShapelessHandGameTests {
     @GameTest public void movedBrewingInputsKeepRawHerbsAndWaterChecks(GameTestHelper h){
         var row=RecipeCatalog.all().get(P+"brewing/ultimate");var recipe=RecipeCatalog.resolve(P+"brewing/ultimate",row,true);int pairs=0;
         for(int first=0;first<9;first++)for(int second=0;second<9;second++)if(first!=second){var grid=new SimpleContainer(9);var a=new ItemStack(BrewingItems.STIMULANT);a.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("chili","tea","coca")));var b=new ItemStack(BrewingItems.RESTORATIVE);b.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("ginseng","willow","reishi")));grid.setItem(first,a);grid.setItem(second,b);check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Finished medicine mixing is rejected at every cell pair");pairs++;}
-        for(int offset=0;offset<9;offset++){var grid=new SimpleContainer(9);for(int i=0;i<recipe.materials().size();i++)grid.setItem((offset+i)%9,ingredient(row,recipe,i));check(h,RecipeLayout.forGrid(row,recipe,grid)!=null,"Six raw herbs and spirit work at arbitrary translated/scattered cells");}
+        for(int offset=0;offset<9;offset++){var grid=new SimpleContainer(9);for(int i=0;i<recipe.materials().size();i++)grid.setItem((offset+i)%9,ingredient(row,recipe,i));check(h,RecipeLayout.forGrid(row,recipe,grid)!=null,"Seven raw herbs and spirit work at arbitrary translated/scattered cells");}
         var beer=RecipeCatalog.all().get(P+"brewing/prepare_beer_pot");var beerRecipe=RecipeCatalog.resolve(P+"brewing/prepare_beer_pot",beer,true);
         var grid=new SimpleContainer(9);grid.setItem(8,PotBrews.create("water"));grid.setItem(0,new ItemStack(BrewingItems.MALT,8));
         check(h,RecipeLayout.forGrid(beer,beerRecipe,grid)!=null,"Water pot and eight stacked malt mix outside the old ring");

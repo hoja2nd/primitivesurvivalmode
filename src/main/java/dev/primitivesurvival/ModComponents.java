@@ -43,6 +43,8 @@ public final class ModComponents {
         Identifier.parse("primitive_survival:ember_deadline"), DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
     public static final DataComponentType<Long> TORCH_DEADLINE = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
         Identifier.parse("primitive_survival:torch_deadline"), DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
+    public static final DataComponentType<Long> BOTTLE_DEADLINE = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.parse("primitive_survival:bottle_deadline"), DataComponentType.<Long>builder().persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG).build());
     // Retired coating IDs are retained only so old saved items remain readable; they grant no effect.
     public static final DataComponentType<Boolean> RESIN_COATED = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
         Identifier.parse("primitive_survival:resin_coated"),DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());

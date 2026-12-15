@@ -4,19 +4,28 @@ import argparse,itertools,json
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'src/main/resources/data/primitive_survival';P='primitive_survival:'
 HERBS=['chili','tea','coca','ginseng','willow','reishi']
 ITEMS=[P+'chili',P+'tea_leaves',P+'coca_leaves',P+'ginseng',P+'willow_bark','minecraft:shelf_mushroom']
+def infusion(herbs, items, ultimate=False):
+    ingredients = [P+'neutral_spirit', *items]
+    slots = [4,0,1,2,3,5,6,7]
+    row = dict(station='hand',category='technology',
+               materials=[dict(item=item,count=1) for item in ingredients],tools=[{}],
+               result=dict(item=P+('ultimate_potion' if ultimate else 'stimulant_liquor'),count=1),
+               layouts=[[dict(slot=slots[i],ingredient=i,count=1) for i in range(len(ingredients))]],
+               herbs=herbs,shapeless=True)
+    if not ultimate:
+        row.update(duration=600,legacy_station='fermentation_vat')
+    return row
+
+
 def expected():
-    for n in range(1,7):
-        for indices in itertools.combinations(range(6),n):
-            herbs=[HERBS[i] for i in indices];name='ultimate' if n==6 else 'infuse_'+'_'.join(herbs)
-            row=dict(station='hand',category='technology',materials=[dict(item=P+'neutral_spirit',count=1)]+[dict(item=ITEMS[i],count=1) for i in indices],tools=[{}],result=dict(item=P+('ultimate_potion' if n==6 else 'stimulant_liquor'),count=1),layouts=[[dict(slot=slot,ingredient=i,count=1) for i,slot in enumerate([4,0,1,2,3,5,6][:n+1])]],herbs=herbs,shapeless=True)
-            if n<6:row.update(duration=600,legacy_station='fermentation_vat')
-            if name=='ultimate':
-                yield 'nether_wart',dict(station='hand',category='technology',
-                    materials=[dict(item=P+'neutral_spirit',count=1),dict(item='minecraft:nether_wart',count=1)],
-                    tools=[{}],result=dict(item=P+'stimulant_liquor',count=1),
-                    layouts=[[dict(slot=4,ingredient=0,count=1),dict(slot=0,ingredient=1,count=1)]],
-                    herbs=['nether_wart'],shapeless=True,duration=600,legacy_station='fermentation_vat')
-            yield name,row
+    for n in range(1,len(HERBS)+1):
+        for indices in itertools.combinations(range(len(HERBS)),n):
+            herbs=[HERBS[i] for i in indices]
+            yield 'infuse_'+'_'.join(herbs),infusion(herbs,[ITEMS[i] for i in indices])
+    yield 'nether_wart',infusion(['nether_wart'],['minecraft:nether_wart'])
+    yield 'ultimate',infusion([*HERBS,'nether_wart'],[*ITEMS,'minecraft:nether_wart'],ultimate=True)
+
+
 def build(check=False):
     ids=[]
     for name,row in expected():
@@ -33,6 +42,6 @@ def build(check=False):
             if check:assert data[key]==name
             else:data[key]=name
         if not check:path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('INFUSIONS2838_OK 63 direct raw-herb infusions + one six-herb ultimate; finished medicine never an input')
+    print('INFUSIONS2838_OK 64 direct raw-herb infusions + one seven-herb ultimate; finished medicine never an input')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');build(p.parse_args().check)

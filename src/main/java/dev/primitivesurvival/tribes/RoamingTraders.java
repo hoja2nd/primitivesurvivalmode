@@ -89,7 +89,7 @@ public final class RoamingTraders {
             var weapons=List.of(ModItems.IRON_KNIFE,MetalWeapons.ITEMS.get("bronze_knife"),MetalWeapons.ITEMS.get("bronze_longsword"),MetalWeapons.ITEMS.get("iron_longsword"),Items.IRON_AXE,Items.IRON_SPEAR);
             if(!npc.getMainHandItem().isEmpty())dev.primitivesurvival.storage.MaterialPouch.insert(stock,npc.getMainHandItem().copy());
             npc.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(weapons.get(r.nextInt(weapons.size()))));
-            potion=new ItemStack(BrewingItems.ULTIMATE);potion.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("chili","tea","coca","ginseng","willow","reishi")));
+            potion=new ItemStack(BrewingItems.ULTIMATE);potion.set(ModComponents.HERBAL_DOSE,BrewingData.dose(BrewingData.ULTIMATE_HERBS));
             String metal=TribeLoadouts.roll(npc.getUUID()).armorMetal();
             for(var armorSlot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST))if(npc.getItemBySlot(armorSlot).isEmpty())npc.setItemSlot(armorSlot,new ItemStack(TribeLoadouts.armor(metal,armorSlot==EquipmentSlot.HEAD)));
             equipFromStock();

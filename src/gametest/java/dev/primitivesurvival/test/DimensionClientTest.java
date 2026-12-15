@@ -6,6 +6,14 @@ import net.minecraft.world.effect.*;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.primitivesurvival.dimensions.*;
 import dev.primitivesurvival.fire.FireBottle;
+import dev.primitivesurvival.furnace.PrimitiveFurnaces;
+import dev.primitivesurvival.metallurgy.FacilityBlockEntity;
+import dev.primitivesurvival.metallurgy.Facilities;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.gamerules.GameRules;
+import dev.primitivesurvival.fire.LightingClock;
+import dev.primitivesurvival.fire.ThrownBottle;
+import static dev.primitivesurvival.ModComponents.BOTTLE_DEADLINE;
 import java.util.*;
 import dev.primitivesurvival.tribes.TradeMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -187,7 +195,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
         int protectedBlocks=0;
         var citadel=(PiglinCitadel)bastion.getPieces().getFirst();
         var base=citadel.base();
-        int damaged=0,foreign=0;
+        int damaged=0,foreign=0,gold=0,braziers=0,lights=0;
         for(var start:List.of(bastion,fossil)) for(var piece:start.getPieces()) {
             var cells=BlockPos.betweenClosedStream(piece.getBoundingBox()).iterator();
             while(cells.hasNext()) {
@@ -195,6 +203,10 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 var state=w.getBlockState(pos);
                 check(!state.is(Blocks.CRYING_OBSIDIAN) && !state.is(Blocks.DRIED_GHAST),"Excluded structure block");
                 if(start==bastion){
+                    check(!state.is(Blocks.LANTERN) && !state.is(Blocks.SPAWNER),"No lantern or magma cage");
+                    if(state.is(Blocks.GOLD_BLOCK)) gold++;
+                    if(state.is(Blocks.SOUL_FIRE)) braziers++;
+                    if(state.is(Blocks.MAGMA_BLOCK)) lights++;
                     var local=pos.subtract(base);
                     var expected=PiglinCitadel.masonry(local.getX(),local.getY(),local.getZ());
                     if(expected!=null && state.getBlock()!=expected.getBlock()) {
@@ -202,13 +214,16 @@ public final class DimensionClientTest implements FabricClientGameTest {
                     }
                     if(DimensionStructures.owned(w.getChunkAt(pos),pos)){
                         protectedBlocks++;
-                        if(!state.is(Blocks.CHEST) && !state.is(Blocks.SPAWNER) && !state.is(Blocks.LANTERN)
+                        if(!state.is(Blocks.CHEST) && !state.is(Blocks.GOLD_BLOCK) && !state.is(Blocks.MAGMA_BLOCK)
+                            && !state.is(Blocks.SOUL_SAND) && !state.is(Blocks.SOUL_FIRE)
                             && !net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("blackstone"))foreign++;
                     }
                 }
             }
         }
         PrimitiveSurvival.LOGGER.info("CITADEL base={} protected={} damaged={} foreign={}",base,protectedBlocks,damaged,foreign);
+        PrimitiveSurvival.LOGGER.info("CITADEL_LIGHTS gold={} braziers={} magma={}",gold,braziers,lights);
+        check(gold==35 && braziers==8 && lights>40,"Gold pyramid and gate fires");
         check(protectedBlocks>10000 && damaged==0 && foreign==0,"Whole blackstone bastion");
         PrimitiveSurvival.LOGGER.info("DIMENSION_SITES_OK bastion and fossil checked");
         return base;
@@ -231,10 +246,47 @@ public final class DimensionClientTest implements FabricClientGameTest {
         throw new AssertionError("No ship");
     }
 
+    private static void netherrack(ServerLevel w,BlockPos pos) {
+        boolean nether=w.dimension()==Level.NETHER;
+        var rule=GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER;
+        int previous=w.getGameRules().get(rule);
+        try {
+            w.getGameRules().set(rule,-1,w.getServer());
+            w.setBlockAndUpdate(pos.below(),Blocks.NETHERRACK.defaultBlockState());
+            var fire=Blocks.FIRE.defaultBlockState().setValue(FireBlock.AGE,10);
+            w.setBlockAndUpdate(pos,fire);
+            fire.tick(w,pos,w.getRandom());
+            check(w.getBlockState(pos).is(Blocks.FIRE)==nether,"Netherrack fire in "+w.dimension());
+            for(Block b:List.of(Blocks.FURNACE,Facilities.BLOCKS[Facilities.SMALL],Facilities.BLOCKS[Facilities.LARGE])) {
+                w.setBlockAndUpdate(pos,b.defaultBlockState());
+                var be=(net.minecraft.world.Container)w.getBlockEntity(pos);
+                var rock=new ItemStack(Items.NETHERRACK);
+                int fuel=b==Blocks.FURNACE ? 1 : 10;
+                check(be.canPlaceItem(fuel,rock)==nether,"Netherrack fuel admission "+b+" "+w.dimension());
+                be.setItem(fuel,rock);
+                for(int tick=0;tick<12;tick++) {
+                    if(tick==1 && nether)be.setItem(fuel+3,new ItemStack(Items.STICK,2));
+                    if(tick==11)be.setItem(fuel,ItemStack.EMPTY);
+                    if(b==Blocks.FURNACE)PrimitiveFurnaces.tick(w,pos,w.getBlockState(pos),(FurnaceBlockEntity)be);
+                    else FacilityBlockEntity.tick(w,pos,w.getBlockState(pos),(FacilityBlockEntity)be);
+                    check(w.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)==(nether && tick<11),"Unconsumed heat "+b+" "+tick);
+                    if(tick<11)check(be.getItem(fuel).is(Items.NETHERRACK) && be.getItem(fuel).getCount()==1,"Unconsumed rock");
+                    if(nether && tick>0)check(be.getItem(fuel+3).getCount()==2,"Reserve fuel preserved");
+                }
+                be.clearContent();
+            }
+        } finally {
+            w.getGameRules().set(rule,previous,w.getServer());
+            w.removeBlock(pos,false);
+            w.removeBlock(pos.below(),false);
+        }
+    }
+
     @Override public void runTest(ClientGameTestContext c) {
         TestWorldSave save;
         var positions=new BlockPos[7];
         var merchant=new UUID[1];
+        var deadlines=new long[2];
         var shipBox=new BoundingBox[1];
         var buildings=new ArrayList<BoundingBox>();
         try(var world=c.worldBuilder().adjustSettings(ui->{ui.setWorldType(ui.getNormalPresetList().getFirst());
@@ -277,6 +329,51 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.takeScreenshot("nether-map");
             c.getInput().pressKey(InputConstants.KEY_M);
             c.waitFor(mc->mc.gui.screen()==null);
+            for(var type:List.of(EntityTypes.PIGLIN,EntityTypes.PIGLIN_BRUTE)) {
+                var subject=new AbstractPiglin[1];
+                world.getServer().runOnServer(server->{
+                    var p=world.getConnection().getServerPlayer();
+                    var w=p.level();
+                    for(var at:BlockPos.betweenClosed(6,140,6,14,140,14)) w.setBlockAndUpdate(at,Blocks.BLACKSTONE.defaultBlockState());
+                    p.setGameMode(GameType.CREATIVE);
+                    p.teleportTo(12.5,141,10.5);
+                    var pig=subject[0]=type.create(w,EntitySpawnReason.COMMAND);
+                    pig.setPos(10.5,141,10.5);
+                    w.addFreshEntity(pig);
+                    pig.getNavigation().moveTo(7.5,141,10.5,1.0);
+                    dev.primitivesurvival.tribes.TribeTrade.open(p,(PiglinMarket.Partner)pig);
+                });
+                c.waitFor(mc->mc.player.containerMenu instanceof TradeMenu);
+                for(int side:new int[]{1,-1}){
+                    world.getServer().runOnServer(server->world.getConnection().getServerPlayer().teleportTo(10.5+side*2,141,10.5));
+                    c.waitTicks(22);
+                    world.getServer().runOnServer(server->{
+                        var p=world.getConnection().getServerPlayer();
+                        var pig=subject[0];
+                        check(p.containerMenu instanceof TradeMenu menu && menu.holds((PiglinMarket.Partner)pig),"Live piglin trade");
+                        check(!pig.isNoAi() && pig.getNavigation().isDone() && pig.position().distanceToSqr(10.5,141,10.5)<.001,"Merchant holds position");
+                        check(Math.abs(net.minecraft.util.Mth.wrapDegrees(pig.getYHeadRot()+90*side))<6
+                            && Math.abs(net.minecraft.util.Mth.wrapDegrees(pig.yBodyRot+90*side))<6,"Merchant faces customer "+pig.getYHeadRot()+" "+pig.yBodyRot);
+                    });
+                }
+                world.getServer().runOnServer(server->{
+                    var p=world.getConnection().getServerPlayer();
+                    p.closeContainer();
+                    var pig=subject[0];
+                    var inv=((PiglinMarket.Partner)pig).primitive$inventory();
+                    check(inv.trader==null && inv.menu==null,"Merchant released on close");
+                    pig.getNavigation().moveTo(13.5,141,10.5,1.0);
+                });
+                c.waitFor(mc->mc.gui.screen()==null);
+                c.waitTicks(12);
+                world.getServer().runOnServer(server->{
+                    var pig=subject[0];
+                    check(pig.position().distanceToSqr(10.5,141,10.5)>.01,"Merchant walks after close");
+                    pig.discard();
+                    world.getConnection().getServerPlayer().teleportTo(10.5,73,10.5);
+                    PrimitiveSurvival.LOGGER.info("PIGLIN_TRADE_FACING_OK {} stationary=true turns=true released=true",type);
+                });
+            }
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();
@@ -340,6 +437,20 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.waitTicks(15);
             c.takeScreenshot("keep");
             world.getServer().runOnServer(server->{
+                var base=positions[6];
+                world.getConnection().getServerPlayer().teleportTo(base.getX()+.5,base.getY()+4,base.getZ()+8.5);
+            });
+            c.getInput().lookAt(180,26);
+            c.waitTicks(16);
+            c.takeScreenshot("gold-plaza");
+            world.getServer().runOnServer(server->{
+                var base=positions[6];
+                world.getConnection().getServerPlayer().teleportTo(base.getX()+.5,base.getY()+4,base.getZ()+36.5);
+            });
+            c.getInput().lookAt(180,0);
+            c.waitTicks(16);
+            c.takeScreenshot("gate");
+            world.getServer().runOnServer(server->{
                 var w=server.getLevel(Level.NETHER);
                 var base=positions[6];
                 var p=world.getConnection().getServerPlayer();
@@ -358,11 +469,31 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.getInput().lookAt(180,13);
             c.waitTicks(20);
             if(net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris")){
-                Trough2854ClientTest.shader(c,Trough2854ClientTest.BLISS);
+                Palette2858ClientTest.shader(c,Trough2854ClientTest.BLISS);
+                c.waitTicks(30);
                 c.takeScreenshot("matte-bliss");
+                world.getServer().runOnServer(server->{
+                    var p=world.getConnection().getServerPlayer();
+                    var base=positions[6];
+                    for(var subject:p.level().getEntitiesOfClass(AbstractPiglin.class,p.getBoundingBox().inflate(5),mob->mob.isNoAi())){
+                        subject.setYRot(90);
+                        subject.setYBodyRot(90);
+                        subject.setYHeadRot(90);
+                    }
+                    p.teleportTo(base.getX()-.1,base.getY()+1,base.getZ()+15.95);
+                });
+                c.waitTicks(8);
+                c.getInput().lookAt(169,4);
+                c.waitTicks(30);
+                c.takeScreenshot("matte-bliss-side");
                 Palette2858ClientTest.shader(c,"ComplementaryReimagined_r5.9.3.zip");
                 c.waitTicks(25);
                 c.takeScreenshot("matte-complementary");
+                world.getServer().runOnServer(server->{
+                    var base=positions[6];
+                    world.getConnection().getServerPlayer().teleportTo(base.getX()+.5,base.getY()+1,base.getZ()+17.5);
+                });
+                c.waitTicks(8);
             } else c.takeScreenshot("piglins");
             var youngId=new int[1];
             world.getServer().runOnServer(server->{
@@ -454,6 +585,11 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 PrimitiveSurvival.LOGGER.info("DIMENSION_CITY_OK residents={}",citizens.size());
                 p.teleport(((EndPortalBlock)Blocks.END_PORTAL).getPortalDestination(w,p,positions[3]));
                 check(p.level().dimension()==Level.OVERWORLD,"End return");
+                for(int i=0;i<2;i++) {
+                    var stack=ThrownBottle.tickFlame(new ItemStack(i==0 ? FireBottle.LIT : NetherFlask.LIT),LightingClock.now());
+                    deadlines[i]=stack.get(BOTTLE_DEADLINE);
+                    p.getInventory().setItem(30+i,stack);
+                }
             });
             c.waitFor(mc->mc.level!=null && mc.level.dimension()==Level.OVERWORLD && mc.gui.overlay()==null,900);
         }
@@ -466,6 +602,11 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(server.getLevel(Level.END).getBlockState(positions[3]).is(Blocks.END_PORTAL),"Active exit on disk");
                 check(server.overworld().getBlockState(positions[2]).is(Blocks.END_PORTAL),"Active ruins on disk");
                 var p=reopened.getConnection().getServerPlayer();
+                for(int i=0;i<2;i++) {
+                    var saved=p.getInventory().getItem(30+i);
+                    check(saved.is(i==0 ? FireBottle.LIT : NetherFlask.LIT)
+                        && saved.getOrDefault(BOTTLE_DEADLINE,-1L)==deadlines[i],"Bottle deadline survived reload");
+                }
                 p.teleportTo(nether,positions[5].getX(),positions[5].getY(),positions[5].getZ(),Set.of(),0,0,true);
             });
             c.waitTicks(55);
@@ -560,15 +701,31 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.runOnClient(mc->mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             reopened.getServer().runOnServer(server->{
                 var p=reopened.getConnection().getServerPlayer();
-                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(NetherFlask.BOTTLE));
-                p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(FireBottle.BOTTLE));
+                for(var hand:InteractionHand.values())
+                    p.getItemInHand(hand).set(BOTTLE_DEADLINE,LightingClock.now()+150);
                 p.inventoryMenu.broadcastChanges();
             });
+            c.waitFor(mc->mc.player.getMainHandItem().is(FireBottle.BOTTLE)
+                && mc.player.getOffhandItem().is(NetherFlask.BOTTLE),50);
             c.waitTicks(10);
             c.runOnClient(mc->{
                 for (var hand:InteractionHand.values())
                     check(dev.primitivesurvival.client.HeldFireWaterClient.point(mc,hand)==null,"Unlit wick "+hand);
             });
+            var impacts=new java.util.concurrent.atomic.AtomicInteger();
+            net.minecraft.client.sounds.SoundEventListener listener=(sound,event,range)->{
+                if(sound.getIdentifier().toString().equals("minecraft:item.firecharge.use")) impacts.incrementAndGet();
+            };
+            c.runOnClient(mc->mc.getSoundManager().addListener(listener));
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var shot=new NetherFlask(p.level(),p,new ItemStack(NetherFlask.LIT));
+                shot.setPos(Vec3.atCenterOf(wall.south(2).below()));
+                shot.setDeltaMovement(0,-1,0);
+                shot.tick();
+            });
+            c.waitTicks(6);
+            check(impacts.get()==0,"No ignition sound on bare stone");
             reopened.getServer().runOnServer(server->{
                 var p=reopened.getConnection().getServerPlayer();
                 var w=p.level();
@@ -580,6 +737,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
             c.waitFor(mc->mc.level.getBlockState(wall.south()).is(NetherFlask.FLAME),30);
             c.waitTicks(3);
             c.takeScreenshot("portal-side");
+            check(impacts.get()==1,"One impact sound on obsidian, got "+impacts.get());
             c.waitTicks(12);
             reopened.getServer().runOnServer(server->{
                 var p=reopened.getConnection().getServerPlayer();
@@ -590,10 +748,57 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 shot.setDeltaMovement(0,-1,0);
                 shot.tick();
             });
-            c.waitFor(mc->mc.level.getBlockState(wall.south(2).below()).is(Blocks.FIRE),50);
+            c.waitFor(mc->impacts.get()>=2,50);
             c.waitTicks(4);
             c.takeScreenshot("fire-bottle");
+            check(impacts.get()==2,"One sound for floor fire");
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                var w=p.level();
+                for(int x=-3;x<=3;x++) for(int z=1;z<=5;z++) {
+                    var pos=wall.offset(x,-1,z);
+                    if(w.getBlockState(pos).is(Blocks.FIRE))w.removeBlock(pos,false);
+                }
+                var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+                shot.setPos(Vec3.atCenterOf(wall.south()));
+                shot.setDeltaMovement(0,0,-1);
+                shot.tick();
+            });
+            c.waitFor(mc->impacts.get()==3,50);
+            c.waitTicks(5);
+            c.takeScreenshot("fire-bottle-wall");
+            c.runOnClient(mc->mc.getSoundManager().removeListener(listener));
+            check(impacts.get()==3,"One additional flare per spread, got "+impacts.get());
+            PrimitiveSurvival.LOGGER.info("BOTTLE_BURN_OK persisted=true expired=true impactSounds={}",impacts.get());
             PrimitiveSurvival.LOGGER.info("BOTTLE_FACES_OK");
+            reopened.getServer().runOnServer(server->{
+                for(var world:List.of(server.overworld(),server.getLevel(Level.NETHER),server.getLevel(Level.END)))
+                    netherrack(world,new BlockPos(5,world.dimension()==Level.NETHER?112:220,6));
+                PrimitiveSurvival.LOGGER.info("NETHERRACK_OK dimensions=3 furnaces=3");
+            });
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                p.setGameMode(GameType.SURVIVAL);
+                p.getInventory().clearContent();
+                var id="primitive_survival:brewing/ultimate";
+                var row=dev.primitivesurvival.crafting.RecipeCatalog.all().get(id);
+                for(var ingredient:row.getAsJsonArray("materials")) {
+                    var item=dev.primitivesurvival.crafting.RecipeCatalog.item(ingredient.getAsJsonObject().get("item").getAsString());
+                    p.getInventory().add(new ItemStack(item));
+                }
+                check(dev.primitivesurvival.crafting.HandCrafting.select(p,id).isEmpty()
+                    && dev.primitivesurvival.crafting.HandCrafting.craft(p,id,1,Map.of()).equals("crafted:1"),"Ultimate recipe book craft");
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitFor(mc->mc.player.getInventory().contains(s->s.is(dev.primitivesurvival.brewing.BrewingItems.ULTIMATE)),100);
+            c.runOnClient(mc->{
+                var item=mc.player.getInventory().getNonEquipmentItems().stream()
+                    .filter(s->s.is(dev.primitivesurvival.brewing.BrewingItems.ULTIMATE)).findFirst().orElseThrow();
+                var dose=item.get(dev.primitivesurvival.ModComponents.HERBAL_DOSE);
+                check(dose.herbs().equals(dev.primitivesurvival.brewing.BrewingData.ULTIMATE_HERBS)
+                    && dose.effects().stream().anyMatch(e->e.id().equals("minecraft:fire_resistance")),"Complete dose synced");
+                PrimitiveSurvival.LOGGER.info("ULTIMATE_WART_OK herbs={} effects={}",dose.herbs(),dose.effects().size());
+            });
 
         }
     }

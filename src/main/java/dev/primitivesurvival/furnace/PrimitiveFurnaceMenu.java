@@ -21,7 +21,7 @@ public final class PrimitiveFurnaceMenu extends FurnaceInventoryMenu {
         });
         addSlot(new FurnaceResultSlot(inventory.player, container, 2, 126, 24));
         for(int i = 0; i < 10; i++) addSlot(new Slot(container, PrimitiveFurnaces.FUEL_SLOTS[i], 40 + i % 5 * 18, 66 + i / 5 * 18) {
-            @Override public boolean mayPlace(ItemStack stack) { return PrimitiveFurnaces.canPlace(container, getContainerSlot(), stack); }
+            @Override public boolean mayPlace(ItemStack stack) { return PrimitiveFurnaces.canPlace(container, getContainerSlot(), stack,inventory.player.level()); }
             @Override public boolean mayPickup(Player player) { return !(lit() && Embers.is(getItem())); }
         });
         addDataSlots(data); addFurnaceInventory(inventory, 8, 126);
@@ -49,7 +49,7 @@ public final class PrimitiveFurnaceMenu extends FurnaceInventoryMenu {
         if(index < 12) {
             if(!moveToVisibleInventory(stack)) return ItemStack.EMPTY;
             if(index == 1) slot.onQuickCraft(stack, before);
-        } else if(PrimitiveFurnaces.fuel(stack)) {
+        } else if(PrimitiveFurnaces.acceptsFuel(player.level(),stack)) {
             if(!moveItemStackTo(stack, 2, 12, false)) return ItemStack.EMPTY;
         } else if(!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
         if(stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY); else slot.setChanged();

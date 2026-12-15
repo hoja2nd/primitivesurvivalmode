@@ -2,6 +2,10 @@ package dev.primitivesurvival.test;
 
 import dev.primitivesurvival.ModItems;
 import dev.primitivesurvival.fire.FireBottle;
+import dev.primitivesurvival.fire.ThrownBottle;
+import dev.primitivesurvival.fire.LightingClock;
+import dev.primitivesurvival.fire.Torches;
+import static dev.primitivesurvival.ModComponents.BOTTLE_DEADLINE;
 import dev.primitivesurvival.brewing.*;
 import dev.primitivesurvival.carcass.CarcassEntity;
 import dev.primitivesurvival.crafting.*;
@@ -117,6 +121,45 @@ public final class DimensionGameTests {
         h.succeed();
     }
 
+    @GameTest public void bottleBurnTime(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var hand=InteractionHand.MAIN_HAND;
+        var now=LightingClock.now();
+        var pad=p.blockPosition().east(4);
+        w.setBlockAndUpdate(pad.below(),Blocks.OBSIDIAN.defaultBlockState());
+        for(boolean soul:List.of(false,true)) {
+            Item cold=soul ? NetherFlask.BOTTLE : FireBottle.BOTTLE;
+            Item lit=soul ? NetherFlask.LIT : FireBottle.LIT;
+            var stack=new ItemStack(cold);
+            stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,Component.literal("Test"));
+            p.setItemInHand(hand,stack);
+            ThrownBottle.light(w,p,hand);
+            var burning=p.getMainHandItem();
+            check(h,burning.is(lit) && burning.get(BOTTLE_DEADLINE)==now+120000,"Two minutes from ignition");
+            var moved=burning.copy();
+            check(h,Torches.tick(moved,now+119950)==moved && moved.is(lit),"Still lit at tick 2399");
+            var out=Torches.tick(moved,now+120000);
+            check(h,out.is(cold) && !out.has(BOTTLE_DEADLINE) && out.getHoverName().getString().equals("Test"),"Expires at tick 2400, preserves name");
+            var legacy=Torches.tick(new ItemStack(lit),now);
+            check(h,Torches.tick(legacy,now+5000).get(BOTTLE_DEADLINE)==now+120000,"Legacy bottle starts once");
+            p.setItemInHand(hand,out);
+            ThrownBottle.light(w,p,hand);
+            check(h,p.getMainHandItem().is(lit) && p.getMainHandItem().get(BOTTLE_DEADLINE)==now+120000,"Relight expired bottle");
+            moved.set(BOTTLE_DEADLINE,now);
+            ThrownBottle shot=soul ? new NetherFlask(w,p,moved) : new FireBottle(w,p,moved);
+            shot.setPos(Vec3.atCenterOf(pad));
+            shot.setDeltaMovement(0,-1,0);
+            shot.tick();
+            check(h,shot.isRemoved() && w.isEmptyBlock(pad),"No ignition from expired projectile");
+            p.setItemInHand(hand,moved);
+            moved.use(w,p,hand);
+            check(h,p.getMainHandItem().is(cold),"Expired stack cannot throw as lit");
+        }
+        p.discard();
+        h.succeed();
+    }
+
     @GameTest public void fireBottleRecipes(GameTestHelper h) {
         var p=Molar2812GameTests.player(h);
         var grid=p.inventoryMenu.getCraftSlots();
@@ -142,7 +185,7 @@ public final class DimensionGameTests {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);
         var center=p.blockPosition().east(4);
-        for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) w.setBlockAndUpdate(center.offset(x,-1,z),Blocks.STONE.defaultBlockState());
+        for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) w.setBlockAndUpdate(center.offset(x,-1,z),Blocks.STONE.defaultBlockState());
         var cold=new FireBottle(w,p,new ItemStack(FireBottle.BOTTLE));
         cold.setPos(Vec3.atCenterOf(center));
         cold.setDeltaMovement(0,-1,0);
@@ -163,11 +206,15 @@ public final class DimensionGameTests {
             shot.setDeltaMovement(0,-1,0);
             shot.tick();
             check(h,shot.isRemoved() && (!mob || cow.isOnFire()),"Impact with mob="+mob);
-            for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) {
+            int count=0;
+            for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
                 var cell=center.offset(x,0,z);
-                check(h,w.getBlockState(cell).is(Blocks.FIRE),"Normal fire "+x+","+z+" mob="+mob);
+                if(!w.getBlockState(cell).is(Blocks.FIRE)) continue;
+                check(h,x>=-1 && z>=-1,"Outside 4x4 footprint");
+                count++;
                 w.removeBlock(cell,false);
             }
+            check(h,count==9,"Nine distinct fires on open ground, mob="+mob+" got="+count);
             if (mob) cow.discard();
         }
         w.setBlockAndUpdate(center,Blocks.WATER.defaultBlockState());
@@ -176,6 +223,43 @@ public final class DimensionGameTests {
         wet.setDeltaMovement(0,-1,0);
         wet.tick();
         check(h,wet.isRemoved() && w.getBlockState(center).is(Blocks.WATER) && w.isEmptyBlock(center.west()),"Water blocks ignition");
+        p.discard();
+        h.succeed();
+    }
+
+    @GameTest public void bottleWallAndSoulSurfaces(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var w=h.getLevel();
+        var center=p.blockPosition().east(4);
+        for(boolean wall:List.of(false,true)) {
+            var points=new ArrayList<BlockPos>();
+            for(int x=-1;x<=2;x++) for(int v=-1;v<=2;v++) {
+                var pos=wall ? center.offset(x,v,0) : center.offset(x,0,v);
+                points.add(pos);
+                var base=wall ? pos.north() : pos.below();
+                w.setBlockAndUpdate(base,(wall ? Blocks.STONE : (x%2==0 ? Blocks.SOUL_SAND : Blocks.SOUL_SOIL)).defaultBlockState());
+            }
+            var patterns=new HashSet<Set<BlockPos>>();
+            for(int trial=0;trial<4;trial++) {
+                var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+                shot.setPos(Vec3.atCenterOf(center));
+                shot.setDeltaMovement(0,wall?0:-1,wall?-1:0);
+                shot.tick();
+                var fires=new HashSet<BlockPos>();
+                for(var pos:points) {
+                    var state=w.getBlockState(pos);
+                    if(state.isAir()) continue;
+                    check(h,state.is(wall ? dev.primitivesurvival.fire.BottleWallFire.BLOCK : Blocks.SOUL_FIRE),"Correct flame at "+pos+" got "+state);
+                    if(wall)check(h,state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==Direction.NORTH,"Wall attachment");
+                    fires.add(pos);
+                    w.removeBlock(pos,false);
+                }
+                check(h,fires.size()==9,"Expected nine distinct ignitions, got "+fires.size()+" wall="+wall);
+                patterns.add(fires);
+            }
+            check(h,patterns.size()>1,"Randomized positions on the same surface");
+            for(var pos:points)w.removeBlock(wall ? pos.north() : pos.below(),false);
+        }
         p.discard();
         h.succeed();
     }
@@ -427,6 +511,83 @@ public final class DimensionGameTests {
             pig.discard();
         }
         check(h,upper>0,"Native upper armor remains");
+        h.succeed();
+    }
+
+    @GameTest public void goldBlockHandBreakdown(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var grid=p.inventoryMenu.getCraftSlots();
+        String id="primitive_survival:gold_block_to_ingots";
+        for(var item:List.of(Items.STONE_AXE,Items.GOLDEN_AXE,Items.IRON_AXE,Items.DIAMOND_AXE,Items.NETHERITE_AXE)){
+            var axe=new ItemStack(item);
+            p.getInventory().setItem(0,axe);
+            grid.setItem(4,new ItemStack(Items.GOLD_BLOCK));
+            HandCrafting.refresh(p);
+            boolean crafted=HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1");
+            var result=p.inventoryMenu.getCarried();
+            if(item==Items.STONE_AXE || item==Items.GOLDEN_AXE)
+                check(h,!crafted && !grid.isEmpty() && result.isEmpty(),"Lower tool rejected "+item);
+            else check(h,crafted && grid.isEmpty() && result.is(Items.GOLD_INGOT) && result.getCount()==9
+                && p.getInventory().getItem(0).getDamageValue()==1,"One iron-or-better axe use "+item);
+            p.inventoryMenu.setCarried(ItemStack.EMPTY);
+        }
+        check(h,RecipeCatalog.all().values().stream().noneMatch(r->r.getAsJsonObject("result").get("item").getAsString().equals("minecraft:gold_block")),"No gold compression");
+        h.succeed();
+    }
+
+    @GameTest public void piglinCustomsAndArmor(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var w=h.getLevel();
+        p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.GOLDEN_HELMET));
+        for(var type:List.of(EntityTypes.PIGLIN,EntityTypes.PIGLIN_BRUTE)) {
+            var pig=type.create(w,EntitySpawnReason.COMMAND);
+            pig.setPos(p.position().add(1,0,0));
+            w.addFreshEntity(pig);
+            for(String role:List.of("tribesman","pale_tribesman","neanderthal")){
+                var npc=Tribes.TYPES.get(role).create(w,EntitySpawnReason.COMMAND);
+                npc.setPos(pig.position().add(1,0,0));
+                w.addFreshEntity(npc);
+                pig.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,
+                    new net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities(w,pig,List.of(npc)));
+                check(h,PiglinMarket.unarmoredTribesperson(pig).orElse(null)==npc,"Target visible "+role);
+                npc.setItemSlot(EquipmentSlot.FEET,new ItemStack(Items.GOLDEN_BOOTS));
+                check(h,PiglinMarket.unarmoredTribesperson(pig).isEmpty(),"Gold protects "+role);
+                npc.discard();
+            }
+            var trader=(PiglinMarket.Partner)pig;
+            var offer=new SimpleContainer(new ItemStack(Minerals.COUNTERFEIT_GOLD_COIN),new ItemStack(Items.DIAMOND));
+            var request=new SimpleContainer(new ItemStack(Items.LEATHER));
+            check(h,CampMarket.judgement(trader,offer,request,p)==1,"Can present a mixed payment");
+            check(h,CampMarket.exchange(p,trader,offer,request,()->1.0)==3 && !PiglinMarket.safe(pig,p)
+                && offer.countItem(Items.DIAMOND)==1 && request.countItem(Items.LEATHER)==1,"Guaranteed detection before settlement");
+            pig.discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest public void citadelStairLandings(GameTestHelper h) {
+        int steps=0;
+        for(int x=-32;x<=32;x++) for(int z=-32;z<=32;z++) for(int y=1;y<=28;y++){
+            var state=PiglinCitadel.masonry(x,y,z);
+            if(state==null) continue;
+            check(h,!state.is(Blocks.SPAWNER) && !state.is(Blocks.LANTERN),"No spawner or lantern");
+            if(!state.is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS)) continue;
+            steps++;
+            var at=new BlockPos(x,y,z);
+            var dir=state.getValue(StairBlock.FACING);
+            check(h,Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState().equals(PiglinCitadel.masonry(x,y-1,z)),"Supported step "+at);
+            for(int i=1;i<=2;i++) check(h,PiglinCitadel.masonry(x,y+i,z)==null,"Clear headroom "+at);
+            var before=at.relative(dir.getOpposite());
+            var after=at.relative(dir);
+            check(h,PiglinCitadel.masonry(before.getX(),y-1,before.getZ())!=null
+                && PiglinCitadel.masonry(before.getX(),y,before.getZ())==null
+                && PiglinCitadel.masonry(before.getX(),y+1,before.getZ())==null,"Entry "+at);
+            var next=PiglinCitadel.masonry(after.getX(),y+1,after.getZ());
+            check(h,PiglinCitadel.masonry(after.getX(),y,after.getZ())!=null
+                && (next==null || next.is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS) && next.getValue(StairBlock.FACING)==dir)
+                && PiglinCitadel.masonry(after.getX(),y+2,after.getZ())==null,"Exit "+at);
+        }
+        check(h,steps==8*8*3+4*2*3*2+4*2*15+2*2*16,"All multi-lane stair runs "+steps);
         h.succeed();
     }
 

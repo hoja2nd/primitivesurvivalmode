@@ -9,7 +9,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -28,7 +27,7 @@ public final class PiglinCitadel extends StructurePiece {
     private static final BlockState TRIM=POLISHED_BLACKSTONE.defaultBlockState();
     private static final BlockState CARVED=CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
     private static final BlockState GOLD=GILDED_BLACKSTONE.defaultBlockState();
-    private static final BlockState LAMP=LANTERN.defaultBlockState();
+    private static final BlockState MAGMA=MAGMA_BLOCK.defaultBlockState();
     private static final int RADIUS=32;
     private static final int HEIGHT=28;
 
@@ -76,30 +75,39 @@ public final class PiglinCitadel extends StructurePiece {
     // Four square towers. The upper gallery opens on both adjoining wall walks.
     private static BlockState tower(int u,int y,int v,int side) {
         int edge=max(abs(u),abs(v)), t=min(abs(u),abs(v));
-        if(y>18) return null;
-        if(y==18) return t==5 ? LAMP : null;
+        if(y>17) return null;
         if(y==16 || y==17) return edge==5 && (y==16 || t%2==1) ? (t==5 ? CARVED : BRICK) : null;
-        if(y==15 && !(u==3 && v<=0 && v>=-3)) return TRIM;
-        if(y==8 && !(u==-3 && v>=0 && v<=3)) return BRICK;
-        if(u==-3 && v>=-4 && v<=3 && y==v+5) return stair(side>0?Direction.SOUTH:Direction.NORTH);
-        if(u==3 && v<=3 && v>=-3 && y==12-v) return stair(side>0?Direction.NORTH:Direction.SOUTH);
-        if(edge<5) {
-            if(u==0 && v==3 && (y==1 || y==9)) return LAMP;
-            return null;
-        }
+        boolean lower=(u==-3 || u==-2) && v>=-4 && v<=3;
+        boolean upper=(u==2 || u==3) && v>=-3 && v<=3;
+        if(lower && y==v+5) return stair(side>0?Direction.SOUTH:Direction.NORTH);
+        if(upper && y==12-v) return stair(side>0?Direction.NORTH:Direction.SOUTH);
+        if(lower && y==v+4 || upper && y==11-v) return BRICK;
+        if(y==15 && !(upper && v<=0)) return TRIM;
+        if(y==8 && !(lower && v>=0)) return BRICK;
+        if(edge<5) return null;
+        // The lower flight starts at the courtyard door. Both flights turn on v=4.
+        if(v==-5 && (u==-3 || u==-2) && y<=4) return null;
         if((u==-5 || v==-5) && t<=1 && (y<=4 || y>=9 && y<=12)) return null;
+        if(t==4 && (y==3 || y==11)) return MAGMA;
         if(y==7 || y==14 || y==15) return TRIM;
         if(t==5) return y==5 || y==12 ? CARVED : RAW;
         if(t==2 && (y==3 || y==4 || y==11 || y==12)) return null;
         return t==0 ? TRIM : BRICK;
     }
 
-    private static BlockState curtain(int d,int t,int y) {
+    private static BlockState curtain(int x,int z,int d,int t,int y) {
+        // Raise the whole three-wide walk by two steps to the gatehouse terrace.
+        if(d>=21 && d<=23 && (t==6 || t==7) && y>=8) {
+            int rise=16-t;
+            if(y<rise) return BRICK;
+            if(y>rise) return null;
+            return stair(abs(x)>abs(z) ? (z<0?Direction.SOUTH:Direction.NORTH)
+                                       : (x<0?Direction.EAST:Direction.WEST));
+        }
         // Raised gate with a projecting snout and two inset eyes.
         if(t<=5 && d>=20 && d<=26) {
-            if(y>=9 && y<=11 && d>=21 && d<=23) return null;
-            if(y>13) return null;
-            if(y==13) return t==5 && (d==20 || d==26) ? LAMP : null;
+            if(y>=11 && d>=21 && d<=23) return null;
+            if(y>12) return null;
             if(y>=11) return (d==20 || d==26 || t==5) && (y==11 || (t+d)%2==1) ? BRICK : null;
             if(y==10) return TRIM;
             if(d==26 && t<5 && y<10) {
@@ -109,6 +117,7 @@ public final class PiglinCitadel extends StructurePiece {
                 return null;
             }
             if(y<=5 && (arch(t,y) || d>=21 && d<=23)) return null;
+            if(y==3 && t==4 && (d==20 || d==25)) return MAGMA;
             if(t==5 || y==8) return TRIM;
             return BRICK;
         }
@@ -119,11 +128,11 @@ public final class PiglinCitadel extends StructurePiece {
             // Leave the landing above the stairs open.
             if(d==20 && t>=9 && t<=11) return null;
             if(d!=24 && d!=20) return null;
-            if(y==11 && t%5==0) return LAMP;
+            if(y==9 && t%5==0) return MAGMA;
             return y==9 || y==10 && (t%2==0 || t%5==0) ? BRICK : null;
         }
-        if(d>=21 && d<=23) return y==7 ? TRIM : null;
-        if(d==20 && t%5!=0 && y<=5) return null;
+        if(d>=21 && d<=23) return y==7 ? (d==22 && t%4==0 ? MAGMA : TRIM) : null;
+        if(d==20 && (t%5!=0 || t==10) && y<=5) return null;
         if(d==24 && t%5==2 && y>=3 && y<=4) return null;
         return t%5==0 || y==7 ? TRIM : BRICK;
     }
@@ -131,23 +140,22 @@ public final class PiglinCitadel extends StructurePiece {
     private static BlockState keep(int x,int y,int z,int d,int t) {
         // Two switchback flights join the audience hall, treasury and roof.
         if(d<10) {
-            if(y==8 && !(abs(x)==7 && z>=0 && z<=3)) return BRICK;
-            if(y==16 && !(abs(x)==8 && z>=-4 && z<=-1)) return TRIM;
-            if(z>=-4 && z<=3) {
-                if(abs(x)==7 && y==z+5) return stair(Direction.SOUTH);
-                if(abs(x)==8 && y==12-z) return stair(Direction.NORTH);
-            }
-            if(t==5 && y<16) return y%8==6 ? CARVED : RAW;
-            if(y==17 && d==8 && t==8) return LAMP;
-            if((y==1 || y==9) && d==6 && t==5) return LAMP;
+            if(y<=3 && d<=3-y) return GOLD_BLOCK.defaultBlockState();
+            boolean lower=(abs(x)==6 || abs(x)==7) && z>=-4 && z<=3;
+            boolean upper=(abs(x)==8 || abs(x)==9) && z>=-4 && z<=3;
+            if(lower && y==z+5) return stair(Direction.SOUTH);
+            if(upper && y==12-z) return stair(Direction.NORTH);
+            if(lower && y==z+4 || upper && y==11-z) return BRICK;
+            if(y==8 && !(lower && z>=0)) return BRICK;
+            if(y==16 && !(upper && z<=-1)) return TRIM;
+            if(d==5 && t==5 && y<16) return y%8==3 ? MAGMA : y%8==6 ? CARVED : RAW;
             if(y>=18 && y<=23 && d==7 && t==7) return RAW;
             if(y==17 && d==7 && t==7) return CARVED;
             if(y>=24 && y<=27 && d<=8-(y-24)*2) return y%2==0 ? TRIM : BRICK;
-            if(y==28 && d==1 && t==1) return LAMP;
             return null;
         }
         if(y>=17) {
-            if(y==19 && t==10) return LAMP;
+            if(y==17 && t==8) return MAGMA;
             return y==17 || y==18 && t%2==0 ? (t==10 ? CARVED : BRICK) : null;
         }
         if(arch(t,y)) return null;
@@ -163,23 +171,22 @@ public final class PiglinCitadel extends StructurePiece {
         int a=abs(x), b=abs(z), d=max(a,b), t=min(a,b);
         boolean corner=t>=17 && d<=27;
         if(y<=0) {
+            if(d==27 && t==4) return TRIM;
+            if(y==0 && (a==19 || a==20) && b==18) return BRICK;
             if(d>24 && !corner && !(t<=5 && d<=26) && !(t<=3 || d==25 && t%5==0)) return null;
             if(y<0) return y==-1 ? TRIM : RAW;
             return t==3 || d==19 || d==11 || t==0 ? TRIM : BRICK;
         }
         if(corner) return tower(a-22,y,b-22,z);
         if(d<=10) return keep(x,y,z,d,t);
-        if(d>=20 && d<=26) return curtain(d,t,y);
-        if(d>26 && t==3) {
-            if(y==2 && d%4==0) return LAMP;
-            if(y==1) return d%4==0 ? CARVED : BRICK;
-        }
+        if(d>=20 && d<=26) return curtain(x,z,d,t,y);
+        if(d==27 && t==4) return y==1 ? SOUL_SAND.defaultBlockState() : y==2 ? SOUL_FIRE.defaultBlockState() : null;
+        if(d>26 && t==3 && y==1) return d%4==0 ? MAGMA : BRICK;
         if(t>=9 && t<=11 && d>=12 && d<=19) {
             if(y==d-11) return stair(outward(x,z));
-            if(y<d-11 && (t!=10 || y==1)) return BRICK;
+            if(y==d-12 || y<d-11 && t!=10) return BRICK;
         }
-        if(t==14 && d==14) return y==1 ? CARVED : y==2 ? LAMP : null;
-        if(d==11 && (t==4 || t==10) && y<=16) return y%8==7 ? CARVED : RAW;
+        if(d==11 && (t==4 || t==8) && y<=16) return y%8==3 ? MAGMA : y%8==7 ? CARVED : RAW;
         if(d==11 && y==7 && t<4) return TRIM;
         return null;
     }
@@ -218,12 +225,6 @@ public final class PiglinCitadel extends StructurePiece {
                 side>0 ? BuiltInLootTables.BASTION_TREASURE : BuiltInLootTables.BASTION_OTHER,null);
             sentry(level,clip,base.offset(4*side,1,0),true);
             sentry(level,clip,base.offset(0,9,4*side),true);
-        }
-        var cage=base.above(9);
-        if(clip.isInside(cage)) {
-            level.setBlock(cage,SPAWNER.defaultBlockState(),2);
-            if(level.getBlockEntity(cage) instanceof SpawnerBlockEntity spawner)
-                spawner.setEntityId(EntityTypes.MAGMA_CUBE,random);
         }
     }
 

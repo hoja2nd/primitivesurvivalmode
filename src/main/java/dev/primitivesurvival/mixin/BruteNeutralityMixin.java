@@ -20,5 +20,7 @@ public abstract class BruteNeutralityMixin {
                 .flatMap(visible->visible.findClosest(e -> e instanceof Player p && !p.isCreative() && !p.isSpectator()
                     && !PiglinAi.isWearingSafeArmor(p) && pig.canAttack(p))));
         }
+        if(cir.getReturnValue().isEmpty())
+            cir.setReturnValue(dev.primitivesurvival.dimensions.PiglinMarket.unarmoredTribesperson(pig));
     }
 }

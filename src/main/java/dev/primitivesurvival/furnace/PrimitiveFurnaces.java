@@ -12,6 +12,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,14 +21,23 @@ public final class PrimitiveFurnaces {
     public static final int[] FUEL_SLOTS = {1,3,4,5,6,7,8,9,10,11};
     private static final CraftingEngine ENGINE = new CraftingEngine();
     public static boolean fuel(ItemStack stack) { return Embers.is(stack) || stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL); }
+    public static boolean netherFuel(Level level,ItemStack stack) {
+        return level!=null && level.dimension()==Level.NETHER && stack.is(Items.NETHERRACK);
+    }
+    public static boolean acceptsFuel(Level level,ItemStack stack) {
+        return stack.is(Items.NETHERRACK) ? netherFuel(level,stack) : fuel(stack);
+    }
     public static boolean hasEmber(net.minecraft.world.Container container) {
         for(int i = 0; i < container.getContainerSize(); i++) if(Embers.is(container.getItem(i))) return true;
         return false;
     }
     public static boolean canPlace(net.minecraft.world.Container container, int slot, ItemStack stack) {
+        return canPlace(container,slot,stack,container instanceof FurnaceBlockEntity be ? be.getLevel() : null);
+    }
+    public static boolean canPlace(net.minecraft.world.Container container,int slot,ItemStack stack,Level level) {
         if(slot < 0 || slot >= container.getContainerSize() || slot == 2) return false;
         if(slot == 0) return !Embers.is(stack);
-        return fuel(stack) && (!Embers.is(stack) || !hasEmber(container));
+        return acceptsFuel(level,stack) && (!Embers.is(stack) || !hasEmber(container));
     }
     public static boolean burning(FurnaceBlockEntity furnace) { return ((FurnaceAccess)furnace).primitive$data().get(0) > 0; }
     private static CraftingEngine.Stack stack(ItemStack item, ItemStack output) {
@@ -54,9 +64,15 @@ public final class PrimitiveFurnaces {
             if (wasLit) Embers.maintain(furnace.getItem(slot)); else Embers.tick(furnace.getItem(slot), level);
             if(!furnace.getItem(slot).isEmpty()) hasEmber = true;
         }
+        // A one-tick heat source cannot leave banked burn time when the rock is removed.
+        if(data.get(0)<=0 && level.dimension()==Level.NETHER) for(int slot:FUEL_SLOTS) {
+            if(!netherFuel(level,furnace.getItem(slot)))continue;
+            data.set(0,1); data.set(1,1);
+            break;
+        }
         if(data.get(0) <= 0 && hasEmber) for(int slot : FUEL_SLOTS) {
             var fuel = furnace.getItem(slot);
-            if(Embers.is(fuel) || fuel.isEmpty()) continue;
+            if(Embers.is(fuel) || fuel.isEmpty() || fuel.is(Items.NETHERRACK)) continue;
             int duration = access.primitive$duration(level, fuel);
             if(duration <= 0) continue;
             data.set(0, duration); data.set(1, duration);

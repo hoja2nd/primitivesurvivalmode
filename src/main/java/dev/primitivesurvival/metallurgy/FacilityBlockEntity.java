@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import dev.primitivesurvival.furnace.PrimitiveFurnaces;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -139,7 +140,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         experience=Math.max(0,in.getFloatOr("Experience",0));usedRecipes.clear();usedRecipes.addAll(in.read("UsedRecipes",com.mojang.serialization.Codec.STRING.listOf()).orElse(List.of()));
         try{crafter=UUID.fromString(in.getStringOr("Crafter",""));}catch(IllegalArgumentException ignored){crafter=null;}
     }
-    public boolean fuel(ItemStack stack) { return !Embers.is(stack) && stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL); }
+    public boolean fuel(ItemStack stack) { return !Embers.is(stack) && PrimitiveFurnaces.acceptsFuel(getLevel(),stack); }
     @Override public boolean canPlaceItem(int slot,ItemStack stack) {
         if(materials().contains(slot)) return !Embers.is(stack);
         if(slot>=10 && slot<fuelEnd()) return Embers.is(stack) ? emberSlot()<0 : fuel(stack);
@@ -236,9 +237,15 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         var ember=emberIndex<0?ItemStack.EMPTY:be.getItem(emberIndex);
         if(wasLit) Embers.maintain(ember); else Embers.tick(ember,world);
         be.manualRecipe();var plan=be.plan();
+        if(be.burn==0 && world.dimension()==Level.NETHER) for(int i=10;i<be.fuelEnd();i++) {
+            if(!PrimitiveFurnaces.netherFuel(world,be.getItem(i))) continue;
+            be.totalBurn=be.burn=1;
+            be.burningAsh=false;
+            break;
+        }
         if(be.burn == 0 && Embers.is(ember)) {
             for(int i=10;i<be.fuelEnd();i++) {
-                var fuel=be.getItem(i);if(!be.fuel(fuel))continue;
+                var fuel=be.getItem(i);if(fuel.is(Items.NETHERRACK)||!be.fuel(fuel))continue;
                 var component=fuel.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
                 be.totalBurn=be.burn=Math.max(1,component.burnTime().get(be.getLootContext(world),0));
                 // Liquids retain their native container; solid fuels leave one shared ash residue.

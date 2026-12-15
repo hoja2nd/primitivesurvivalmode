@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#primitive_survival:tools/iron_axe",
+    "minecraft:diamond_axe",
+    "minecraft:netherite_axe"
+  ]
+}

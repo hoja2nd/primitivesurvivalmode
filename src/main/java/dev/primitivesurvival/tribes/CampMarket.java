@@ -100,6 +100,7 @@ public final class CampMarket {
                 var herbs=List.of("chili","tea","coca","ginseng","willow","reishi");
                 for(int bottle=0;bottle<count&&slot<STOCK_LIMIT;bottle++){
                     int mask=masks.get(bottle);var ingredients=new ArrayList<String>();for(int h=0;h<6;h++)if((mask&(1<<h))!=0)ingredients.add(herbs.get(h));
+                    if(mask==63)ingredients.add("nether_wart");
                     var drink=new ItemStack(mask==63?BrewingItems.ULTIMATE:BrewingItems.STIMULANT);
                     drink.set(ModComponents.HERBAL_DOSE,dev.primitivesurvival.brewing.BrewingData.dose(ingredients));stock.setItem(slot++,drink);
                 }
@@ -166,6 +167,8 @@ public final class CampMarket {
     private static double conditionValue(ItemStack item,boolean npcGiving){return conditionValue(item,npcGiving,false);}
     private static double conditionValue(ItemStack item,boolean npcGiving,boolean piglin){
         if(item.isEmpty()||(!npcGiving&&RecipeLessons.onTablet(item)!=null))return 0;
+        // Show face value in the offer. Authentication happens when the buyer confirms.
+        if(piglin && item.is(Minerals.COUNTERFEIT_GOLD_COIN)) return 1;
         double base=piglin?PiglinMarket.price(item):baseValue(item);
         if(item.isDamageableItem())base*=Math.max(.02,1-item.getDamageValue()/(double)Math.max(1,item.getMaxDamage()));
         if(item.has(dev.primitivesurvival.ModComponents.TORCH_DEADLINE)&&item.get(dev.primitivesurvival.ModComponents.TORCH_DEADLINE)<=dev.primitivesurvival.fire.LightingClock.now())return 0;
@@ -183,7 +186,7 @@ public final class CampMarket {
         if(give.isEmpty()&&take.isEmpty())return 0;
         if (npc instanceof PiglinMarket.Partner) {
             for (int i=0;i<give.getContainerSize();i++)
-                if (!give.getItem(i).isEmpty() && PiglinMarket.price(give.getItem(i))<=0) return 2;
+                if (!give.getItem(i).isEmpty() && !coin(give.getItem(i)) && PiglinMarket.price(give.getItem(i))<=0) return 2;
         }
         double offered=0,requested=0;for(int i=0;i<give.getContainerSize();i++)offered+=value(npc,give.getItem(i),false,player);for(int i=0;i<take.getContainerSize();i++)requested+=value(npc,take.getItem(i),true,player);
         if(offered>0&&offered+1e-8>=requested)return 1;
@@ -194,6 +197,11 @@ public final class CampMarket {
     /** Items have already entered the two escrow trays; all capacity/detection work precedes commit. */
     public static int exchange(ServerPlayer player,TradePartner npc,Container give,Container take,DoubleSupplier random){
         if(!npc.tradeAllowed(player)||!player.isAlive()||player.isSpectator()||!player.isWithinEntityInteractionRange(npc.entity(),4))return 4;
+        if(npc instanceof PiglinMarket.Partner && give.countItem(Minerals.COUNTERFEIT_GOLD_COIN)>0){
+            npc.caught(player);
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("primitive.trade.caught"));
+            return 3;
+        }
         int judgment=judgement(npc,give,take,player);if(judgment!=1)return judgment;
         var liveStock=npc.stock();
         var savings=npc instanceof PiglinMarket.Partner pig ? pig.primitive$inventory().savings : null;

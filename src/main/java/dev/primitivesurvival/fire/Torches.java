@@ -37,7 +37,11 @@ public final class Torches {
     public static int stage(long deadline,long now){long age=now-deadline;return age<=0?0:age>=FADE_MILLIS?11:1+(int)(age*10/FADE_MILLIS);}
     public static int light(long deadline,long now){if(expired(deadline,now))return 0;return Math.max(1,Math.round(LightingRules.torchLight()*flame(deadline,now)));}
     public static boolean ignition(ItemStack stack,long now){return is(stack)&&!expired(stack.getOrDefault(ModComponents.TORCH_DEADLINE,Long.MAX_VALUE),now);}
+    public static boolean needsTick(ItemStack stack){
+        return is(stack)||Lanterns.is(stack)||ThrownBottle.isLit(stack);
+    }
     public static ItemStack tick(ItemStack stack,long now){
+        if(ThrownBottle.isLit(stack))return ThrownBottle.tickFlame(stack,now);
         if(Lanterns.is(stack)){Lanterns.tick(stack,now);return stack;}
         if(!is(stack))return stack;start(stack);long left=stack.get(ModComponents.TORCH_DEADLINE)-now;
         if(expired(stack.get(ModComponents.TORCH_DEADLINE),now))return new ItemStack(ModItems.KINDLING,stack.getCount());
@@ -47,7 +51,14 @@ public final class Torches {
         container(contents,now,false);
     }
     private static void container(Container contents,long now,boolean creative){
-        for(int i=0;i<contents.getContainerSize();i++){var before=contents.getItem(i);if(!is(before)&&!Lanterns.is(before)||creative&&is(before))continue;var after=tick(before,now);if(after!=before)contents.setItem(i,after);contents.setChanged();}
+        for(int i=0;i<contents.getContainerSize();i++){
+            var before=contents.getItem(i);
+            if(!needsTick(before)||creative&&is(before))continue;
+            var after=tick(before,now);
+            if(after!=before)contents.setItem(i,after);
+            else if(ThrownBottle.isLit(before))continue;
+            contents.setChanged();
+        }
     }
     public static void initialize(){
         STANDING=Registry.register(BuiltInRegistries.BLOCK,id("torch"),new Standing(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(Torches::blockLight).setId(ResourceKey.create(Registries.BLOCK,id("torch"))).overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE,id("blocks/torch"))))));
@@ -71,7 +82,7 @@ public final class Torches {
                 // ordinary play starts/resumes the same finite timer on the next server tick.
                 boolean creative=player.hasInfiniteMaterials();
                 container(player.getInventory(),now,creative);container(dev.primitivesurvival.storage.MaterialPouch.get(player),now,creative);container(player.inventoryMenu.getCraftSlots(),now,creative);
-                for(var slot:player.containerMenu.slots){var before=slot.getItem();if((is(before)||Lanterns.is(before))&&!(creative&&is(before))){var after=tick(before,now);if(after!=before)slot.set(after);}}
+                for(var slot:player.containerMenu.slots){var before=slot.getItem();if(needsTick(before)&&!(creative&&is(before))){var after=tick(before,now);if(after!=before)slot.set(after);}}
                 var carried=player.containerMenu.getCarried();if(!(creative&&is(carried)))player.containerMenu.setCarried(tick(carried,now));player.containerMenu.broadcastChanges();
             }
         });

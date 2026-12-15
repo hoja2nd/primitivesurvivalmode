@@ -49,15 +49,15 @@ public final class HerbalRevisionGameTests {
         var catalog=CreativeCatalog.entries();for(var s:catalog)check(h,!VanillaReplacements.removed(s.getItem()),"No retired item is visible in creative");
         for(var item:List.of(Items.WOODEN_SPEAR,Items.IRON_SPEAR,Items.IRON_AXE,Items.IRON_PICKAXE,Items.GOLD_NUGGET,Items.GLASS_BOTTLE,Items.SHELF_MUSHROOM))check(h,catalog.stream().anyMatch(s->s.is(item)),"Redesigned native ID appears in the mod creative tab: "+item);
         check(h,catalog.getFirst().is(ModItems.SMALL_BRANCH)&&catalog.stream().filter(s->s.is(BrewingItems.FILLED_POT)).count()==4,"Materials start the catalog and water/beer/mead/vinegar pots are distinct entries");
-        check(h,catalog.stream().filter(s->s.is(BrewingItems.ULTIMATE)).findFirst().orElseThrow().get(ModComponents.HERBAL_DOSE).herbs().size()==6,"Creative ultimate potion has a real six-herb snapshot");h.succeed();
+        check(h,catalog.stream().filter(s->s.is(BrewingItems.ULTIMATE)).findFirst().orElseThrow().get(ModComponents.HERBAL_DOSE).herbs().size()==7,"Creative ultimate potion has a real seven-herb snapshot");h.succeed();
     }
-    @GameTest public void allSixtyTwoInfusionsCraftThroughHandBookWithoutVat(GameTestHelper h){
+    @GameTest public void allSixtyThreeInfusionsCraftThroughHandBookWithoutVat(GameTestHelper h){
         int count=0;for(var entry:RecipeCatalog.all().entrySet())if(entry.getKey().contains("brewing/infuse_")){
             var p=player(h);var row=entry.getValue();check(h,row.get("station").getAsString().equals("hand"),"Infusion belongs to the native3x3 hand system");int slot=0;
             for(var ingredient:row.getAsJsonArray("materials")){var m=ingredient.getAsJsonObject();p.getInventory().setItem(slot++,new ItemStack(RecipeCatalog.item(m.get("item").getAsString()),m.get("count").getAsInt()));}
             check(h,HandCrafting.select(p,entry.getKey()).isEmpty()&&HandCrafting.craft(p,entry.getKey(),1,Map.of()).equals("crafted:1"),"Actual book/hand craft succeeds: "+entry.getKey());
             var made=p.getInventory().getNonEquipmentItems().stream().filter(s->s.has(ModComponents.HERBAL_DOSE)).findFirst().orElseThrow();check(h,made.get(ModComponents.HERBAL_DOSE).herbs().size()==row.getAsJsonArray("herbs").size(),"Real ingredients survive in the crafted dose");count++;
-        }check(h,count==62,"All herb subsets remain available after deleting the vat item");h.succeed();
+        }check(h,count==63,"All herb subsets remain available after deleting the vat item");h.succeed();
     }
     @GameTest public void ginsengPlantsUndergroundAndOnlyMatureSoilYieldsRoot(GameTestHelper h){
         var p=player(h);var soil=h.absolutePos(new BlockPos(1,3,1));h.getLevel().setBlock(soil.above(),Blocks.AIR.defaultBlockState(),3);h.getLevel().setBlock(soil,Blocks.DIRT.defaultBlockState(),3);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(BrewingItems.GINSENG,2));

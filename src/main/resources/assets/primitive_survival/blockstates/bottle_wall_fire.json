@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,soul=false": {
+      "model": "minecraft:block/fire_side0",
+      "y": 0
+    },
+    "facing=east,soul=false": {
+      "model": "minecraft:block/fire_side0",
+      "y": 90
+    },
+    "facing=south,soul=false": {
+      "model": "minecraft:block/fire_side0",
+      "y": 180
+    },
+    "facing=west,soul=false": {
+      "model": "minecraft:block/fire_side0",
+      "y": 270
+    },
+    "facing=north,soul=true": {
+      "model": "minecraft:block/soul_fire_side0",
+      "y": 0
+    },
+    "facing=east,soul=true": {
+      "model": "minecraft:block/soul_fire_side0",
+      "y": 90
+    },
+    "facing=south,soul=true": {
+      "model": "minecraft:block/soul_fire_side0",
+      "y": 180
+    },
+    "facing=west,soul=true": {
+      "model": "minecraft:block/soul_fire_side0",
+      "y": 270
+    }
+  }
+}

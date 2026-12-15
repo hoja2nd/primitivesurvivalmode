@@ -2,6 +2,7 @@
   "min_types": 5,
   "max_types": 9,
   "max_count": 5,
+  "netherite_chance": 0.05,
   "goods": {
     "primitive_survival:obsidian": 2,
     "minecraft:fire_charge": 1,

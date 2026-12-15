@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemEntity.class)
 public abstract class TorchEntityMixin {
     @Inject(method="tick",at=@At("HEAD"))
-    private void primitive$realTimeTorch(CallbackInfo ci){var entity=(ItemEntity)(Object)this;dev.primitivesurvival.world.VanillaReplacements.itemEntity(entity);if(!entity.level().isClientSide()&&(Torches.is(entity.getItem())||dev.primitivesurvival.fire.Lanterns.is(entity.getItem()))){var after=Torches.tick(entity.getItem(),dev.primitivesurvival.fire.LightingClock.now());if(after!=entity.getItem())entity.setItem(after);}}
+    private void primitive$realTimeTorch(CallbackInfo ci){var entity=(ItemEntity)(Object)this;dev.primitivesurvival.world.VanillaReplacements.itemEntity(entity);if(!entity.level().isClientSide()&&Torches.needsTick(entity.getItem())){var after=Torches.tick(entity.getItem(),dev.primitivesurvival.fire.LightingClock.now());if(after!=entity.getItem())entity.setItem(after);}}
     @Inject(method="tick",at=@At("TAIL"))
     private void primitive$waterExtinguishes(CallbackInfo ci){
         var entity=(ItemEntity)(Object)this;if(entity.level().isClientSide()||!entity.isInWater())return;

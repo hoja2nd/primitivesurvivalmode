@@ -1,5 +1,6 @@
 package dev.primitivesurvival.fire;
 
+import java.util.ArrayList;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.*;
@@ -9,8 +10,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.*;
 
 public final class FireBottle extends ThrownBottle {
@@ -19,9 +21,10 @@ public final class FireBottle extends ThrownBottle {
     private static final DustParticleOptions SPARK = new DustParticleOptions(0xff6a00,1.25F);
 
     public static void initialize() {
+        BottleWallFire.initialize();
         var id=Identifier.parse("primitive_survival:fire_bottle");
-        BOTTLE=register(id,new Item.Properties(),()->LIT,FireBottle::new);
-        LIT=register(Identifier.parse("primitive_survival:lit_fire_bottle"),new Item.Properties(),null,FireBottle::new);
+        BOTTLE=register(id,new Item.Properties(),false,()->LIT,FireBottle::new);
+        LIT=register(Identifier.parse("primitive_survival:lit_fire_bottle"),new Item.Properties(),true,()->BOTTLE,FireBottle::new);
         TYPE=Registry.register(BuiltInRegistries.ENTITY_TYPE,id,EntityType.Builder.<FireBottle>of(
             FireBottle::new,MobCategory.MISC).sized(.25F,.25F).clientTrackingRange(6).updateInterval(2)
             .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
@@ -32,32 +35,87 @@ public final class FireBottle extends ThrownBottle {
     @Override protected Item getDefaultItem(){return BOTTLE;}
     @Override protected Item litItem(){return LIT;}
 
-    @Override protected void onLitHit(ServerLevel world,HitResult hit,Player player) {
+    @Override protected boolean onLitHit(ServerLevel world,HitResult hit,Player player) {
         BlockPos center;
+        Direction face=Direction.UP;
         if (hit instanceof BlockHitResult block) {
-            if (!world.mayInteract(player,block.getBlockPos())) return;
-            center=block.getBlockPos().relative(block.getDirection());
+            if (!world.mayInteract(player,block.getBlockPos())) return false;
+            face=block.getDirection();
+            center=block.getBlockPos().relative(face);
         } else if (hit instanceof EntityHitResult entity) {
             var target=entity.getEntity();
-            if (target instanceof Player other && !player.canHarmPlayer(other)) return;
+            if (target instanceof Player other && !player.canHarmPlayer(other)) return false;
             center=target.blockPosition();
-        } else return;
-        if (!world.mayInteract(player,center) || !world.getFluidState(center).isEmpty()) return;
+        } else return false;
+        if (!world.mayInteract(player,center) || !world.getFluidState(center).isEmpty()) return false;
+        boolean soul=SoulFireBlock.canSurviveOnBlock(world.getBlockState(center.relative(face.getOpposite())));
+        boolean ignited=false;
         if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity target
-                && !target.fireImmune() && !target.isInWaterOrRain()) target.igniteForSeconds(4);
-        var at=hit.getLocation();
-        world.sendParticles(SPARK,at.x,at.y,at.z,24,.35,.3,.35,.04);
-        // Only seed visible, supported cells. Vanilla owns subsequent spread and expiry.
-        int radius=world.getGameRules().get(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER)==0 ? 0 : 1;
-        for (int x=-radius;x<=radius;x++) for (int z=-radius;z<=radius;z++) {
-            var pos=center.offset(x,0,z);
-            if (!world.hasChunkAt(pos) || !world.isEmptyBlock(pos)) continue;
-            if (world.isEmptyBlock(pos.below())) pos=pos.below();
-            if (!world.mayInteract(player,pos) || !world.getBlockState(pos.below()).isFaceSturdy(world,pos.below(),Direction.UP)) continue;
-            if (!pos.equals(center) && world.clip(new ClipContext(Vec3.atCenterOf(center),Vec3.atCenterOf(pos),
-                    ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player)).getType()!=HitResult.Type.MISS) continue;
-            if (world.setBlockAndUpdate(pos,Blocks.FIRE.defaultBlockState()))
-                world.sendParticles(SPARK,pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5,5,.2,.25,.2,.02);
+                && !target.fireImmune() && !target.isInWaterOrRain()) {
+            boolean wasBurning=target.isOnFire();
+            target.igniteForSeconds(4);
+            ignited=!wasBurning && target.isOnFire();
         }
+        var at=hit.getLocation();
+        var cells=footprint(world,center,face,at,player);
+        if (!cells.isEmpty() || ignited)
+            world.sendParticles(soul ? ParticleTypes.SOUL_FIRE_FLAME : SPARK,at.x,at.y,at.z,24,.35,.3,.35,.04);
+        // Draw without replacement. Only the positions vary, never the requested count.
+        int placed=0;
+        while (placed<9 && !cells.isEmpty()) {
+            var cell=cells.remove(world.getRandom().nextInt(cells.size()));
+            var pos=cell.pos();
+            if (!world.isEmptyBlock(pos) || !world.setBlockAndUpdate(pos,cell.state())) continue;
+            placed++;
+            world.sendParticles(cell.soul() ? ParticleTypes.SOUL_FIRE_FLAME : SPARK,
+                pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5,5,.2,.25,.2,.02);
+        }
+        return ignited || placed>0;
+    }
+
+    private record Cell(BlockPos pos,BlockState state,boolean soul) {}
+
+    private static ArrayList<Cell> footprint(ServerLevel world,BlockPos center,Direction face,Vec3 at,Player player) {
+        boolean wall=face.getAxis().isHorizontal();
+        var horizontal=face.getAxis()==Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
+        var vertical=wall ? Direction.UP : Direction.SOUTH;
+        var offset=at.subtract(Vec3.atCenterOf(center));
+        int left=offset.dot(horizontal.getUnitVec3())<0 ? -2 : -1;
+        int bottom=offset.dot(vertical.getUnitVec3())<0 ? -2 : -1;
+        var best=new ArrayList<Cell>();
+        // Prefer the nearest 4x4. Slide it along an edge only if fewer than nine cells fit.
+        var checked=new boolean[7][7];
+        var cache=new Cell[7][7];
+        for(int distance=0;distance<=4;distance++) for(int u=-3;u<=0;u++) for(int v=-3;v<=0;v++) {
+            if(Math.abs(u-left)+Math.abs(v-bottom)!=distance) continue;
+            var cells=new ArrayList<Cell>(16);
+            for(int x=u;x<u+4;x++) for(int y=v;y<v+4;y++) {
+                if(!checked[x+3][y+3]) {
+                    var pos=center.relative(horizontal,x).relative(vertical,y);
+                    cache[x+3][y+3]=candidate(world,center,pos,face,player);
+                    checked[x+3][y+3]=true;
+                }
+                var cell=cache[x+3][y+3];
+                if(cell!=null) cells.add(cell);
+            }
+            if(cells.size()>=9) return cells;
+            if(cells.size()>best.size()) best=cells;
+        }
+        return best;
+    }
+
+    private static Cell candidate(ServerLevel world,BlockPos center,BlockPos pos,Direction face,Player player) {
+        if (!world.hasChunkAt(pos) || !world.isEmptyBlock(pos)) return null;
+        boolean wall=face.getAxis().isHorizontal();
+        if (!wall && world.isEmptyBlock(pos.below())) pos=pos.below();
+        var base=wall ? pos.relative(face.getOpposite()) : pos.below();
+        var support=world.getBlockState(base);
+        boolean soul=SoulFireBlock.canSurviveOnBlock(support);
+        if (!soul && !support.isFaceSturdy(world,base,wall?face:Direction.UP)) return null;
+        if (!world.mayInteract(player,pos) || !world.mayInteract(player,base)) return null;
+        if (!pos.equals(center) && world.clip(new ClipContext(Vec3.atCenterOf(center),Vec3.atCenterOf(pos),
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player)).getType()!=HitResult.Type.MISS) return null;
+        var state=wall ? BottleWallFire.attached(face.getOpposite(),soul) : BaseFireBlock.getState(world,pos);
+        return new Cell(pos,state,soul);
     }
 }

@@ -11,6 +11,11 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(PiglinAi.class)
 public abstract class PiglinCustomsMixin {
+    @Inject(method="findNearestValidAttackTarget",at=@At("RETURN"),cancellable=true)
+    private static void primitive$tribes(ServerLevel level,Piglin pig,
+            CallbackInfoReturnable<java.util.Optional<? extends net.minecraft.world.entity.LivingEntity>> cir) {
+        if(cir.getReturnValue().isEmpty()) cir.setReturnValue(PiglinMarket.unarmoredTribesperson(pig));
+    }
     @Inject(method="isBarterCurrency",at=@At("HEAD"),cancellable=true)
     private static void primitive$noBarter(ItemStack stack,CallbackInfoReturnable<Boolean> cir){cir.setReturnValue(false);}
     @Inject(method="wantsToPickup",at=@At("HEAD"),cancellable=true)

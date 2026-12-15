@@ -35,6 +35,12 @@
       "denominator": 4
     }
   },
+  "minecraft:gold_block": {
+    "minecraft:gold_nugget": {
+      "numerator": 81,
+      "denominator": 1
+    }
+  },
   "minecraft:gold_ingot": {
     "minecraft:gold_nugget": {
       "numerator": 9,

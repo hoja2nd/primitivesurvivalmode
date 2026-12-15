@@ -3,6 +3,7 @@
   "package": "dev.primitivesurvival.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "NetherFireMixin",
     "PiglinCrossbowMixin",
     "BruteAxeMixin",
     "NeutralBlazeMixin",

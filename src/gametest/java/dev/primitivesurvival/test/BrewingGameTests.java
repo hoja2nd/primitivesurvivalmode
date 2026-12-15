@@ -75,26 +75,34 @@ public final class BrewingGameTests {
         var vat=vessel(h,false);int count=0;
         for(var e:RecipeCatalog.all().entrySet())if(e.getKey().startsWith(P+"infuse_")){
             var stack=process(h,vat,e.getKey().substring(P.length()));var dose=stack.get(ModComponents.HERBAL_DOSE);
-            check(h,dose!=null&&dose.herbs().size()>=1&&dose.herbs().size()<=5&&!dose.effects().isEmpty(),"Every one-to-five-herb recipe stores its snapshot");
+            check(h,dose!=null&&dose.herbs().size()>=1&&dose.herbs().size()<=6&&!dose.effects().isEmpty(),"Every one-to-six-herb recipe stores its snapshot");
             check(h,stack.getHoverName().getString().contains("("),"Actual item names contain ingredient parentheses");
             check(h,dose.effects().stream().map(HerbalDose.Effect::id).distinct().count()==dose.effects().size(),"Effect IDs never repeat");count++;
         }
-        check(h,count==62,"All nonempty proper subsets of the six herbs are craftable");var mixed=process(h,vat,"infuse_chili_ginseng");check(h,mixed.is(BrewingItems.STIMULANT)&&mixed.get(ModComponents.HERBAL_DOSE).herbs().equals(List.of("chili","ginseng")),"Former stimulant/restorative herbs directly infuse together");h.succeed();
+        check(h,count==63,"All nonempty subsets of the six herbs are craftable");var mixed=process(h,vat,"infuse_chili_ginseng");check(h,mixed.is(BrewingItems.STIMULANT)&&mixed.get(ModComponents.HERBAL_DOSE).herbs().equals(List.of("chili","ginseng")),"Former stimulant/restorative herbs directly infuse together");h.succeed();
     }
-    @GameTest public void ultimateRequiresAllSixRawHerbsAndPreservesItemSnapshot(GameTestHelper h){
+    @GameTest public void ultimateRequiresNetherWartAndPreservesItemSnapshot(GameTestHelper h){
         var p=player(h);var grid=p.inventoryMenu.getCraftSlots();var row=RecipeCatalog.all().get(P+"ultimate");var recipe=RecipeCatalog.resolve(P+"ultimate",row,true);
         for(var cell:RecipeLayout.cells(row,0,recipe.materials()))grid.setItem(cell.slot(),new ItemStack(RecipeCatalog.item(recipe.materials().get(cell.ingredient()).items().iterator().next()),cell.count()));HandCrafting.refresh(p);
-        check(h,HandCrafting.craft(p,P+"ultimate",1,Map.of(),false).equals("crafted:1"),"One spirit and all six raw herbs directly make the ultimate potion");var ultimate=p.inventoryMenu.getCarried();var dose=ultimate.get(ModComponents.HERBAL_DOSE);check(h,dose!=null&&dose.herbs().size()==6&&dose.effects().size()==6,"Ultimate retains six actual herbs and six unique capped effects");
+        int wart=java.util.stream.IntStream.range(0,9).filter(i->grid.getItem(i).is(Items.NETHER_WART)).findFirst().orElseThrow();
+        grid.setItem(wart,ItemStack.EMPTY);
+        HandCrafting.refresh(p);
+        check(h,p.inventoryMenu.getResultSlot().getItem().is(BrewingItems.STIMULANT)
+            && !HandCrafting.craft(p,P+"ultimate",1,Map.of(),false).startsWith("crafted:"),"Six ordinary herbs cannot produce the ultimate potion");
+        grid.setItem(wart,new ItemStack(Items.NETHER_WART));
+        HandCrafting.refresh(p);
+        check(h,HandCrafting.craft(p,P+"ultimate",1,Map.of(),false).equals("crafted:1"),"One spirit and all seven raw herbs directly make the ultimate potion");var ultimate=p.inventoryMenu.getCarried();var dose=ultimate.get(ModComponents.HERBAL_DOSE);check(h,dose!=null&&dose.herbs().equals(BrewingData.ULTIMATE_HERBS)&&dose.effects().size()==7&&dose.effects().stream().anyMatch(e->e.id().equals("minecraft:fire_resistance")&&e.ticks()==1200),"Ultimate retains all seven herbs including Nether wart and its effect");
         var ops=h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);var copy=ItemStack.CODEC.parse(ops,ItemStack.CODEC.encodeStart(ops,ultimate).getOrThrow()).getOrThrow();check(h,copy.get(ModComponents.HERBAL_DOSE).equals(dose),"Native item codec preserves exact herbs, levels and durations");
         p.inventoryMenu.setCarried(ItemStack.EMPTY);grid.clearContent();var a=new ItemStack(BrewingItems.STIMULANT);a.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("chili","tea","coca")));var b=new ItemStack(BrewingItems.RESTORATIVE);b.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("ginseng","willow","reishi")));grid.setItem(3,a);grid.setItem(5,b);HandCrafting.refresh(p);check(h,p.inventoryMenu.getResultSlot().getItem().isEmpty()&&!HandCrafting.craft(p,P+"ultimate",1,Map.of(),false).startsWith("crafted"),"Even two complete old blends can never be merged into a new medicine");check(h,grid.getItem(3)==a&&grid.getItem(5)==b,"Rejected mixing preserves both stored doses");h.succeed();
     }
     @GameTest public void drinksApplyActualAttributesNativeHealingAndDoNotStack(GameTestHelper h){
-        var p=player(h);p.setHealth(10);var drink=new ItemStack(BrewingItems.ULTIMATE);drink.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("chili","tea","coca","ginseng","willow","reishi")));
+        var p=player(h);p.setHealth(10);var drink=new ItemStack(BrewingItems.ULTIMATE);drink.set(ModComponents.HERBAL_DOSE,BrewingData.dose(BrewingData.ULTIMATE_HERBS));
         double speed=p.getAttributeValue(Attributes.MOVEMENT_SPEED),attack=p.getAttributeValue(Attributes.ATTACK_SPEED),damage=p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         var bottle=drink.finishUsingItem(h.getLevel(),p);check(h,bottle.is(Items.GLASS_BOTTLE),"Survival drinking returns the same single empty bottle");
         check(h,Math.abs(p.getAttributeValue(Attributes.MOVEMENT_SPEED)-speed*1.15)<.0001&&Math.abs(p.getAttributeValue(Attributes.ATTACK_SPEED)-attack*1.15)<.0001&&p.getAttributeValue(Attributes.ATTACK_DAMAGE)==damage+1,"Ultimate capped bonuses are speed15%, attack speed15%, damage+1");
+        check(h,p.hasEffect(MobEffects.FIRE_RESISTANCE),"Nether wart adds fire resistance to the complete dose");
         check(h,p.hasEffect(MobEffects.REGENERATION)&&p.hasEffect(MobEffects.ABSORPTION)&&p.getAbsorptionAmount()==4&&p.hasEffect(BrewingEffects.DELAY),"Native regeneration/absorption and willow apply together");
-        var another=new ItemStack(BrewingItems.ULTIMATE);another.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of("chili","tea","coca","ginseng","willow","reishi")));another.finishUsingItem(h.getLevel(),p);
+        var another=new ItemStack(BrewingItems.ULTIMATE);another.set(ModComponents.HERBAL_DOSE,BrewingData.dose(BrewingData.ULTIMATE_HERBS));another.finishUsingItem(h.getLevel(),p);
         check(h,p.getAttributeValue(Attributes.ATTACK_DAMAGE)==damage+1&&p.getAbsorptionAmount()<=4,"Repeated drinks neither duplicate modifiers nor inflate absorption");h.succeed();
     }
     @GameTest public void willowDefersFinalDamageAndMilkReloadReapplicationCannotEraseDebt(GameTestHelper h){

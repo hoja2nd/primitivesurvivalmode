@@ -19,8 +19,19 @@ def glass_bottle(p):
     p.line([(19,7),(21,7)],glass)
 
 
+def inner_wick(p, shadow, fiber, glint, wet_edge, wet_core):
+    # Through the lip and clear neck, then a softer bend beneath the meniscus.
+    p.line([(15,4),(15,8),(16,10),(16,13),(15,15)], shadow)
+    p.line([(16,4),(16,8),(17,10),(17,13),(16,15)], fiber)
+    for x,y in [(15,6),(16,9),(16,12),(15,14)]:
+        p.dot(x,y,fiber)
+        p.dot(x+1,y,glint)
+    p.line([(15,16),(15,17),(13,19),(13,20)], wet_edge)
+    p.line([(16,16),(16,17),(14,19),(14,20)], wet_core)
+
+
 def vessel(lit):
-    p = Pixel('Cloudy silver mercury, yellow sulfur and pale blue diamond dust. '
+    p = Pixel('Wick dipping into cloudy silver mercury, yellow sulfur and pale blue diamond dust. '
               + ('Blue flame at the wick tip.' if lit else 'Unlit sulfur wick.'))
     p.pixel_source = 'scripts/pixel_art/nether_flask.py'
     shine = '#e4f4f1'
@@ -43,6 +54,8 @@ def vessel(lit):
     p.dot(9,22,shine)
     p.line([(23,22),(23,24)], silver)
 
+    inner_wick(p, ochre, amber, yellow, shade, mid)
+
     # One isolated texel per grain. Contrast the pale dust against the darker metal.
     for x,y,color in [(12,18,'#ffd52c'), (20,19,'#ffeba0'), (16,21,'#ffe756'),
                       (11,24,'#ffef71'), (20,26,'#ffc52e')]:
@@ -53,6 +66,8 @@ def vessel(lit):
     # Glass lip, short plug and bent sulfur-coated wick.
     p.rect((12,3,20,5),deep)
     p.line([(13,4),(19,4)],shade)
+    p.dot(15,5,ochre)
+    p.dot(16,5,amber)
     p.line([(14,3),(16,3),(18,5),(21,4),(23,5)],ochre,2)
     p.line([(14,3),(16,3),(18,4),(21,3),(23,4)],amber)
     p.line([(14,3),(16,3)],yellow)

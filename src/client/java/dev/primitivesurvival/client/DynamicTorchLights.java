@@ -45,8 +45,9 @@ public final class DynamicTorchLights {
         update(client,next);
     }
     private static int emission(LivingEntity actor,ItemStack stack){
-        if(stack.is(dev.primitivesurvival.fire.FireBottle.LIT) || stack.is(dev.primitivesurvival.dimensions.NetherFlask.LIT))
-            return dev.primitivesurvival.fire.LightingRules.torchLight();
+        if(dev.primitivesurvival.fire.ThrownBottle.isLit(stack))
+            return stack.getOrDefault(ModComponents.BOTTLE_DEADLINE,Long.MAX_VALUE)>dev.primitivesurvival.fire.LightingClock.now()
+                ? dev.primitivesurvival.fire.LightingRules.torchLight() : 0;
         return dev.primitivesurvival.tobacco.Tobacco.is(stack)?dev.primitivesurvival.tobacco.Tobacco.light(actor,stack):emission(stack);
     }
     private static void emit(Minecraft client,Entity actor,Vec3 eye,int brightness,Long2IntOpenHashMap next){

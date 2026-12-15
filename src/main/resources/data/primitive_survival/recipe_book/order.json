@@ -98,6 +98,7 @@
         "primitive_survival:copper_nuggets",
         "primitive_survival:brass_nuggets",
         "primitive_survival:iron_nuggets",
+        "primitive_survival:gold_block_to_ingots",
         "primitive_survival:gold_nuggets",
         "primitive_survival:tin_nuggets",
         "primitive_survival:lead_nuggets",
@@ -204,6 +205,7 @@
         "primitive_survival:brewing/infuse_chili_tea_ginseng_willow_reishi",
         "primitive_survival:brewing/infuse_chili_coca_ginseng_willow_reishi",
         "primitive_survival:brewing/infuse_tea_coca_ginseng_willow_reishi",
+        "primitive_survival:brewing/infuse_chili_tea_coca_ginseng_willow_reishi",
         "primitive_survival:brewing/nether_wart",
         "primitive_survival:brewing/ultimate"
       ]
@@ -421,6 +423,7 @@
         "primitive_survival:brewing/infuse_tea_willow_reishi",
         "primitive_survival:brewing/infuse_willow",
         "primitive_survival:brewing/infuse_willow_reishi",
+        "primitive_survival:brewing/infuse_chili_tea_coca_ginseng_willow_reishi",
         "primitive_survival:brewing/nether_wart",
         "primitive_survival:brewing/ultimate"
       ],

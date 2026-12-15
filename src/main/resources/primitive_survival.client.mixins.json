@@ -52,6 +52,7 @@
     "BlissItemFoilMixin",
     "MobMaterialIdsMixin",
     "MatteMobsMixin",
+    "GoldBlockColorMixin",
     "PrimitiveDifficultyCycleMixin",
     "PrimitiveDifficultyCreationMixin",
     "PrimitiveDifficultyOptionsMixin",
