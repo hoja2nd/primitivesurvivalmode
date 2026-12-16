@@ -627,7 +627,7 @@ public final class DimensionGameTests {
             var at=new BlockPos(x,y,z);
             var dir=state.getValue(StairBlock.FACING);
             check(h,Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState().equals(PiglinCitadel.masonry(x,y-1,z)),"Supported step "+at);
-            for(int i=1;i<=2;i++) check(h,PiglinCitadel.masonry(x,y+i,z)==null,"Clear headroom "+at);
+            for(int i=1;i<=4;i++) check(h,PiglinCitadel.masonry(x,y+i,z)==null,"Clear headroom "+at);
             var before=at.relative(dir.getOpposite());
             var after=at.relative(dir);
             check(h,PiglinCitadel.masonry(before.getX(),y-1,before.getZ())!=null
@@ -650,7 +650,7 @@ public final class DimensionGameTests {
             check(h,wait>=400 && wait<=600,"Staggered ghast ambient calls");
         }
         ghast.discard();
-        for(int z=-4;z<=3;z++) for(int clear=1;clear<=2;clear++) {
+        for(int z=-4;z<=3;z++) for(int clear=1;clear<=4;clear++) {
             check(h,PiglinCitadel.masonry(7,z+5+clear,z)==null,"Lower flight clearance");
             check(h,PiglinCitadel.masonry(8,12-z+clear,z)==null,"Upper flight clearance");
         }

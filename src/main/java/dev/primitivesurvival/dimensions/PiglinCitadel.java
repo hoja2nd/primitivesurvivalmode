@@ -73,16 +73,18 @@ public final class PiglinCitadel extends StructurePiece {
         int edge=max(abs(u),abs(v)), t=min(abs(u),abs(v));
         if(y>17) return null;
         if(y==16 || y==17) return edge==5 && (y==16 || t%2==1) ? (t==5 ? CARVED : BRICK) : null;
-        boolean lower=(u==-3 || u==-2) && v>=-4 && v<=3;
-        boolean upper=(u==2 || u==3) && v>=-3 && v<=3;
+        // The lower stairwell belongs outside the through lanes (u,v = -1,0).
+        // Its old ceiling doubled as the main walk and caught the player's trailing edge.
+        boolean lower=(u==2 || u==3) && v>=-4 && v<=3;
+        boolean upper=(u==-3 || u==-2) && v>=-3 && v<=3;
         if(lower && y==v+5) return stair(side>0?Direction.SOUTH:Direction.NORTH);
         if(upper && y==12-v) return stair(side>0?Direction.NORTH:Direction.SOUTH);
         if(lower && y==v+4 || upper && y==11-v) return BRICK;
-        if(y==15 && !(upper && v<=0)) return TRIM;
-        if(y==8 && !(lower && v>=1)) return BRICK;
+        if(y==15 && !(upper && v<=1)) return TRIM;
+        if(y==8 && !(lower && v>=-1)) return BRICK;
         if(edge<5) return null;
-        // The lower flight starts at the courtyard door. Both flights turn on v=4.
-        if(v==-5 && (u==-3 || u==-2) && y<=4) return null;
+        // A recessed approach links the courtyard doorway to both lanes of the first flight.
+        if(v==-5 && u>=-3 && u<=3 && y<=4) return null;
         if((u==-5 || v==-5) && t<=1 && (y<=4 || y>=9 && y<=12)) return null;
         if(t==4 && (y==3 || y==11)) return MAGMA;
         if(y==7 || y==14 || y==15) return TRIM;
@@ -111,7 +113,7 @@ public final class PiglinCitadel extends StructurePiece {
             if(t==5 || y==8) return TRIM;
             return BRICK;
         }
-        if(d==25 && t%5==0 && y<=8) return y==6 ? CARVED : RAW;
+        if(d==25 && (t%5==0 || t==16) && y<=8) return y==6 ? CARVED : RAW;
         if(d<20 || d>24) return null;
         if(y==8) return TRIM;
         if(y>=9) {
@@ -134,8 +136,10 @@ public final class PiglinCitadel extends StructurePiece {
             if(lower && y==z+5) return stair(Direction.SOUTH);
             if(upper && y==12-z) return stair(Direction.NORTH);
             if(lower && y==z+4 || upper && y==11-z) return BRICK;
-            if(y==8 && !(lower && z>=0)) return BRICK;
-            if(y==16 && !(upper && z<=-1)) return TRIM;
+            // Leave four full air blocks over the high half of each tread, including the
+            // last step under each floor. The next rise starts before the player clears it.
+            if(y==8 && !(lower && z>=-1)) return BRICK;
+            if(y==16 && !(upper && z<=0)) return TRIM;
             if(d==5 && t==5 && y<16) return y%8==3 ? MAGMA : y%8==6 ? CARVED : RAW;
             if(y>=18 && y<=23 && d==7 && t==7) return RAW;
             if(y==17 && d==7 && t==7) return CARVED;

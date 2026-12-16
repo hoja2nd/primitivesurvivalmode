@@ -126,7 +126,7 @@
       "host": "sandstone"
     },
     "minecraft:nether_gold_ore": {
-      "host": "stone"
+      "host": "netherrack"
     },
     "minecraft:nether_quartz_ore": {
       "host": "netherrack"

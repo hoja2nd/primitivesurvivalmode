@@ -227,6 +227,40 @@ public final class DimensionClientTest implements FabricClientGameTest {
         PrimitiveSurvival.LOGGER.info("CITADEL_LAVA_OK roof=true perimeter=true interior=true");
     }
 
+    // Traverse the actual generated stair shapes with a standing player and native step-up
+    // collision. A single-column headroom check misses the back edge under the previous floor.
+    private static void walkCitadelStairs(ServerLevel w,BlockPos base) {
+        var walker=new ServerPlayer(w.getServer(),w,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"StairTester"),
+            ClientInformation.createDefault());
+        int lanes=0,treads=0;
+        for(int x=-26;x<=26;x++)for(int z=-26;z<=26;z++)for(int y:new int[]{1,9}) {
+            var at=base.offset(x,y,z);
+            var state=w.getBlockState(at);
+            if(!state.is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS))continue;
+            var dir=state.getValue(StairBlock.FACING);
+            var start=Vec3.atBottomCenterOf(at.relative(dir.getOpposite()));
+            var end=at;
+            int count=0;
+            while(w.getBlockState(end).is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS)) {
+                count++;
+                end=end.relative(dir).above();
+            }
+            walker.setPos(start);
+            walker.setOnGround(true);
+            var delta=new Vec3(dir.getStepX()*.125,-.08,dir.getStepZ()*.125);
+            for(int step=0;step<8*(count+1);step++) {
+                walker.move(MoverType.SELF,delta);
+                check(!walker.horizontalCollision && !w.getBlockCollisions(walker,walker.getBoundingBox().deflate(.0001)).iterator().hasNext(),
+                    "Blocked stair "+at.subtract(base)+" at "+walker.position().subtract(Vec3.atLowerCornerOf(base)));
+            }
+            check(walker.position().distanceToSqr(Vec3.atBottomCenterOf(end))<.0001,"Reach landing "+end+" from "+at);
+            lanes++;
+            treads+=count;
+        }
+        check(lanes==24 && treads==184,"All stair lanes "+lanes+" steps "+treads);
+        PrimitiveSurvival.LOGGER.info("CITADEL_STAIRS_OK lanes={} steps={} playerHeight={}",lanes,treads,walker.getBbHeight());
+    }
+
     private static BlockPos checkNetherSites(ServerLevel w) {
         var bastion=locate(w,BASTION_REMNANT,BlockPos.ZERO);
         var fossil=locate(w,NETHER_FOSSIL,BlockPos.ZERO);
@@ -261,6 +295,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 }
             }
         }
+        walkCitadelStairs(w,base);
         check(wart==60,"Four planted beds, got "+wart);
         int roofCells=0;
         for(int x=-11;x<=11;x++)for(int z=-11;z<=11;z++)for(int y=17;y<=28;y++) {
@@ -481,13 +516,16 @@ public final class DimensionClientTest implements FabricClientGameTest {
             save=world.getWorldSave();
             world.getConnection().waitForChunksRender();
             c.runOnClient(mc->{
-                var parts=new ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
-                mc.getModelManager().getBlockStateModelSet().get(Blocks.NETHER_QUARTZ_ORE.defaultBlockState())
-                    .collectParts(net.minecraft.util.RandomSource.create(1),parts);
-                for(var face:Direction.values())check(parts.stream().flatMap(part->part.getQuads(face).stream())
-                    .anyMatch(quad->quad.materialInfo().sprite().contents().name().equals(Identifier.parse("minecraft:block/nether_quartz_ore"))),
-                    "Netherrack quartz matrix "+face);
-                PrimitiveSurvival.LOGGER.info("NETHER_QUARTZ_OK faces=6");
+                for(var ore:List.of(Blocks.NETHER_QUARTZ_ORE,Blocks.NETHER_GOLD_ORE)) {
+                    var parts=new ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+                    mc.getModelManager().getBlockStateModelSet().get(ore.defaultBlockState())
+                        .collectParts(net.minecraft.util.RandomSource.create(1),parts);
+                    var id=Identifier.parse("minecraft:block/"+net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ore).getPath());
+                    for(var face:Direction.values())check(parts.stream().flatMap(part->part.getQuads(face).stream())
+                        .anyMatch(quad->quad.materialInfo().sprite().contents().name().equals(id)),
+                        "Netherrack matrix "+id+" "+face);
+                    PrimitiveSurvival.LOGGER.info("NETHER_ORE_OK texture={} faces=6",id);
+                }
             });
             var mines=new BlockPos[2];
             world.getServer().runOnServer(server->{
