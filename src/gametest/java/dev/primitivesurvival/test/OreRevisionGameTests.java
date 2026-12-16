@@ -43,9 +43,9 @@ public final class OreRevisionGameTests {
         check(h,p.containerMenu instanceof FacilityMenu,"Ordinary empty-hand interaction still opens the hearth");h.succeed();
     }
     @GameTest public void retiredOresNormalizeBlocksItemsAndCookingWhilePlainDeepslateIsUntouched(GameTestHelper h){
-        var world=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));var retired=new ArrayList<Block>(DEEP);retired.add(Blocks.IRON_ORE);retired.add(Blocks.REDSTONE_ORE);
+        var world=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));var retired=new ArrayList<Block>(DEEP);retired.add(Blocks.IRON_ORE);
         for(var block:retired){
-            var target=block==Blocks.IRON_ORE?Geology.ORES.get("hematite_ore"):block==Blocks.REDSTONE_ORE?Blocks.STONE:Blocks.DEEPSLATE;
+            var target=block==Blocks.IRON_ORE?Geology.ORES.get("hematite_ore"):Blocks.DEEPSLATE;
             check(h,VanillaReplacements.removed(block.asItem())&&VanillaReplacements.retiredOre(block.asItem()),"Retired ore is excluded from creative and cooking: "+block);
             var stack=VanillaReplacements.convert(new ItemStack(block,4));check(h,stack.is(target.asItem())&&stack.getCount()==4,"Saved retired ore item normalizes without changing quantity");
             world.setBlock(at,block.defaultBlockState(),3);check(h,world.getBlockState(at).is(target),"Commands/structures cannot restore retired ore blocks");
@@ -56,7 +56,9 @@ public final class OreRevisionGameTests {
             var recipe=RecipeCatalog.resolve(entry.getKey(),entry.getValue(),true);
             check(h,recipe.materials().stream().flatMap(m->m.items().stream()).noneMatch(id->VanillaReplacements.retiredOre(RecipeCatalog.item(id))),"Retired ore recipes do not remain in the recipe book");
         }
-        check(h,Geology.rules().stream().noneMatch(r->r.id().equals("minecraft:redstone_ore")||r.id().equals("minecraft:iron_ore")||r.id().startsWith("minecraft:deepslate_")),"World generation contains no retired ore rule");h.succeed();
+        check(h,Geology.rules().stream().filter(r->r.id().equals("minecraft:redstone_ore")).count()==1
+            && !VanillaReplacements.retiredOre(Items.REDSTONE_ORE),"One active redstone deposit and no stone substitution");
+        check(h,Geology.rules().stream().noneMatch(r->r.id().equals("minecraft:iron_ore")||r.id().startsWith("minecraft:deepslate_")),"World generation contains no retired ore rule");h.succeed();
     }
     @GameTest public void savedDeepslateOresMigrateToPlainRockWithoutRemovingDeepslate(GameTestHelper h){
         var world=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));var chunk=world.getChunkAt(at);int y=at.getY();

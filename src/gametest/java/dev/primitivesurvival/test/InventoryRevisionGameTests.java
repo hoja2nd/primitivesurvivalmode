@@ -68,7 +68,7 @@ public final class InventoryRevisionGameTests {
         world.setBlock(air,Blocks.AIR.defaultBlockState(),2); world.setBlock(water,Blocks.WATER.defaultBlockState(),2); world.setBlock(wood,Blocks.OAK_PLANKS.defaultBlockState(),2);
         new dev.primitivesurvival.world.Geology.GeologyFeature().place(world,world.getChunkSource().getGenerator(),net.minecraft.util.RandomSource.create(1),new BlockPos(x0,y,z0));
         check(h, world.isEmptyBlock(air) && world.getBlockState(water).is(Blocks.WATER) && world.getBlockState(wood).is(Blocks.OAK_PLANKS), "Geology preserves cave air, water and non-stone blocks");
-        check(h, dev.primitivesurvival.world.Geology.ROCKS.size() == 9 && dev.primitivesurvival.world.Geology.rules().size() == 17, "Nine unchanged rocks; seventeen active deposits after retiring redstone and quartz veins");
+        check(h, dev.primitivesurvival.world.Geology.ROCKS.size() == 9 && dev.primitivesurvival.world.Geology.rules().size() == 18, "Nine unchanged rocks and eighteen deposits including redstone");
         for(var rock : dev.primitivesurvival.world.Geology.ROCKS.values()) {
             check(h, rock.defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE), "Rocks remain mineable with proper tools");
             check(h, !Block.getDrops(rock.defaultBlockState(),world,origin,null,player(h),new ItemStack(Items.IRON_PICKAXE)).isEmpty(), "Each rock has a usable pickaxe block drop");

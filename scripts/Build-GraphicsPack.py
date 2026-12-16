@@ -18,7 +18,7 @@ with ZipFile(output, 'w', ZIP_DEFLATED) as pack:
     for path in sorted((ROOT/'dist/mods').glob('*.jar')):
         assert path.name.startswith(('primitive-survival-', 'novoatlas-', 'exotic_worlds-')), 'External graphics binaries must be download references'
         pack.write(path, 'overrides/mods/'+path.name)
-    for name in ('README.md','CHANGELOG.md','TUTORIAL.ko.md','DIFFICULTY.ko.md','METAL_ARMOR.ko.md','COMBAT_BALANCE.ko.md','JAVELIN_BALANCE.ko.md','LICENSE','THIRD_PARTY.md','GRAPHICS.ko.md','NORMAL_WORLD.ko.md','PANNING.ko.md','RESOURCES.ko.md','BREWING.ko.md','ENTITIES.md','BETA1.ko.md','ARCHERY.ko.md','LIGHTING.ko.md','METAL_WEAPONS.ko.md','TRADE_VALUES.ko.md','TRADE_VALUES_GROUPED.ko.md','STEW.ko.md','SURVIVAL_INGREDIENTS.ko.md','RECIPES.ko.md','RECORDS_AND_PALE_TRIBES.ko.md'):
+    for name in ('README.md','CHANGELOG.md','DIMENSIONS.ko.md','GEOLOGY.md','TUTORIAL.ko.md','DIFFICULTY.ko.md','METAL_ARMOR.ko.md','COMBAT_BALANCE.ko.md','JAVELIN_BALANCE.ko.md','LICENSE','THIRD_PARTY.md','GRAPHICS.ko.md','NORMAL_WORLD.ko.md','PANNING.ko.md','RESOURCES.ko.md','BREWING.ko.md','ENTITIES.md','BETA1.ko.md','ARCHERY.ko.md','LIGHTING.ko.md','METAL_WEAPONS.ko.md','TRADE_VALUES.ko.md','TRADE_VALUES_GROUPED.ko.md','STEW.ko.md','SURVIVAL_INGREDIENTS.ko.md','RECIPES.ko.md','RECORDS_AND_PALE_TRIBES.ko.md'):
         pack.write(ROOT/name, 'overrides/'+name)
     for folder in ('notices','sources'):
         for path in (ROOT/'dist'/folder).rglob('*'):

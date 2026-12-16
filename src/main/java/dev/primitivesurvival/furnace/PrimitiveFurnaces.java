@@ -21,11 +21,14 @@ public final class PrimitiveFurnaces {
     public static final int[] FUEL_SLOTS = {1,3,4,5,6,7,8,9,10,11};
     private static final CraftingEngine ENGINE = new CraftingEngine();
     public static boolean fuel(ItemStack stack) { return Embers.is(stack) || stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL); }
+    public static boolean netherMaterial(ItemStack stack) {
+        return stack.is(Items.NETHERRACK) || stack.is(Items.SOUL_SAND) || stack.is(Items.SOUL_SOIL);
+    }
     public static boolean netherFuel(Level level,ItemStack stack) {
-        return level!=null && level.dimension()==Level.NETHER && stack.is(Items.NETHERRACK);
+        return level!=null && level.dimension()==Level.NETHER && netherMaterial(stack);
     }
     public static boolean acceptsFuel(Level level,ItemStack stack) {
-        return stack.is(Items.NETHERRACK) ? netherFuel(level,stack) : fuel(stack);
+        return netherMaterial(stack) ? netherFuel(level,stack) : fuel(stack);
     }
     public static boolean hasEmber(net.minecraft.world.Container container) {
         for(int i = 0; i < container.getContainerSize(); i++) if(Embers.is(container.getItem(i))) return true;
@@ -72,7 +75,7 @@ public final class PrimitiveFurnaces {
         }
         if(data.get(0) <= 0 && hasEmber) for(int slot : FUEL_SLOTS) {
             var fuel = furnace.getItem(slot);
-            if(Embers.is(fuel) || fuel.isEmpty() || fuel.is(Items.NETHERRACK)) continue;
+            if(Embers.is(fuel) || fuel.isEmpty() || netherMaterial(fuel)) continue;
             int duration = access.primitive$duration(level, fuel);
             if(duration <= 0) continue;
             data.set(0, duration); data.set(1, duration);

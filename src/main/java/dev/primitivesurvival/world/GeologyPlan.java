@@ -78,7 +78,8 @@ public final class GeologyPlan {
         }
     }
     public static boolean oreHost(String id,int rock){
-        if(id.equals("minecraft:iron_ore")||id.equals("minecraft:redstone_ore")||id.startsWith("minecraft:deepslate_")||id.equals("primitive_survival:copper_vein"))return false;
+        if(id.equals("minecraft:iron_ore")||id.startsWith("minecraft:deepslate_")||id.equals("primitive_survival:copper_vein"))return false;
+        if(id.equals("minecraft:redstone_ore"))return rock==STONE;
         if(id.equals("minecraft:copper_ore"))return rock==BASALT;
         if(id.equals("minecraft:coal_ore"))return rock==SHALE;
         if(id.equals("minecraft:gold_ore"))return rock==QUARTZITE;

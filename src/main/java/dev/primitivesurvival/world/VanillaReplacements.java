@@ -26,7 +26,7 @@ public final class VanillaReplacements {
     public static boolean retiredOre(Item item){
         if(!(item instanceof BlockItem block))return false;
         var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block.getBlock());
-        return id.getNamespace().equals("minecraft")&&(block.getBlock()==Blocks.IRON_ORE||block.getBlock()==Blocks.REDSTONE_ORE||id.getPath().startsWith("deepslate_")&&id.getPath().endsWith("_ore"));
+        return id.getNamespace().equals("minecraft")&&(block.getBlock()==Blocks.IRON_ORE||id.getPath().startsWith("deepslate_")&&id.getPath().endsWith("_ore"));
     }
     public static boolean replaced(BlockState state){return BLOCKS.containsKey(state.getBlock());}
     private static void block(Block from,Block to){BLOCKS.put(from,to);if(from.asItem()!=Items.AIR)ITEMS.put(from.asItem(),to.asItem());}
@@ -62,7 +62,6 @@ public final class VanillaReplacements {
         BLOCKS.put(Geology.ORES.get("quartz_vein"),Geology.ROCKS.get("granite"));ITEMS.put(Geology.ORES.get("quartz_vein").asItem(),Items.QUARTZ);
         block(Blocks.IRON_ORE,Geology.ORES.get("hematite_ore"));
         block(Geology.ORES.get("copper_vein"),Blocks.COPPER_ORE);
-        block(Blocks.REDSTONE_ORE,Blocks.STONE);
         for(var ore:List.of(Blocks.DEEPSLATE_COAL_ORE,Blocks.DEEPSLATE_COPPER_ORE,Blocks.DEEPSLATE_IRON_ORE,Blocks.DEEPSLATE_GOLD_ORE,
             Blocks.DEEPSLATE_REDSTONE_ORE,Blocks.DEEPSLATE_LAPIS_ORE,Blocks.DEEPSLATE_DIAMOND_ORE,Blocks.DEEPSLATE_EMERALD_ORE))block(ore,Blocks.DEEPSLATE);
         net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(net.minecraft.resources.Identifier.parse("primitive_survival:no_vanilla_structural_features"))

@@ -28,7 +28,7 @@ $veins = @(
     @{block='minecraft:copper_ore';min_y=-16;max_y=90;attempts=3;length=128;radius=3;rarity=1},
     @{block='minecraft:coal_ore';min_y=0;max_y=120;attempts=3;length=128;radius=3;rarity=1},
     @{block='minecraft:gold_ore';min_y=-54;max_y=24;attempts=2;length=80;radius=2;rarity=2},
-    @{block='minecraft:redstone_ore';min_y=-54;max_y=0;attempts=2;length=80;radius=2;rarity=2},
+    @{block='minecraft:redstone_ore';min_y=-54;max_y=0;attempts=2;length=80;radius=2;rarity=2;surface_rarity=0;max_blocks=8},
     @{block='minecraft:lapis_ore';min_y=-40;max_y=32;attempts=2;length=64;radius=2;rarity=2},
     @{block='minecraft:diamond_ore';min_y=-54;max_y=-24;attempts=1;length=48;radius=1;rarity=4},
     @{block='minecraft:emerald_ore';min_y=16;max_y=112;attempts=1;length=48;radius=1;rarity=4}

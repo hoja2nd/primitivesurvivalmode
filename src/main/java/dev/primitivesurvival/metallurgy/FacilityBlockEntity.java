@@ -245,7 +245,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         }
         if(be.burn == 0 && Embers.is(ember)) {
             for(int i=10;i<be.fuelEnd();i++) {
-                var fuel=be.getItem(i);if(fuel.is(Items.NETHERRACK)||!be.fuel(fuel))continue;
+                var fuel=be.getItem(i);if(PrimitiveFurnaces.netherMaterial(fuel)||!be.fuel(fuel))continue;
                 var component=fuel.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
                 be.totalBurn=be.burn=Math.max(1,component.burnTime().get(be.getLootContext(world),0));
                 // Liquids retain their native container; solid fuels leave one shared ash residue.

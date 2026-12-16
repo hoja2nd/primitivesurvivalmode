@@ -57,12 +57,13 @@ public final class DimensionStructures {
 
     public static BlockState prepare(BlockState state) {
         var site=active.get();
+        if ((site==STRONGHOLD || site==END_CITY) && EraTechnology.restricted(state.getBlock()))
+            return Blocks.AIR.defaultBlockState();
         if (site==END_CITY && (state.is(Blocks.DRAGON_HEAD) || state.is(Blocks.DRAGON_WALL_HEAD)
             || state.is(Blocks.BREWING_STAND))) return Blocks.AIR.defaultBlockState();
         if (site==STRONGHOLD) {
             if (state.is(Blocks.SPAWNER) || state.is(Blocks.BOOKSHELF)) return Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
             if (state.is(Blocks.INFESTED_STONE_BRICKS)) return Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-            if (state.is(Blocks.IRON_DOOR) || state.is(Blocks.STONE_BUTTON)) return Blocks.AIR.defaultBlockState();
         }
         if (site==NETHER_FOSSIL && state.is(Blocks.DRIED_GHAST)) return Blocks.AIR.defaultBlockState();
         if (site==BASTION_REMNANT) {

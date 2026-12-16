@@ -18,6 +18,13 @@ final class OreBalanceTest {
     @Test void satisfactoryCommonDepositsAreExactlyPreservedWhileRareVeinsGainReachableVolume() throws Exception {
         var old=data("src/gametest/resources/fixtures/geology-0.10.4");var now=data("src/main/resources/data/primitive_survival/geology");
         var common=Set.of("primitive_survival:hematite_ore","primitive_survival:fine_sandstone","minecraft:copper_ore","minecraft:coal_ore");
+        // Restored after the 0.10.4 baseline. It has its own deep, underground-only geometry.
+        var redstone=now.remove("minecraft:redstone_ore");
+        assertNotNull(redstone);
+        assertEquals(-54,redstone.get("min_y").getAsInt());
+        assertEquals(0,redstone.get("max_y").getAsInt());
+        assertEquals(0,redstone.get("surface_rarity").getAsInt());
+        assertEquals(8,redstone.get("max_blocks").getAsInt());
         old.remove("primitive_survival:quartz_vein");assertEquals(old.keySet(),now.keySet());
         for(var e:now.entrySet()){
             if(common.contains(e.getKey())){var geometry=e.getValue().deepCopy();geometry.remove("max_blocks");if(e.getKey().endsWith("fine_sandstone"))for(String field:List.of("surface_rarity","surface_radius","surface_depth"))geometry.remove(field);assertEquals(old.get(e.getKey()),geometry,e.getKey());continue;}
@@ -46,7 +53,8 @@ final class OreBalanceTest {
                     if(py>=-40&&GeologyPlan.oreHost(v.id(),GeologyPlan.column(seed,px,pz).at(py)))found.add(v.id());
                 }
             }
-            assertEquals(13,found.size(),"Every rare mineral intersects its existing host above -40; seed="+seed);
+            assertTrue(found.contains("minecraft:redstone_ore"));
+            assertEquals(14,found.size(),"Every rare mineral intersects its existing host above -40; seed="+seed);
             assertTrue(shallow>diamonds*.4&&shallow<diamonds*.55,"Diamond centers now span accessible negative and positive heights");
         }
     }

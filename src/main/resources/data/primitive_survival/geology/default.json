@@ -93,6 +93,17 @@
       "surface_depth": 3,
       "max_blocks": 2,
       "gem": true
+    },
+    {
+      "block": "minecraft:redstone_ore",
+      "max_y": 0,
+      "rarity": 2,
+      "radius": 2,
+      "attempts": 2,
+      "min_y": -54,
+      "length": 80,
+      "surface_rarity": 0,
+      "max_blocks": 8
     }
   ]
 }

@@ -4,6 +4,12 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 public final class GeologyPlanTest {
     private final List<GeologyPlan.Ore> rules = List.of(new GeologyPlan.Ore("iron", -30,50,4,144,3,1));
+    @Test void redstoneUsesOnlyStoneBeds() {
+        for(int rock=0;rock<=GeologyPlan.STONE;rock++) {
+            assertEquals(rock==GeologyPlan.STONE,GeologyPlan.oreHost("minecraft:redstone_ore",rock));
+            assertFalse(GeologyPlan.oreHost("minecraft:deepslate_redstone_ore",rock));
+        }
+    }
     @Test void veinPlannerIsRepeatableAndCrossesChunkBoundaries() {
         boolean crossed = false;
         for(int x = -128; x <= 128; x += 16) for(int z = -128; z <= 128; z += 16) {

@@ -78,6 +78,9 @@
     "minecraft:diamond_ore": {
       "host": "stone"
     },
+    "minecraft:redstone_ore": {
+      "host": "stone"
+    },
     "minecraft:emerald_ore": {
       "host": "hornfels"
     },
@@ -166,6 +169,7 @@
     "minecraft:nether_quartz_ore": "slow",
     "primitive_survival:garnet_ore": "slow",
     "minecraft:diamond_ore": "slow",
+    "minecraft:redstone_ore": "slow",
     "primitive_survival:ruby_ore": "very_slow",
     "primitive_survival:sapphire_ore": "very_slow",
     "minecraft:emerald_ore": "very_slow"

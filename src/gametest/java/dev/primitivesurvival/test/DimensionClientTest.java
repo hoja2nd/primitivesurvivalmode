@@ -35,6 +35,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.structures.*;
 import net.minecraft.world.level.portal.PortalShape;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.*;
 import static net.minecraft.world.level.levelgen.structure.BuiltinStructures.*;
 
@@ -58,6 +60,12 @@ public final class DimensionClientTest implements FabricClientGameTest {
         var start=locate(w,STRONGHOLD,origin);
         var target=w.findNearestMapStructure(StructureTags.EYE_OF_ENDER_LOCATED,origin,100,false);
         check(target!=null && ChunkPos.containing(target).equals(start.getChunkPos()),"Eye targets actual ruins");
+        for(var part:start.getPieces()) for(var at:BlockPos.betweenClosedStream(part.getBoundingBox()).map(BlockPos::immutable).toList()) {
+            var state=w.getBlockState(at);
+            check(!EraTechnology.restricted(state.getBlock()) && !state.is(Blocks.BOOKSHELF)
+                && !state.is(Blocks.SPAWNER),"No later technology in the stronghold: "+state);
+        }
+        PrimitiveSurvival.LOGGER.info("ERA_STRONGHOLD_OK pieces={} eye={}",start.getPieces().size(),target);
         var room=start.getPieces().stream().filter(StrongholdPieces.PortalRoom.class::isInstance).findFirst().orElseThrow().getBoundingBox();
         var cells=BlockPos.betweenClosedStream(room).map(BlockPos::immutable).toList();
         check(cells.stream().noneMatch(pos->w.getBlockState(pos).is(Blocks.SPAWNER)),"No silverfish spawner");
@@ -235,34 +243,82 @@ public final class DimensionClientTest implements FabricClientGameTest {
             var city=locate(w,END_CITY,new BlockPos(1400+i*1400,64,0));
             for (var piece:city.getPieces()) if(piece instanceof TemplateStructurePiece t && t.template()==template) {
                 var box=t.getBoundingBox();
-                for(var at:BlockPos.betweenClosedStream(box).toList()) {
-                    var state=w.getBlockState(at);
-                    check(!state.is(Blocks.BREWING_STAND)&&!state.is(Blocks.DRAGON_HEAD)&&!state.is(Blocks.DRAGON_WALL_HEAD),"Ship technology");
+                var allowed=Set.of(Items.CHORUS_FRUIT,Items.POPPED_CHORUS_FRUIT,Items.ENDER_PEARL,
+                    Items.DIAMOND,Items.EMERALD,Items.AMETHYST_SHARD);
+                var found=new HashSet<Item>();
+                var rods=new HashSet<BlockPos>();
+                for(var part:city.getPieces()) {
+                    if(part!=piece) buildings.add(part.getBoundingBox());
+                    for(var at:BlockPos.betweenClosedStream(part.getBoundingBox()).map(BlockPos::immutable).toList()) {
+                        var state=w.getBlockState(at);
+                        check(!EraTechnology.restricted(state.getBlock()) && !state.is(Blocks.BREWING_STAND)
+                            && !state.is(Blocks.DRAGON_HEAD) && !state.is(Blocks.DRAGON_WALL_HEAD),"End city technology "+state);
+                        if(state.is(Blocks.END_ROD)) rods.add(at.immutable());
+                        if(state.is(Blocks.CHEST) && w.getBlockEntity(at) instanceof net.minecraft.world.Container chest)
+                            for(int slot=0;slot<chest.getContainerSize();slot++) {
+                                var stack=chest.getItem(slot);
+                                if(!stack.isEmpty()) found.add(stack.getItem());
+                            }
+                    }
                 }
-                for(var part:city.getPieces()) if(part!=piece) buildings.add(part.getBoundingBox());
+                check(!rods.isEmpty() && !found.isEmpty() && allowed.containsAll(found),"End rods "+rods.size()+" and natural treasure "+found);
+                var table=w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                    Identifier.parse("minecraft:chests/end_city_treasure")));
+                var params=new LootParams.Builder(w).withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(box.getCenter()))
+                    .create(LootContextParamSets.CHEST);
+                var rolled=new HashSet<Item>();
+                for(int seed=1;seed<=64;seed++) for(var stack:table.getRandomItems(params,seed*12377L)) rolled.add(stack.getItem());
+                check(rolled.equals(allowed),"All six resources in the loaded table "+rolled);
+                PrimitiveSurvival.LOGGER.info("ERA_CITY_OK rods={} treasure={} lootTypes={}",rods.size(),found,rolled.size());
                 return box;
             }
         }
         throw new AssertionError("No ship");
     }
 
-    private static void netherrack(ServerLevel w,BlockPos pos) {
+    private static void redstone(ServerPlayer p) {
+        var w=p.level();
+        var rule=dev.primitivesurvival.world.Geology.rules().stream()
+            .filter(r->r.id().equals("minecraft:redstone_ore")).findFirst().orElseThrow();
+        var at=MineralClientTest.natural(w,rule);
+        var state=w.getBlockState(at);
+        check(state.is(Blocks.REDSTONE_ORE),"Natural redstone");
+        p.setGameMode(GameType.SURVIVAL);
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));
+        state.attack(w,at,p);
+        var lit=w.getBlockState(at);
+        check(lit.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+            && lit.getLightEmission()>0,"Redstone glows on contact");
+        check(p.gameMode.destroyBlock(at) && !w.getBlockState(at).is(Blocks.REDSTONE_ORE),"Mine redstone");
+        int dust=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(at).inflate(2))
+            .stream().map(e->e.getItem()).filter(s->s.is(Items.REDSTONE)).mapToInt(ItemStack::getCount).sum();
+        check(dust>=4 && dust<=5,"Natural redstone drops dust "+dust);
+        PrimitiveSurvival.LOGGER.info("ERA_REDSTONE_OK at={} dust={} light={}",at,dust,lit.getLightEmission());
+    }
+
+    private static void dimensionFuel(ServerLevel w,BlockPos pos,Block support) {
         boolean nether=w.dimension()==Level.NETHER;
         var rule=GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER;
         int previous=w.getGameRules().get(rule);
         try {
             w.getGameRules().set(rule,-1,w.getServer());
-            w.setBlockAndUpdate(pos.below(),Blocks.NETHERRACK.defaultBlockState());
-            var fire=Blocks.FIRE.defaultBlockState().setValue(FireBlock.AGE,10);
+            w.removeBlock(pos,false);
+            w.setBlockAndUpdate(pos.below(),support.defaultBlockState());
+            var fire=support==Blocks.NETHERRACK ? Blocks.FIRE.defaultBlockState().setValue(FireBlock.AGE,10)
+                : Blocks.SOUL_FIRE.defaultBlockState();
             w.setBlockAndUpdate(pos,fire);
+            if(fire.is(Blocks.SOUL_FIRE)) {
+                check(w.getBlockState(pos).getLightEmission()==10,"Soul light unchanged");
+                check(w.getBlockTicks().hasScheduledTick(pos,Blocks.SOUL_FIRE)!=nether,"Soul fire expiry scheduled");
+            }
             fire.tick(w,pos,w.getRandom());
-            check(w.getBlockState(pos).is(Blocks.FIRE)==nether,"Netherrack fire in "+w.dimension());
+            check(w.getBlockState(pos).is(fire.getBlock())==nether,support+" fire in "+w.dimension());
             for(Block b:List.of(Blocks.FURNACE,Facilities.BLOCKS[Facilities.SMALL],Facilities.BLOCKS[Facilities.LARGE])) {
                 w.setBlockAndUpdate(pos,b.defaultBlockState());
                 var be=(net.minecraft.world.Container)w.getBlockEntity(pos);
-                var rock=new ItemStack(Items.NETHERRACK);
+                var rock=new ItemStack(support);
                 int fuel=b==Blocks.FURNACE ? 1 : 10;
-                check(be.canPlaceItem(fuel,rock)==nether,"Netherrack fuel admission "+b+" "+w.dimension());
+                check(be.canPlaceItem(fuel,rock)==nether,support+" fuel admission "+b+" "+w.dimension());
                 be.setItem(fuel,rock);
                 for(int tick=0;tick<12;tick++) {
                     if(tick==1 && nether)be.setItem(fuel+3,new ItemStack(Items.STICK,2));
@@ -270,7 +326,8 @@ public final class DimensionClientTest implements FabricClientGameTest {
                     if(b==Blocks.FURNACE)PrimitiveFurnaces.tick(w,pos,w.getBlockState(pos),(FurnaceBlockEntity)be);
                     else FacilityBlockEntity.tick(w,pos,w.getBlockState(pos),(FacilityBlockEntity)be);
                     check(w.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)==(nether && tick<11),"Unconsumed heat "+b+" "+tick);
-                    if(tick<11)check(be.getItem(fuel).is(Items.NETHERRACK) && be.getItem(fuel).getCount()==1,"Unconsumed rock");
+                    if(tick<11)check(be.getItem(fuel).is(support.asItem()) && be.getItem(fuel).getCount()==1,"Unconsumed rock");
+                    check(be.countItem(dev.primitivesurvival.metallurgy.Minerals.ASH)==0,"No ash from infinite fuel");
                     if(nether && tick>0)check(be.getItem(fuel+3).getCount()==2,"Reserve fuel preserved");
                 }
                 be.clearContent();
@@ -295,6 +352,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
+                redstone(p);
                 p.setGameMode(GameType.CREATIVE);
                 var w=p.level();
                 var base=p.blockPosition().atY(150);
@@ -575,6 +633,8 @@ public final class DimensionClientTest implements FabricClientGameTest {
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();
+                check(w.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class,
+                    AABB.of(shipBox[0]).inflate(1)).isEmpty(),"No framed elytra or empty frame");
                 var entities=w.getEntitiesOfClass(Mob.class,AABB.of(shipBox[0]));
                 PrimitiveSurvival.LOGGER.info("DIMENSION_SHIP {} inhabitants={}",shipBox[0],entities);
                 check(entities.stream().anyMatch(e->e.getType()==EntityTypes.ENDERMAN) && entities.stream().noneMatch(e->e.getType()==EntityTypes.SHULKER),"Ship residents");
@@ -773,8 +833,10 @@ public final class DimensionClientTest implements FabricClientGameTest {
             PrimitiveSurvival.LOGGER.info("BOTTLE_FACES_OK");
             reopened.getServer().runOnServer(server->{
                 for(var world:List.of(server.overworld(),server.getLevel(Level.NETHER),server.getLevel(Level.END)))
-                    netherrack(world,new BlockPos(5,world.dimension()==Level.NETHER?112:220,6));
-                PrimitiveSurvival.LOGGER.info("NETHERRACK_OK dimensions=3 furnaces=3");
+                    for(var support:List.of(Blocks.NETHERRACK,Blocks.SOUL_SAND,Blocks.SOUL_SOIL))
+                        dimensionFuel(world,new BlockPos(5,world.dimension()==Level.NETHER?112:220,
+                            support==Blocks.NETHERRACK?6:support==Blocks.SOUL_SAND?8:10),support);
+                PrimitiveSurvival.LOGGER.info("NETHERRACK_OK dimensions=3 materials=3 furnaces=3");
             });
             reopened.getServer().runOnServer(server->{
                 var p=reopened.getConnection().getServerPlayer();
@@ -798,6 +860,41 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(dose.herbs().equals(dev.primitivesurvival.brewing.BrewingData.ULTIMATE_HERBS)
                     && dose.effects().stream().anyMatch(e->e.id().equals("minecraft:fire_resistance")),"Complete dose synced");
                 PrimitiveSurvival.LOGGER.info("ULTIMATE_WART_OK herbs={} effects={}",dose.herbs(),dose.effects().size());
+            });
+            var pad=new BlockPos(7,116,9);
+            var hit=new BlockHitResult(Vec3.atBottomCenterOf(pad.above()),Direction.UP,pad,false);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                for(var at:List.of(pad,pad.south(2))) {
+                    p.level().setBlockAndUpdate(at,Blocks.STONE.defaultBlockState());
+                    for(int i=1;i<=3;i++) p.level().removeBlock(at.above(i),false);
+                }
+                p.teleportTo(7.5,117,11.5);
+                for(var hand:InteractionHand.values()) p.setItemInHand(hand,new ItemStack(Items.REDSTONE,3));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitFor(mc->mc.player.getMainHandItem().is(Items.REDSTONE) && mc.player.getOffhandItem().is(Items.REDSTONE)
+                && mc.level.getBlockState(pad).is(Blocks.STONE),100);
+            c.runOnClient(mc->{
+                for(var hand:InteractionHand.values())
+                    check(mc.gameMode.useItemOn(mc.player,hand,hit)==net.minecraft.world.InteractionResult.FAIL
+                        && mc.player.getItemInHand(hand).getCount()==3,"Client preserves dust "+hand);
+            });
+            c.waitTicks(6);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                for(var hand:InteractionHand.values())
+                    check(p.getItemInHand(hand).is(Items.REDSTONE) && p.getItemInHand(hand).getCount()==3
+                        && p.level().isEmptyBlock(pad.above()),"Server preserves dust "+hand);
+                p.setGameMode(GameType.CREATIVE);
+            });
+            c.waitFor(mc->mc.player.isCreative(),100);
+            c.runOnClient(mc->mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,hit));
+            c.waitTicks(6);
+            reopened.getServer().runOnServer(server->{
+                var p=reopened.getConnection().getServerPlayer();
+                check(p.level().getBlockState(pad.above()).is(Blocks.REDSTONE_WIRE),"Creative placement received");
+                PrimitiveSurvival.LOGGER.info("ERA_PLACEMENT_OK hands=2 preserved=6 creative=true");
             });
 
         }

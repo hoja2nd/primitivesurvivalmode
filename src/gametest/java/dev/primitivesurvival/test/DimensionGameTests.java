@@ -33,6 +33,57 @@ import net.minecraft.world.phys.*;
 public final class DimensionGameTests {
     private static void check(GameTestHelper h,boolean ok,String reason){h.assertTrue(ok,Component.literal(reason));}
 
+    @GameTest(maxTicks=630) public void overworldSoulFireNaturallyExpires(GameTestHelper h) {
+        var w=h.getLevel();
+        var sand=h.absolutePos(new BlockPos(1,3,1));
+        var soil=sand.east(2);
+        w.setBlockAndUpdate(sand.below(),Blocks.SOUL_SAND.defaultBlockState());
+        w.setBlockAndUpdate(soil.below(),Blocks.SOUL_SOIL.defaultBlockState());
+        for(var pos:List.of(sand,soil)) w.setBlockAndUpdate(pos,Blocks.SOUL_FIRE.defaultBlockState());
+        h.runAtTickTime(590,()->{
+            for(var pos:List.of(sand,soil)) check(h,w.getBlockState(pos).is(Blocks.SOUL_FIRE),"Soul fire lasts until deadline");
+        });
+        h.runAtTickTime(610,()->{
+            for(var pos:List.of(sand,soil)) check(h,w.isEmptyBlock(pos),"Scheduled expiry without intervention");
+            h.succeed();
+        });
+    }
+
+    @GameTest public void survivalRedstonePlacementAndInventory(GameTestHelper h) {
+        var p=Molar2812GameTests.player(h);
+        var w=h.getLevel();
+        var base=h.absolutePos(new BlockPos(2,3,2));
+        w.setBlockAndUpdate(base,Blocks.STONE.defaultBlockState());
+        var hit=new BlockHitResult(Vec3.atCenterOf(base).add(0,.5,0),Direction.UP,base,false);
+        p.setGameMode(GameType.SURVIVAL);
+        for(var hand:InteractionHand.values()) for(var item:List.of(Items.REDSTONE,Items.REDSTONE_BLOCK,
+                Items.REDSTONE_TORCH,Items.REPEATER,Items.COMPARATOR,Items.PISTON,Items.STICKY_PISTON,
+                Items.OBSERVER,Items.DROPPER,Items.DISPENSER,Items.REDSTONE_LAMP,Items.LEVER,
+                Items.OAK_BUTTON,Items.STONE_PRESSURE_PLATE,Items.LIGHT_WEIGHTED_PRESSURE_PLATE,
+                Items.IRON_DOOR,Items.IRON_TRAPDOOR,Items.HOPPER,Items.CRAFTER)) {
+            p.setItemInHand(hand,new ItemStack(item,2));
+            var result=p.gameMode.useItemOn(p,w,p.getItemInHand(hand),hand,hit);
+            check(h,result==InteractionResult.FAIL && w.isEmptyBlock(base.above())
+                && p.getItemInHand(hand).is(item) && p.getItemInHand(hand).getCount()==2,"Blocked without consumption "+item+" "+hand);
+        }
+        check(h,RecipeCatalog.all().values().stream().noneMatch(row->EraTechnology.deviceOutput(
+            RecipeCatalog.item(row.getAsJsonObject("result").get("item").getAsString()))),"No circuit recipes");
+        var hand=InteractionHand.MAIN_HAND;
+        p.setItemInHand(hand,new ItemStack(Items.OAK_DOOR));
+        p.gameMode.useItemOn(p,w,p.getItemInHand(hand),hand,hit);
+        check(h,w.getBlockState(base.above()).is(Blocks.OAK_DOOR),"Manual wooden doors still work");
+        w.removeBlock(base.above(),false);
+        // GameTest players report the game type passed at creation for their entire lifetime.
+        var creative=(net.minecraft.server.level.ServerPlayer)h.makeMockServerPlayer(GameType.CREATIVE);
+        new net.minecraft.server.network.ServerGamePacketListenerImpl(w.getServer(),
+            new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),creative,
+            net.minecraft.server.network.CommonListenerCookie.createInitial(creative.getGameProfile(),false));
+        creative.setItemInHand(hand,new ItemStack(Items.REDSTONE));
+        creative.getItemInHand(hand).useOn(new net.minecraft.world.item.context.UseOnContext(creative,hand,hit));
+        check(h,w.getBlockState(base.above()).is(Blocks.REDSTONE_WIRE),"Creative circuits still work");
+        h.succeed();
+    }
+
     @GameTest public void flaskFinishAndGoldTrade(GameTestHelper h) {
         for(var item:List.of(NetherFlask.BOTTLE,NetherFlask.LIT)){
             var stack=new ItemStack(item);

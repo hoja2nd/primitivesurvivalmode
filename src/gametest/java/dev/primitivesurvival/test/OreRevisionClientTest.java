@@ -39,7 +39,7 @@ public final class OreRevisionClientTest implements FabricClientGameTest {
                     PrimitiveSurvival.LOGGER.info("PRIMITIVE_ORE_REVISION_NATURAL seed={} id={} host={} pos={} state={}",level.getSeed(),rule.id(),host,at,state);count++;
                     var chunk=level.getChunkAt(at);if(loaded.add(chunk.getPos()))for(int x=0;x<16;x+=2)for(int z=0;z<16;z+=2)for(int y=-58;y<100;y+=2){
                         var sample=chunk.getBlockState(new BlockPos(chunk.getPos().getMinBlockX()+x,y,chunk.getPos().getMinBlockZ()+z));
-                        check(!VanillaReplacements.retiredOre(sample.getBlock().asItem()),"Actual generated chunks contain no iron/redstone/deepslate ore variant");if(sample.is(Blocks.DEEPSLATE))deep++;
+                        check(!VanillaReplacements.retiredOre(sample.getBlock().asItem()),"Actual generated chunks contain no iron/deepslate ore variant");if(sample.is(Blocks.DEEPSLATE))deep++;
                     }
                 }
                 check(count==18&&deep>0,"All surviving deposit types generate while plain deepslate remains");

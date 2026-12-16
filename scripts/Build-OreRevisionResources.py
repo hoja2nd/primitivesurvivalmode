@@ -18,6 +18,5 @@ for name in NATIVE:
     # Native IDs, ore grains, drops, XP and item behavior all stay vanilla.
     write(f'assets/minecraft/models/block/{name}.json',{'parent':'minecraft:block/cube_all','textures':{'all':'primitive_survival:block/vanilla_'+name}})
 
-path='data/primitive_survival/geology/default.json'
-data=json.loads((RES/path).read_text());data['veins']=[v for v in data['veins'] if v['block']!='minecraft:redstone_ore'];write(path,data)
-print(f'ORE_REVISION_RESOURCES_OK: {len(HOSTS)} hosted deposits, {len(NATIVE)} unchanged native ore IDs; redstone vein retired')
+# Deposit rules, including redstone, live in geology/default.json and are independent of models.
+print(f'ORE_REVISION_RESOURCES_OK: {len(HOSTS)} hosted deposits, {len(NATIVE)} unchanged native ore IDs')

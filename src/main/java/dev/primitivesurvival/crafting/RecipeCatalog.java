@@ -1,5 +1,7 @@
 package dev.primitivesurvival.crafting;
 
+import dev.primitivesurvival.dimensions.EraTechnology;
+
 import com.google.gson.*;
 import java.util.*;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -114,6 +116,7 @@ public final class RecipeCatalog {
                         try (var reader = resource.openAsReader()) {
                             String id = path.getNamespace() + ":" + path.getPath().substring("hand_recipes/".length(), path.getPath().length() - 5);
                             var data = JsonParser.parseReader(reader).getAsJsonObject();
+                            if (EraTechnology.deviceOutput(item(data.getAsJsonObject("result").get("item").getAsString()))) return;
                             validate(id, data);
                             loaded.put(id, data);
                         } catch (Exception e) { throw new IllegalArgumentException("Failed to load hand recipe " + path, e); }
@@ -146,7 +149,8 @@ public final class RecipeCatalog {
                     && !dev.primitivesurvival.world.VanillaReplacements.removed(i.value())).toList();
             if(inputs.isEmpty()) continue;
             var output = cooking.assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(inputs.getFirst().value().getDefaultInstance()));
-            if(output.isEmpty()) continue;
+            if(output.isEmpty() || output.is(net.minecraft.world.item.Items.REDSTONE)
+                    || EraTechnology.deviceOutput(output.getItem())) continue;
             var row = new JsonObject(); row.addProperty("category", "smelting"); row.addProperty("station", "furnace");
             // Native cooking is shared by the two hearths; the old furnace catalog stays available for saved containers.
             row.addProperty("native_recipe", holder.id().identifier().toString()); row.addProperty("cooking_time", cooking.cookingTime());
