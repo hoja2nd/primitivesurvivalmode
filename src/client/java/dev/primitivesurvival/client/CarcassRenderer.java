@@ -6,11 +6,22 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.*;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 public final class CarcassRenderer extends EntityRenderer<CarcassEntity,CarcassRenderer.State> {
+    private static final float FIRE_SCALE=.45F;
     public CarcassRenderer(EntityRendererProvider.Context context){super(context);shadowRadius=.6F;}
-    public static final class State extends EntityRenderState { EntityRenderer renderer;EntityRenderState body;float floorOffset;boolean supine;float corpseYaw; }
+    public static final class State extends EntityRenderState { EntityRenderer renderer;EntityRenderState body;float floorOffset,fireX,fireZ;boolean burning,supine;float corpseYaw; }
     @Override public State createRenderState(){return new State();}
     @Override @SuppressWarnings("unchecked") public void extractRenderState(CarcassEntity entity,State state,float tick){
-        super.extractRenderState(entity,state,tick);var visual=entity.clientVisual();
+        super.extractRenderState(entity,state,tick);
+        // The dispatcher sizes flames from the length of a reclining body. Submit just
+        // the fire at a smaller scale, keeping the body, bounds and shadow untouched.
+        state.burning=state.displayFireAnimation;
+        state.displayFireAnimation=false;
+        if(state.burning){
+            var centre=entity.getBoundingBox().getCenter();
+            state.fireX=(float)(centre.x-entity.getX());
+            state.fireZ=(float)(centre.z-entity.getZ());
+        }
+        var visual=entity.clientVisual();
         if(visual==null){state.body=null;return;}state.renderer=entityRenderDispatcher.getRenderer(visual);
         if(state.renderer==null){state.body=null;return;}
         state.supine=entity.supineBat();state.corpseYaw=entity.getYRot();state.floorOffset=state.supine?.085F:entity.upright()?.02F:visual.getBbWidth()/2+.02F;state.body=state.renderer.createRenderState(visual,0);state.body.lightCoords=state.lightCoords;state.body.nameTag=null;state.body.displayFireAnimation=false;
@@ -24,5 +35,13 @@ public final class CarcassRenderer extends EntityRenderer<CarcassEntity,CarcassR
     }
     @Override @SuppressWarnings("unchecked") public void submit(State state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera){
         if(state.body!=null){pose.pushPose();pose.translate(0,state.floorOffset,0);if(state.supine){pose.rotateDegrees(com.mojang.math.Axis.YP,-state.corpseYaw);pose.rotateDegrees(com.mojang.math.Axis.XP,-90);pose.translate(0,-.45,0);}state.renderer.submit(state.body,pose,collector,camera);pose.popPose();}
+        if(state.burning){
+            pose.pushPose();
+            pose.translate(state.fireX,0,state.fireZ);
+            pose.scale(FIRE_SCALE,FIRE_SCALE,FIRE_SCALE);
+            collector.submitFlame(pose,state,net.minecraft.util.Mth.rotationAroundAxis(
+                net.minecraft.util.Mth.Y_AXIS,camera.orientation,new org.joml.Quaternionf()));
+            pose.popPose();
+        }
     }
 }

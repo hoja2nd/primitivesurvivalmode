@@ -79,6 +79,37 @@ public final class DimensionClientTest implements FabricClientGameTest {
         return cells.stream().filter(pos->w.getBlockState(pos).is(Blocks.END_PORTAL)).findFirst().orElseThrow();
     }
 
+    private static void fortressLeaks(ServerLevel w,StructureStart start) {
+        // Scaled-down basalt-bank cross section. Only the open edge and ceiling can drain
+        // into the hall. The third source has a better route to a drop facing away from it.
+        var chunk=w.getChunkAt(BlockPos.ZERO);
+        var side=chunk.getPos().getBlockAt(7,158,0);
+        var basalt=dev.primitivesurvival.world.Geology.ROCKS.get("basalt");
+        var ceiling=side.south(5);
+        var away=side.south(10);
+        var pool=side.south(15);
+        for(var source:List.of(side,ceiling,away,pool)) {
+            for(var dir:Direction.values())w.setBlock(source.relative(dir),basalt.defaultBlockState(),2);
+            w.setBlock(source,Blocks.LAVA.defaultBlockState(),2);
+        }
+        var cells=List.of(side.east(),ceiling.below(),away.east(),pool.above());
+        for(var at:cells)w.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+        w.setBlock(away.west(),Blocks.AIR.defaultBlockState(),2);
+        w.setBlock(away.east().below(),Blocks.NETHER_BRICKS.defaultBlockState(),2);
+        FortressLava.place(start,w,chunk.getPos(),()->DimensionStructures.place(FORTRESS,()->{
+            for(var at:cells) DimensionStructures.record(w,at,w.getBlockState(at));
+        }));
+        check(FortressLava.finish(w,chunk)==2 && FortressLava.finish(w,chunk)==0,"One-shot inward leak repair");
+        check(w.getBlockState(side).is(basalt) && w.getBlockState(ceiling).is(basalt),"Flush basalt plugs");
+        check(w.getFluidState(pool).isSource() && w.getFluidState(away).isSource() && w.isEmptyBlock(away.west()),"Pool intact and preview dry");
+        check(cells.stream().allMatch(w::isEmptyBlock),"No blocks placed in hall");
+        w.getFluidState(away).tick(w,away,w.getBlockState(away));
+        check(w.getBlockState(away.west()).is(Blocks.LAVA) && w.isEmptyBlock(away.east()),"Native downhill flow remains");
+        for(var at:BlockPos.betweenClosed(side.offset(-2,-2,-2),pool.offset(2,2,2)))
+            w.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+        PrimitiveSurvival.LOGGER.info("FORTRESS_LAVA_OK side=true ceiling=true pool=true downhill=true");
+    }
+
     private static BlockPos fortress(ServerLevel nether) {
         var start=locate(nether,FORTRESS,BlockPos.ZERO);
         var rooms=start.getPieces().stream().filter(piece->piece instanceof NetherFortressPieces.StartPiece ||
@@ -92,6 +123,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
             if(nether.getBlockState(cell).is(Blocks.NETHER_WART)) crops++;
         }
         check(spawners>0 && crops>0,"Blaze spawner and crops");
+        fortressLeaks(nether,start);
         var plot=cells.stream().filter(pos->nether.getBlockState(pos).is(Blocks.NETHER_WART)).findFirst().orElseThrow();
         var farmer=EntityTypes.PIGLIN.create(nether,EntitySpawnReason.STRUCTURE);
         farmer.setPos(Vec3.atBottomCenterOf(plot));
@@ -781,6 +813,22 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(body!=null && body.baby() && body.clientVisual() instanceof AbstractPiglin visual && visual.isBaby(),"Synced baby piglin visual");
             });
             c.takeScreenshot("piglin-bodies");
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var bodies=p.level().getEntitiesOfClass(dev.primitivesurvival.carcass.CarcassEntity.class,p.getBoundingBox().inflate(6));
+                check(bodies.size()>=2,"Adult and baby carcasses");
+                for(var body:bodies)body.setRemainingFireTicks(100);
+            });
+            c.waitTicks(10);
+            c.runOnClient(mc->{
+                var body=(dev.primitivesurvival.carcass.CarcassEntity)mc.level.getEntity(youngId[0]);
+                check(body!=null && body.isOnFire(),"Carcass ignition synchronized");
+                var state=mc.getEntityRenderDispatcher().getRenderer(body).createRenderState(body,0);
+                check(!state.displayFireAnimation && state.boundingBoxWidth==body.getBbWidth()
+                    && state.boundingBoxHeight==body.getBbHeight(),"No duplicate flame or resized body");
+                PrimitiveSurvival.LOGGER.info("CARCASS_FIRE_OK bounds=true duplicate=false");
+            });
+            c.takeScreenshot("carcass-fire");
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();

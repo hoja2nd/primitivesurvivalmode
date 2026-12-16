@@ -25,7 +25,7 @@ public final class DimensionStructures {
             bits->Arrays.stream(bits.toLongArray()))));
     private static final ThreadLocal<ResourceKey<Structure>> active=new ThreadLocal<>();
 
-    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register(); CitadelSite.initialize();}
+    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register(); CitadelSite.initialize(); FortressLava.initialize();}
     public static boolean allowed(ResourceKey<Structure> key,ResourceKey<Level> dimension) {
         if (!key.identifier().getNamespace().equals("minecraft")) return true;
         if (dimension==Level.OVERWORLD) return key==STRONGHOLD;
@@ -77,6 +77,7 @@ public final class DimensionStructures {
     public static void record(WorldGenLevel level,BlockPos pos,BlockState state) {
         var site=active.get();
         if (site!=BASTION_REMNANT && site!=FORTRESS) return;
+        if(site==FORTRESS && state.isAir())FortressLava.record(pos);
         var chunk=level.getChunk(pos);
         if (chunk.isOutsideBuildHeight(pos)) return;
         boolean building=!state.isAir() && state.getFluidState().isEmpty() && !state.is(Blocks.NETHER_WART)

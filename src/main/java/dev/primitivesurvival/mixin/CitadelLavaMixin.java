@@ -15,6 +15,7 @@ public abstract class CitadelLavaMixin {
     @Inject(method="spreadTo",at=@At("HEAD"),cancellable=true)
     private void primitive$stopFalls(LevelAccessor level,BlockPos pos,BlockState target,Direction direction,
             FluidState fluid,CallbackInfo ci) {
-        if(level instanceof ServerLevel server && CitadelSite.incoming(server,pos,direction))ci.cancel();
+        if(dev.primitivesurvival.dimensions.FortressLava.preview(pos)
+                || level instanceof ServerLevel server && CitadelSite.incoming(server,pos,direction))ci.cancel();
     }
 }
