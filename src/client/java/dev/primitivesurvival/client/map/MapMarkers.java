@@ -63,15 +63,40 @@ public final class MapMarkers {
             g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,NETHER_PIN,x-8,y-10,0,0,16,20,16,20);
             return;
         }
-        int w=7,h=5;
-        g.fill(x-w-1,y-h-1,x+w+2,y+h+2,0xFF140F20);
-        g.fill(x-w,y-h,x+w+1,y+h+1,0xFF93FFF0);
-        g.fill(x-w+1,y-h+1,x+w,y+h,0xFF25192D);
-        g.fill(x-w+2,y-h+2,x+w-1,y+h-1,0xFF125555);
-        g.fill(x-w+2,y-h+2,x-w+3,y+h-2,0xFF47B3A8);
-        g.fill(x+1,y-2,x+3,y,0xFFFFFFFF);
-        g.fill(x-2,y+1,x-1,y+2,0xFFFFFFFF);
+        // Square bedrock rim with clipped corners and a raised central pillar.
+        for(int row=0;row<EXIT_ROWS.length;row++) {
+            var line=EXIT_ROWS[row];
+            for(int col=0;col<line.length();) {
+                char pixel=line.charAt(col);
+                int from=col++;
+                while(col<line.length() && line.charAt(col)==pixel)col++;
+                if(pixel!='.')g.fill(x-8+from,y-10+row,x-8+col,y-9+row,EXIT_COLORS[pixel-'0']);
+            }
+        }
     }
+
+    private static final int[] EXIT_COLORS={
+        0xFF14111E,0xFF35323E,0xFF605E69,0xFF93939B,0xFFCDCDD2,
+        0xFF080C1D,0xFF153344,0xFF66E9D5,0xFFDBFCFF,0xFF9678D5
+    };
+    private static final String[] EXIT_ROWS={
+        ".......000.......",
+        "......04330......",
+        "......03210......",
+        "......02120......",
+        ".000000341000000.",
+        "04323403210324330",
+        "03211201320112320",
+        "02167503210695130",
+        "03255901205865210",
+        "02386550005575230",
+        "03156695575655120",
+        "02355655655586230",
+        "03265557596555210",
+        "04323423323432340",
+        "02131213121213210",
+        ".000000000000000."
+    };
     public static void close(){path=null;markers.clear();failedLoad=false;}
     public static void load(Path folder,String dimension){
         close();path=folder.resolve("markers-"+Base64.getUrlEncoder().withoutPadding().encodeToString(dimension.getBytes(StandardCharsets.UTF_8))+".json");

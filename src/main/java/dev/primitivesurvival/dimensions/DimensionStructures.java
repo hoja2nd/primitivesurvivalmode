@@ -25,7 +25,7 @@ public final class DimensionStructures {
             bits->Arrays.stream(bits.toLongArray()))));
     private static final ThreadLocal<ResourceKey<Structure>> active=new ThreadLocal<>();
 
-    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register();}
+    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register(); CitadelSite.initialize();}
     public static boolean allowed(ResourceKey<Structure> key,ResourceKey<Level> dimension) {
         if (!key.identifier().getNamespace().equals("minecraft")) return true;
         if (dimension==Level.OVERWORLD) return key==STRONGHOLD;
@@ -55,7 +55,9 @@ public final class DimensionStructures {
 
     public static boolean inBastion(){return active.get()==BASTION_REMNANT;}
 
+    /** Called only for WorldGenRegion writes. Live player placements bypass this filter. */
     public static BlockState prepare(BlockState state) {
+        if (state.getBlock() instanceof BaseTorchBlock) return Blocks.AIR.defaultBlockState();
         var site=active.get();
         if ((site==STRONGHOLD || site==END_CITY) && EraTechnology.restricted(state.getBlock()))
             return Blocks.AIR.defaultBlockState();
@@ -89,11 +91,15 @@ public final class DimensionStructures {
 
     public static void garden(ServerLevel level,AbstractPiglin pig) {
         var home=pig.blockPosition();
-        if (level.dimension()!=Level.NETHER || !level.getGameRules().get(GameRules.MOB_GRIEFING)
-            || !level.structureManager().getStructureWithPieceAt(home,s->s.is(FORTRESS)).isValid()) return;
+        if (level.dimension()!=Level.NETHER || !level.getGameRules().get(GameRules.MOB_GRIEFING)) return;
+        boolean fortress=level.structureManager().getStructureWithPieceAt(home,s->s.is(FORTRESS)).isValid();
+        if(!fortress && !CitadelSite.aboveFloor(level.getChunkAt(home),home))return;
         var bag=((PiglinMarket.Partner)pig).stock();
         for (var pos:BlockPos.withinBoxByManhattanDistance(home,4,1,4)) {
-            if (!level.getBlockState(pos.below()).is(Blocks.SOUL_SAND) || !owned(level.getChunkAt(pos),pos.below())) continue;
+            var soil=pos.below();
+            if (!level.getBlockState(soil).is(Blocks.SOUL_SAND)) continue;
+            var chunk=level.getChunkAt(soil);
+            if(!owned(chunk,soil) || !fortress && !CitadelSite.bed(chunk,soil))continue;
             var state=level.getBlockState(pos);
             if (state.is(Blocks.NETHER_WART) && state.getValue(NetherWartBlock.AGE)==NetherWartBlock.MAX_AGE) {
                 var crop=new ItemStack(Items.NETHER_WART,1+pig.getRandom().nextInt(3));

@@ -28,8 +28,8 @@ public final class PiglinCitadel extends StructurePiece {
     private static final BlockState CARVED=CHISELED_POLISHED_BLACKSTONE.defaultBlockState();
     private static final BlockState GOLD=GILDED_BLACKSTONE.defaultBlockState();
     private static final BlockState MAGMA=MAGMA_BLOCK.defaultBlockState();
-    private static final int RADIUS=32;
-    private static final int HEIGHT=28;
+    static final int RADIUS=32;
+    static final int HEIGHT=28;
 
     public static void register() {
         Registry.register(BuiltInRegistries.STRUCTURE_PIECE,Identifier.parse("primitive_survival:piglin_citadel"),TYPE);
@@ -64,10 +64,6 @@ public final class PiglinCitadel extends StructurePiece {
     private static BlockState stair(Direction direction) {
         return POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,direction);
     }
-    private static Direction outward(int x,int z) {
-        if(abs(x)>abs(z)) return x<0 ? Direction.WEST : Direction.EAST;
-        return z<0 ? Direction.NORTH : Direction.SOUTH;
-    }
     private static boolean arch(int lateral,int y) {
         return lateral<=2 && y<=5-max(0,lateral-1);
     }
@@ -83,7 +79,7 @@ public final class PiglinCitadel extends StructurePiece {
         if(upper && y==12-v) return stair(side>0?Direction.NORTH:Direction.SOUTH);
         if(lower && y==v+4 || upper && y==11-v) return BRICK;
         if(y==15 && !(upper && v<=0)) return TRIM;
-        if(y==8 && !(lower && v>=0)) return BRICK;
+        if(y==8 && !(lower && v>=1)) return BRICK;
         if(edge<5) return null;
         // The lower flight starts at the courtyard door. Both flights turn on v=4.
         if(v==-5 && (u==-3 || u==-2) && y<=4) return null;
@@ -95,18 +91,12 @@ public final class PiglinCitadel extends StructurePiece {
         return t==0 ? TRIM : BRICK;
     }
 
-    private static BlockState curtain(int x,int z,int d,int t,int y) {
-        // Raise the whole three-wide walk by two steps to the gatehouse terrace.
-        if(d>=21 && d<=23 && (t==6 || t==7) && y>=8) {
-            int rise=16-t;
-            if(y<rise) return BRICK;
-            if(y>rise) return null;
-            return stair(abs(x)>abs(z) ? (z<0?Direction.SOUTH:Direction.NORTH)
-                                       : (x<0?Direction.EAST:Direction.WEST));
-        }
+    private static BlockState curtain(int d,int t,int y) {
         // Raised gate with a projecting snout and two inset eyes.
         if(t<=5 && d>=20 && d<=26) {
-            if(y>=11 && d>=21 && d<=23) return null;
+            // Carry the walk straight across the gate, with a parapet on each edge.
+            if(y>=8 && d>=21 && d<=23) return y==8 ? TRIM : null;
+            if(y>=9 && (d==20 || d==24)) return y==9 || y==10 && t%2==0 ? BRICK : null;
             if(y>12) return null;
             if(y>=11) return (d==20 || d==26 || t==5) && (y==11 || (t+d)%2==1) ? BRICK : null;
             if(y==10) return TRIM;
@@ -125,8 +115,6 @@ public final class PiglinCitadel extends StructurePiece {
         if(d<20 || d>24) return null;
         if(y==8) return TRIM;
         if(y>=9) {
-            // Leave the landing above the stairs open.
-            if(d==20 && t>=9 && t<=11) return null;
             if(d!=24 && d!=20) return null;
             if(y==9 && t%5==0) return MAGMA;
             return y==9 || y==10 && (t%2==0 || t%5==0) ? BRICK : null;
@@ -166,10 +154,21 @@ public final class PiglinCitadel extends StructurePiece {
         return BRICK;
     }
 
+    static boolean farm(int x,int z) {
+        return abs(x)>=9 && abs(x)<=11 && abs(z)>=13 && abs(z)<=17;
+    }
+
     /** Local building coordinates, with the courtyard at y=0. Null denotes intentional air. */
     public static BlockState masonry(int x,int y,int z) {
         int a=abs(x), b=abs(z), d=max(a,b), t=min(a,b);
         boolean corner=t>=17 && d<=27;
+        // Four recessed soul-sand beds with a flush rim and corner posts beside the paths.
+        if(a>=8 && a<=12 && b>=12 && b<=18) {
+            if(y==0)return farm(x,z) ? SOUL_SAND.defaultBlockState() : TRIM;
+            if(y==1 && farm(x,z))return NETHER_WART.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.NetherWartBlock.AGE,(a+2*b)%4);
+            if(y==1 && (a==8 || a==12) && (b==12 || b==18))return CARVED;
+        }
         if(y<=0) {
             if(d==27 && t==4) return TRIM;
             if(y==0 && (a==19 || a==20) && b==18) return BRICK;
@@ -179,13 +178,9 @@ public final class PiglinCitadel extends StructurePiece {
         }
         if(corner) return tower(a-22,y,b-22,z);
         if(d<=10) return keep(x,y,z,d,t);
-        if(d>=20 && d<=26) return curtain(x,z,d,t,y);
+        if(d>=20 && d<=26) return curtain(d,t,y);
         if(d==27 && t==4) return y==1 ? SOUL_SAND.defaultBlockState() : y==2 ? SOUL_FIRE.defaultBlockState() : null;
         if(d>26 && t==3 && y==1) return d%4==0 ? MAGMA : BRICK;
-        if(t>=9 && t<=11 && d>=12 && d<=19) {
-            if(y==d-11) return stair(outward(x,z));
-            if(y==d-12 || y<d-11 && t!=10) return BRICK;
-        }
         if(d==11 && (t==4 || t==8) && y<=16) return y%8==3 ? MAGMA : y%8==7 ? CARVED : RAW;
         if(d==11 && y==7 && t<4) return TRIM;
         return null;
@@ -194,11 +189,17 @@ public final class PiglinCitadel extends StructurePiece {
     @Override public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator,
             RandomSource random, BoundingBox clip, ChunkPos chunk, BlockPos reference) {
         var base=base();
+        CitadelSite.mark(level.getChunk(chunk.x(),chunk.z()),base);
         var pos=new BlockPos.MutableBlockPos();
         for(int wx=max(clip.minX(),boundingBox.minX());wx<=min(clip.maxX(),boundingBox.maxX());wx++)
             for(int wz=max(clip.minZ(),boundingBox.minZ());wz<=min(clip.maxZ(),boundingBox.maxZ());wz++) {
                 int x=wx-base.getX(),z=wz-base.getZ();
                 boolean footprint=masonry(x,0,z)!=null;
+                // Close exposed lava pockets in the natural ceiling before clearing the courtyard.
+                for(int y=base.getY()+HEIGHT+2;y<=min(127,level.getMaxY());y++) {
+                    pos.set(wx,y,wz);
+                    if(level.getBlockState(pos).is(LAVA)) level.setBlock(pos,NETHERRACK.defaultBlockState(),2);
+                }
                 // Seat the perimeter and intermediate piers on actual terrain, including over lava.
                 if(footprint && (abs(x)%8<=1 || abs(z)%8<=1 || abs(x)>=23 || abs(z)>=23)) {
                     for(int y=base.getY()-4;y>level.getMinY()+1;y--) {
@@ -219,6 +220,9 @@ public final class PiglinCitadel extends StructurePiece {
                 sx==sz ? BuiltInLootTables.BASTION_BRIDGE : BuiltInLootTables.BASTION_HOGLIN_STABLE,null);
             sentry(level,clip,base.offset(sx*22,9,sz*22),false);
             sentry(level,clip,base.offset(sx*14,1,sz*7),false);
+            sentry(level,clip,base.offset(sx*7,1,sz*15),false);
+            sentry(level,clip,base.offset(sx*22,9,sz*12),false);
+            sentry(level,clip,base.offset(sx*12,9,sz*22),false);
         }
         for(int side:new int[]{-1,1}) {
             createChest(level,clip,random,base.offset(0,9,side*7),

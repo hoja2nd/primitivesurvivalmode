@@ -13,6 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Camps are ordinary mod features and continue to generate. Terrain/carvers are untouched. */
 @Mixin(ChunkGenerator.class)
 public abstract class VanillaStructuresMixin {
+    @Inject(method="createStructures",at=@At("RETURN"))
+    private void primitive$centralCity(RegistryAccess registries,ChunkGeneratorStructureState state,StructureManager manager,
+            ChunkAccess chunk,StructureTemplateManager templates,ResourceKey<Level> level,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        if(level==Level.END && chunk.getPos().equals(dev.primitivesurvival.dimensions.EndIslands.CITY))
+            dev.primitivesurvival.dimensions.EndIslands.startCity((ChunkGenerator)(Object)this,registries,state,chunk,templates);
+    }
+
     @Inject(method="tryGenerateStructure",at=@At("HEAD"),cancellable=true)
     private void primitive$noVanillaStructureStarts(StructureSet.StructureSelectionEntry selected,StructureManager manager,RegistryAccess registries,RandomState random,StructureTemplateManager templates,long seed,ChunkAccess chunk,ChunkPos source,ResourceKey<Level> level,Climate.Sampler climate,CallbackInfoReturnable<Boolean> cir){
         if(selected.structure().unwrapKey().map(key->!dev.primitivesurvival.dimensions.DimensionStructures.allowed(key,level)).orElse(false))cir.setReturnValue(false);

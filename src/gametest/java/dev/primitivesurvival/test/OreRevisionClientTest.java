@@ -39,7 +39,7 @@ public final class OreRevisionClientTest implements FabricClientGameTest {
                     PrimitiveSurvival.LOGGER.info("PRIMITIVE_ORE_REVISION_NATURAL seed={} id={} host={} pos={} state={}",level.getSeed(),rule.id(),host,at,state);count++;
                     var chunk=level.getChunkAt(at);if(loaded.add(chunk.getPos()))for(int x=0;x<16;x+=2)for(int z=0;z<16;z+=2)for(int y=-58;y<100;y+=2){
                         var sample=chunk.getBlockState(new BlockPos(chunk.getPos().getMinBlockX()+x,y,chunk.getPos().getMinBlockZ()+z));
-                        check(!VanillaReplacements.retiredOre(sample.getBlock().asItem()),"Actual generated chunks contain no iron/deepslate ore variant");if(sample.is(Blocks.DEEPSLATE))deep++;
+                        check(!VanillaReplacements.retiredOre(sample.getBlock().asItem()),"Actual generated chunks contain no retired iron or deepslate ore variant");if(sample.is(Blocks.DEEPSLATE))deep++;
                     }
                 }
                 check(count==18&&deep>0,"All surviving deposit types generate while plain deepslate remains");
@@ -80,8 +80,8 @@ public final class OreRevisionClientTest implements FabricClientGameTest {
                     var state=Geology.ORES.get(name).defaultBlockState();states.add(state);hosts.add(state.hasProperty(Geology.ORE_HOST)?Geology.rock(state.getValue(Geology.ORE_HOST)):name.equals("fine_sandstone")?Geology.ROCKS.get("sandstone"):Geology.ORES.get(name));
                 }
                 var nativeOres=List.of(Blocks.COAL_ORE,Blocks.COPPER_ORE,Blocks.GOLD_ORE,Blocks.LAPIS_ORE,Blocks.DIAMOND_ORE,Blocks.EMERALD_ORE,Blocks.NETHER_QUARTZ_ORE,Blocks.NETHER_GOLD_ORE);
-                var nativeHosts=List.of("shale","basalt","quartzite","limestone","basalt","hornfels","basalt","basalt");
-                for(int i=0;i<nativeOres.size();i++){states.add(nativeOres.get(i).defaultBlockState());hosts.add(Geology.ROCKS.get(nativeHosts.get(i)));}
+                var nativeHosts=List.of("shale","basalt","quartzite","limestone","basalt","hornfels","netherrack","basalt");
+                for(int i=0;i<nativeOres.size();i++){states.add(nativeOres.get(i).defaultBlockState());hosts.add(nativeOres.get(i)==Blocks.NETHER_QUARTZ_ORE?Blocks.NETHERRACK:Geology.ROCKS.get(nativeHosts.get(i)));}
                 for(String name:List.of("cassiterite_ore","cinnabar_ore","quartz_vein")){states.add(Geology.ORES.get(name).defaultBlockState().setValue(Geology.ORE_HOST,GeologyPlan.HORNFELS));hosts.add(Geology.ROCKS.get("hornfels"));}
                 states.add(Blocks.DEEPSLATE.defaultBlockState());hosts.add(Blocks.DEEPSLATE);
                 for(int i=0;i<states.size();i++){int x=i%6*4,y=i/6*4;for(int dx=0;dx<3;dx++){level.setBlock(at.offset(x+dx,1+y,14),hosts.get(i).defaultBlockState(),3);for(int dy=1;dy<=3;dy++)level.setBlock(at.offset(x+dx,1+y+dy,14),states.get(i),3);}}

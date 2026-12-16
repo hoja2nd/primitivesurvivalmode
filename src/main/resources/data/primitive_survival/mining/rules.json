@@ -58,6 +58,7 @@
     "basalt": "primitive_survival:basalt_pebble",
     "limestone": "primitive_survival:limestone_pebble",
     "sandstone": "primitive_survival:sandstone_pebble",
+    "netherrack": "primitive_survival:stone_pebble",
     "stone": "primitive_survival:stone_pebble"
   },
   "ores": {
@@ -79,6 +80,9 @@
       "host": "stone"
     },
     "minecraft:redstone_ore": {
+      "host": "stone"
+    },
+    "minecraft:deepslate_redstone_ore": {
       "host": "stone"
     },
     "minecraft:emerald_ore": {
@@ -125,7 +129,7 @@
       "host": "stone"
     },
     "minecraft:nether_quartz_ore": {
-      "host": "stone"
+      "host": "netherrack"
     }
   },
   "obsidian_hardness": 0.3,
@@ -170,6 +174,7 @@
     "primitive_survival:garnet_ore": "slow",
     "minecraft:diamond_ore": "slow",
     "minecraft:redstone_ore": "slow",
+    "minecraft:deepslate_redstone_ore": "slow",
     "primitive_survival:ruby_ore": "very_slow",
     "primitive_survival:sapphire_ore": "very_slow",
     "minecraft:emerald_ore": "very_slow"

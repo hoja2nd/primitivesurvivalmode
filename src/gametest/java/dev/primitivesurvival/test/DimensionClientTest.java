@@ -63,9 +63,10 @@ public final class DimensionClientTest implements FabricClientGameTest {
         for(var part:start.getPieces()) for(var at:BlockPos.betweenClosedStream(part.getBoundingBox()).map(BlockPos::immutable).toList()) {
             var state=w.getBlockState(at);
             check(!EraTechnology.restricted(state.getBlock()) && !state.is(Blocks.BOOKSHELF)
-                && !state.is(Blocks.SPAWNER),"No later technology in the stronghold: "+state);
+                && !state.is(Blocks.SPAWNER) && !(state.getBlock() instanceof BaseTorchBlock),
+                "No torches or later technology in the stronghold: "+state);
         }
-        PrimitiveSurvival.LOGGER.info("ERA_STRONGHOLD_OK pieces={} eye={}",start.getPieces().size(),target);
+        PrimitiveSurvival.LOGGER.info("ERA_STRONGHOLD_OK pieces={} eye={} torches=0",start.getPieces().size(),target);
         var room=start.getPieces().stream().filter(StrongholdPieces.PortalRoom.class::isInstance).findFirst().orElseThrow().getBoundingBox();
         var cells=BlockPos.betweenClosedStream(room).map(BlockPos::immutable).toList();
         check(cells.stream().noneMatch(pos->w.getBlockState(pos).is(Blocks.SPAWNER)),"No silverfish spawner");
@@ -197,13 +198,42 @@ public final class DimensionClientTest implements FabricClientGameTest {
         PrimitiveSurvival.LOGGER.info("DIMENSION_PROTECTION_OK gold chest blaze masonry group=true");
     }
 
+    private static void citadelFlow(ServerLevel w,BlockPos base) {
+        var source=base.offset(12,30,12);
+        var side=base.offset(33,6,0);
+        check(CitadelSite.aboveFloor(w.getChunkAt(source),source),"Ceiling spring exclusion");
+        for(var at:List.of(source,side)) {
+            var target=at.equals(source)?at.below():at.west();
+            var old=w.getBlockState(at);
+            var below=w.getBlockState(at.below());
+            var original=w.getBlockState(target);
+            if(at.equals(side))w.setBlock(at.below(),Blocks.BLACKSTONE.defaultBlockState(),2);
+            w.setBlock(target,Blocks.AIR.defaultBlockState(),2);
+            w.setBlock(at,Blocks.LAVA.defaultBlockState(),2);
+            w.getFluidState(at).tick(w,at,w.getBlockState(at));
+            check(w.isEmptyBlock(target) && CitadelSite.incoming(w,target,at.equals(source)?Direction.DOWN:Direction.WEST),"External lava stopped "+at);
+            w.setBlock(at,old,2);
+            w.setBlock(at.below(),below,2);
+            w.setBlock(target,original,2);
+        }
+        var inside=base.offset(13,3,13);
+        w.setBlock(inside,Blocks.LAVA.defaultBlockState(),2);
+        w.getFluidState(inside).tick(w,inside,w.getBlockState(inside));
+        check(w.getBlockState(inside.below()).is(Blocks.LAVA),"Interior placed lava still flows");
+        // removeBlock retains the old fluid. Explicitly clear both cells of the test flow.
+        w.setBlock(inside,Blocks.AIR.defaultBlockState(),2);
+        w.setBlock(inside.below(),Blocks.AIR.defaultBlockState(),2);
+        check(w.isEmptyBlock(inside) && w.isEmptyBlock(inside.below()),"No test lava left in the courtyard");
+        PrimitiveSurvival.LOGGER.info("CITADEL_LAVA_OK roof=true perimeter=true interior=true");
+    }
+
     private static BlockPos checkNetherSites(ServerLevel w) {
         var bastion=locate(w,BASTION_REMNANT,BlockPos.ZERO);
         var fossil=locate(w,NETHER_FOSSIL,BlockPos.ZERO);
         int protectedBlocks=0;
         var citadel=(PiglinCitadel)bastion.getPieces().getFirst();
         var base=citadel.base();
-        int damaged=0,foreign=0,gold=0,braziers=0,lights=0;
+        int damaged=0,foreign=0,gold=0,braziers=0,lights=0,wart=0;
         for(var start:List.of(bastion,fossil)) for(var piece:start.getPieces()) {
             var cells=BlockPos.betweenClosedStream(piece.getBoundingBox()).iterator();
             while(cells.hasNext()) {
@@ -212,6 +242,8 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(!state.is(Blocks.CRYING_OBSIDIAN) && !state.is(Blocks.DRIED_GHAST),"Excluded structure block");
                 if(start==bastion){
                     check(!state.is(Blocks.LANTERN) && !state.is(Blocks.SPAWNER),"No lantern or magma cage");
+                    if(pos.getY()>base.getY())check(!state.is(Blocks.LAVA),"Dry citadel "+pos);
+                    if(state.is(Blocks.NETHER_WART) && w.getBlockState(pos.below()).is(Blocks.SOUL_SAND))wart++;
                     if(state.is(Blocks.GOLD_BLOCK)) gold++;
                     if(state.is(Blocks.SOUL_FIRE)) braziers++;
                     if(state.is(Blocks.MAGMA_BLOCK)) lights++;
@@ -229,6 +261,53 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 }
             }
         }
+        check(wart==60,"Four planted beds, got "+wart);
+        int roofCells=0;
+        for(int x=-11;x<=11;x++)for(int z=-11;z<=11;z++)for(int y=17;y<=28;y++) {
+            var at=base.offset(x,y,z);
+            if(PiglinCitadel.masonry(x,y-1,z)==null || !w.isEmptyBlock(at))continue;
+            roofCells++;
+            for(var reason:List.of(EntitySpawnReason.NATURAL,EntitySpawnReason.CHUNK_GENERATION))
+                for(var type:List.of(EntityTypes.PIGLIN,EntityTypes.PIGLIN_BRUTE)) {
+                    check(!NetherPopulation.hasRoom(w,type,reason,at,w.getRandom()),"Keep roof "+at);
+                    check(!SpawnPlacements.checkSpawnRules(type,w,reason,at,w.getRandom()),"Native roof spawn "+at);
+                }
+        }
+        check(roofCells>600,"All tiers checked");
+        for(var at:List.of(base.offset(0,9,7),base.offset(22,9,12),base.offset(7,1,15)))
+            check(NetherPopulation.hasRoom(w,EntityTypes.PIGLIN,EntitySpawnReason.NATURAL,at,w.getRandom()),"Other posts "+at);
+        check(NetherPopulation.hasRoom(w,EntityTypes.PIGLIN,EntitySpawnReason.COMMAND,base.above(28),w.getRandom()),"Explicit summon");
+        PrimitiveSurvival.LOGGER.info("CITADEL_ROOF_OK cells={} terrace=true cap=true posts=true",roofCells);
+        var bed=base.offset(10,1,15);
+        var farmer=EntityTypes.PIGLIN.create(w,EntitySpawnReason.STRUCTURE);
+        farmer.setPos(Vec3.atBottomCenterOf(bed));
+        var bag=((PiglinMarket.Partner)farmer).stock();
+        bag.clearContent();
+        w.setBlockAndUpdate(bed,Blocks.NETHER_WART.defaultBlockState().setValue(NetherWartBlock.AGE,3));
+        DimensionStructures.garden(w,farmer);
+        check(bag.countItem(Items.NETHER_WART)>0 && w.getBlockState(bed).getValue(NetherWartBlock.AGE)==0,"Citadel harvest and replant");
+        farmer.discard();
+        var params=new LootParams.Builder(w).withParameter(LootContextParams.ORIGIN,Vec3.atCenterOf(bed))
+            .create(LootContextParamSets.CHEST);
+        for(String type:List.of("bridge","hoglin_stable","other","treasure")) {
+            var table=w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.parse("minecraft:chests/bastion_"+type)));
+            int extra=0,scraps=0,debris=0;
+            for(long seed=1;seed<=1024;seed++){
+                var drops=table.getRandomItems(params,seed*12377);
+                int count=0;
+                for(var stack:drops) {
+                    count+=stack.getCount();
+                    if(stack.is(Items.NETHERITE_SCRAP))scraps+=stack.getCount();
+                    if(stack.is(Items.ANCIENT_DEBRIS))debris+=stack.getCount();
+                }
+                check(count==4 || count==5,"Four original items and optional bonus");
+                if(count==5)extra++;
+            }
+            check(scraps>0 && debris>0 && Math.abs(extra-(type.equals("treasure")?512:128))<80,"Bastion bonus "+type+" "+extra);
+            PrimitiveSurvival.LOGGER.info("CITADEL_LOOT_OK table={} bonus={} scraps={} debris={}",type,extra,scraps,debris);
+        }
+        PrimitiveSurvival.LOGGER.info("CITADEL_GARDEN_OK beds=4 wart={} harvest=true",wart);
         PrimitiveSurvival.LOGGER.info("CITADEL base={} protected={} damaged={} foreign={}",base,protectedBlocks,damaged,foreign);
         PrimitiveSurvival.LOGGER.info("CITADEL_LIGHTS gold={} braziers={} magma={}",gold,braziers,lights);
         check(gold==35 && braziers==8 && lights>40,"Gold pyramid and gate fires");
@@ -251,7 +330,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
                     if(part!=piece) buildings.add(part.getBoundingBox());
                     for(var at:BlockPos.betweenClosedStream(part.getBoundingBox()).map(BlockPos::immutable).toList()) {
                         var state=w.getBlockState(at);
-                        check(!EraTechnology.restricted(state.getBlock()) && !state.is(Blocks.BREWING_STAND)
+                        check(!(state.getBlock() instanceof BaseTorchBlock) && !EraTechnology.restricted(state.getBlock()) && !state.is(Blocks.BREWING_STAND)
                             && !state.is(Blocks.DRAGON_HEAD) && !state.is(Blocks.DRAGON_WALL_HEAD),"End city technology "+state);
                         if(state.is(Blocks.END_ROD)) rods.add(at.immutable());
                         if(state.is(Blocks.CHEST) && w.getBlockEntity(at) instanceof net.minecraft.world.Container chest)
@@ -276,24 +355,75 @@ public final class DimensionClientTest implements FabricClientGameTest {
         throw new AssertionError("No ship");
     }
 
-    private static void redstone(ServerPlayer p) {
-        var w=p.level();
+    private static BlockPos findRedstone(ServerLevel w,Block ore) {
         var rule=dev.primitivesurvival.world.Geology.rules().stream()
             .filter(r->r.id().equals("minecraft:redstone_ore")).findFirst().orElseThrow();
-        var at=MineralClientTest.natural(w,rule);
+        return MineralClientTest.natural(w,rule,net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(ore).toString());
+    }
+
+    private static void redstone(ServerPlayer p,BlockPos at,Block ore) {
+        var w=p.level();
         var state=w.getBlockState(at);
-        check(state.is(Blocks.REDSTONE_ORE),"Natural redstone");
+        check(state.is(ore),"Natural redstone "+ore);
         p.setGameMode(GameType.SURVIVAL);
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));
         state.attack(w,at,p);
         var lit=w.getBlockState(at);
         check(lit.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
             && lit.getLightEmission()>0,"Redstone glows on contact");
-        check(p.gameMode.destroyBlock(at) && !w.getBlockState(at).is(Blocks.REDSTONE_ORE),"Mine redstone");
+        check(p.gameMode.destroyBlock(at) && !w.getBlockState(at).is(ore),"Mine redstone");
         int dust=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(at).inflate(2))
             .stream().map(e->e.getItem()).filter(s->s.is(Items.REDSTONE)).mapToInt(ItemStack::getCount).sum();
         check(dust>=4 && dust<=5,"Natural redstone drops dust "+dust);
-        PrimitiveSurvival.LOGGER.info("ERA_REDSTONE_OK at={} dust={} light={}",at,dust,lit.getLightEmission());
+        PrimitiveSurvival.LOGGER.info("ERA_REDSTONE_OK ore={} at={} dust={} light={}",ore,at,dust,lit.getLightEmission());
+    }
+
+    private static void mainIsland(ServerLevel end) {
+        var city=end.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(END_CITY).value();
+        var anchor=EndIslands.CITY;
+        var start=end.getChunk(anchor.x(),anchor.z()).getStartForStructure(city);
+        check(start!=null && start.isValid(),"Main island city start");
+        int purpur=0;
+        for(var piece:start.getPieces()) {
+            var box=piece.getBoundingBox();
+            check(!box.intersects(-14,-14,112,14),"Clear exit and arrival route");
+            for(var pos:BlockPos.betweenClosedStream(box).map(BlockPos::immutable).toList()) {
+                var block=end.getBlockState(pos);
+                if(block.is(Blocks.PURPUR_BLOCK))purpur++;
+                check(!(block.getBlock() instanceof BaseTorchBlock) && !EraTechnology.restricted(block.getBlock())
+                    && !block.is(Blocks.BREWING_STAND),"Main city era filter");
+            }
+        }
+        check(purpur>50,"Generated city walls");
+        var source=end.getChunkSource();
+        var sites=new ArrayList<BlockPos>();
+        for(int sign:new int[]{-1,1}) {
+            search:for(int r=208;r<=480;r+=32)for(int z=-160;z<=160;z+=32) {
+                int x=sign*r;
+                int y=source.getGenerator().getBaseHeight(x,z,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG,
+                    end,source.randomState())-1;
+                if(y<40)continue;
+                var at=new BlockPos(x,y,z);
+                if(end.getBlockState(at).is(Blocks.END_STONE)){sites.add(at);break search;}
+            }
+        }
+        check(sites.size()==2,"Near End islands on both sides "+sites);
+        PrimitiveSurvival.LOGGER.info("END_ISLANDS_OK cityPieces={} purpur={} islands={}",start.getPieces().size(),purpur,sites);
+    }
+
+    private static void endArrival(ServerLevel end) {
+        var landing=ServerLevel.END_SPAWN_POINT.below();
+        var floor=landing.below();
+        var obsidian=dev.primitivesurvival.world.Geology.ROCKS.get("obsidian");
+        for(int visit=0;visit<3;visit++) {
+            if(visit==2) end.removeBlock(floor.east(),false);
+            if(visit>0) net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(end,landing,true);
+            for(var at:BlockPos.betweenClosed(floor.offset(-2,0,-2),floor.offset(2,0,2)))
+                check(end.getBlockState(at).is(obsidian),"Intact arrival floor "+at);
+            check(end.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(floor).inflate(5),
+                e->e.getItem().is(dev.primitivesurvival.ModItems.OBSIDIAN_PEBBLE)).isEmpty(),"No arrival debris "+visit);
+        }
+        PrimitiveSurvival.LOGGER.info("END_ARRIVAL_OK floor=25 repeat=true repaired=true pebbles=0");
     }
 
     private static void dimensionFuel(ServerLevel w,BlockPos pos,Block support) {
@@ -350,10 +480,35 @@ public final class DimensionClientTest implements FabricClientGameTest {
             ui.setGenerateStructures(true);ui.setSeed("42");ui.setName("Dimension audit");ui.setAllowCommands(true);}).create()) {
             save=world.getWorldSave();
             world.getConnection().waitForChunksRender();
+            c.runOnClient(mc->{
+                var parts=new ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+                mc.getModelManager().getBlockStateModelSet().get(Blocks.NETHER_QUARTZ_ORE.defaultBlockState())
+                    .collectParts(net.minecraft.util.RandomSource.create(1),parts);
+                for(var face:Direction.values())check(parts.stream().flatMap(part->part.getQuads(face).stream())
+                    .anyMatch(quad->quad.materialInfo().sprite().contents().name().equals(Identifier.parse("minecraft:block/nether_quartz_ore"))),
+                    "Netherrack quartz matrix "+face);
+                PrimitiveSurvival.LOGGER.info("NETHER_QUARTZ_OK faces=6");
+            });
+            var mines=new BlockPos[2];
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
-                redstone(p);
+                mines[0]=p.blockPosition();
+                redstone(p,findRedstone(p.level(),Blocks.DEEPSLATE_REDSTONE_ORE),Blocks.DEEPSLATE_REDSTONE_ORE);
+                // Move within simulation distance so the remote deposit's item entities are visible.
+                var at=mines[1]=findRedstone(p.level(),Blocks.REDSTONE_ORE);
                 p.setGameMode(GameType.CREATIVE);
+                p.teleportTo(at.getX()+.5,150,at.getZ()+.5);
+            });
+            c.waitTicks(12);
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                redstone(p,mines[1],Blocks.REDSTONE_ORE);
+                p.setGameMode(GameType.CREATIVE);
+                p.teleportTo(mines[0].getX()+.5,mines[0].getY(),mines[0].getZ()+.5);
+            });
+            c.waitTicks(12);
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
                 var w=p.level();
                 var base=p.blockPosition().atY(150);
                 positions[0]=base.offset(1,1,0);
@@ -484,11 +639,20 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 var base=positions[6];
                 var guards=p.level().getEntitiesOfClass(AbstractPiglin.class,new AABB(base).inflate(29),e->e.isPersistenceRequired());
                 PrimitiveSurvival.LOGGER.info("CITADEL guards={}",guards.size());
-                check(guards.size()>=12,"Residents");
+                check(guards.size()>=24 && guards.stream().filter(g->g.getType()==EntityTypes.PIGLIN).count()>=20,"Wall and courtyard residents");
                 check(guards.stream().filter(g->g.hasHome()).allMatch(g->g.getMainHandItem().is(g.getType()==EntityTypes.PIGLIN_BRUTE?
                     dev.primitivesurvival.combat.MetalWeapons.goldAxe():dev.primitivesurvival.combat.MetalWeapons.goldSword())),"Citadel garrison uses gold gear");
                 check(guards.stream().allMatch(g->g.getItemBySlot(EquipmentSlot.LEGS).isEmpty() &&
                     g.getItemBySlot(EquipmentSlot.FEET).isEmpty()),"No lower armor on generated piglins");
+                p.teleportTo(base.getX()+5.5,base.getY()+4,base.getZ()+18.5);
+            });
+            c.getInput().lookAt(-123,36);
+            c.waitTicks(15);
+            c.takeScreenshot("citadel-farm");
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var base=positions[6];
+                citadelFlow(p.level(),base);
                 p.teleportTo(base.getX()+.5,base.getY()+3,base.getZ()+17);
             });
             c.getInput().lookAt(180,-22);
@@ -618,11 +782,33 @@ public final class DimensionClientTest implements FabricClientGameTest {
             world.getServer().runOnServer(server->{
                 var p=world.getConnection().getServerPlayer();
                 var w=p.level();
+                endArrival(w);
+                mainIsland(w);
                 positions[3]=BlockPos.betweenClosedStream(1,w.getMinY(),0,1,w.getMaxY(),0)
                     .filter(at->w.getBlockState(at).is(Blocks.END_PORTAL)).findFirst().orElseThrow().immutable();
+                var centerOfExit=positions[3].west();
+                for(var cell:BlockPos.betweenClosed(centerOfExit.offset(-4,0,-4),centerOfExit.offset(4,5,4)))
+                    check(!(w.getBlockState(cell).getBlock() instanceof BaseTorchBlock),"Torch-free End return portal");
+                PrimitiveSurvival.LOGGER.info("END_EXIT_OK torches=0");
+                p.setGameMode(GameType.SPECTATOR);
+                p.teleportTo(8.5,109,40.5);
+            });
+            c.waitTicks(12);
+            c.getInput().lookAt(124,13);
+            c.waitTicks(30);
+            world.getConnection().waitForChunksRender();
+            c.takeScreenshot("end-central-city");
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen() instanceof WorldMapScreen);
+            c.waitTicks(4);
+            c.takeScreenshot("end-exit-marker");
+            c.getInput().pressKey(InputConstants.KEY_M);
+            c.waitFor(mc->mc.gui.screen()==null);
+            world.getServer().runOnServer(server->{
+                var p=world.getConnection().getServerPlayer();
+                var w=p.level();
                 shipBox[0]=ship(w,buildings);
                 var center=shipBox[0].getCenter();
-                p.setGameMode(GameType.SPECTATOR);
                 p.teleportTo(center.getX()+.5,center.getY()+8,center.getZ()+31);
             });
             c.waitTicks(8);
@@ -658,8 +844,12 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 var nether=server.getLevel(Level.NETHER);
                 var restored=locate(nether,BASTION_REMNANT,BlockPos.ZERO);
                 check(restored.getPieces().getFirst() instanceof PiglinCitadel stored && stored.base().equals(positions[6]),"Persistent citadel");
+                check(!NetherPopulation.hasRoom(nether,EntityTypes.PIGLIN,EntitySpawnReason.NATURAL,positions[6].above(28),nether.getRandom()),"Roof after reload");
                 check(DimensionStructures.owned(nether.getChunkAt(positions[1]),positions[1]),"Owned on disk");
-                check(server.getLevel(Level.END).getBlockState(positions[3]).is(Blocks.END_PORTAL),"Active exit on disk");
+                var end=server.getLevel(Level.END);
+                check(end.getBlockState(positions[3]).is(Blocks.END_PORTAL),"Active exit on disk");
+                var city=end.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(END_CITY).value();
+                check(end.getChunk(EndIslands.CITY.x(),EndIslands.CITY.z()).getStartForStructure(city).isValid(),"Saved main island city");
                 check(server.overworld().getBlockState(positions[2]).is(Blocks.END_PORTAL),"Active ruins on disk");
                 var p=reopened.getConnection().getServerPlayer();
                 for(int i=0;i<2;i++) {

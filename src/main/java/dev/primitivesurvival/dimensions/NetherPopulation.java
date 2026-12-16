@@ -2,7 +2,6 @@ package dev.primitivesurvival.dimensions;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.memory.*;
@@ -17,9 +16,12 @@ public final class NetherPopulation {
     private NetherPopulation() {}
 
     /** Called only after the native spawn roll succeeds. Do not inspect live entities from a generation worker. */
-    public static boolean hasRoom(ServerLevel level,EntityType<?> type,EntitySpawnReason reason,BlockPos pos,RandomSource random) {
+    public static boolean hasRoom(ServerLevelAccessor world,EntityType<?> type,EntitySpawnReason reason,BlockPos pos,RandomSource random) {
+        var level=world.getLevel();
         if (level.dimension()!=Level.NETHER) return true;
         boolean natural=reason==EntitySpawnReason.NATURAL || reason==EntitySpawnReason.CHUNK_GENERATION;
+        if (natural && (type==EntityTypes.PIGLIN || type==EntityTypes.PIGLIN_BRUTE)
+                && CitadelSite.keepRoof(world.getChunk(pos),pos)) return false;
         if (natural && type==EntityTypes.GHAST) {
             if (random.nextInt(4)!=0) return false;
             if (!level.getServer().isSameThread()) return true;

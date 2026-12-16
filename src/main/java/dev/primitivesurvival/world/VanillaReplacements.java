@@ -19,14 +19,15 @@ import net.minecraft.world.level.chunk.LevelChunk;
 
 /** Vanilla IDs stay registered for save compatibility; gameplay has one version of each replacement. */
 public final class VanillaReplacements {
+    private static final Set<Block> RETIRED_DEEP=Set.of(Blocks.DEEPSLATE_COAL_ORE,Blocks.DEEPSLATE_COPPER_ORE,
+        Blocks.DEEPSLATE_IRON_ORE,Blocks.DEEPSLATE_GOLD_ORE,Blocks.DEEPSLATE_LAPIS_ORE,
+        Blocks.DEEPSLATE_DIAMOND_ORE,Blocks.DEEPSLATE_EMERALD_ORE);
     private static final Map<Item,Item> ITEMS=new IdentityHashMap<>();
     private static final Map<Block,Block> BLOCKS=new IdentityHashMap<>();
     private static final Map<ServerLevel,Set<Container>> CONTAINERS=new IdentityHashMap<>();
     public static boolean removed(Item item){return ITEMS.containsKey(item)||item==Items.STONE_PICKAXE;}
     public static boolean retiredOre(Item item){
-        if(!(item instanceof BlockItem block))return false;
-        var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block.getBlock());
-        return id.getNamespace().equals("minecraft")&&(block.getBlock()==Blocks.IRON_ORE||id.getPath().startsWith("deepslate_")&&id.getPath().endsWith("_ore"));
+        return item instanceof BlockItem block && (block.getBlock()==Blocks.IRON_ORE || RETIRED_DEEP.contains(block.getBlock()));
     }
     public static boolean replaced(BlockState state){return BLOCKS.containsKey(state.getBlock());}
     private static void block(Block from,Block to){BLOCKS.put(from,to);if(from.asItem()!=Items.AIR)ITEMS.put(from.asItem(),to.asItem());}
@@ -62,8 +63,7 @@ public final class VanillaReplacements {
         BLOCKS.put(Geology.ORES.get("quartz_vein"),Geology.ROCKS.get("granite"));ITEMS.put(Geology.ORES.get("quartz_vein").asItem(),Items.QUARTZ);
         block(Blocks.IRON_ORE,Geology.ORES.get("hematite_ore"));
         block(Geology.ORES.get("copper_vein"),Blocks.COPPER_ORE);
-        for(var ore:List.of(Blocks.DEEPSLATE_COAL_ORE,Blocks.DEEPSLATE_COPPER_ORE,Blocks.DEEPSLATE_IRON_ORE,Blocks.DEEPSLATE_GOLD_ORE,
-            Blocks.DEEPSLATE_REDSTONE_ORE,Blocks.DEEPSLATE_LAPIS_ORE,Blocks.DEEPSLATE_DIAMOND_ORE,Blocks.DEEPSLATE_EMERALD_ORE))block(ore,Blocks.DEEPSLATE);
+        for(var ore:RETIRED_DEEP)block(ore,Blocks.DEEPSLATE);
         net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(net.minecraft.resources.Identifier.parse("primitive_survival:no_vanilla_structural_features"))
             .add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),context->{
                 var generation=context.getGenerationSettings();for(var step:net.minecraft.world.level.levelgen.GenerationStep.Decoration.values())for(var feature:List.copyOf(generation.getFeatures(step))){

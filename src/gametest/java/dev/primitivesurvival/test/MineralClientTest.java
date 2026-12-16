@@ -23,18 +23,33 @@ import net.minecraft.world.phys.*;
 public final class MineralClientTest implements FabricClientGameTest {
     private static void check(boolean yes,String message){if(!yes)throw new AssertionError(message);}
     static BlockPos natural(ServerLevel world,GeologyPlan.Ore rule){
+        return natural(world,rule,rule.id());
+    }
+    static BlockPos natural(ServerLevel world,GeologyPlan.Ore rule,String expected){
+        var searched=new HashSet<net.minecraft.world.level.ChunkPos>();
         long seed=world.getSeed();var generator=world.getChunkSource().getGenerator();var random=world.getChunkSource().randomState();
         for(int radius=0;radius<=72;radius++)for(int rx=-radius;rx<=radius;rx++)for(int rz=-radius;rz<=radius;rz++){
             if(Math.max(Math.abs(rx),Math.abs(rz))!=radius)continue;
             for(var vein:GeologyPlan.regionDeposits(seed,rx,rz,List.of(rule),0))for(int i=1;i<16;i++){
                 double t=i/16.0;int x=(int)Math.round(vein.ax()+(vein.bx()-vein.ax())*t),y=(int)Math.round(vein.ay()+(vein.by()-vein.ay())*t),z=(int)Math.round(vein.az()+(vein.bz()-vein.az())*t);
+                if(expected.equals("minecraft:redstone_ore") && y < -2)continue;
                 if(!vein.contains(x,y,z)||!GeologyPlan.oreHost(rule.id(),GeologyPlan.column(seed,x,z,Volcanoes.settings()).at(y)))continue;
                 if(generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,world,random)<y+4)continue;
-                var at=new BlockPos(x,y,z);world.getChunk(x>>4,z>>4);
-                if(BuiltInRegistries.BLOCK.getKey(world.getBlockState(at).getBlock()).toString().equals(rule.id()))return at;
+                var at=new BlockPos(x,y,z);
+                if(expected.equals("minecraft:redstone_ore")){
+                    // The pocket sampler can choose cells away from the center line at the stone boundary.
+                    var cp=net.minecraft.world.level.ChunkPos.containing(at);
+                    if(!searched.add(cp))continue;
+                    var chunk=world.getChunkAt(at);
+                    for(var cell:BlockPos.betweenClosed(cp.getMinBlockX(),-8,cp.getMinBlockZ(),cp.getMinBlockX()+15,8,cp.getMinBlockZ()+15))
+                        if(chunk.getBlockState(cell).is(Blocks.REDSTONE_ORE))return cell.immutable();
+                    continue;
+                }
+                world.getChunk(x>>4,z>>4);
+                if(BuiltInRegistries.BLOCK.getKey(world.getBlockState(at).getBlock()).toString().equals(expected))return at;
             }
         }
-        throw new AssertionError("No naturally generated host intersection for "+rule.id());
+        throw new AssertionError("No naturally generated host intersection for "+expected);
     }
     private static void open(ServerLevel world,net.minecraft.server.level.ServerPlayer p,BlockPos at){
         world.getBlockState(at).useWithoutItem(world,p,new BlockHitResult(Vec3.atCenterOf(at),Direction.UP,at,false));

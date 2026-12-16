@@ -638,7 +638,7 @@ public final class DimensionGameTests {
                 && (next==null || next.is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS) && next.getValue(StairBlock.FACING)==dir)
                 && PiglinCitadel.masonry(after.getX(),y+2,after.getZ())==null,"Exit "+at);
         }
-        check(h,steps==8*8*3+4*2*3*2+4*2*15+2*2*16,"All multi-lane stair runs "+steps);
+        check(h,steps==4*2*15+2*2*16,"All multi-lane stair runs "+steps);
         h.succeed();
     }
 
@@ -659,11 +659,16 @@ public final class DimensionGameTests {
                 check(h,PiglinCitadel.masonry(side*d,y,0)==null && PiglinCitadel.masonry(0,y,side*d)==null,
                     "All four gates lead to the keep");
             }
-            for(int i=0;i<8;i++){
-                int z=12+i;
-                check(h,PiglinCitadel.masonry(10,i+1,side*z).is(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS)
-                    && PiglinCitadel.masonry(10,i+3,side*z)==null,"Wall stairs and clearance");
-            }
+            for(int d=12;d<=19;d++)for(int t=9;t<=11;t++)for(int y=1;y<=8;y++)
+                check(h,(PiglinCitadel.masonry(t,y,side*d)==null || y==1 && PiglinCitadel.masonry(t,y,side*d).is(Blocks.NETHER_WART))
+                    && PiglinCitadel.masonry(side*d,y,t)==null,"Open courtyard and crops");
+            for(int lane=21;lane<=22;lane++)for(int offset=-lane;offset<=lane;offset++)
+                for(var pos:List.of(new BlockPos(lane*side,8,offset),new BlockPos(offset,8,lane*side))) {
+                    var floor=PiglinCitadel.masonry(pos.getX(),8,pos.getZ());
+                    check(h,floor!=null && !(floor.getBlock() instanceof StairBlock)
+                        && PiglinCitadel.masonry(pos.getX(),9,pos.getZ())==null
+                        && PiglinCitadel.masonry(pos.getX(),10,pos.getZ())==null,"Continuous wall circuit "+pos);
+                }
         }
         h.succeed();
     }
@@ -672,6 +677,13 @@ public final class DimensionGameTests {
         var w=h.getLevel();
         check(h,DimensionStructures.allowed(BuiltinStructures.STRONGHOLD,Level.OVERWORLD) &&
             !DimensionStructures.allowed(BuiltinStructures.VILLAGE_PLAINS,Level.OVERWORLD),"Only ruins");
+        for(var torch:List.of(Blocks.TORCH,Blocks.WALL_TORCH,Blocks.SOUL_TORCH,Blocks.SOUL_WALL_TORCH,
+                Torches.STANDING,Torches.WALL,Blocks.REDSTONE_TORCH,Blocks.REDSTONE_WALL_TORCH)) {
+            var state=torch.defaultBlockState();
+            DimensionStructures.place(BuiltinStructures.STRONGHOLD,()->check(h,
+                DimensionStructures.prepare(state).isAir(),"No generated stronghold torch "+torch));
+            check(h,DimensionStructures.prepare(state).isAir(),"No torch in other generated terrain "+torch);
+        }
         var pos=h.absolutePos(new BlockPos(3,200,2));
         DimensionStructures.place(BuiltinStructures.FORTRESS,()->DimensionStructures.record(w,pos,Blocks.NETHER_BRICKS.defaultBlockState()));
         check(h,DimensionStructures.owned(w.getChunkAt(pos),pos) && !DimensionStructures.owned(w.getChunkAt(pos),pos.above()),"Only actual writes");

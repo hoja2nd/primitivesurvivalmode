@@ -16,7 +16,9 @@ for name,hosts in HOSTS.items():
 
 for name in NATIVE:
     # Native IDs, ore grains, drops, XP and item behavior all stay vanilla.
-    write(f'assets/minecraft/models/block/{name}.json',{'parent':'minecraft:block/cube_all','textures':{'all':'primitive_survival:block/vanilla_'+name}})
+    # Nether quartz uses the active pack's native netherrack matrix.
+    texture='minecraft:block/nether_quartz_ore' if name=='nether_quartz_ore' else 'primitive_survival:block/vanilla_'+name
+    write(f'assets/minecraft/models/block/{name}.json',{'parent':'minecraft:block/cube_all','textures':{'all':texture}})
 
 # Deposit rules, including redstone, live in geology/default.json and are independent of models.
 print(f'ORE_REVISION_RESOURCES_OK: {len(HOSTS)} hosted deposits, {len(NATIVE)} unchanged native ore IDs')

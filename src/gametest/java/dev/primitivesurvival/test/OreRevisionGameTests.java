@@ -23,7 +23,7 @@ public final class OreRevisionGameTests {
         var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);
         new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));return p;
     }
-    private static final List<Block> DEEP=List.of(Blocks.DEEPSLATE_COAL_ORE,Blocks.DEEPSLATE_COPPER_ORE,Blocks.DEEPSLATE_IRON_ORE,Blocks.DEEPSLATE_GOLD_ORE,Blocks.DEEPSLATE_REDSTONE_ORE,Blocks.DEEPSLATE_LAPIS_ORE,Blocks.DEEPSLATE_DIAMOND_ORE,Blocks.DEEPSLATE_EMERALD_ORE);
+    private static final List<Block> DEEP=List.of(Blocks.DEEPSLATE_COAL_ORE,Blocks.DEEPSLATE_COPPER_ORE,Blocks.DEEPSLATE_IRON_ORE,Blocks.DEEPSLATE_GOLD_ORE,Blocks.DEEPSLATE_LAPIS_ORE,Blocks.DEEPSLATE_DIAMOND_ORE,Blocks.DEEPSLATE_EMERALD_ORE);
     @GameTest public void distillerUsesRealBlockItemPlacementBeforeHearthMenuInBothHands(GameTestHelper h){
         var p=player(h);var world=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));
         for(var hand:InteractionHand.values()){
@@ -60,6 +60,26 @@ public final class OreRevisionGameTests {
             && !VanillaReplacements.retiredOre(Items.REDSTONE_ORE),"One active redstone deposit and no stone substitution");
         check(h,Geology.rules().stream().noneMatch(r->r.id().equals("minecraft:iron_ore")||r.id().startsWith("minecraft:deepslate_")),"World generation contains no retired ore rule");h.succeed();
     }
+    @GameTest public void bothRedstoneVariantsSurviveMigrationAndShareOnePocket(GameTestHelper h){
+        var w=h.getLevel();var at=h.absolutePos(new BlockPos(2,3,2));var p=player(h);
+        for(var ore:List.of(Blocks.REDSTONE_ORE,Blocks.DEEPSLATE_REDSTONE_ORE)){
+            var state=ore.defaultBlockState().setValue(BlockStateProperties.LIT,true);
+            w.setBlock(at,state,3);
+            VanillaReplacements.migrate(w,w.getChunkAt(at));
+            check(h,w.getBlockState(at).equals(state) && !VanillaReplacements.retiredOre(ore.asItem())
+                && !VanillaReplacements.removed(ore.asItem()),"Preserve lit ore and inventory "+ore);
+            var drops=Block.getDrops(state,w,at,null,p,new ItemStack(Items.IRON_PICKAXE));
+            check(h,drops.size()==1 && drops.getFirst().is(Items.REDSTONE)
+                && drops.getFirst().getCount()>=4 && drops.getFirst().getCount()<=5,"Native dust yield "+ore);
+            check(h,dev.primitivesurvival.MiningRules.stoneAllowed(state),"Stone hammer admission "+ore);
+        }
+        w.setBlock(at.east(),Blocks.REDSTONE_ORE.defaultBlockState(),3);
+        for(var ore:List.of(Blocks.REDSTONE_ORE,Blocks.DEEPSLATE_REDSTONE_ORE)){
+            check(h,!Geology.pocketFits(w,at.west(),ore.defaultBlockState(),2,false)
+                && Geology.pocketFits(w,at.west(),ore.defaultBlockState(),3,false),"One shared limit across the boundary");
+        }
+        h.succeed();
+    }
     @GameTest public void savedDeepslateOresMigrateToPlainRockWithoutRemovingDeepslate(GameTestHelper h){
         var world=h.getLevel();var at=h.absolutePos(new BlockPos(1,2,1));var chunk=world.getChunkAt(at);int y=at.getY();
         var section=chunk.getSection(chunk.getSectionIndex(y));
@@ -85,6 +105,8 @@ public final class OreRevisionGameTests {
         // legitimate deposit; require every other cell to retain deepslate, not become stone.
         var validDeposits=Geology.rules().stream().filter(r->GeologyPlan.oreHost(r.id(),GeologyPlan.STONE)).map(r->net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse(r.id()))).collect(java.util.stream.Collectors.toSet());
         check(h,protectedCells.stream().anyMatch(p->world.getBlockState(p).is(Blocks.DEEPSLATE)),"Fixture still exercises actual preserved ordinary deepslate");
+        validDeposits.remove(Blocks.REDSTONE_ORE);
+        validDeposits.add(Blocks.DEEPSLATE_REDSTONE_ORE);
         check(h,protectedCells.stream().allMatch(p->{var state=world.getBlockState(p);return state.is(Blocks.DEEPSLATE)||validDeposits.contains(state.getBlock())&&(!state.hasProperty(Geology.ORE_HOST)||state.getValue(Geology.ORE_HOST)==GeologyPlan.STONE);}),"Ordinary deepslate remains outside valid stone-hosted deposits; no background rock replacement");
         for(var name:List.of("cassiterite_ore","cinnabar_ore","quartz_vein")){
             var state=Geology.ORES.get(name).defaultBlockState().setValue(Geology.ORE_HOST,GeologyPlan.HORNFELS);

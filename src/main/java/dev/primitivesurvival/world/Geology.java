@@ -212,11 +212,16 @@ public final class Geology {
             return true;
         }
         private static boolean exposed(net.minecraft.world.level.BlockGetter world,BlockPos pos){for(var face:Direction.values()){var other=world.getBlockState(pos.relative(face));if(!other.isSolid()&&other.getFluidState().isEmpty())return true;}return false;}
+        // Select the host variant only after the shared vein has been sampled and capped.
+        private static BlockState hostVariant(net.minecraft.world.level.chunk.ChunkAccess chunk,BlockPos at,BlockState ore) {
+            return ore.is(Blocks.REDSTONE_ORE) && chunk.getBlockState(at).is(Blocks.DEEPSLATE)
+                ? Blocks.DEEPSLATE_REDSTONE_ORE.defaultBlockState() : ore;
+        }
         private synchronized void placePockets(WorldGenLevel world,net.minecraft.world.level.chunk.ChunkAccess chunk,Map<BlockPos,BlockState> deposits,int period){
             var groups=new LinkedHashMap<String,List<OrePocketPlan.Point>>();var limits=new HashMap<String,Integer>();
             for(var entry:deposits.entrySet()){
                 var at=entry.getKey();String id=BuiltInRegistries.BLOCK.getKey(entry.getValue().getBlock()).toString();int cap=pocketCaps.getOrDefault(id,0);
-                if(cap==0){chunk.setBlockState(at,entry.getValue(),2);continue;}
+                if(cap==0){chunk.setBlockState(at,hostVariant(chunk,at,entry.getValue()),2);continue;}
                 // Surface and underground share one pocket. Different species can retain
                 // separate visible pockets in a cell, but may never merge into a larger gem pile.
                 String group=id+":"+Math.floorDiv(at.getY(),16);
@@ -231,12 +236,17 @@ public final class Geology {
                 var state=deposits.get(new BlockPos(first.x(),first.y(),first.z()));int maximum=limits.get(group.getKey());
                 candidates=candidates.stream().filter(p->pocketFits(world,new BlockPos(p.x(),p.y(),p.z()),state,maximum,gem)).toList();
                 for(var point:OrePocketPlan.select(candidates,maximum,world.getSeed()^group.getKey().hashCode(),period)){
-                    var at=new BlockPos(point.x(),point.y(),point.z());if(pocketFits(world,at,deposits.get(at),maximum,gem))chunk.setBlockState(at,deposits.get(at),2);
+                    var at=new BlockPos(point.x(),point.y(),point.z());
+                    var ore=deposits.get(at);
+                    if(pocketFits(world,at,ore,maximum,gem))chunk.setBlockState(at,hostVariant(chunk,at,ore),2);
                 }
             }
         }
         private static boolean surfaceHost(BlockState state){return state.getFluidState().isEmpty()&&state.isSolid()&&
             (host(state)||state.is(BlockTags.DIRT)||state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)||state.is(Blocks.GRAVEL));}
+    }
+    private static Block depositType(BlockState state) {
+        return state.is(Blocks.DEEPSLATE_REDSTONE_ORE) ? Blocks.REDSTONE_ORE : state.getBlock();
     }
     /** Check the final connected component, including earlier cells/chunks and other gem species. */
     public static boolean pocketFits(net.minecraft.world.level.BlockGetter world,BlockPos at,BlockState state,int maximum,boolean gem){
@@ -246,7 +256,7 @@ public final class Geology {
             for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++)for(int dz=-1;dz<=1;dz++){
                 int distance=Math.abs(dx)+Math.abs(dy)+Math.abs(dz);if(distance==0||!gem&&distance!=1)continue;
                 var next=p.offset(dx,dy,dz);if(seen.contains(next))continue;var other=world.getBlockState(next);
-                if(gem?!gemBlocks.contains(other.getBlock()):!other.is(state.getBlock()))continue;
+                if(gem?!gemBlocks.contains(other.getBlock()):depositType(other)!=depositType(state))continue;
                 seen.add(next);if(seen.size()>maximum)return false;queue.add(next);
             }
         }return true;

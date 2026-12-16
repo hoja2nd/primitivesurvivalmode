@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class NaturalSpawnMixin {
     @Inject(method="checkSpawnRules",at=@At("RETURN"),cancellable=true)
     private static <T extends Entity> void primitive$spacing(EntityType<T> type,ServerLevelAccessor world,EntitySpawnReason reason,BlockPos pos,RandomSource random,CallbackInfoReturnable<Boolean> cir){
-        if (cir.getReturnValue() && !dev.primitivesurvival.dimensions.NetherPopulation.hasRoom(world.getLevel(),type,reason,pos,random))
+        if (cir.getReturnValue() && !dev.primitivesurvival.dimensions.NetherPopulation.hasRoom(world,type,reason,pos,random))
             cir.setReturnValue(false);
     }
     @Inject(method="checkSpawnRules",at=@At("HEAD"),cancellable=true)
