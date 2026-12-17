@@ -4,6 +4,10 @@
     {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_written","sprite":"primitive_survival:block/record_shelf/clay_tablet_written"},
     {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_fired","sprite":"primitive_survival:block/record_shelf/clay_tablet_fired"},
     {"type":"minecraft:single","resource":"primitive_survival:item/clay_tablet_fired_written","sprite":"primitive_survival:block/record_shelf/clay_tablet_fired_written"},
-    {"type":"minecraft:paletted_permutations","textures":["minecraft:block/furnace_front_on","primitive_survival:block/small_hearth_front_on","primitive_survival:block/large_hearth_front_on"],"palette_key":"primitive_survival:hearth_flame","permutations":{"soul":"primitive_survival:hearth_soul"}}
+    {"type":"minecraft:paletted_permutations","textures":["minecraft:block/furnace_front_on"],"palette_key":"primitive_survival:hearth_flame","permutations":{"soul":"primitive_survival:hearth_soul"}},
+    {"type":"minecraft:single","resource":"primitive_survival:hearth/small_hearth_front_on","sprite":"primitive_survival:block/small_hearth_front_on"},
+    {"type":"minecraft:single","resource":"primitive_survival:hearth/small_hearth_front_on_soul","sprite":"primitive_survival:block/small_hearth_front_on_soul"},
+    {"type":"minecraft:single","resource":"primitive_survival:hearth/large_hearth_front_on","sprite":"primitive_survival:block/large_hearth_front_on"},
+    {"type":"minecraft:single","resource":"primitive_survival:hearth/large_hearth_front_on_soul","sprite":"primitive_survival:block/large_hearth_front_on_soul"}
   ]
 }

@@ -1,5 +1,7 @@
 package dev.primitivesurvival.metallurgy;
 
+import net.minecraft.core.particles.ParticleTypes;
+import dev.primitivesurvival.furnace.NetherHeat;
 import dev.primitivesurvival.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.*;
@@ -35,9 +37,9 @@ public final class Facilities {
     public static final class FacilityBlock extends BaseEntityBlock {
         public final int station;
         public FacilityBlock(int station,BlockBehaviour.Properties properties) {
-            super(properties); this.station = station; registerDefaultState(stateDefinition.any().setValue(dev.primitivesurvival.furnace.NetherHeat.SOUL,false).setValue(BlockStateProperties.LIT,false).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+            super(properties); this.station = station; registerDefaultState(stateDefinition.any().setValue(NetherHeat.SOUL,false).setValue(BlockStateProperties.LIT,false).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
         }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(BlockStateProperties.LIT,BlockStateProperties.HORIZONTAL_FACING,dev.primitivesurvival.furnace.NetherHeat.SOUL); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(BlockStateProperties.LIT,BlockStateProperties.HORIZONTAL_FACING,NetherHeat.SOUL); }
         @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
             return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,context.getHorizontalDirection().getOpposite());
         }
@@ -62,8 +64,24 @@ public final class Facilities {
             return world.isClientSide() ? null : createTickerHelper(type,TYPE,FacilityBlockEntity::tick);
         }
         @Override public void animateTick(BlockState state,Level world,BlockPos pos,net.minecraft.util.RandomSource random){
-            if(!state.getValue(BlockStateProperties.LIT)||world.getBlockState(pos.above()).is(Distiller.BLOCK)||world.getBlockState(pos.above()).is(dev.primitivesurvival.brewing.Brewing.STILL))return;
-            world.addParticle(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,pos.getX()+.5,pos.getY()+1.02,pos.getZ()+.5,0,.035,0);
+            if(!state.getValue(BlockStateProperties.LIT))return;
+            if(station!=SMALL && station!=LARGE){
+                var above=world.getBlockState(pos.above());
+                if(!above.is(Distiller.BLOCK) && !above.is(dev.primitivesurvival.brewing.Brewing.STILL))
+                    world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,pos.getX()+.5,pos.getY()+1.02,pos.getZ()+.5,0,.035,0);
+                return;
+            }
+            boolean small=station==SMALL;
+            if(random.nextInt(small?2:3)==0)return;
+            var facing=state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            // Keep particle centers inside the lit opening, just in front of the block face.
+            // Texture coordinates: small x=4..11, y=9..13; large x=5..10, y=8..12.
+            double across=(random.nextDouble()-.5)*(small?4:3)/16.0;
+            double x=pos.getX()+.5+facing.getStepX()*.52+facing.getStepZ()*across;
+            double z=pos.getZ()+.5+facing.getStepZ()*.52-facing.getStepX()*across;
+            double y=pos.getY()+((small?4.0:4.75)+random.nextDouble())/16.0;
+            world.addParticle(ParticleTypes.SMOKE,x,y,z,0,0,0);
+            world.addParticle(state.getValue(NetherHeat.SOUL)?ParticleTypes.SOUL_FIRE_FLAME:ParticleTypes.FLAME,x,y,z,0,0,0);
         }
     }
 }

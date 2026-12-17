@@ -133,7 +133,7 @@ loom.runs.named('clientGameTest') {
     if(project.findProperty('beta1Test')=='worldgen') vmArg '-Dprimitive.settlementAudit=true'
     if(project.findProperty('beta1Test')=='archery') vmArg '-Dprimitive.yewAudit=true'
     if(project.findProperty('beta1Test')=='pen') vmArg '-Dprimitive.repairPenOnly=true'
-    if(!project.hasProperty('appearanceTest')&&(!project.hasProperty('survivalPolishTest')||project.findProperty('survivalPolishTest') in ['remaining','branches','tackle'])) vmArg '-Dprimitive.skipAppearanceScreen=true'
+    if(!project.hasProperty('appearanceTest')&&(!project.hasProperty('survivalPolishTest')||project.findProperty('survivalPolishTest') in ['remaining','branches','tackle','hearthfire'])) vmArg '-Dprimitive.skipAppearanceScreen=true'
     if(project.hasProperty('landAnimalTest')) vmArg '-Dprimitive.landAnimalPhase='+project.findProperty('landAnimalTest')
     vmArg '-Dfabric.noGui=true'
     if(project.findProperty('territoryTest') == 'memory') vmArg '-Dprimitive.territoryMemoryOnly=true'
@@ -502,6 +502,7 @@ tasks.named('processGametestResources') {
             if(project.findProperty('survivalPolishTest')=='remaining') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeCleanupClientTest','dev.primitivesurvival.test.SurfaceRotationClientTest']
             if(project.findProperty('survivalPolishTest')=='appearance') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.AppearanceClientTest']
             if(project.findProperty('survivalPolishTest')=='branches') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SurfaceRotationClientTest']
+            if(project.findProperty('survivalPolishTest')=='hearthfire') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.HearthFireClientTest']
             if(project.findProperty('survivalPolishTest')=='tackle') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Tackle2887ClientTest']
             if(project.findProperty('survivalPolishTest')=='difficulty') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.PrimitiveDifficultyClientTest']
             metadata.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
