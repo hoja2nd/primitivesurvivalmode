@@ -79,13 +79,23 @@ public final class PrimitiveDifficultyClientTest implements FabricClientGameTest
         var sites=plan.sites().places();
         check(!sites.containsKey("laboratory_portal")&&sites.keySet().containsAll(List.of("laboratory_research","laboratory_spirit_still","laboratory_distiller","laboratory_goods")),"Research preserved");
         check(plan.blocks().values().stream().noneMatch(state->state.is(Blocks.ENCHANTING_TABLE)||state.is(dev.primitivesurvival.world.Geology.ROCKS.get("obsidian"))),"No research frame");
-        for(int i=1;i<=40;i++){
+        int sixHerbStock=0;
+        for(int i=1;i<=128;i++){
             var seller=Tribes.TYPES.get("pale_tribesman").create(level,EntitySpawnReason.COMMAND);
             seller.setUUID(new UUID(0,i));
             seller.configure(UUID.randomUUID(),"pale",player.blockPosition(),false);
-            for(int j=0;j<seller.stock().getContainerSize();j++)check(!EraContent.hidden(seller.stock().getItem(j)),"No supernatural trade");
+            for(int j=0;j<seller.stock().getContainerSize();j++){
+                var bottle=seller.stock().getItem(j);
+                check(!EraContent.hidden(bottle),"No supernatural trade");
+                var dose=bottle.get(ModComponents.HERBAL_DOSE);
+                if(dose!=null&&dose.herbs().size()==6){
+                    check(bottle.is(dev.primitivesurvival.brewing.BrewingItems.ULTIMATE),"Primitive six-herb stock");
+                    sixHerbStock++;
+                }
+            }
             seller.discard();
         }
+        check(sixHerbStock>0,"Six-herb pale stock remains available");
         RecipeLessons.read(player,RecipeLessons.NETHER_FLASK.tablet());
         check(!RecipeKnowledge.hasLesson(player,RecipeLessons.NETHER_FLASK),"Blocked lesson");
         var catalog=RecipeCatalog.forLevel(level);
@@ -115,7 +125,7 @@ public final class PrimitiveDifficultyClientTest implements FabricClientGameTest
         check(dose!=null&&dose.herbs().size()==6&&dose.effects().stream().noneMatch(e->e.id().equals("minecraft:fire_resistance")),"Six herbs only "+result);
         check(HandCrafting.craft(player,id,1,Map.of(),false).equals("crafted:1"),"Craft the six herb potion");
         player.inventoryMenu.setCarried(ItemStack.EMPTY);
-        PrimitiveSurvival.LOGGER.info("PRIMITIVE_CONTENT_OK seed=42 travel=2 sellers=40 ores=2 sixHerbs=true");
+        PrimitiveSurvival.LOGGER.info("PRIMITIVE_CONTENT_OK seed=42 travel=2 sellers=128 ores=2 sixHerbs=true");
     }
 
     private static void legacy(TestWorldSave save,Choice expected){

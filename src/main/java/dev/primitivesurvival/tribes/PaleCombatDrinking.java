@@ -17,7 +17,19 @@ final class PaleCombatDrinking {
     PaleCombatDrinking(TribeNpc npc){this.npc=npc;}
     boolean active(){return active;}
     private SimpleContainer inventory(){return bag==1?npc.cargo:npc.stock();}
-    void beforeTick(){if(active&&npc.pale()&&npc.level() instanceof ServerLevel&&npc.isAlive()&&!npc.isUsingItem()&&npc.getMainHandItem().getItem() instanceof HerbalDrinkItem)npc.startUsingItem(InteractionHand.MAIN_HAND);}
+    static boolean hasNetherHerb(ItemStack bottle){
+        var dose=bottle.get(ModComponents.HERBAL_DOSE);
+        return dose!=null && dose.herbs().contains("nether_wart");
+    }
+    void beforeTick(){
+        if(!active||!npc.pale()||!(npc.level() instanceof ServerLevel)||!npc.isAlive())return;
+        if(hasNetherHerb(npc.getMainHandItem())){
+            // A legacy save may have stopped mid-drink. Let afterTick restore the untouched bottle.
+            if(npc.isUsingItem())npc.stopUsingItem();
+            return;
+        }
+        if(!npc.isUsingItem()&&npc.getMainHandItem().getItem() instanceof HerbalDrinkItem)npc.startUsingItem(InteractionHand.MAIN_HAND);
+    }
     void afterTick(){
         if(!npc.pale()||!(npc.level() instanceof ServerLevel w)||!npc.isAlive())return;
         if(active){
@@ -27,7 +39,7 @@ final class PaleCombatDrinking {
         long now=w.getGameTime();if(now<next||npc.isNoAi()||npc.trading()||npc.isUsingItem()||!npc.validTarget(npc.getTarget()))return;next=now+20;
         var bags=new SimpleContainer[]{npc.stock(),npc.cargo};
         for(int b=0;b<bags.length;b++)for(int i=0;i<bags[b].getContainerSize();i++){
-            var bottle=bags[b].getItem(i);if(!(bottle.getItem() instanceof HerbalDrinkItem)||!useful(bottle))continue;
+            var bottle=bags[b].getItem(i);if(!(bottle.getItem() instanceof HerbalDrinkItem)||hasNetherHerb(bottle)||!useful(bottle))continue;
             bag=b;slot=i;bags[b].setItem(i,npc.getMainHandItem());npc.setItemSlot(EquipmentSlot.MAINHAND,bottle);active=true;npc.getNavigation().stop();npc.startUsingItem(InteractionHand.MAIN_HAND);return;
         }
     }

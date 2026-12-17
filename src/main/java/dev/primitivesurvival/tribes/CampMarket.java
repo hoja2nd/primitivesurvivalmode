@@ -5,6 +5,8 @@ import dev.primitivesurvival.dimensions.PiglinMarket;
 import dev.primitivesurvival.ModComponents;
 import dev.primitivesurvival.ModItems;
 import dev.primitivesurvival.brewing.BrewingItems;
+import dev.primitivesurvival.brewing.BrewingData;
+import dev.primitivesurvival.difficulty.PrimitiveDifficulty;
 import dev.primitivesurvival.combat.Archery;
 import dev.primitivesurvival.metallurgy.Minerals;
 import dev.primitivesurvival.crafting.RecipeLessons;
@@ -96,13 +98,17 @@ public final class CampMarket {
             var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(o.item()));
             int count=Math.max(1,Math.min(item.getDefaultMaxStackSize(),o.count()*(1+r.nextInt(3))));
             if(npc.pale()&&item==BrewingItems.STIMULANT){
-                var masks=new ArrayList<Integer>();for(int m=1;m<64;m++)masks.add(m);Collections.shuffle(masks,r);
-                var herbs=List.of("chili","tea","coca","ginseng","willow","reishi");
+                var herbs=BrewingData.ultimateHerbs(true);
+                int full=(1<<herbs.size())-1;
+                var masks=new ArrayList<Integer>();for(int m=1;m<=full;m++)masks.add(m);Collections.shuffle(masks,r);
                 for(int bottle=0;bottle<count&&slot<STOCK_LIMIT;bottle++){
-                    int mask=masks.get(bottle);var ingredients=new ArrayList<String>();for(int h=0;h<6;h++)if((mask&(1<<h))!=0)ingredients.add(herbs.get(h));
-                    if(mask==63&&!dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(npc.level()))ingredients.add("nether_wart");
-                    var drink=new ItemStack(mask==63?BrewingItems.ULTIMATE:BrewingItems.STIMULANT);
-                    drink.set(ModComponents.HERBAL_DOSE,dev.primitivesurvival.brewing.BrewingData.dose(ingredients));stock.setItem(slot++,drink);
+                    int mask=masks.get(bottle);
+                    var ingredients=new ArrayList<String>();
+                    for(int h=0;h<herbs.size();h++)if((mask&(1<<h))!=0)ingredients.add(herbs.get(h));
+                    boolean ultimate=mask==full && PrimitiveDifficulty.realistic(npc.level());
+                    var drink=new ItemStack(ultimate?BrewingItems.ULTIMATE:BrewingItems.STIMULANT);
+                    drink.set(ModComponents.HERBAL_DOSE,BrewingData.dose(ingredients));
+                    stock.setItem(slot++,drink);
                 }
             }else stock.setItem(slot++,new ItemStack(item,count));
         }
@@ -182,6 +188,9 @@ public final class CampMarket {
         return judgement(npc,give,take,null);
     }
     public static int judgement(TradePartner npc,Container give,Container take,net.minecraft.world.entity.player.Player player){
+        if(npc instanceof TribeNpc tribe && tribe.pale()){
+            for(int i=0;i<give.getContainerSize();i++)if(PaleCombatDrinking.hasNetherHerb(give.getItem(i)))return 2;
+        }
         var tutorial=dev.primitivesurvival.tutorial.TutorialFinale.judgement(npc,give,take,player);if(tutorial!=null)return tutorial;
         if(give.isEmpty()&&take.isEmpty())return 0;
         if (npc instanceof PiglinMarket.Partner) {
