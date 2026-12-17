@@ -1,36 +1,20 @@
 {
-  "variants": {
-    "rotation=0": {
-      "model": "primitive_survival:block/stone_pebbles",
-      "y": 0
-    },
-    "rotation=1": {
-      "model": "primitive_survival:block/stone_pebbles_diagonal",
-      "y": 0
-    },
-    "rotation=2": {
-      "model": "primitive_survival:block/stone_pebbles",
-      "y": 90
-    },
-    "rotation=3": {
-      "model": "primitive_survival:block/stone_pebbles_diagonal",
-      "y": 90
-    },
-    "rotation=4": {
-      "model": "primitive_survival:block/stone_pebbles",
-      "y": 180
-    },
-    "rotation=5": {
-      "model": "primitive_survival:block/stone_pebbles_diagonal",
-      "y": 180
-    },
-    "rotation=6": {
-      "model": "primitive_survival:block/stone_pebbles",
-      "y": 270
-    },
-    "rotation=7": {
-      "model": "primitive_survival:block/stone_pebbles_diagonal",
-      "y": 270
-    }
-  }
+  "multipart": [
+    {"when": {"rotation": "0"}, "apply": {"model": "primitive_survival:block/stone_pebbles", "y": 0}},
+    {"when": {"rotation": "1"}, "apply": {"model": "primitive_survival:block/stone_pebbles_diagonal", "y": 0}},
+    {"when": {"rotation": "2"}, "apply": {"model": "primitive_survival:block/stone_pebbles", "y": 90}},
+    {"when": {"rotation": "3"}, "apply": {"model": "primitive_survival:block/stone_pebbles_diagonal", "y": 90}},
+    {"when": {"rotation": "4"}, "apply": {"model": "primitive_survival:block/stone_pebbles", "y": 180}},
+    {"when": {"rotation": "5"}, "apply": {"model": "primitive_survival:block/stone_pebbles_diagonal", "y": 180}},
+    {"when": {"rotation": "6"}, "apply": {"model": "primitive_survival:block/stone_pebbles", "y": 270}},
+    {"when": {"rotation": "7"}, "apply": {"model": "primitive_survival:block/stone_pebbles_diagonal", "y": 270}},
+    {"when": {"flame": "1"}, "apply": {"model": "minecraft:block/fire_side0", "y": 0}},
+    {"when": {"flame": "1"}, "apply": {"model": "minecraft:block/fire_side0", "y": 90}},
+    {"when": {"flame": "1"}, "apply": {"model": "minecraft:block/fire_side0", "y": 180}},
+    {"when": {"flame": "1"}, "apply": {"model": "minecraft:block/fire_side0", "y": 270}},
+    {"when": {"flame": "2"}, "apply": {"model": "minecraft:block/soul_fire_side0", "y": 0}},
+    {"when": {"flame": "2"}, "apply": {"model": "minecraft:block/soul_fire_side0", "y": 90}},
+    {"when": {"flame": "2"}, "apply": {"model": "minecraft:block/soul_fire_side0", "y": 180}},
+    {"when": {"flame": "2"}, "apply": {"model": "minecraft:block/soul_fire_side0", "y": 270}}
+  ]
 }

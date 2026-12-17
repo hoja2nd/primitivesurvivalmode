@@ -16,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class PebbleBlock extends Block {
+public final class PebbleBlock extends SurfaceCoverBlock {
     static final VoxelShape PEBBLE_SHAPE = Block.box(4, 0, 5, 12, 3, 11);
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty ROTATION=net.minecraft.world.level.block.state.properties.IntegerProperty.create("rotation",0,7);
     private final Item pebble;
@@ -25,7 +25,7 @@ public final class PebbleBlock extends Block {
     public PebbleBlock(Item pebble, BlockBehaviour.Properties properties) { this(pebble, 1, PEBBLE_SHAPE, properties); }
     public PebbleBlock(Item item, int count, VoxelShape shape, BlockBehaviour.Properties properties) {
         super(properties); this.pebble = item; this.count = count;
-        registerDefaultState(stateDefinition.any().setValue(ROTATION,0));
+        registerDefaultState(stateDefinition.any().setValue(ROTATION,0).setValue(FLAME,0));
         for(int n=0;n<8;n++){
             double angle=Math.toRadians(n*45),cos=Math.cos(angle),sin=Math.sin(angle);
             var rotated=net.minecraft.world.phys.shapes.Shapes.empty();
@@ -40,7 +40,7 @@ public final class PebbleBlock extends Block {
             shapes[n]=rotated;
         }
     }
-    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(ROTATION);}
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder){builder.add(ROTATION,FLAME);}
     @Override public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context){return defaultBlockState().setValue(ROTATION,context.getLevel().getRandom().nextInt(8));}
     @Override protected BlockState rotate(BlockState state,net.minecraft.world.level.block.Rotation rotation){return state.setValue(ROTATION,(state.getValue(ROTATION)+rotation.ordinal()*2)%8);}
     @Override protected BlockState mirror(BlockState state,net.minecraft.world.level.block.Mirror mirror){int n=state.getValue(ROTATION);return state.setValue(ROTATION,Math.floorMod(switch(mirror){case NONE->n;case LEFT_RIGHT->-n;case FRONT_BACK->4-n;},8));}

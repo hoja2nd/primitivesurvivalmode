@@ -81,6 +81,10 @@ public final class Torches {
                 // while the cursor retains its copy. Leave creative torch components stable;
                 // ordinary play starts/resumes the same finite timer on the next server tick.
                 boolean creative=player.hasInfiniteMaterials();
+                if(player.isUnderWater())for(var hand:net.minecraft.world.InteractionHand.values()){
+                    var held=player.getItemInHand(hand);
+                    if(ThrownBottle.isLit(held))player.setItemInHand(hand,ThrownBottle.extinguish(held));
+                }
                 container(player.getInventory(),now,creative);container(dev.primitivesurvival.storage.MaterialPouch.get(player),now,creative);container(player.inventoryMenu.getCraftSlots(),now,creative);
                 for(var slot:player.containerMenu.slots){var before=slot.getItem();if(needsTick(before)&&!(creative&&is(before))){var after=tick(before,now);if(after!=before)slot.set(after);}}
                 var carried=player.containerMenu.getCarried();if(!(creative&&is(carried)))player.containerMenu.setCarried(tick(carried,now));player.containerMenu.broadcastChanges();

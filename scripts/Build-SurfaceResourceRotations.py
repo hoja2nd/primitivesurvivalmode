@@ -1,5 +1,6 @@
 """Generate eight native model orientations from the base surface-resource models."""
 from pathlib import Path
+from surface_fire import with_fire
 from copy import deepcopy
 import argparse,json
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,6 +29,6 @@ def main():
             assert 'rotation' not in box
             box['rotation']=dict(origin=[8,0,8],axis='y',angle=-45,rescale=False)
         write(A/f'models/block/{name}_diagonal.json',diagonal)
-        write(A/f'blockstates/{name}.json',dict(variants={f'rotation={n}':dict(model='primitive_survival:block/'+name+('_diagonal' if n%2 else ''),y=n//2*90) for n in range(8)}))
+        write(A/f'blockstates/{name}.json',with_fire({f'rotation={n}':dict(model='primitive_survival:block/'+name+('_diagonal' if n%2 else ''),y=n//2*90) for n in range(8)}))
     print('SURFACE_ROTATIONS_OK 13 resources, 8 directions, 32px branch length and 1px per bark texel')
 if __name__=='__main__':main()

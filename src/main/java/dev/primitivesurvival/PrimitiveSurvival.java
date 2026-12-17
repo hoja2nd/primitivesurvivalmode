@@ -77,6 +77,7 @@ public final class PrimitiveSurvival implements ModInitializer {
         dev.primitivesurvival.world.Pines.initialize();
         dev.primitivesurvival.world.Yews.initialize();
         dev.primitivesurvival.world.WoodStripping.initialize();
+        dev.primitivesurvival.world.TreeFire.initialize();
         dev.primitivesurvival.world.LogTroughs.initialize();
         dev.primitivesurvival.records.RecordShelves.initialize();
         dev.primitivesurvival.records.PaleRecords.initialize();

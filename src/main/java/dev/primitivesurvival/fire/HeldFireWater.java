@@ -19,6 +19,7 @@ public final class HeldFireWater {
         if(!player.isAlive()||player.isSpectator()||!Double.isFinite(point.x)||!Double.isFinite(point.y)||!Double.isFinite(point.z)||!player.getBoundingBox().inflate(1.5).contains(point)||!wet(player.level(),point))return false;
         var stack=player.getItemInHand(hand);long now=LightingClock.now();
         if(Torches.is(stack)&&Torches.ignition(stack,now)){Torches.start(stack);player.setItemInHand(hand,Torches.extinguish(stack,now));}
+        else if(ThrownBottle.isLit(stack))player.setItemInHand(hand,ThrownBottle.extinguish(stack));
         else if(Lanterns.burning(stack,now))Lanterns.extinguishInPlace(stack,now);
         else return false;
         player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();player.level().playSound(null,player.blockPosition(),net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,net.minecraft.sounds.SoundSource.PLAYERS,.5F,1F);return true;

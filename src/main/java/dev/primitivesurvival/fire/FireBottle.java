@@ -1,5 +1,7 @@
 package dev.primitivesurvival.fire;
 
+import dev.primitivesurvival.world.SurfaceCoverBlock;
+import dev.primitivesurvival.world.SurfaceResources;
 import java.util.ArrayList;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -41,7 +43,11 @@ public final class FireBottle extends ThrownBottle {
         if (hit instanceof BlockHitResult block) {
             if (!world.mayInteract(player,block.getBlockPos())) return false;
             face=block.getDirection();
-            center=block.getBlockPos().relative(face);
+            var struck=block.getBlockPos();
+            if (removable(world.getBlockState(struck)) && face!=Direction.DOWN) {
+                center=struck;
+                face=Direction.UP;
+            } else center=struck.relative(face);
         } else if (hit instanceof EntityHitResult entity) {
             var target=entity.getEntity();
             if (target instanceof Player other && !player.canHarmPlayer(other)) return false;
@@ -65,7 +71,9 @@ public final class FireBottle extends ThrownBottle {
         while (placed<9 && !cells.isEmpty()) {
             var cell=cells.remove(draw(cells,at,world.getRandom()));
             var pos=cell.pos();
-            if (!world.isEmptyBlock(pos) || !world.setBlockAndUpdate(pos,cell.state())) continue;
+            if (world.getBlockState(pos)!=cell.original() || !world.setBlockAndUpdate(pos,cell.state())) continue;
+            if (SurfaceCoverBlock.burning(cell.state()))
+                world.scheduleTick(pos,cell.state().getBlock(),SurfaceCoverBlock.BURN_TICKS);
             placed++;
             world.sendParticles(cell.soul() ? ParticleTypes.SOUL_FIRE_FLAME : SPARK,
                 pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5,5,.2,.25,.2,.02);
@@ -73,7 +81,7 @@ public final class FireBottle extends ThrownBottle {
         return ignited || placed>0;
     }
 
-    private record Cell(BlockPos pos,BlockState state,boolean soul) {
+    private record Cell(BlockPos pos,BlockState original,BlockState state,boolean soul) {
         double weight(Vec3 impact) {
             return 1.0/(.5+Vec3.atCenterOf(pos).distanceToSqr(impact));
         }
@@ -116,18 +124,36 @@ public final class FireBottle extends ThrownBottle {
         return best;
     }
 
+    private static boolean removable(BlockState state) {
+        return state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)
+            || state.is(SurfaceResources.DRY_PLANT) || state.is(Blocks.SHORT_DRY_GRASS)
+            || state.is(Blocks.TALL_DRY_GRASS) || state.is(Blocks.DEAD_BUSH);
+    }
+
     private static Cell candidate(ServerLevel world,BlockPos center,BlockPos pos,Direction face,Player player) {
-        if (!world.hasChunkAt(pos) || !world.isEmptyBlock(pos)) return null;
+        if (!world.hasChunkAt(pos)) return null;
         boolean wall=face.getAxis().isHorizontal();
-        if (!wall && world.isEmptyBlock(pos.below())) pos=pos.below();
+        if (!wall && world.isEmptyBlock(pos)) {
+            var lower=world.getBlockState(pos.below());
+            if (lower.isAir() || removable(lower) || lower.getBlock() instanceof SurfaceCoverBlock) pos=pos.below();
+        }
+        var original=world.getBlockState(pos);
+        boolean covered=original.getBlock() instanceof SurfaceCoverBlock && !removable(original);
+        if (!original.getFluidState().isEmpty() || SurfaceCoverBlock.burning(original)
+                || !(original.isAir() || covered || removable(original))) return null;
         var base=wall ? pos.relative(face.getOpposite()) : pos.below();
         var support=world.getBlockState(base);
         boolean soul=SoulFireBlock.canSurviveOnBlock(support) && !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world);
         if (!soul && !support.isFaceSturdy(world,base,wall?face:Direction.UP)) return null;
         if (!world.mayInteract(player,pos) || !world.mayInteract(player,base)) return null;
         if (!pos.equals(center) && world.clip(new ClipContext(Vec3.atCenterOf(center),Vec3.atCenterOf(pos),
-                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player)).getType()!=HitResult.Type.MISS) return null;
-        var state=wall ? BottleWallFire.attached(face.getOpposite(),soul) : BaseFireBlock.getState(world,pos);
-        return new Cell(pos,state,soul);
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player) {
+            @Override public net.minecraft.world.phys.shapes.VoxelShape getBlockShape(BlockState state,BlockGetter level,BlockPos at) {
+                return removable(state) ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getBlockShape(state,level,at);
+            }
+        }).getType()!=HitResult.Type.MISS) return null;
+        var state=covered ? original.setValue(SurfaceCoverBlock.FLAME,soul ? 2 : 1)
+            : wall ? BottleWallFire.attached(face.getOpposite(),soul) : BaseFireBlock.getState(world,pos);
+        return new Cell(pos,original,state,soul);
     }
 }

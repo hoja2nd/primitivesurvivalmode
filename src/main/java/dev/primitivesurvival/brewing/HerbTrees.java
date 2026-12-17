@@ -19,7 +19,12 @@ import net.minecraft.tags.BlockTags;
 /** One transactional woody structure for both native sapling growth and natural decoration. */
 public final class HerbTrees {
     public static Block TEA_LOG,TEA_LEAVES,COCA_LOG,COCA_LEAVES;
-    private static Block register(String name,Block block){var id=Identifier.parse("primitive_survival:"+name);Registry.register(BuiltInRegistries.BLOCK,id,block);Registry.register(BuiltInRegistries.ITEM,id,new BlockItem(block,new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id)).useBlockDescriptionPrefix()));return block;}
+    private static Block register(String name,Block block){
+        var id=Identifier.parse("primitive_survival:"+name);
+        Registry.register(BuiltInRegistries.BLOCK,id,block);
+        HerbPlants.blockItem(name,block);
+        return block;
+    }
     private static BlockBehaviour.Properties properties(String name,Block base){return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK,Identifier.parse("primitive_survival:"+name)));}
     public static void initialize(){
         TEA_LOG=register("tea_log",new RotatedPillarBlock(properties("tea_log",Blocks.OAK_LOG)));COCA_LOG=register("coca_log",new RotatedPillarBlock(properties("coca_log",Blocks.OAK_LOG)));

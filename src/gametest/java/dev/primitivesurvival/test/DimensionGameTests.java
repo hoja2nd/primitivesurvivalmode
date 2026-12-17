@@ -2,6 +2,8 @@ package dev.primitivesurvival.test;
 
 import dev.primitivesurvival.ModItems;
 import dev.primitivesurvival.fire.FireBottle;
+import dev.primitivesurvival.fire.HeldFireWater;
+import dev.primitivesurvival.world.*;
 import dev.primitivesurvival.fire.ThrownBottle;
 import dev.primitivesurvival.fire.LightingClock;
 import dev.primitivesurvival.fire.Torches;
@@ -230,6 +232,120 @@ public final class DimensionGameTests {
         }
         p.discard();
         h.succeed();
+    }
+
+    @GameTest public void nativeFireOnModTrees(GameTestHelper h) {
+        var w=h.getLevel();
+        var wood=h.absolutePos(new BlockPos(1,160,1));
+        var furnacePos=wood.west(2);
+        w.setBlockAndUpdate(furnacePos,Blocks.FURNACE.defaultBlockState());
+        var furnace=(dev.primitivesurvival.furnace.FurnaceAccess)w.getBlockEntity(furnacePos);
+        var fire=net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance();
+        var logs=List.of(Yews.LOG,Pines.LOG,HerbPlants.WILLOW_LOG,HerbTrees.COCA_LOG,HerbTrees.TEA_LOG);
+        var leaves=List.of(Yews.LEAVES,Pines.LEAVES,HerbPlants.WILLOW_LEAVES,HerbTrees.COCA_LEAVES,HerbTrees.TEA_LEAVES);
+        var planks=List.of(Yews.PLANKS,Pines.PLANKS,Yews.WILLOW_PLANKS);
+        var materials=new ArrayList<Block>(logs);
+        materials.addAll(WoodStripping.STRIPPED.values());
+        materials.addAll(planks);
+        materials.addAll(leaves);
+        check(h,materials.size()==17,"Five logs, four stripped logs, three planks and five leaves");
+        for(var block:materials){
+            var nativeBlock=leaves.contains(block)?Blocks.OAK_LEAVES:planks.contains(block)?Blocks.OAK_PLANKS:Blocks.OAK_LOG;
+            var odds=fire.get(block);
+            var expected=fire.get(nativeBlock);
+            check(h,odds!=null && odds.getIgniteOdds()==expected.getIgniteOdds()
+                && odds.getBurnOdds()==expected.getBurnOdds(),"Vanilla fire behavior for "+block);
+            if(!leaves.contains(block))check(h,furnace.primitive$duration(w,new ItemStack(block))==300,"300 ticks for "+block);
+            w.setBlockAndUpdate(wood,block.defaultBlockState());
+            var side=wood.east();
+            var flame=BaseFireBlock.getState(w,side);
+            check(h,flame.canSurvive(w,side)&&flame.getValue(FireBlock.PROPERTY_BY_DIRECTION.get(Direction.WEST)),
+                "Side flame has actual support from "+block);
+        }
+        w.removeBlock(wood,false);
+        w.removeBlock(furnacePos,false);
+        h.succeed();
+    }
+
+    @GameTest public void bottleWaterExtinguishes(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var water=p.blockPosition().east();
+        w.setBlockAndUpdate(water,Blocks.WATER.defaultBlockState());
+        for(boolean nether:List.of(false,true)){
+            var cold=nether?NetherFlask.BOTTLE:FireBottle.BOTTLE;
+            var lit=nether?NetherFlask.LIT:FireBottle.LIT;
+            var hot=new ItemStack(lit);
+            hot.set(BOTTLE_DEADLINE,LightingClock.now()+8000);
+            hot.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,Component.literal("Wick"));
+            for(var hand:InteractionHand.values()){
+                p.setItemInHand(hand,hot.copy());
+                check(h,HeldFireWater.douse(p,hand,Vec3.atCenterOf(water)),"Wet wick, "+hand);
+                var out=p.getItemInHand(hand);
+                check(h,out.is(cold)&&!out.has(BOTTLE_DEADLINE)&&out.getHoverName().getString().equals("Wick"),"Doused without loss");
+            }
+            var at=Vec3.atCenterOf(water);
+            var drop=new net.minecraft.world.entity.item.ItemEntity(w,at.x,at.y,at.z,hot.copy());
+            drop.tick();
+            check(h,drop.getItem().is(cold),"Dropped bottle goes out");
+            drop.discard();
+            ThrownBottle shot=nether?new NetherFlask(w,p,hot):new FireBottle(w,p,hot);
+            shot.setPos(at.add(0,1,0));
+            shot.setDeltaMovement(0,-2,0);
+            shot.tick();
+            check(h,shot.getItem().is(cold)&&!shot.isRemoved(),"Crossing water in one tick douses the projectile");
+            var floor=water.below(3);
+            w.setBlockAndUpdate(floor,Blocks.OBSIDIAN.defaultBlockState());
+            shot.tick();
+            check(h,shot.isRemoved()&&w.isEmptyBlock(floor.above()),"No ignition on dry obsidian after water");
+            w.removeBlock(floor,false);
+        }
+        w.removeBlock(water,false);
+        p.discard();
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=130) public void bottleBurnsThroughGroundCover(GameTestHelper h) {
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var center=p.blockPosition().east(4);
+        var stone=SurfaceResources.GRANITE.defaultBlockState().setValue(PebbleBlock.ROTATION,5);
+        var layers=Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS,6);
+        var cover=List.of(stone,SurfaceResources.DRY_PLANT.defaultBlockState(),SurfaceResources.LARGE_BRANCH.defaultBlockState(),
+            SurfaceResources.MEDIUM_BRANCH.defaultBlockState(),layers,Blocks.SHORT_DRY_GRASS.defaultBlockState(),
+            SurfaceResources.SMALL_BRANCH.defaultBlockState(),Yews.BRANCHES.defaultBlockState(),
+            Yews.BRANCHES.defaultBlockState().setValue(YewBranchBlock.PART,net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        var cells=new ArrayList<BlockPos>();
+        for(int i=0;i<9;i++){
+            var pos=center.offset(i/3-1,0,i%3-1);
+            cells.add(pos);
+            w.setBlockAndUpdate(pos.below(),Blocks.DIRT.defaultBlockState());
+            w.setBlockAndUpdate(pos,cover.get(i));
+        }
+        var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+        shot.setPos(Vec3.atCenterOf(center).add(0,1,0));
+        shot.setDeltaMovement(0,-1.25,0);
+        shot.tick();
+        for(int i=0;i<9;i++){
+            var state=w.getBlockState(cells.get(i));
+            check(h,i==1||i==4||i==5 ? state.is(Blocks.FIRE) : SurfaceCoverBlock.burning(state)
+                && state.setValue(SurfaceCoverBlock.FLAME,0)==cover.get(i),"Nine flames on snow and ground cover: "+i+" "+state);
+        }
+        var head=center.north(4);
+        var foot=head.north();
+        for(var at:List.of(head,foot))w.setBlockAndUpdate(at.below(),Blocks.DIRT.defaultBlockState());
+        w.setBlockAndUpdate(foot,cover.get(7));
+        w.setBlockAndUpdate(head,cover.get(8).setValue(SurfaceCoverBlock.FLAME,1));
+        w.scheduleTick(head,Yews.BRANCHES,SurfaceCoverBlock.BURN_TICKS);
+        p.discard();
+        h.runAfterDelay(SurfaceCoverBlock.BURN_TICKS+2,()->{
+            check(h,w.isEmptyBlock(foot)&&w.getBlockState(head).is(Blocks.FIRE),"A single burning head consumes both halves");
+            check(h,w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(head).inflate(2)).isEmpty(),"No partial branch drop");
+            check(h,w.getBlockState(cells.getFirst())==stone,"Same pebble and orientation after fire");
+            for(int i:List.of(2,3,6,7,8))check(h,w.getBlockState(cells.get(i)).is(Blocks.FIRE),"Branch consumed "+i);
+            check(h,w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(center).inflate(2)).isEmpty(),"No drops from burned cover");
+            h.succeed();
+        });
     }
 
     @GameTest public void fireBottleImpacts(GameTestHelper h) {

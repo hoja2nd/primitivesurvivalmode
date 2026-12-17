@@ -23,6 +23,18 @@ public final class SurfaceRotationClientTest implements FabricClientGameTest {
     private static List<Block> blocks(){var list=new ArrayList<Block>(List.of(SurfaceResources.SMALL_BRANCH,SurfaceResources.MEDIUM_BRANCH,SurfaceResources.LARGE_BRANCH));for(int rock=0;rock<=GeologyPlan.STONE;rock++)list.add(SurfaceResources.pebble(rock));return list;}
     private static void baked(ClientGameTestContext c){c.runOnClient(mc->{
         int checked=0;var models=mc.getModelManager().getBlockStateModelSet();
+        var covers=blocks();
+        covers.add(Yews.BRANCHES);
+        int flames=0;
+        for(var block:covers)for(var state:block.getStateDefinition().getPossibleStates()){
+            if(!SurfaceCoverBlock.burning(state))continue;
+            var parts=new ArrayList<BlockStateModelPart>();
+            models.get(state).collectParts(net.minecraft.util.RandomSource.create(1),parts);
+            check(parts.size()==5,"Ground cover and four fire faces for "+state+" got "+parts.size());
+            flames++;
+        }
+        check(flames==224,"All fourteen covers, eight orientations and two flame types");
+        PrimitiveSurvival.LOGGER.info("SURFACE_FIRE_BAKED_OK states={}",flames);
         for(var block:blocks())for(int n=0;n<8;n++){
             var state=block.defaultBlockState().setValue(PebbleBlock.ROTATION,n);var model=models.get(state);check(model!=models.missingModel(),"Every orientation has a baked native model");
             var parts=new ArrayList<BlockStateModelPart>();model.collectParts(net.minecraft.util.RandomSource.create(1),parts);

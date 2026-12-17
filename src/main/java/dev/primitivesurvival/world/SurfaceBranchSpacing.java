@@ -61,7 +61,7 @@ final class SurfaceBranchSpacing {
         ServerLevelEvents.UNLOAD.register((server, world) -> PENDING.remove(world));
     }
 
-    private static boolean isBranch(BlockState state) {
+    static boolean isBranch(BlockState state) {
         return state.is(SurfaceResources.SMALL_BRANCH) || state.is(SurfaceResources.MEDIUM_BRANCH)
             || state.is(SurfaceResources.LARGE_BRANCH) || state.getBlock() instanceof YewBranchBlock;
     }
@@ -119,7 +119,7 @@ final class SurfaceBranchSpacing {
 
     private static void repair(ServerLevel world, BlockPos pos) {
         var original = loadedState(world, pos);
-        if (original == null || !original.is(SurfaceResources.LARGE_BRANCH)) return;
+        if (original == null || SurfaceCoverBlock.burning(original) || !original.is(SurfaceResources.LARGE_BRANCH)) return;
         var rotated = clearRotation(world, pos, original, pos);
         if (rotated != null) {
             if (rotated != original) world.setBlock(pos, rotated, Block.UPDATE_CLIENTS);

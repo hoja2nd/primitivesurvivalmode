@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.*;
@@ -34,7 +35,13 @@ public final class HerbPlants {
     private static ResourceKey<Block> key(String name){return ResourceKey.create(Registries.BLOCK,Identifier.parse("primitive_survival:"+name));}
     private static BlockBehaviour.Properties props(String name){return BlockBehaviour.Properties.of().setId(key(name));}
     private static <T extends Block>T register(String name,T b){return Registry.register(BuiltInRegistries.BLOCK,Identifier.parse("primitive_survival:"+name),b);}
-    private static Item blockItem(String name,Block b){var id=Identifier.parse("primitive_survival:"+name);var props=new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id));if(!name.equals("emmer_seeds"))props.useBlockDescriptionPrefix();return Registry.register(BuiltInRegistries.ITEM,id,new BlockItem(b,props));}
+    static Item blockItem(String name,Block b){
+        var id=Identifier.parse("primitive_survival:"+name);
+        var props=new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id));
+        if(!name.equals("emmer_seeds"))props.useBlockDescriptionPrefix();
+        if(b instanceof RotatedPillarBlock)props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+        return Registry.register(BuiltInRegistries.ITEM,id,new BlockItem(b,props));
+    }
     private static Block plant(String name){return register(name,new VegetationBlock(props(name).noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)){});}
     public static void initialize(){
         HerbTrees.initialize();GinsengRoots.initialize();blockItem("willow_sapling",WILLOW_SAPLING);

@@ -1,5 +1,6 @@
 """Reproducible native models, finite-ammunition recipe data and yew world resources."""
 from pathlib import Path
+from surface_fire import with_fire
 import json,sys,copy
 ROOT=Path(__file__).resolve().parents[1];R=ROOT/'src/main/resources';A=R/'assets/primitive_survival';D=R/'data/primitive_survival';CHECK='--check' in sys.argv
 def read(p):return json.loads(p.read_text(encoding='utf8'))
@@ -24,7 +25,7 @@ for n in ['yew_planks','willow_planks','yew_leaves','yew_sapling','yew_log']:
 write(D/'loot_table/blocks/yew_leaves.json',json.loads(json.dumps(read(D/'loot_table/blocks/pine_leaves.json')).replace('pine_','yew_')))
 faces={'up':{'texture':'#wood','uv':[3,0,6,16]},'down':{'texture':'#wood','uv':[10,0,13,16]},'east':{'texture':'#wood','uv':[6,0,8,16],'rotation':90},'west':{'texture':'#wood','uv':[11,0,13,16],'rotation':90},**{f:{'texture':'#end','uv':[4,4,12,12]} for f in ['north','south']}}
 write(A/'models/block/yew_branches.json',{'textures':{'wood':ident('block/yew_log'),'end':ident('block/yew_log_top'),'particle':ident('block/yew_log')},'elements':[{'from':[6.5,0,0],'to':[9.5,2,16],'faces':faces}]})
-write(A/'blockstates/yew_branches.json',{'variants':{f'facing={face},part={part}':{'model':ident('block/yew_branches'),'y':i*90} for i,face in enumerate(['south','west','north','east']) for part in ['head','foot']}})
+write(A/'blockstates/yew_branches.json',with_fire({f'facing={face},part={part}':{'model':ident('block/yew_branches'),'y':i*90} for i,face in enumerate(['south','west','north','east']) for part in ['head','foot']}))
 write(D/'loot_table/blocks/yew_branches.json',{'type':'minecraft:block','pools':[{'rolls':1,'condition':{'type':'minecraft:all_of','terms':[{'type':'minecraft:match_block','blocks':ident('yew_branches'),'state':{'part':'foot'}},{'type':'minecraft:survives_explosion'}]},'entries':[{'type':'minecraft:item','name':ident('yew_branch')}]}]})
 # Extend existing tags, preserving every older entry and order.
 for registry,tag,values in [('block','logs',['yew_log']),('block','logs_that_burn',['yew_log']),('item','logs',['yew_log']),('item','logs_that_burn',['yew_log']),('block','leaves',['yew_leaves']),('item','leaves',['yew_leaves']),('block','saplings',['yew_sapling']),('item','saplings',['yew_sapling']),('block','planks',['willow_planks','yew_planks']),('item','planks',['willow_planks','yew_planks']),('item','arrows',['stone_arrow']),('item','enchantable/bow',['longbow','horn_bow'])]:
