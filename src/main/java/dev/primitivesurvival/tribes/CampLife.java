@@ -133,7 +133,7 @@ public final class CampLife {
         long now=world.getGameTime();if(now%20!=0)return;var map=LOADED.get(world);if(map==null)return;
         for(var id:List.copyOf(map.keySet()))if(active(world,id)&&Math.floorMod(id.hashCode(),4)==Math.floorMod(now/20,4)){
             var ledger=CampLedger.get(world);var camp=ledger.get(id);var raid=camp.sites().raid();
-            if(camp.culture().equals("pale")&&!camp.sites().places().containsKey("portal_frames_checked")){var repaired=CampPortalFrames.repair(world,camp);if(repaired!=null){ledger.sites(id,repaired);camp=ledger.get(id);}}
+            if(!dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world)&&camp.culture().equals("pale")&&!camp.sites().places().containsKey("portal_frames_checked")){var repaired=CampPortalFrames.repair(world,camp);if(repaired!=null){ledger.sites(id,repaired);camp=ledger.get(id);}}
             if(!camp.sites().places().containsKey("storage_access_repaired")){var repaired=CampAccess.repair(world,camp);if(repaired!=null){ledger.sites(id,repaired);camp=ledger.get(id);}}
             if(!camp.culture().equals("neanderthal")){
                 if(camp.sites().version()<4){var upgraded=CampPens.upgrade(world,camp);if(upgraded!=null){ledger.sites(id,upgraded);camp=ledger.get(id);}}

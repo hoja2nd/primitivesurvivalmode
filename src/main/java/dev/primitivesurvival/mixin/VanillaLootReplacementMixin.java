@@ -8,5 +8,8 @@ import org.spongepowered.asm.mixin.injection.*;
 @Mixin(LootTable.class)
 public abstract class VanillaLootReplacementMixin {
     @ModifyVariable(method="getRandomItemsRaw(Lnet/minecraft/world/level/storage/loot/LootContext;Ljava/util/function/Consumer;)V",at=@At("HEAD"),argsOnly=true)
-    private Consumer<ItemStack> primitive$oneItemVersion(Consumer<ItemStack> output){return VanillaReplacements.loot(output);}
+    private Consumer<ItemStack> primitive$oneItemVersion(Consumer<ItemStack> output,net.minecraft.world.level.storage.loot.LootContext context){
+        if(!dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(context.getLevel()))return VanillaReplacements.loot(output);
+        return VanillaReplacements.loot(stack->{if(!dev.primitivesurvival.difficulty.EraContent.hidden(stack))output.accept(stack);});
+    }
 }

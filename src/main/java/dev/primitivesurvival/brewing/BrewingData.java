@@ -12,6 +12,7 @@ import net.minecraft.server.packs.resources.PreparableReloadListener;
 public final class BrewingData {
     public static final List<String> ULTIMATE_HERBS=List.of("chili","tea","coca","ginseng","willow","reishi","nether_wart");
     private static volatile JsonObject data;
+    public static List<String> ultimateHerbs(boolean realistic){return realistic?ULTIMATE_HERBS.subList(0,6):ULTIMATE_HERBS;}
     public static JsonObject data(){if(data==null)throw new IllegalStateException("Brewing data not loaded");return data;}
     public static void initialize(){
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(Identifier.parse("primitive_survival:herbalism"),new SimpleReloadListener<JsonObject>(){

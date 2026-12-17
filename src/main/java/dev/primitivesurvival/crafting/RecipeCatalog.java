@@ -19,7 +19,37 @@ public final class RecipeCatalog {
     public static final String HEARTH_EMBER="primitive_survival:hearth_ember";
     private static volatile Map<String, JsonObject> recipes = Map.of();
     private static volatile Map<String,String> bookGroups=Map.of();
+    private static volatile Map<String,JsonObject> primitiveRecipes=Map.of();
     public static Map<String, JsonObject> all() { return recipes; }
+    public static Map<String,JsonObject> forLevel(net.minecraft.world.level.LevelAccessor level){
+        return level!=null&&dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level)?primitiveRecipes:recipes;
+    }
+    private static void publish(Map<String,JsonObject> catalog){
+        var realistic=new TreeMap<String,JsonObject>();
+        catalog.forEach((id,original)->{
+            // The six-herb layout produces only the ultimate potion in this era.
+            if(id.equals("primitive_survival:brewing/infuse_chili_tea_coca_ginseng_willow_reishi"))return;
+            var row=original;
+            if(id.equals("primitive_survival:brewing/ultimate")){
+                row=original.deepCopy();
+                var six=catalog.get("primitive_survival:brewing/infuse_chili_tea_coca_ginseng_willow_reishi");
+                for(String key:List.of("herbs","materials","layouts"))row.add(key,six.get(key).deepCopy());
+                validate(id,row);
+            }
+            if(unavailable(row.getAsJsonObject("result").get("item")))return;
+            for(var entry:row.getAsJsonArray("materials")){
+                var ingredient=entry.getAsJsonObject();
+                if(ingredient.has("item")&&unavailable(ingredient.get("item")))return;
+                if(ingredient.has("items")&&ingredient.getAsJsonArray("items").asList().stream().allMatch(RecipeCatalog::unavailable))return;
+            }
+            realistic.put(id,row);
+        });
+        primitiveRecipes=Map.copyOf(realistic);
+        recipes=catalog;
+    }
+    private static boolean unavailable(JsonElement id){
+        return dev.primitivesurvival.difficulty.EraContent.hidden(Identifier.parse(id.getAsString()));
+    }
     public static String bookGroup(String id){return bookGroups.getOrDefault(id,id);}
     public static String bookChoice(String id,String current,java.util.function.Predicate<String> ready){
         var options=bookVariants(id);if(options.contains(current)&&ready.test(current))return current;
@@ -30,12 +60,15 @@ public final class RecipeCatalog {
         return bookRow(id,active,variant->true);
     }
     public static JsonObject bookRow(String id,String active,java.util.function.Predicate<String> allowed){
-        var main=recipes.get(id);var row=recipes.get(active).deepCopy();row.addProperty("id",id);
+        return bookRow(recipes,id,active,allowed);
+    }
+    public static JsonObject bookRow(Map<String,JsonObject> catalog,String id,String active,java.util.function.Predicate<String> allowed){
+        var main=catalog.get(id);var row=catalog.get(active).deepCopy();row.addProperty("id",id);
         row.remove("book_variants");
         if(main.has("book_variants")){
             var options=new JsonArray();
             for(String variant:bookVariants(id))if(allowed.test(variant)){
-                var option=recipes.get(variant).deepCopy();option.remove("book_variants");options.add(option);
+                var option=catalog.get(variant).deepCopy();option.remove("book_variants");options.add(option);
             }
             row.add("book_requirements",options);
         }
@@ -131,7 +164,7 @@ public final class RecipeCatalog {
                         if(other==null||!other.get("station").getAsString().equals("hand")||!row.has("book_interchangeable")&&!row.getAsJsonObject("result").equals(other.getAsJsonObject("result"))||groups.putIfAbsent(variant,id)!=null)throw new IllegalArgumentException("Invalid recipe book variant: "+variant);
                     }});
                     bookGroups=Map.copyOf(groups);
-                    recipes = loaded;
+                    publish(loaded);
                     PrimitiveSurvival.LOGGER.info("Loaded {} primitive hand recipes", loaded.size());
                 }
             });
@@ -181,7 +214,7 @@ public final class RecipeCatalog {
         }
         bookGroups=Map.copyOf(groups);
         combined.values().forEach(row->{if(row.get("station").getAsString().matches("hearth|large_hearth|furnace")&&(item(row.getAsJsonObject("result").get("item").getAsString()).getDefaultInstance().has(net.minecraft.core.component.DataComponents.FOOD)||row.has("operation")&&row.get("operation").getAsString().equals("stew_cook")))row.addProperty("book_cooking",true);});
-        recipes = Map.copyOf(combined);
+        publish(Map.copyOf(combined));
     }
 
     public static void validate(String id, JsonObject data) {

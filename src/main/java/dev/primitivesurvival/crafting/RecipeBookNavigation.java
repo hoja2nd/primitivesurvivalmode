@@ -14,7 +14,7 @@ public final class RecipeBookNavigation {
     public static void sync(ServerPlayer player,JsonObject request){
         if(!request.has("browse_revision")||!request.has("menu")||request.get("menu").getAsInt()!=player.containerMenu.containerId)return;
         RecipeKnowledge.discover(player);
-        var catalog=RecipeCatalog.all();var known=RecipeKnowledge.known(player);var cached=CACHE.get(player);
+        var catalog=RecipeCatalog.forLevel(player.level());var known=RecipeKnowledge.known(player);var cached=CACHE.get(player);
         if(cached==null||cached.catalog!=catalog||cached.known!=known){
             var rows=new JsonArray();
             RecipeCatalog.bookEntries().filter(e->known.contains(e.getKey())).filter(e->{var row=e.getValue();return

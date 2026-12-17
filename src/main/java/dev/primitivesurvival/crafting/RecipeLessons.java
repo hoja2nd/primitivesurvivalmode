@@ -56,7 +56,7 @@ public enum RecipeLessons {
     }
 
     public boolean soldBy(TribeNpc seller) {
-        if (this == NETHER_FLASK) return seller.pale() && !seller.barbarian()
+        if (this == NETHER_FLASK) return !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(seller.level()) && seller.pale() && !seller.barbarian()
             && Math.floorMod(seller.getUUID().hashCode(),20) == 0;
         return !seller.barbarian() && seller.pale() == (this == METEORIC_IRON);
     }
@@ -79,6 +79,7 @@ public enum RecipeLessons {
 
     public static void read(ServerPlayer player, ItemStack tablet) {
         var lesson = onTablet(tablet);
+        if (lesson==NETHER_FLASK && dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
         if (lesson == null || !player.isAlive() || player.isSpectator() || RecipeKnowledge.hasLesson(player, lesson)) return;
         RecipeKnowledge.learn(player, lesson);
         HandCrafting.refresh(player);

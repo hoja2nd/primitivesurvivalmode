@@ -57,7 +57,16 @@ public final class CampPlan {
             ? (culture.equals("river")||culture.equals("pale")?HORIZONTAL_ROOF_AND_GOAT_VERSION:10)
             : richStorage?9:roadFacing?8:inward?7:centered?6:5);
     }
+    private final boolean historical;
+    public CampPlan forWorld(net.minecraft.world.level.LevelAccessor level){
+        if(!culture.equals("pale") || !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level))return this;
+        return new CampPlan(home,culture,seed,rockBacking,terrain,troughWood,architectureVersion,true);
+    }
     CampPlan(BlockPos home,String culture,long seed,boolean rockBacking,Map<String,Integer> terrain,Block troughWood,int architectureVersion){
+        this(home,culture,seed,rockBacking,terrain,troughWood,architectureVersion,false);
+    }
+    private CampPlan(BlockPos home,String culture,long seed,boolean rockBacking,Map<String,Integer> terrain,Block troughWood,int architectureVersion,boolean historical){
+        this.historical=historical;
         this.architectureVersion=architectureVersion;
         this.organizedStorage=architectureVersion>=10;
         this.richStorage=architectureVersion>=9;
@@ -175,9 +184,11 @@ public final class CampPlan {
     }
     private void lampPost(int x,int z){put(x,0,z,Blocks.SPRUCE_FENCE.defaultBlockState().setValue(FenceBlock.SOUTH,true));put(x,1,z,dev.primitivesurvival.fire.Lanterns.STONE_BLOCK.defaultBlockState().setValue(dev.primitivesurvival.fire.Lanterns.LIT,true));site("lamp",x,1,z);}
     private void laboratory(Building b,int half){
-        // User F2 15:21:01: front frame, left record alcove/bench, both distillers on the right.
-        for(int x=-1;x<=2;x++)for(int y=0;y<=4;y++)if(x==-1||x==2||y==0||y==4)put(b.x+x,y,b.z-half+1,dev.primitivesurvival.world.Geology.ROCKS.get("obsidian"));
-        site("laboratory_portal",b.x,0,b.z-half+1);
+        if(!historical){
+            for(int x=-1;x<=2;x++)for(int y=0;y<=4;y++)if(x==-1||x==2||y==0||y==4)
+                put(b.x+x,y,b.z-half+1,dev.primitivesurvival.world.Geology.ROCKS.get("obsidian"));
+            site("laboratory_portal",b.x,0,b.z-half+1);
+        }
         for(int z=-2;z<=3;z++)for(int y=0;y<4;y++)if(z==-2||z>=2||y>=2)recordShelf(b.x-3,y,b.z+z,Direction.EAST,true);
         put(b.x-2,0,b.z,dev.primitivesurvival.records.PaleRecords.TABLE);site("laboratory_research",b.x-2,0,b.z);
         var facing=net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;

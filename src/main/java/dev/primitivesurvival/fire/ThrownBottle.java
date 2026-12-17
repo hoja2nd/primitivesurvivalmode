@@ -48,6 +48,7 @@ public abstract class ThrownBottle extends ThrowableItemProjectile {
 
         @Override public InteractionResult use(Level level,Player player,InteractionHand hand) {
             var stack = player.getItemInHand(hand);
+            if(dev.primitivesurvival.difficulty.EraContent.denied(level,stack))return InteractionResult.FAIL;
             if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
             if (lit) {
                 stack=tickFlame(stack,LightingClock.now());
@@ -97,6 +98,7 @@ public abstract class ThrownBottle extends ThrowableItemProjectile {
 
     public static void light(ServerLevel world,Player player,InteractionHand hand) {
         var held=player.getItemInHand(hand);
+        if(dev.primitivesurvival.difficulty.EraContent.denied(world,held))return;
         if (!(held.getItem() instanceof BottleItem item) || item.lit) return;
         var burning=held.transmuteCopy(item.other.get());
         burning.set(ModComponents.BOTTLE_DEADLINE,LightingClock.now()+BURN_MILLIS);

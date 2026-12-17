@@ -48,7 +48,7 @@ public final class FireBottle extends ThrownBottle {
             center=target.blockPosition();
         } else return false;
         if (!world.mayInteract(player,center) || !world.getFluidState(center).isEmpty()) return false;
-        boolean soul=SoulFireBlock.canSurviveOnBlock(world.getBlockState(center.relative(face.getOpposite())));
+        boolean soul=SoulFireBlock.canSurviveOnBlock(world.getBlockState(center.relative(face.getOpposite()))) && !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world);
         boolean ignited=false;
         if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity target
                 && !target.fireImmune() && !target.isInWaterOrRain()) {
@@ -122,7 +122,7 @@ public final class FireBottle extends ThrownBottle {
         if (!wall && world.isEmptyBlock(pos.below())) pos=pos.below();
         var base=wall ? pos.relative(face.getOpposite()) : pos.below();
         var support=world.getBlockState(base);
-        boolean soul=SoulFireBlock.canSurviveOnBlock(support);
+        boolean soul=SoulFireBlock.canSurviveOnBlock(support) && !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world);
         if (!soul && !support.isFaceSturdy(world,base,wall?face:Direction.UP)) return null;
         if (!world.mayInteract(player,pos) || !world.mayInteract(player,base)) return null;
         if (!pos.equals(center) && world.clip(new ClipContext(Vec3.atCenterOf(center),Vec3.atCenterOf(pos),

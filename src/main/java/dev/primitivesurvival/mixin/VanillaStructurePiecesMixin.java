@@ -17,6 +17,7 @@ public abstract class VanillaStructurePiecesMixin {
                                  BoundingBox bounds,ChunkPos chunk,Operation<Void> original) {
         var start=(StructureStart)(Object)this;
         var key=manager.registryAccess().lookupOrThrow(Registries.STRUCTURE).getResourceKey(start.getStructure()).orElse(null);
+        if (key!=null && dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level) && (key==BuiltinStructures.STRONGHOLD || level.getLevel().dimension()!=Level.OVERWORLD)) return;
         if (key!=null && !DimensionStructures.allowed(key,level.getLevel().dimension())) return;
         Runnable placement=()->DimensionStructures.place(key,()->original.call(level,manager,generator,random,bounds,chunk));
         if (key==BuiltinStructures.FORTRESS) {

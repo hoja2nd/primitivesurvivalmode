@@ -57,12 +57,14 @@ public final class DimensionRules {
     }
 
     public static boolean allowed(Level level,EntityType<?> type) {
+        if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level)) return false;
         return level.dimension()==Level.NETHER && NETHER_MOBS.contains(type)
             || level.dimension()==Level.END && (type==ENDERMAN || type==ENDERMITE);
     }
     public static boolean deny(Level level,EntityType<?> type,EntitySpawnReason reason) {
         if (reason==EntitySpawnReason.COMMAND || reason==EntitySpawnReason.SPAWN_ITEM_USE
             || reason==EntitySpawnReason.LOAD || reason==EntitySpawnReason.DIMENSION_TRAVEL) return false;
+        if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level) && (NETHER_MOBS.contains(type)||type==ENDERMITE)) return true;
         if (DENIED.contains(type) || level.dimension()==Level.NETHER && type==SKELETON) return true;
         return (reason==EntitySpawnReason.NATURAL || reason==EntitySpawnReason.CHUNK_GENERATION)
             && (type==ENDERMITE || type==ENDERMAN && level.dimension()==Level.OVERWORLD);
@@ -70,7 +72,7 @@ public final class DimensionRules {
 
     /** New islands receive a podium once. Activate an old empty bedrock ring without rebuilding it. */
     public static void ensureExit(ServerLevel level) {
-        if (level.dimension()!=Level.END || !READY.add(level)) return;
+        if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level) || level.dimension()!=Level.END || !READY.add(level)) return;
         // Arrival is at x=100. With short view distances the origin chunk may not yet be loaded.
         var central=level.getChunkAt(BlockPos.ZERO);
         var saved=central.getAttached(EXIT);

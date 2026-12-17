@@ -13,7 +13,7 @@ public final class CampPortalFrames {
         for(int x=-1;x<=2;x++)for(int y=0;y<=4;y++)if(x==-1||x==2||y==0||y==4)result.add(anchor.relative(right,x).above(y));return List.copyOf(result);
     }
     public static CampSites repair(ServerLevel w,CampLedger.Camp camp){
-        var sites=camp.sites();if(!camp.culture().equals("pale")||sites.places().containsKey("portal_frames_checked"))return sites;
+        var sites=camp.sites();if(dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(w)||!camp.culture().equals("pale")||sites.places().containsKey("portal_frames_checked"))return sites;
         var points=new LinkedHashSet<BlockPos>();for(var anchor:sites.places().getOrDefault("laboratory_portal",List.of()))points.addAll(frame(sites,anchor));
         for(var at:points)if(w.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4)==null)return null;
         for(var at:points){var current=w.getBlockState(at);if(current.getBlock()==Geology.ROCKS.get("obsidian"))continue;var natural=Geology.rock(Geology.column(w,w.getChunkSource().getGenerator(),at.getX(),at.getZ()).at(at.getY()));

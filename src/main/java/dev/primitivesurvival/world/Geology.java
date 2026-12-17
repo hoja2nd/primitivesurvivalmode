@@ -146,15 +146,21 @@ public final class Geology {
             var pos = new BlockPos.MutableBlockPos();
             var columns=new GeologyPlan.Column[16][16];
             var deposits=new LinkedHashMap<BlockPos,BlockState>();
+            boolean realistic=dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world);
             for(int x = x0; x < x0 + 16; x++) for(int z = z0; z < z0 + 16; z++) {
                 var column=column(world,generator,x,z);columns[x-x0][z-z0]=column;
                 int top = Math.min(world.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,x,z) - 2, world.getMaxY());
                 for(int y = world.getMinY(); y <= top + 1; y++) {
                     pos.set(x,y,z);
                     if(builtStone.contains(pos))continue;
-                    // Suppress raw-metal storage inside newly generated natural veins only.
+                    // Only newly generated deposits are subject to the founding profile.
                     // This feature never reruns on saved, player-placed storage blocks.
-                    if(chunk.getBlockState(pos).is(Blocks.RAW_IRON_BLOCK)||chunk.getBlockState(pos).is(Blocks.RAW_COPPER_BLOCK)||chunk.getBlockState(pos).is(Blocks.RAW_GOLD_BLOCK)){chunk.setBlockState(pos,rock(column.at(y)).defaultBlockState(),2);continue;}
+                    var natural=chunk.getBlockState(pos);
+                    if((realistic && depositType(natural)==Blocks.REDSTONE_ORE) || natural.is(Blocks.RAW_IRON_BLOCK)
+                            || natural.is(Blocks.RAW_COPPER_BLOCK) || natural.is(Blocks.RAW_GOLD_BLOCK)){
+                        chunk.setBlockState(pos,rock(column.at(y)).defaultBlockState(),2);
+                        continue;
+                    }
                     if(y<world.getMinY()+5||y>top)continue;
                     // Native noise veins can predate this feature. Include their existing ore
                     // in the same size budget, otherwise giant copper/iron bodies bypass it.
@@ -172,6 +178,7 @@ public final class Geology {
             }
             var map=dev.primitivesurvival.world.earth.EarthWorld.projection(generator);
             for(var vein : GeologyPlan.veins(world.getSeed(),x0,z0,oreRules,map==null?0:map.width())) {
+                if(realistic && vein.id().equals("minecraft:redstone_ore"))continue;
                 var ore = BuiltInRegistries.BLOCK.getValue(Identifier.parse(vein.id())).defaultBlockState();
                 var visible=new GeologyPlan.Vein(vein.id(),vein.ax(),vein.ay(),vein.az(),vein.bx(),vein.by(),vein.bz(),vein.radius(),exposureRadii.getOrDefault(vein.id(),vein.verticalRadius()));
                 boolean extended=visible.verticalRadius()>vein.verticalRadius();
@@ -190,6 +197,7 @@ public final class Geology {
             // Expose small mineral lenses by replacing existing land solids only. Never add a
             // mound, fill air/water, move a heightmap or excavate a cave. Deep ore bands stay intact.
             for(var outcrop:GeologyPlan.outcrops(world.getSeed(),x0,z0,oreRules,map==null?0:map.width())){
+                if(realistic && outcrop.id().equals("minecraft:redstone_ore"))continue;
                 if(minimumCover.getOrDefault(outcrop.id(),0)>0)continue;
                 var ore=BuiltInRegistries.BLOCK.getValue(Identifier.parse(outcrop.id())).defaultBlockState();
                 for(int x=Math.max(x0,outcrop.x()-outcrop.radius());x<=Math.min(x0+15,outcrop.x()+outcrop.radius());x++)

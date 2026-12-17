@@ -29,7 +29,6 @@ import org.joml.Vector3f;
 public final class RecordShelfModel extends WrapperBlockStateModel {
     private static final String[] TABLETS = {"clay_tablet", "clay_tablet_written", "clay_tablet_fired", "clay_tablet_fired_written"};
     private static final int SLOTS = 6;
-    private static final ModelBaker.SharedOperationKey<Mesh[][][]> TABLET_GEOMETRY = RecordShelfModel::bakeTablets;
     private static final ModelState ITEM_GEOMETRY = new ModelState() {};
     private final Mesh[][][] tablets;
 
@@ -39,9 +38,22 @@ public final class RecordShelfModel extends WrapperBlockStateModel {
     }
 
     public static void initialize() {
-        ModelLoadingPlugin.register(context -> context.modifyBlockModelAfterBake().register((model, bake) ->
-            bake.state().getBlock() instanceof RecordShelves.Shelf
-                ? new RecordShelfModel(model, bake.baker().compute(TABLET_GEOMETRY)) : model));
+        ModelLoadingPlugin.register(context -> {
+            // The callback already runs inside the model baker's cache. Keep our mesh local
+            // to this reload to avoid a nested computeIfAbsent on the same hash bucket.
+            var geometry = new ReloadGeometry();
+            context.modifyBlockModelAfterBake().register((model, bake) ->
+                bake.state().getBlock() instanceof RecordShelves.Shelf
+                    ? new RecordShelfModel(model, geometry.get(bake.baker())) : model);
+        });
+    }
+
+    private static final class ReloadGeometry {
+        private Mesh[][][] value;
+        synchronized Mesh[][][] get(ModelBaker baker) {
+            if (value == null) value = bakeTablets(baker);
+            return value;
+        }
     }
 
     @Override

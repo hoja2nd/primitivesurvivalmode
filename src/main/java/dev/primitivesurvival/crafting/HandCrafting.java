@@ -63,19 +63,19 @@ public final class HandCrafting {
     public static String select(ServerPlayer player, String id) {
         if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return "busy";
         id=bookVariant(player,id);
-        if (!RecipeCatalog.all().containsKey(id)) return "unknown_recipe";
-        if (!RecipeCatalog.all().get(id).get("station").getAsString().equals("hand")) return "missing_station";
+        if (!RecipeCatalog.forLevel(player.level()).containsKey(id)) return "unknown_recipe";
+        if (!RecipeCatalog.forLevel(player.level()).get(id).get("station").getAsString().equals("hand")) return "missing_station";
         RecipeKnowledge.discover(player);
         if (!RecipeKnowledge.known(player).contains(id)) return "locked_recipe";
         var selection = (SelectedRecipe)player.inventoryMenu;
-        boolean same = id.equals(selected(player))&&(player.inventoryMenu.getCraftSlots().isEmpty()||matching(player,id,RecipeCatalog.all().get(id))!=null);
+        boolean same = id.equals(selected(player))&&(player.inventoryMenu.getCraftSlots().isEmpty()||matching(player,id,RecipeCatalog.forLevel(player.level()).get(id))!=null);
         if(!same&&!CraftingGridReturns.returnGrid(player))return "return_space";
         int previousBatch = selection.primitive$batch();
         int batch = same ? Math.min(64, previousBatch + 1) : 1;
         if (same && previousBatch == 64 && !id.equals(STONE_HAMMER_RECIPE)) return "";
         selection.primitive$bookChoice(true);
         selection.primitive$select(id);
-        var placement = autoFill(player, RecipeCatalog.resolve(id, RecipeCatalog.all().get(id), true), batch, same ? previousBatch : 0);
+        var placement = autoFill(player, RecipeCatalog.resolve(id, RecipeCatalog.forLevel(player.level()).get(id), true), batch, same ? previousBatch : 0);
         String status = placement.status();
         // Intermediate input-slot notifications must not replace the explicit book choice.
         selection.primitive$select(id);
@@ -87,7 +87,7 @@ public final class HandCrafting {
     }
     private static String bookVariant(ServerPlayer player,String id){
         for(String variant:RecipeCatalog.bookVariants(id)){
-            var row=RecipeCatalog.all().get(variant);
+            var row=RecipeCatalog.forLevel(player.level()).get(variant);
             if(row!=null&&RecipeKnowledge.known(player).contains(variant)&&RecipeConditions.check(player,row).isEmpty()&&canDiscover(player,RecipeCatalog.resolve(variant,row,true)))return variant;
         }
         return id;
@@ -99,7 +99,7 @@ public final class HandCrafting {
     public static boolean canPrepare(ServerPlayer player,CraftingEngine.Recipe recipe,net.minecraft.world.Container loaded,Set<Integer> materialSlots,Set<Integer> toolSlots){
         var input = new ArrayList<>(snapshot(player, recipe));
         var materialSources=new HashSet<>(sources());var toolSources=new HashSet<>(supplies());
-        var row=RecipeCatalog.all().get(recipe.id());
+        var row=RecipeCatalog.forLevel(player.level()).get(recipe.id());
         if(row!=null)materialSources.removeIf(i->!validMaterial(player,row,stackAt(player,i)));
         if(loaded!=null)for(int i=0;i<loaded.getContainerSize();i++){
             var s=loaded.getItem(i);int index=input.size();
@@ -149,7 +149,7 @@ public final class HandCrafting {
     private static BookPlacement autoFill(ServerPlayer player, CraftingEngine.Recipe recipe, int batch, int previousBatch) {
         var snapshot = snapshot(player, recipe);
         var materialSources = new HashSet<>(sources());
-        var row = RecipeCatalog.all().get(recipe.id());
+        var row = RecipeCatalog.forLevel(player.level()).get(recipe.id());
         materialSources.removeIf(i -> !validMaterial(player,row,stackAt(player,i)));
         if (!ENGINE.hasTools(snapshot, recipe, supplies())) return new BookPlacement("missing_tools", 0);
         if (recipe.id().equals(STONE_HAMMER_RECIPE) && row.has("durability_by_material")) {
@@ -211,7 +211,7 @@ public final class HandCrafting {
     }
     public static List<CraftingEngine.Stack> snapshot(ServerPlayer player, CraftingEngine.Recipe recipe) {
         List<CraftingEngine.Stack> slots = new ArrayList<>();
-        var outputData=RecipeCatalog.all().get(recipe.id());
+        var outputData=RecipeCatalog.forLevel(player.level()).get(recipe.id());
         ItemStack output = dev.primitivesurvival.painting.PaintRecipes.operation(outputData)||dev.primitivesurvival.food.BreadRecipes.dynamic(outputData)||dev.primitivesurvival.food.StewRecipes.mix(outputData)||dev.primitivesurvival.food.StewRecipes.operation(outputData,"stew_cook")?RecipeCatalog.output(outputData,player.inventoryMenu.getCraftSlots()):RecipeCatalog.item(recipe.result().item()).getDefaultInstance();
         for (int slot = 0; slot < SLOT_COUNT; slot++) {
             var stack = stackAt(player, slot);
@@ -227,7 +227,7 @@ public final class HandCrafting {
     public static String craft(ServerPlayer player, String id, int count, Map<String, Integer> tools, boolean quickMove) {
         if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return "busy";
         if (!id.equals(selected(player))) return "select_recipe";
-        var data = RecipeCatalog.all().get(id);
+        var data = RecipeCatalog.forLevel(player.level()).get(id);
         if (data == null || !RecipeKnowledge.permits(player,id) || !dev.primitivesurvival.tutorial.TutorialRooms.recipeVisible(player,id)) return "unknown_recipe";
         String condition = RecipeConditions.check(player, data);
         if (!condition.isEmpty()) return condition;
@@ -337,7 +337,7 @@ public final class HandCrafting {
     }
     /** Prefer a matching book choice; otherwise infer only from server-owned manual inputs. */
     private static void selectManual(ServerPlayer player) {
-        var catalog=RecipeCatalog.all();
+        var catalog=RecipeCatalog.forLevel(player.level());
         if(player.inventoryMenu.getCraftSlots().isEmpty())return;
         var previous=catalog.get(selected(player));
         if(matching(player,selected(player),previous)!=null &&
@@ -367,7 +367,7 @@ public final class HandCrafting {
     public static void refresh(ServerPlayer player) {
         ItemStack preview = ItemStack.EMPTY;
         if(player.isAlive() && !player.isSpectator())selectManual(player);
-        var data = RecipeCatalog.all().get(selected(player));
+        var data = RecipeCatalog.forLevel(player.level()).get(selected(player));
         if (data != null && player.isAlive() && !player.isSpectator() && RecipeConditions.check(player, data).isEmpty()) {
             var recipe=matching(player,selected(player),data);
             if(recipe==null){player.inventoryMenu.getResultSlot().set(ItemStack.EMPTY);return;}
@@ -395,12 +395,12 @@ public final class HandCrafting {
             if (!RecipeKnowledge.known(player).contains(entry.getKey())) return;
             if(!RecipeCatalog.bookGroup(entry.getKey()).equals(entry.getKey()))return;
             String active=bookVariant(player,entry.getKey());
-            if(RecipeCatalog.bookGroup(selected(player)).equals(entry.getKey())&&matching(player,selected(player),RecipeCatalog.all().get(selected(player)))!=null)active=selected(player);
-            var data=RecipeCatalog.all().get(active);var recipe=RecipeCatalog.resolve(active,data,true);
+            if(RecipeCatalog.bookGroup(selected(player)).equals(entry.getKey())&&matching(player,selected(player),RecipeCatalog.forLevel(player.level()).get(selected(player)))!=null)active=selected(player);
+            var data=RecipeCatalog.forLevel(player.level()).get(active);var recipe=RecipeCatalog.resolve(active,data,true);
             var row = dev.primitivesurvival.tutorial.TutorialRooms.bookRow(player,entry.getKey(),active);
             var availableResults=new JsonArray();
             for(String variant:RecipeCatalog.bookVariants(entry.getKey())){
-                var option=RecipeCatalog.all().get(variant);
+                var option=RecipeCatalog.forLevel(player.level()).get(variant);
                 if(RecipeKnowledge.permits(player,variant)&&RecipeConditions.check(player,option).isEmpty()&&canDiscover(player,RecipeCatalog.resolve(variant,option,true))){
                     var output=option.getAsJsonObject("result").get("item");if(!availableResults.contains(output))availableResults.add(output.deepCopy());
                 }

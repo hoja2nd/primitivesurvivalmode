@@ -26,26 +26,34 @@ public final class PrimitiveRulesGameTests {
     private static void check(GameTestHelper h,boolean yes,String why){h.assertTrue(yes,Component.literal(why));}
     private static ServerPlayer player(GameTestHelper h){var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());p.doTick();p.setInvulnerableTime(0);return p;}
     @GameTest public void newDedicatedDefaultsAndExplicitVanillaDifficultiesRemainDistinct(GameTestHelper h){
-        check(h,PrimitiveDifficulty.RULE.defaultValue()&&new DedicatedServerProperties(new Properties()).difficulty.get()==Difficulty.NORMAL,"Fresh dedicated properties default to Primitive's Normal backend");
+        check(h,PrimitiveDifficulty.RULE.defaultValue()&&new DedicatedServerProperties(new Properties()).difficulty.get()==Difficulty.NORMAL,"Fresh dedicated properties default to Ancient on Normal");
+        for(var choice:Choice.values()){
+            var props=new Properties();
+            String name=choice.name().toLowerCase(java.util.Locale.ROOT);
+            props.setProperty("difficulty",name);
+            var settings=new DedicatedServerProperties(props);
+            check(h,settings.difficulty.get()==choice.base&&((PrimitiveDifficulty.InitialChoice)settings).primitive$initial()==choice
+                &&name.equals(props.getProperty("difficulty")),"Dedicated founding profile "+name);
+        }
         var explicit=new Properties();explicit.setProperty("difficulty","hard");check(h,new DedicatedServerProperties(explicit).difficulty.get()==Difficulty.HARD,"Explicit existing dedicated difficulty is preserved");
-        check(h,Choice.of(Difficulty.NORMAL,true)==Choice.PRIMITIVE&&Choice.of(Difficulty.NORMAL,false)==Choice.NORMAL,"Primitive and ordinary Normal are separate saved choices");h.succeed();
+        check(h,Choice.of(Difficulty.NORMAL,true)==Choice.ANCIENT&&Choice.of(Difficulty.NORMAL,false)==Choice.NORMAL,"Primitive and ordinary Normal are separate saved choices");h.succeed();
     }
     @GameTest public void primitiveUsesNormalHungerAndStarvationWithoutPeacefulRegeneration(GameTestHelper h){
         var s=h.getLevel().getServer();var old=PrimitiveDifficulty.choice(s);
-        try {check(h,PrimitiveDifficulty.set(s,Choice.PRIMITIVE)&&PrimitiveDifficulty.active(h.getLevel())&&h.getLevel().getDifficulty()==Difficulty.NORMAL,"Primitive retains actual native Normal difficulty");
-            var p=player(h);p.setHealth(10);p.getFoodData().setFoodLevel(12);p.getFoodData().setSaturation(0);p.causeFoodExhaustion(4.1F);p.getFoodData().tick(p);
-            check(h,p.getFoodData().getFoodLevel()==11,"Actual native exhaustion spends one food");for(int i=0;i<100;i++)p.getFoodData().tick(p);check(h,p.getHealth()==10,"Low food does not receive Peaceful automatic healing");
-            p.getFoodData().setFoodLevel(0);p.setHealth(1);for(int i=0;i<200;i++)p.getFoodData().tick(p);check(h,p.getHealth()==1&&p.isAlive(),"Native Normal starvation stops at half a heart");
-        } finally {PrimitiveDifficulty.set(s,old);}h.succeed();
+        check(h,old==Choice.ANCIENT&&PrimitiveDifficulty.active(h.getLevel())&&h.getLevel().getDifficulty()==Difficulty.NORMAL,"Ancient uses the same native Normal base as Primitive");
+        var p=player(h);p.setHealth(10);p.getFoodData().setFoodLevel(12);p.getFoodData().setSaturation(0);p.causeFoodExhaustion(4.1F);p.getFoodData().tick(p);
+        check(h,p.getFoodData().getFoodLevel()==11,"Actual native exhaustion spends one food");for(int i=0;i<100;i++)p.getFoodData().tick(p);check(h,p.getHealth()==10,"Low food does not receive Peaceful automatic healing");
+        p.getFoodData().setFoodLevel(0);p.setHealth(1);for(int i=0;i<200;i++)p.getFoodData().tick(p);check(h,p.getHealth()==1&&p.isAlive(),"Native Normal starvation stops at half a heart");
+        h.succeed();
     }
     @GameTest public void primitiveRetainsCurrentAnimalDamageAndPeacefulMonsterRules(GameTestHelper h){
         var s=h.getLevel().getServer();var old=PrimitiveDifficulty.choice(s);
-        try {var wolf=h.spawn(EntityTypes.WOLF,new BlockPos(1,2,1));float prior=0;
-            for(var choice:List.of(Choice.PEACEFUL,Choice.PRIMITIVE)) {PrimitiveDifficulty.set(s,choice);var p=player(h);p.setHealth(20);p.hurtServer(h.getLevel(),h.getLevel().damageSources().mobAttack(wolf),6);
-                if(choice==Choice.PEACEFUL)prior=20-p.getHealth();else check(h,prior==6&&20-p.getHealth()==prior,"Real native player damage equals the previously balanced Peaceful wolf hit");}
-            for(var reason:List.of(EntitySpawnReason.NATURAL,EntitySpawnReason.SPAWNER,EntitySpawnReason.SPAWN_ITEM_USE))check(h,!SpawnPlacements.checkSpawnRules(EntityTypes.ZOMBIE,h.getLevel(),reason,h.absolutePos(new BlockPos(1,2,1)),h.getLevel().getRandom()),"Monster creation is denied for each ordinary spawn path: "+reason);
-            var zombie=h.spawn(EntityTypes.ZOMBIE,new BlockPos(1,2,1));zombie.checkDespawn();check(h,zombie.isRemoved(),"An already existing monster uses its native Peaceful despawn predicate");wolf.checkDespawn();check(h,!wolf.isRemoved(),"Animals remain alive in Primitive");
-        } finally {PrimitiveDifficulty.set(s,old);}h.succeed();
+        var wolf=h.spawn(EntityTypes.WOLF,new BlockPos(1,2,1));float prior=0;
+        for(var choice:List.of(Choice.PEACEFUL,Choice.PRIMITIVE)) {s.setDifficulty(choice.base,true);check(h,PrimitiveDifficulty.choice(s)==old&&s.getWorldData().getDifficulty()==Difficulty.NORMAL,"Live difficulty stays locked");var p=player(h);p.setHealth(20);p.hurtServer(h.getLevel(),h.getLevel().damageSources().mobAttack(wolf),6);
+            if(choice==Choice.PEACEFUL)prior=20-p.getHealth();else check(h,prior==6&&20-p.getHealth()==prior,"Wolf damage remains six across blocked difficulty changes");}
+        for(var reason:List.of(EntitySpawnReason.NATURAL,EntitySpawnReason.SPAWNER,EntitySpawnReason.SPAWN_ITEM_USE))check(h,!SpawnPlacements.checkSpawnRules(EntityTypes.ZOMBIE,h.getLevel(),reason,h.absolutePos(new BlockPos(1,2,1)),h.getLevel().getRandom()),"Monster creation is denied for each ordinary spawn path: "+reason);
+        var zombie=h.spawn(EntityTypes.ZOMBIE,new BlockPos(1,2,1));zombie.checkDespawn();check(h,zombie.isRemoved(),"An already existing monster uses its native Peaceful despawn predicate");wolf.checkDespawn();check(h,!wolf.isRemoved(),"Animals remain alive in Primitive");
+        h.succeed();
     }
     @GameTest public void armadilloKeepsNativeBrainAndRolledState(GameTestHelper h){
         var a=h.spawn(EntityTypes.ARMADILLO,new BlockPos(1,2,1));a.rollUp();var state=a.getState();

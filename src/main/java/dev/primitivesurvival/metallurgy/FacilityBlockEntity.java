@@ -114,7 +114,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     @Override public boolean canTakeItemThroughFace(int slot,ItemStack stack,Direction direction) { return !(burn>0&&Embers.is(stack)); }
     public boolean supports(com.google.gson.JsonObject row) { String name=row.get("station").getAsString(); return name.equals("hearth") || large() && name.equals("large_hearth") || !large()&&name.equals("small_hearth"); }
     public String stationName() { return Facilities.STATIONS[station()]; }
-    public int duration() { var row = RecipeCatalog.all().get(selected); return row != null && row.has("duration") ? Math.max(1,row.get("duration").getAsInt()) : 200; }
+    public int duration() { var row = RecipeCatalog.forLevel(level).get(selected); return row != null && row.has("duration") ? Math.max(1,row.get("duration").getAsInt()) : 200; }
     @Override protected Component getDefaultName() { return Component.translatable("block.primitive_survival." + stationName()); }
     @Override public int getContainerSize() { return SIZE; }
     @Override protected NonNullList<ItemStack> getItems() { return items; }
@@ -159,7 +159,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     private void manualRecipe() {
         if(fireStarting()&&batch>0&&plan()!=null)return;
         if(level instanceof ServerLevel world){var tutorial=dev.primitivesurvival.tutorial.TutorialRooms.smithRecipe(world,worldPosition);if(!tutorial.isEmpty()){if(!selected.equals(tutorial)){selected=tutorial;progress=0;}return;}}
-        var row=RecipeCatalog.all().get(selected);
+        var row=RecipeCatalog.forLevel(level).get(selected);
         if(requiresBookSelection(row)) {
             if(plan()!=null)return;
             selected="";
@@ -174,7 +174,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         if (hasPlan && (!multipleCells || batch > 0 || !autoProcess(row) || !getItem(OUTPUT).isEmpty())) return;
         String fallback = hasPlan ? selected : "";
         var operator=crafter();
-        for(var entry:RecipeCatalog.all().entrySet().stream().sorted(Comparator.<Map.Entry<String,com.google.gson.JsonObject>,Boolean>comparing(e->!autoProcess(e.getValue())).thenComparing(e->e.getValue().has("native_recipe")).thenComparing(Map.Entry::getKey)).toList()) {
+        for(var entry:RecipeCatalog.forLevel(level).entrySet().stream().sorted(Comparator.<Map.Entry<String,com.google.gson.JsonObject>,Boolean>comparing(e->!autoProcess(e.getValue())).thenComparing(e->e.getValue().has("native_recipe")).thenComparing(Map.Entry::getKey)).toList()) {
             var candidate=entry.getValue();
             if(!RecipeKnowledge.permits(operator,entry.getKey())||!supports(candidate)||requiresBookSelection(candidate))continue;
             var recipe=RecipeCatalog.resolve(entry.getKey(),candidate,true);
@@ -203,16 +203,16 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         }
     }
     public List<CraftingEngine.Stack> snapshot(CraftingEngine.Recipe recipe) {
-        var outputRow=RecipeCatalog.all().get(recipe.id());
+        var outputRow=RecipeCatalog.forLevel(level).get(recipe.id());
         var output=(dev.primitivesurvival.food.BreadRecipes.bake(outputRow)||dev.primitivesurvival.food.StewRecipes.operation(outputRow,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(outputRow))?RecipeCatalog.output(outputRow,this):RecipeCatalog.item(recipe.result().item()).getDefaultInstance();
         var stacks=new ArrayList<ItemStack>(items);
-        if(distillation(RecipeCatalog.all().get(recipe.id())))stacks.set(OUTPUT,distiller()==null?ItemStack.EMPTY:distiller().getItem(DistillerBlockEntity.OUTPUT));
+        if(distillation(RecipeCatalog.forLevel(level).get(recipe.id())))stacks.set(OUTPUT,distiller()==null?ItemStack.EMPTY:distiller().getItem(DistillerBlockEntity.OUTPUT));
         var player=crafter();if(player!=null)for(int i=22;i<114;i++)stacks.add(ownedStack(player,i));
         return stacks.stream().map(s -> new CraftingEngine.Stack(BuiltInRegistries.ITEM.getKey(s.getItem()).toString(),s.getCount(),ToolWear.damage(s),ToolWear.maximum(s),
             s.getMaxStackSize(),ToolFunctions.of(s),ToolFunctions.fragile(s),ItemStack.isSameItemSameComponents(s,output))).toList();
     }
     public CraftingEngine.Result plan() {
-        var row=RecipeCatalog.all().get(selected);
+        var row=RecipeCatalog.forLevel(level).get(selected);
         if(row == null || !RecipeKnowledge.permits(crafter(),selected) || requiresBookSelection(row)&&batch==0 || !supports(row)||!apparatusReady(row)||!dev.primitivesurvival.brewing.BrewingItems.validInputs(row,this)||!dev.primitivesurvival.food.StewRecipes.validInputs(row,this)||!dev.primitivesurvival.food.BreadRecipes.validInputs(row,this)) return null;
         var recipe=RecipeCatalog.resolve(selected,row,true);
         if(row.getAsJsonArray("materials").size()==1 && recipe.materials().getFirst().count()==1 &&
@@ -263,9 +263,9 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         boolean potBrewing=dev.primitivesurvival.brewing.PotBrews.hearth(be,world,lit);
         if(!potBrewing&&(lit||be.fireStarting()) && plan != null && plan.crafted() == 1) {
             if((be.progress+=be.large() && ToolFunctions.of(be.getItem(BELLOWS)).contains("bellows")?2:1) >= be.duration()) {
-                var recipe=RecipeCatalog.resolve(be.selected,RecipeCatalog.all().get(be.selected),true);
+                var recipe=RecipeCatalog.resolve(be.selected,RecipeCatalog.forLevel(level).get(be.selected),true);
                 var before=be.snapshot(recipe); var next=plan.inventory();
-                var activeRow=RecipeCatalog.all().get(be.selected);
+                var activeRow=RecipeCatalog.forLevel(level).get(be.selected);
                 var craftedOutput=(dev.primitivesurvival.food.BreadRecipes.bake(activeRow)||dev.primitivesurvival.food.StewRecipes.operation(activeRow,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(activeRow))?RecipeCatalog.output(activeRow,be):ItemStack.EMPTY;
                 var retort=be.distillation(activeRow)?be.distiller():null;
                 for(int i : new int[]{0,1,2,3,4,5,6,7,8,OUTPUT}) {
@@ -290,7 +290,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
                     if(broken>0){var fuel=new ItemStack(ModItems.KINDLING,broken);player.getInventory().add(fuel);if(!fuel.isEmpty())Block.popResource(world,pos,fuel);}
                     player.getInventory().setChanged();
                 }
-                var row=RecipeCatalog.all().get(be.selected);
+                var row=RecipeCatalog.forLevel(level).get(be.selected);
                 if(row.has("completion_sound"))BuiltInRegistries.SOUND_EVENT.getOptional(net.minecraft.resources.Identifier.parse(row.get("completion_sound").getAsString())).ifPresent(sound->world.playSound(null,pos,sound,net.minecraft.sounds.SoundSource.BLOCKS,1F,1F));
                 if(row.has("native_recipe")){be.usedRecipes.add(row.get("native_recipe").getAsString());be.experience+=row.get("experience").getAsFloat();}
                 be.batch=Math.max(0,be.batch-1); be.progress=0;

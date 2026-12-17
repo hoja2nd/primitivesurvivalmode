@@ -1,9 +1,9 @@
 package dev.primitivesurvival.difficulty;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
-import java.util.*;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.storage.WorldData;
+import net.minecraft.world.level.Level;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.commands.Commands;
@@ -19,55 +19,73 @@ import net.minecraft.world.level.gamerules.*;
 /** A saved profile on top of native Normal; native difficulty IDs and save codecs stay intact. */
 public final class PrimitiveDifficulty {
     public enum Choice {
-        PRIMITIVE(Difficulty.NORMAL), PEACEFUL(Difficulty.PEACEFUL), EASY(Difficulty.EASY), NORMAL(Difficulty.NORMAL), HARD(Difficulty.HARD);
+        ANCIENT(Difficulty.NORMAL), PRIMITIVE(Difficulty.NORMAL), PEACEFUL(Difficulty.PEACEFUL), EASY(Difficulty.EASY), NORMAL(Difficulty.NORMAL), HARD(Difficulty.HARD);
         public final Difficulty base;
         Choice(Difficulty base){this.base=base;}
-        public Component label(){return this==PRIMITIVE?Component.translatable("primitive.difficulty.name"):base.getDisplayName();}
-        public Component info(){return this==PRIMITIVE?Component.translatable("primitive.difficulty.info"):base.getInfo();}
-        public static Choice of(Difficulty base,boolean primitive){return base==Difficulty.NORMAL&&primitive?PRIMITIVE:switch(base){case PEACEFUL->PEACEFUL;case EASY->EASY;case NORMAL->NORMAL;case HARD->HARD;};}
+        public boolean custom(){return this==ANCIENT||this==PRIMITIVE;}
+        private String key(){return this==PRIMITIVE?"primitive.difficulty":"ancient.difficulty";}
+        public Component label(){return custom()?Component.translatable(key()+".name"):base.getDisplayName();}
+        public Component info(){return custom()?Component.translatable(key()+".info"):base.getInfo();}
+        public static Choice of(Difficulty base,boolean custom){
+            return custom && base==Difficulty.NORMAL ? ANCIENT : valueOf(base.name());
+        }
     }
+
+    public enum Era { ANCIENT, PRIMITIVE }
+    public record Profile(Era era,Choice choice){
+        public static Profile initial(Choice choice){
+            return new Profile(choice==Choice.PRIMITIVE?Era.PRIMITIVE:Era.ANCIENT,choice);
+        }
+    }
+    public interface WorldProfile {
+        Profile primitive$profile();
+        void primitive$initialize(Profile profile);
+    }
+    public interface InitialChoice { Choice primitive$initial(); }
+
+    // Read the old rule once when importing a world without a profile. Changing it cannot unlock a world.
     public static final GameRule<Boolean> RULE=GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MOBS)
         .buildAndRegister(Identifier.parse("primitive_survival:primitive_difficulty"));
-    private static final Map<MinecraftServer,Choice> READY=new WeakHashMap<>();
-    private static final Set<MinecraftServer> CHANGING=Collections.newSetFromMap(new IdentityHashMap<>());
-    public static boolean active(ServerLevel level){return level.getDifficulty()==Difficulty.NORMAL&&level.getServer().getGameRules().get(RULE);}
-    public static Choice choice(MinecraftServer server){return Choice.of(server.getWorldData().getDifficulty(),server.getGameRules().get(RULE));}
-    public static boolean canChange(ServerPlayer player){var s=player.level().getServer();return !s.getWorldData().isDifficultyLocked()&&!s.getWorldData().isHardcore()&&(s.isSingleplayerOwner(player.nameAndId())||player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));}
-    public static boolean set(MinecraftServer server,Choice choice){
-        if(server.getWorldData().isDifficultyLocked()||server.getWorldData().isHardcore())return false;
-        CHANGING.add(server);
-        try {server.setDifficulty(choice.base,true);server.getGameRules().set(RULE,choice==Choice.PRIMITIVE,server);}
-        finally {CHANGING.remove(server);}
-        sync(server);return true;
+
+    public static void lock(WorldData data,Choice selected){
+        var world=(WorldProfile)data;
+        if(world.primitive$profile()!=null)return;
+        var base=data.isHardcore()?Difficulty.HARD:data.getDifficulty();
+        world.primitive$initialize(Profile.initial(base==selected.base?selected:Choice.of(base,false)));
     }
-    /** Native commands and packets continue to select the four ordinary difficulties. */
-    public static void nativeChanged(MinecraftServer server){
-        if(!READY.containsKey(server)||CHANGING.contains(server))return;
-        server.getGameRules().set(RULE,false,server);sync(server);
+    public static Profile profile(MinecraftServer server){
+        return ((WorldProfile)server.getWorldData()).primitive$profile();
     }
-    private static void send(ServerPlayer player){if(ServerPlayNetworking.canSend(player,DifficultyPayloads.State.TYPE))ServerPlayNetworking.send(player,new DifficultyPayloads.State(choice(player.level().getServer()).ordinal()));}
-    private static void sync(MinecraftServer server){READY.put(server,choice(server));server.getPlayerList().getPlayers().forEach(PrimitiveDifficulty::send);}
+    public static boolean active(ServerLevel level){return choice(level.getServer()).custom();}
+    public static Choice choice(MinecraftServer server){return profile(server).choice();}
+    public static boolean realistic(LevelAccessor level){
+        if(level instanceof Level world && world.isClientSide())return clientRealistic();
+        var server=level.getServer();
+        return server!=null && profile(server).era()==Era.PRIMITIVE;
+    }
+    // Only client screens and client levels use this mirror. Generation always reads its own WorldData.
+    private static volatile Era clientEra=Era.ANCIENT;
+    public static void clientEra(Era era){clientEra=era;}
+    public static boolean clientRealistic(){return clientEra==Era.PRIMITIVE;}
+    private static void send(ServerPlayer player){
+        if(ServerPlayNetworking.canSend(player,DifficultyPayloads.State.TYPE)){
+            var profile=profile(player.level().getServer());
+            ServerPlayNetworking.send(player,new DifficultyPayloads.State(profile.choice().ordinal(),profile.era()));
+        }
+    }
+    public static int locked(net.minecraft.commands.CommandSourceStack source){
+        source.sendFailure(Component.translatable("primitive.difficulty.locked"));
+        return 0;
+    }
     public static void initialize(){
         PayloadTypeRegistry.serverboundPlay().register(DifficultyPayloads.Select.TYPE,DifficultyPayloads.Select.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(DifficultyPayloads.State.TYPE,DifficultyPayloads.State.CODEC);
-        ServerPlayNetworking.registerGlobalReceiver(DifficultyPayloads.Select.TYPE,(payload,context)->{
-            int value=payload.value();if(value>=0&&value<Choice.values().length&&canChange(context.player()))set(context.player().level().getServer(),Choice.values()[value]);else send(context.player());
-        });
-        ServerLifecycleEvents.SERVER_STARTED.register(server->{
-            READY.put(server,choice(server));
-            // The launcher's former default was Peaceful. Migrate that default once; an
-            // explicit vanilla selection writes RULE=false and is retained on later runs.
-            if(dev.primitivesurvival.TestingRules.testProfile()&&server.getGameRules().get(RULE)&&server.getWorldData().getDifficulty()==Difficulty.PEACEFUL)set(server,Choice.PRIMITIVE);
-        });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server->{READY.remove(server);CHANGING.remove(server);});
+        ServerPlayNetworking.registerGlobalReceiver(DifficultyPayloads.Select.TYPE,(payload,context)->send(context.player()));
         ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->send(handler.player));
-        ServerTickEvents.END_SERVER_TICK.register(server->{if(READY.containsKey(server)&&READY.get(server)!=choice(server))sync(server);});
         CommandRegistrationCallback.EVENT.register((dispatcher,registry,environment)->dispatcher.register(Commands.literal("difficulty")
             .requires(source->source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
             .executes(ctx->{var selected=choice(ctx.getSource().getServer());ctx.getSource().sendSuccess(()->Component.translatable("commands.difficulty.query",selected.label()),false);return selected.base.getId();})
-            .then(Commands.literal("primitive").executes(ctx->{
-                if(!set(ctx.getSource().getServer(),Choice.PRIMITIVE)){ctx.getSource().sendFailure(Component.translatable("primitive.difficulty.locked"));return 0;}
-                ctx.getSource().sendSuccess(()->Component.translatable("commands.difficulty.success",Choice.PRIMITIVE.label()),true);return 1;
-            }))));
+            .then(Commands.literal("primitive").executes(ctx->locked(ctx.getSource())))
+            .then(Commands.literal("ancient").executes(ctx->locked(ctx.getSource())))));
     }
 }

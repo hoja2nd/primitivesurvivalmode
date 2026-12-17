@@ -100,7 +100,7 @@ public final class CampMarket {
                 var herbs=List.of("chili","tea","coca","ginseng","willow","reishi");
                 for(int bottle=0;bottle<count&&slot<STOCK_LIMIT;bottle++){
                     int mask=masks.get(bottle);var ingredients=new ArrayList<String>();for(int h=0;h<6;h++)if((mask&(1<<h))!=0)ingredients.add(herbs.get(h));
-                    if(mask==63)ingredients.add("nether_wart");
+                    if(mask==63&&!dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(npc.level()))ingredients.add("nether_wart");
                     var drink=new ItemStack(mask==63?BrewingItems.ULTIMATE:BrewingItems.STIMULANT);
                     drink.set(ModComponents.HERBAL_DOSE,dev.primitivesurvival.brewing.BrewingData.dose(ingredients));stock.setItem(slot++,drink);
                 }
@@ -196,6 +196,8 @@ public final class CampMarket {
     private static SimpleContainer copy(Container container){return new SimpleContainer(java.util.stream.IntStream.range(0,container.getContainerSize()).mapToObj(i->container.getItem(i).copy()).toArray(ItemStack[]::new));}
     /** Items have already entered the two escrow trays; all capacity/detection work precedes commit. */
     public static int exchange(ServerPlayer player,TradePartner npc,Container give,Container take,DoubleSupplier random){
+        if(dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))for(var bag:List.of(give,take))for(int i=0;i<bag.getContainerSize();i++)
+            if(dev.primitivesurvival.difficulty.EraContent.hidden(bag.getItem(i)))return 4;
         if(!npc.tradeAllowed(player)||!player.isAlive()||player.isSpectator()||!player.isWithinEntityInteractionRange(npc.entity(),4))return 4;
         if(npc instanceof PiglinMarket.Partner && give.countItem(Minerals.COUNTERFEIT_GOLD_COIN)>0){
             npc.caught(player);

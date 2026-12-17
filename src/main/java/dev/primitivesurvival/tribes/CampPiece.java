@@ -40,6 +40,7 @@ public final class CampPiece extends StructurePiece {
     public UUID id(WorldGenLevel world){return UUID.nameUUIDFromBytes((world.getSeed()+":"+world.getLevel().dimension().identifier()+":"+plan.home.getX()+":"+plan.home.getZ()).getBytes(StandardCharsets.UTF_8));}
     @Override public synchronized void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox box,ChunkPos chunk,BlockPos reference){
         if(placed.contains(chunk.pack()))return;
+        var plan=this.plan.forWorld(world);
         if(clearNature)CampClearings.prepare(world,plan,box);
         // Only actual room floors receive short foundations. The yard, paths and boundary retain their terrain.
         for(var floor:plan.foundations())if(box.isInside(floor)){

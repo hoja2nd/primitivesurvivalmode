@@ -11,9 +11,9 @@ public final class DifficultyPayloads {
         public static final StreamCodec<RegistryFriendlyByteBuf,Select> CODEC=StreamCodec.of((b,p)->b.writeVarInt(p.value()),b->new Select(b.readVarInt()));
         public Type<Select> type(){return TYPE;}
     }
-    public record State(int value) implements CustomPacketPayload {
+    public record State(int value,PrimitiveDifficulty.Era era) implements CustomPacketPayload {
         public static final Type<State> TYPE=new Type<>(Identifier.parse("primitive_survival:difficulty_state"));
-        public static final StreamCodec<RegistryFriendlyByteBuf,State> CODEC=StreamCodec.of((b,p)->b.writeVarInt(p.value()),b->new State(b.readVarInt()));
+        public static final StreamCodec<RegistryFriendlyByteBuf,State> CODEC=StreamCodec.of((b,p)->b.writeVarInt(p.value()).writeBoolean(p.era()==PrimitiveDifficulty.Era.PRIMITIVE),b->new State(b.readVarInt(),b.readBoolean()?PrimitiveDifficulty.Era.PRIMITIVE:PrimitiveDifficulty.Era.ANCIENT));
         public Type<State> type(){return TYPE;}
     }
 }

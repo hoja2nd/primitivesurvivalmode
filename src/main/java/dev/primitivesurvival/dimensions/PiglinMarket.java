@@ -139,7 +139,7 @@ public final class PiglinMarket {
         public TradeMenu menu;
         public boolean transferred;
         public Inventory(AbstractPiglin pig) {
-            if (pig.level().isClientSide()) return;
+            if (pig.level().isClientSide() || dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(pig.level())) return;
             var random = new Random(pig.getUUID().getLeastSignificantBits() ^ pig.getUUID().getMostSignificantBits());
             var choices = new ArrayList<>(goods);
             choices.remove(Items.ANCIENT_DEBRIS);
@@ -195,7 +195,7 @@ public final class PiglinMarket {
         @Override default boolean tradeAllowed(Player p) {
             var pig=(AbstractPiglin)entity();
             var inv=primitive$inventory();
-            return pig.isAlive() && pig.isAdult() && p.isAlive() && !p.isSpectator() && pig.level()==p.level()
+            return !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(pig.level()) && pig.isAlive() && pig.isAdult() && p.isAlive() && !p.isSpectator() && pig.level()==p.level()
                 && (inv.trader==null || inv.trader.equals(p.getUUID())) && safe(pig,p);
         }
         @Override default String culture(){return "piglin";}

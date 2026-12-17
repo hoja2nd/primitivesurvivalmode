@@ -61,6 +61,7 @@ public final class CampClearings {
     }
     /** Only placed blueprint obsidian is protected; natural beds, caves and ore hosts are unchanged. */
     public static Set<BlockPos> protectedStone(WorldGenLevel world,net.minecraft.world.level.ChunkPos chunk){
+        if(dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world))return Set.of();
         var found=new LinkedHashSet<CampPlan>();var result=new HashSet<BlockPos>();
         if(world instanceof WorldGenRegion region)found.addAll(plans(region));
         else if(world instanceof ServerLevel w){

@@ -238,7 +238,7 @@ public final class CarcassEntity extends Mob implements Container {
     }
     @Override public int getContainerSize(){return items.size();}@Override public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}
     @Override public ItemStack getItem(int i){return items.get(i);}@Override public ItemStack removeItem(int i,int amount){var taken=ContainerHelper.removeItem(items,i,amount);if(i==1&&!taken.isEmpty())woolTaken();syncHeld();return taken;}
-    @Override public ItemStack removeItemNoUpdate(int i){var taken=ContainerHelper.takeItem(items,i);if(i==1&&!taken.isEmpty())woolTaken();syncHeld();return taken;}@Override public void setItem(int i,ItemStack item){if(i==1&&item.getCount()<items.get(i).getCount())woolTaken();items.set(i,item);syncHeld();}
+    @Override public ItemStack removeItemNoUpdate(int i){var taken=ContainerHelper.takeItem(items,i);if(i==1&&!taken.isEmpty())woolTaken();syncHeld();return taken;}@Override public void setItem(int i,ItemStack item){if(dev.primitivesurvival.difficulty.EraContent.denied(level(),item))return;if(i==1&&item.getCount()<items.get(i).getCount())woolTaken();items.set(i,item);syncHeld();}
     @Override public void setChanged(){syncHeld();}@Override public boolean stillValid(Player p){return isAlive()&&!isRemoved()&&p.distanceToSqr(this)<64;}
     @Override public boolean canPlaceItem(int i,ItemStack item){return false;}@Override public void clearContent(){items.clear();syncHeld();}
 }

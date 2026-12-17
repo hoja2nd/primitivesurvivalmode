@@ -24,11 +24,13 @@ public final class RecipeKnowledge {
     }
 
     public static void learn(ServerPlayer player, RecipeLessons lesson) {
+        if(lesson==RecipeLessons.NETHER_FLASK&&dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
         var learned = new HashSet<>(player.getAttachedOrElse(LESSONS, Set.of()));
         if (learned.add(lesson.id)) player.setAttached(LESSONS, Set.copyOf(learned));
     }
 
     public static boolean permits(ServerPlayer player, String id) {
+        if(player!=null&&!RecipeCatalog.forLevel(player.level()).containsKey(id))return false;
         var required = RecipeLessons.required(id);
         return required == null || hasLesson(player, required);
     }
@@ -49,7 +51,7 @@ public final class RecipeKnowledge {
         return Identifier.parse(origin).getNamespace().equals(dev.primitivesurvival.PrimitiveSurvival.MOD_ID);
     }
     public static Set<String> known(ServerPlayer player) {
-        var saved=player.getAttachedOrCreate(KNOWN);var learned=player.getAttachedOrElse(LESSONS, Set.of());var catalog=RecipeCatalog.all();var previous=VISIBLE.get(player);
+        var saved=player.getAttachedOrCreate(KNOWN);var learned=player.getAttachedOrElse(LESSONS, Set.of());var catalog=RecipeCatalog.forLevel(player.level());var previous=VISIBLE.get(player);
         int room=dev.primitivesurvival.tutorial.TutorialRooms.context(player);int stage=dev.primitivesurvival.tutorial.TutorialRooms.recipeStage(player);
         if(previous!=null&&previous.discovered==saved&&previous.learned==learned&&previous.catalog==catalog&&previous.room==room&&previous.stage==stage)return previous.visible;
         var visible=new HashSet<>(saved);
@@ -60,7 +62,7 @@ public final class RecipeKnowledge {
     }
     public static void discover(ServerPlayer player) {
         var last = LAST.get(player);
-        boolean changed = last == null || last.catalog != RecipeCatalog.all();
+        boolean changed = last == null || last.catalog != RecipeCatalog.forLevel(player.level());
         if (!changed) for (int i = 0; i < 100; i++) if (!possessionMatches(slot(player,i),last.stacks.get(i),last.components.get(i))) { changed = true; break; }
         if (!changed) return;
         var snapshot=new ArrayList<ItemStack>(100);
@@ -71,9 +73,9 @@ public final class RecipeKnowledge {
             snapshot.add(copy);
             components.add(copy.getComponentsPatch().forget(VOLATILE_COMPONENT));
         }
-        LAST.put(player, new Seen(List.copyOf(snapshot),List.copyOf(components),RecipeCatalog.all()));
+        LAST.put(player, new Seen(List.copyOf(snapshot),List.copyOf(components),RecipeCatalog.forLevel(player.level())));
         Set<String> known = new HashSet<>(player.getAttachedOrCreate(KNOWN));
-        for (var entry : RecipeCatalog.all().entrySet()) {
+        for (var entry : RecipeCatalog.forLevel(player.level()).entrySet()) {
             if (RecipeLessons.required(entry.getKey())!=null || automatic(entry.getKey(),entry.getValue()) || known.contains(entry.getKey())) continue;
             var recipe = RecipeCatalog.resolve(entry.getKey(), entry.getValue(), true);
             if (HandCrafting.canDiscover(player, recipe)) known.add(entry.getKey());

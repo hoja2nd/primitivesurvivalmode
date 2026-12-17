@@ -47,6 +47,7 @@ public final class NetherFlask extends ThrownBottle {
     @Override protected Item litItem(){return LIT;}
 
     @Override protected boolean onLitHit(ServerLevel world,HitResult hit,Player player) {
+        if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world)) return false;
         if (!(hit instanceof BlockHitResult block) || (world.dimension()!=Level.OVERWORLD && world.dimension()!=Level.NETHER)) return false;
         var frame=block.getBlockPos();
         if (!world.mayInteract(player,frame) || !PortalShape.FRAME.test(world.getBlockState(frame))) return false;

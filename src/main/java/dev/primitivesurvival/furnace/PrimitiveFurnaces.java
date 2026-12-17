@@ -25,9 +25,10 @@ public final class PrimitiveFurnaces {
         return stack.is(Items.NETHERRACK) || NetherHeat.soul(stack);
     }
     public static boolean netherFuel(Level level,ItemStack stack) {
-        return level!=null && level.dimension()==Level.NETHER && netherMaterial(stack);
+        return level!=null && level.dimension()==Level.NETHER && netherMaterial(stack) && !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level);
     }
     public static boolean acceptsFuel(Level level,ItemStack stack) {
+        if(level!=null&&dev.primitivesurvival.difficulty.EraContent.denied(level,stack))return false;
         return netherMaterial(stack) ? netherFuel(level,stack) : fuel(stack);
     }
     public static boolean hasEmber(net.minecraft.world.Container container) {
@@ -94,13 +95,13 @@ public final class PrimitiveFurnaces {
             if(lit) Embers.maintain(furnace.getItem(slot));
             else if(wasLit) Embers.resume(furnace.getItem(slot), level);
         }
-        var row = RecipeCatalog.all().get(access.primitive$recipe());
+        var row = RecipeCatalog.forLevel(level).get(access.primitive$recipe());
         // Keep a matching book choice. Manual/hopper input can select a compatible native smelting recipe.
         if(!furnace.getItem(0).isEmpty() && !matches(furnace.getItem(0), row)) {
-            String choice = RecipeCatalog.all().entrySet().stream().filter(e -> matches(furnace.getItem(0), e.getValue()))
+            String choice = RecipeCatalog.forLevel(level).entrySet().stream().filter(e -> matches(furnace.getItem(0), e.getValue()))
                 .map(Map.Entry::getKey).sorted().findFirst().orElse("");
             if(!choice.equals(access.primitive$recipe())) { access.primitive$recipe(choice); data.set(2, 0); }
-            row = RecipeCatalog.all().get(choice);
+            row = RecipeCatalog.forLevel(level).get(choice);
         }
         if(lit && row != null && row.has("native_recipe") && plan(furnace, row).crafted() == 1) {
             data.set(3, Math.max(1, row.get("cooking_time").getAsInt()));
@@ -123,8 +124,8 @@ public final class PrimitiveFurnaces {
     }
     public static String select(ServerPlayer player, PrimitiveFurnaceMenu menu, String id) {
         RecipeKnowledge.discover(player);
-        id=RecipeCatalog.bookChoice(id,((FurnaceAccess)menu.furnace()).primitive$recipe(),v->{var option=RecipeCatalog.all().get(v);return option!=null&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.furnace(),Set.of(0),Set.of());});
-        var row = RecipeCatalog.all().get(id);
+        id=RecipeCatalog.bookChoice(id,((FurnaceAccess)menu.furnace()).primitive$recipe(),v->{var option=RecipeCatalog.forLevel(player.level()).get(v);return option!=null&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.furnace(),Set.of(0),Set.of());});
+        var row = RecipeCatalog.forLevel(player.level()).get(id);
         if(row == null || !row.has("native_recipe") || !row.get("station").getAsString().equals("furnace")) return "missing_station";
         RecipeKnowledge.discover(player);
         if(!RecipeKnowledge.known(player).contains(id)) return "locked_recipe";
@@ -169,7 +170,7 @@ public final class PrimitiveFurnaces {
         var recipes = new JsonArray();
         RecipeCatalog.bookEntries().forEach(e -> {
             if(!e.getValue().has("native_recipe") || !e.getValue().get("station").getAsString().equals("furnace") || RecipeCatalog.bookVariants(e.getKey()).stream().noneMatch(RecipeKnowledge.known(player)::contains)) return;
-            String active=RecipeCatalog.bookChoice(e.getKey(),((FurnaceAccess)menu.furnace()).primitive$recipe(),v->RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.all().get(v),true),menu.furnace(),Set.of(0),Set.of()));
+            String active=RecipeCatalog.bookChoice(e.getKey(),((FurnaceAccess)menu.furnace()).primitive$recipe(),v->RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.forLevel(player.level()).get(v),true),menu.furnace(),Set.of(0),Set.of()));
             var row = RecipeCatalog.bookRow(e.getKey(),active);
             row.addProperty("available", HandCrafting.canPrepare(player, RecipeCatalog.resolve(active, row, true),menu.furnace(),Set.of(0),Set.of()));
             recipes.add(row);

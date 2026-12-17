@@ -10,6 +10,7 @@ public final class PrimitiveSurvival implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        dev.primitivesurvival.difficulty.EraContent.initialize();
         dev.primitivesurvival.world.LogTroughs.registerUse();
         dev.primitivesurvival.world.WoodStripping.registerUse();
         ModComponents.initialize();

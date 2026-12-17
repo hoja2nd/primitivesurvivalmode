@@ -141,8 +141,8 @@ public final class ModItems {
                 .title(net.minecraft.network.chat.Component.translatable("primitive.creative_tab")).icon(()->new net.minecraft.world.item.ItemStack(STONE_HAMMER))
                 .displayItems((parameters,output)->CreativeCatalog.entries().forEach(output::accept)).build());
         net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((tab,output)->{
-            output.getDisplayStacks().removeIf(s->dev.primitivesurvival.world.VanillaReplacements.removed(s.getItem()));
-            output.getSearchTabStacks().removeIf(s->dev.primitivesurvival.world.VanillaReplacements.removed(s.getItem()));
+            output.getDisplayStacks().removeIf(s->dev.primitivesurvival.world.VanillaReplacements.removed(s.getItem())||dev.primitivesurvival.difficulty.PrimitiveDifficulty.clientRealistic()&&dev.primitivesurvival.difficulty.EraContent.hidden(s));
+            output.getSearchTabStacks().removeIf(s->dev.primitivesurvival.world.VanillaReplacements.removed(s.getItem())||dev.primitivesurvival.difficulty.PrimitiveDifficulty.clientRealistic()&&dev.primitivesurvival.difficulty.EraContent.hidden(s));
         });
         net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)
             .register(output->output.accept(STONE_HAMMER));

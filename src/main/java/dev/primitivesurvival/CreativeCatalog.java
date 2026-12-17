@@ -23,10 +23,12 @@ public final class CreativeCatalog {
         for(var item:ordered){
             if(item==dev.primitivesurvival.painting.Paints.PAINT){result.addAll(dev.primitivesurvival.painting.Paints.basic());continue;}
             if(item==BrewingItems.RESTORATIVE)continue; // Parsing/effects remain for saved drinks; new medicines use one active item.
-            var stack=new ItemStack(item);List<String> herbs=item==BrewingItems.STIMULANT?List.of("chili","ginseng"):item==BrewingItems.RESTORATIVE?List.of("ginseng","willow","reishi"):item==BrewingItems.ULTIMATE?BrewingData.ULTIMATE_HERBS:List.of();
+            var stack=new ItemStack(item);List<String> herbs=item==BrewingItems.STIMULANT?List.of("chili","ginseng"):item==BrewingItems.RESTORATIVE?List.of("ginseng","willow","reishi"):item==BrewingItems.ULTIMATE?BrewingData.ultimateHerbs(dev.primitivesurvival.difficulty.PrimitiveDifficulty.clientRealistic()):List.of();
             if(!herbs.isEmpty())stack.set(ModComponents.HERBAL_DOSE,BrewingData.dose(config,herbs));result.add(stack);
             if(item==BrewingItems.FILLED_POT)for(String stage:List.of("beer","mead","vinegar")){var pot=new ItemStack(item);PotBrews.set(pot,new PotBrew(stage,stage.equals("beer")?600:0,2400,-1,600,2400));result.add(pot);}
             if(dev.primitivesurvival.metallurgy.MeteoricFinish.gear(stack))result.add(dev.primitivesurvival.metallurgy.MeteoricFinish.finish(stack));
-        }return List.copyOf(result);
+        }
+        if(dev.primitivesurvival.difficulty.PrimitiveDifficulty.clientRealistic())result.removeIf(dev.primitivesurvival.difficulty.EraContent::hidden);
+        return List.copyOf(result);
     }
 }
