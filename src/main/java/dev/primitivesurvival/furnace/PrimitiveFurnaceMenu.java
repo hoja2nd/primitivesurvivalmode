@@ -24,7 +24,7 @@ public final class PrimitiveFurnaceMenu extends FurnaceInventoryMenu {
             @Override public boolean mayPlace(ItemStack stack) { return PrimitiveFurnaces.canPlace(container, getContainerSlot(), stack,inventory.player.level()); }
             @Override public boolean mayPickup(Player player) { return !(lit() && Embers.is(getItem())); }
         });
-        addDataSlots(data); addFurnaceInventory(inventory, 8, 126);
+        addDataSlots(data); addFurnaceInventory(inventory, 8, 126); syncHeat(furnace);
     }
     public FurnaceBlockEntity furnace() { return furnace; }
     public boolean lit() { return data.get(0) > 0; }

@@ -63,7 +63,7 @@ public final class FireBottle extends ThrownBottle {
         // Draw without replacement. Only the positions vary, never the requested count.
         int placed=0;
         while (placed<9 && !cells.isEmpty()) {
-            var cell=cells.remove(world.getRandom().nextInt(cells.size()));
+            var cell=cells.remove(draw(cells,at,world.getRandom()));
             var pos=cell.pos();
             if (!world.isEmptyBlock(pos) || !world.setBlockAndUpdate(pos,cell.state())) continue;
             placed++;
@@ -73,7 +73,19 @@ public final class FireBottle extends ThrownBottle {
         return ignited || placed>0;
     }
 
-    private record Cell(BlockPos pos,BlockState state,boolean soul) {}
+    private record Cell(BlockPos pos,BlockState state,boolean soul) {
+        double weight(Vec3 impact) {
+            return 1.0/(.5+Vec3.atCenterOf(pos).distanceToSqr(impact));
+        }
+    }
+
+    private static int draw(ArrayList<Cell> cells,Vec3 impact,net.minecraft.util.RandomSource random) {
+        double sum=0;
+        for(var cell:cells)sum+=cell.weight(impact);
+        double roll=random.nextDouble()*sum;
+        for(int i=0;i<cells.size()-1;i++)if((roll-=cells.get(i).weight(impact))<0)return i;
+        return cells.size()-1;
+    }
 
     private static ArrayList<Cell> footprint(ServerLevel world,BlockPos center,Direction face,Vec3 at,Player player) {
         boolean wall=face.getAxis().isHorizontal();

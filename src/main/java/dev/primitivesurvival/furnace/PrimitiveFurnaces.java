@@ -22,7 +22,7 @@ public final class PrimitiveFurnaces {
     private static final CraftingEngine ENGINE = new CraftingEngine();
     public static boolean fuel(ItemStack stack) { return Embers.is(stack) || stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL); }
     public static boolean netherMaterial(ItemStack stack) {
-        return stack.is(Items.NETHERRACK) || stack.is(Items.SOUL_SAND) || stack.is(Items.SOUL_SOIL);
+        return stack.is(Items.NETHERRACK) || NetherHeat.soul(stack);
     }
     public static boolean netherFuel(Level level,ItemStack stack) {
         return level!=null && level.dimension()==Level.NETHER && netherMaterial(stack);
@@ -68,8 +68,10 @@ public final class PrimitiveFurnaces {
             if(!furnace.getItem(slot).isEmpty()) hasEmber = true;
         }
         // A one-tick heat source cannot leave banked burn time when the rock is removed.
-        if(data.get(0)<=0 && level.dimension()==Level.NETHER) for(int slot:FUEL_SLOTS) {
+        boolean soul=false;
+        if(hasEmber && data.get(0)<=0 && level.dimension()==Level.NETHER) for(int slot:FUEL_SLOTS) {
             if(!netherFuel(level,furnace.getItem(slot)))continue;
+            soul=NetherHeat.soul(furnace.getItem(slot));
             data.set(0,1); data.set(1,1);
             break;
         }
@@ -115,7 +117,8 @@ public final class PrimitiveFurnaces {
                 data.set(2, 0);
             }
         } else data.set(2, Math.max(0, data.get(2) - 2));
-        if(state.getValue(AbstractFurnaceBlock.LIT) != lit) level.setBlockAndUpdate(pos, state.setValue(AbstractFurnaceBlock.LIT, lit));
+        var fireState=NetherHeat.state(state,lit,soul);
+        if(state!=fireState)level.setBlockAndUpdate(pos,fireState);
         furnace.setChanged();
     }
     public static String select(ServerPlayer player, PrimitiveFurnaceMenu menu, String id) {

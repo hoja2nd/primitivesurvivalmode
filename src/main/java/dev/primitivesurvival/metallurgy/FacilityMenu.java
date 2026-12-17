@@ -49,7 +49,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
             @Override public boolean mayPlace(ItemStack s) { return false; }
             @Override public boolean mayPickup(Player player){return isActive();}
         });
-        addDataSlots(data); addFurnaceInventory(inventory,8,140);
+        addDataSlots(data); addFurnaceInventory(inventory,8,140); syncHeat(be);
     }
     public boolean large(){return station()!=Facilities.SMALL;}
     public int station() { return data.get(0); }

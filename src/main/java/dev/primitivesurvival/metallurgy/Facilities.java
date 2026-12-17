@@ -35,9 +35,9 @@ public final class Facilities {
     public static final class FacilityBlock extends BaseEntityBlock {
         public final int station;
         public FacilityBlock(int station,BlockBehaviour.Properties properties) {
-            super(properties); this.station = station; registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.LIT,false).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+            super(properties); this.station = station; registerDefaultState(stateDefinition.any().setValue(dev.primitivesurvival.furnace.NetherHeat.SOUL,false).setValue(BlockStateProperties.LIT,false).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
         }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(BlockStateProperties.LIT,BlockStateProperties.HORIZONTAL_FACING); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) { builder.add(BlockStateProperties.LIT,BlockStateProperties.HORIZONTAL_FACING,dev.primitivesurvival.furnace.NetherHeat.SOUL); }
         @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
             return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,context.getHorizontalDirection().getOpposite());
         }

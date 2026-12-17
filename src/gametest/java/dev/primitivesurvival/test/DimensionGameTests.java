@@ -291,9 +291,12 @@ public final class DimensionGameTests {
                 w.setBlockAndUpdate(base,(wall ? Blocks.STONE : (x%2==0 ? Blocks.SOUL_SAND : Blocks.SOUL_SOIL)).defaultBlockState());
             }
             var patterns=new HashSet<Set<BlockPos>>();
-            for(int trial=0;trial<4;trial++) {
+            int near=0,far=0;
+            for(int trial=0;trial<96;trial++) {
                 var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
-                shot.setPos(Vec3.atCenterOf(center));
+                // Aim inside the positive half on both axes so gravity cannot shift the
+                // window away from the far corner used as our control.
+                shot.setPos(Vec3.atCenterOf(center).add(.1,wall?.18:0,wall?0:.1));
                 shot.setDeltaMovement(0,wall?0:-1,wall?-1:0);
                 shot.tick();
                 var fires=new HashSet<BlockPos>();
@@ -306,8 +309,12 @@ public final class DimensionGameTests {
                     w.removeBlock(pos,false);
                 }
                 check(h,fires.size()==9,"Expected nine distinct ignitions, got "+fires.size()+" wall="+wall);
+                if(fires.contains(center))near++;
+                if(fires.contains(points.getLast()))far++;
                 patterns.add(fires);
             }
+            check(h,far>0 && near>far+18,"Closer cells favored "+near+" vs "+far);
+            dev.primitivesurvival.PrimitiveSurvival.LOGGER.info("BOTTLE_WEIGHT_OK wall={} trials=96 near={} far={}",wall,near,far);
             check(h,patterns.size()>1,"Randomized positions on the same surface");
             for(var pos:points)w.removeBlock(wall ? pos.north() : pos.below(),false);
         }

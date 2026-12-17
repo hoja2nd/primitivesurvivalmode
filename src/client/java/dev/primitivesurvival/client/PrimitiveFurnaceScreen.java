@@ -25,7 +25,7 @@ public final class PrimitiveFurnaceScreen extends AbstractContainerScreen<Primit
         }
         g.fill(leftPos + 79, topPos + 29, leftPos + 103, topPos + 37, 0xFF888888);
         g.fill(leftPos + 79, topPos + 29, leftPos + 79 + menu.progress(), topPos + 37, 0xFFEEEEEE);
-        g.text(font, menu.lit() ? "●" : "○", leftPos + 154, topPos + 74, menu.lit() ? 0xFFEE8822 : 0xFF555555, false);
+        g.text(font, menu.lit() ? "●" : "○", leftPos + 154, topPos + 74, menu.lit() ? (menu.soulHeat()?0xFF30DDF5:0xFFEE8822) : 0xFF555555, false);
         var book = InventoryRecipeBook.get(this); if(book != null) book.draw(g, mx, my);
     }
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top) {

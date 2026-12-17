@@ -45,6 +45,15 @@ public abstract class FurnaceInventoryMenu extends AbstractContainerMenu {
         addDataSlot(inventoryView);
     }
 
+    private DataSlot soulHeat;
+    protected final void syncHeat(net.minecraft.world.level.block.entity.BlockEntity furnace) {
+        soulHeat=addDataSlot(furnace==null ? DataSlot.standalone() : new DataSlot() {
+            @Override public int get(){return furnace.getBlockState().getValueOrElse(NetherHeat.SOUL,false)?1:0;}
+            @Override public void set(int value){}
+        });
+    }
+    public final boolean soulHeat(){return soulHeat.get()!=0;}
+
     public final int inventoryView() {
         return inventoryView.get();
     }

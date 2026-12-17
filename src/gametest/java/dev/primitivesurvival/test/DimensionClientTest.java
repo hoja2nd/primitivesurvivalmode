@@ -517,12 +517,18 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 int fuel=b==Blocks.FURNACE ? 1 : 10;
                 check(be.canPlaceItem(fuel,rock)==nether,support+" fuel admission "+b+" "+w.dimension());
                 be.setItem(fuel,rock);
-                for(int tick=0;tick<12;tick++) {
+                int ember=b==Blocks.FURNACE ? 3 : 11;
+                for(int tick=0;tick<16;tick++) {
                     if(tick==1 && nether)be.setItem(fuel+3,new ItemStack(Items.STICK,2));
-                    if(tick==11)be.setItem(fuel,ItemStack.EMPTY);
+                    if(tick==3)be.setItem(ember,new ItemStack(dev.primitivesurvival.ModItems.EMBER));
+                    if(tick==11 && nether)be.setItem(fuel,new ItemStack(support==Blocks.NETHERRACK?Blocks.SOUL_SOIL:Blocks.NETHERRACK));
+                    if(tick==12)be.setItem(ember,ItemStack.EMPTY);
+                    if(tick==13)be.setItem(fuel,ItemStack.EMPTY);
                     if(b==Blocks.FURNACE)PrimitiveFurnaces.tick(w,pos,w.getBlockState(pos),(FurnaceBlockEntity)be);
                     else FacilityBlockEntity.tick(w,pos,w.getBlockState(pos),(FacilityBlockEntity)be);
-                    check(w.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)==(nether && tick<11),"Unconsumed heat "+b+" "+tick);
+                    check(w.getBlockState(pos).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)==(nether && tick>=3 && tick<12),"Ignition requires embers "+b+" "+tick);
+                    boolean blue=nether && tick>=3 && tick<12 && (tick==11 ? support==Blocks.NETHERRACK : support!=Blocks.NETHERRACK);
+                    check(w.getBlockState(pos).getValue(dev.primitivesurvival.furnace.NetherHeat.SOUL)==blue,"Soul heat "+b+" "+support+" "+tick);
                     if(tick<11)check(be.getItem(fuel).is(support.asItem()) && be.getItem(fuel).getCount()==1,"Unconsumed rock");
                     check(be.countItem(dev.primitivesurvival.metallurgy.Minerals.ASH)==0,"No ash from infinite fuel");
                     if(nether && tick>0)check(be.getItem(fuel+3).getCount()==2,"Reserve fuel preserved");
@@ -558,6 +564,19 @@ public final class DimensionClientTest implements FabricClientGameTest {
                         "Netherrack matrix "+id+" "+face);
                     PrimitiveSurvival.LOGGER.info("NETHER_ORE_OK texture={} faces=6",id);
                 }
+            });
+            c.runOnClient(mc->{
+                for(Block block:List.of(Blocks.FURNACE,Facilities.BLOCKS[Facilities.SMALL],Facilities.BLOCKS[Facilities.LARGE])) {
+                    for(var face:Direction.Plane.HORIZONTAL)for(boolean blue:List.of(false,true)) {
+                        var state=dev.primitivesurvival.furnace.NetherHeat.state(block.defaultBlockState().setValue(AbstractFurnaceBlock.FACING,face),true,blue);
+                        var parts=new ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+                        mc.getModelManager().getBlockStateModelSet().get(state).collectParts(net.minecraft.util.RandomSource.create(1),parts);
+                        String expected=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath()+"_front_on"+(blue?"_soul":"");
+                        check(parts.stream().flatMap(part->part.getQuads(face).stream()).anyMatch(quad->
+                            quad.materialInfo().sprite().contents().name().getPath().equals("block/"+expected)),"Flame sprite "+expected+" "+face);
+                    }
+                }
+                PrimitiveSurvival.LOGGER.info("HEAT_MODELS_OK furnaces=3 faces=4 colors=2");
             });
             var mines=new BlockPos[2];
             world.getServer().runOnServer(server->{
@@ -1171,7 +1190,25 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 var p=reopened.getConnection().getServerPlayer();
                 check(p.level().getBlockState(pad.above()).is(Blocks.REDSTONE_WIRE),"Creative placement received");
                 PrimitiveSurvival.LOGGER.info("ERA_PLACEMENT_OK hands=2 preserved=6 creative=true");
+                var nether=server.getLevel(Level.NETHER);
+                p.setGameMode(GameType.SPECTATOR);
+                p.teleportTo(nether,8.5,148,12,Set.of(),180,9,true);
+                var furnaces=List.of(Blocks.FURNACE,Facilities.BLOCKS[Facilities.SMALL],Facilities.BLOCKS[Facilities.LARGE]);
+                for(int x=0;x<3;x++)for(int row=0;row<2;row++) {
+                    var block=furnaces.get(x);
+                    var at=new BlockPos(7+x,148+row,8);
+                    nether.setBlockAndUpdate(at,block.defaultBlockState().setValue(AbstractFurnaceBlock.FACING,Direction.SOUTH));
+                    var be=(net.minecraft.world.Container)nether.getBlockEntity(at);
+                    be.setItem(block==Blocks.FURNACE?1:10,new ItemStack(row==0 ? Items.NETHERRACK : x==1 ? Items.SOUL_SOIL : Items.SOUL_SAND));
+                    be.setItem(block==Blocks.FURNACE?3:11,new ItemStack(dev.primitivesurvival.ModItems.EMBER));
+                }
             });
+            c.waitFor(mc->mc.level!=null && mc.level.dimension()==Level.NETHER && mc.player!=null
+                && mc.level.getBlockState(new BlockPos(7,149,8)).getValueOrElse(dev.primitivesurvival.furnace.NetherHeat.SOUL,false),400);
+            c.getInput().lookAt(180,10);
+            c.waitTicks(30);
+            reopened.getConnection().waitForChunksRender();
+            c.takeScreenshot("soul-hearths");
 
         }
     }

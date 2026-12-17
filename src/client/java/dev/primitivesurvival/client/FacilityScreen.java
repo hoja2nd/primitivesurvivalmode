@@ -21,7 +21,7 @@ public final class FacilityScreen extends AbstractContainerScreen<FacilityMenu> 
             g.fill(leftPos+103,topPos+29,leftPos+151,topPos+33,0xFF888888);g.fill(leftPos+103,topPos+29,leftPos+103+menu.mashProgress(),topPos+33,0xFFD39B45);
             g.fill(leftPos+103,topPos+65,leftPos+151,topPos+69,0xFF888888);g.fill(leftPos+103,topPos+65,leftPos+103+(menu.vinegarStage()?menu.vinegarProgress():menu.fermentProgress()),topPos+69,menu.vinegarStage()?0xFFD9B26C:0xFF87A952);
         }else{g.fill(leftPos+103,topPos+41,leftPos+127,topPos+46,0xFF888888); g.fill(leftPos+103,topPos+41,leftPos+103+menu.progress(),topPos+46,0xFFEEEEEE);}
-        g.text(font,menu.lit()?"●":"○",leftPos+124,topPos+86,menu.lit()?0xFFEE8822:0xFF555555,false);
+        g.text(font,menu.lit()?"●":"○",leftPos+124,topPos+86,menu.lit()?(menu.soulHeat()?0xFF30DDF5:0xFFEE8822):0xFF555555,false);
         var book=InventoryRecipeBook.get(this); if(book!=null) book.draw(g,mx,my);
     }
     @Override protected boolean hasClickedOutside(double x,double y,int left,int top) {

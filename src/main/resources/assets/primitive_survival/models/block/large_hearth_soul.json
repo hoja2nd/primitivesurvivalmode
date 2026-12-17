@@ -1,0 +1,6 @@
+{
+  "parent": "primitive_survival:block/large_hearth_on",
+  "textures": {
+    "front": "primitive_survival:block/large_hearth_front_on_soul"
+  }
+}

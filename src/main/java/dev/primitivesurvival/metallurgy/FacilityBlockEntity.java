@@ -14,6 +14,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import dev.primitivesurvival.furnace.PrimitiveFurnaces;
+import dev.primitivesurvival.furnace.NetherHeat;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -237,8 +238,10 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         var ember=emberIndex<0?ItemStack.EMPTY:be.getItem(emberIndex);
         if(wasLit) Embers.maintain(ember); else Embers.tick(ember,world);
         be.manualRecipe();var plan=be.plan();
-        if(be.burn==0 && world.dimension()==Level.NETHER) for(int i=10;i<be.fuelEnd();i++) {
+        boolean soul=false;
+        if(Embers.is(ember) && be.burn==0 && world.dimension()==Level.NETHER) for(int i=10;i<be.fuelEnd();i++) {
             if(!PrimitiveFurnaces.netherFuel(world,be.getItem(i))) continue;
+            soul=NetherHeat.soul(be.getItem(i));
             be.totalBurn=be.burn=1;
             be.burningAsh=false;
             break;
@@ -293,7 +296,8 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
                 be.batch=Math.max(0,be.batch-1); be.progress=0;
             }
         } else be.progress=Math.max(0,be.progress-2);
-        if(state.getValue(BlockStateProperties.LIT) != lit) world.setBlockAndUpdate(pos,state.setValue(BlockStateProperties.LIT,lit));
+        var fireState=NetherHeat.state(state,lit,soul);
+        if(state!=fireState)world.setBlockAndUpdate(pos,fireState);
         be.setChanged();
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
