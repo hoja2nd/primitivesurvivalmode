@@ -12,7 +12,9 @@ import net.minecraft.world.item.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-@Mixin(FirstPersonHandsAndItemsRenderer.class)
+// Both mixins insert at HEAD. Apply this one first so Iris's default-priority
+// pass filter runs before the cancellable lamp override, even after a cold start.
+@Mixin(value=FirstPersonHandsAndItemsRenderer.class,priority=1100)
 public abstract class StoneLampFirstPersonMixin {
     @Unique private ItemModelResolver primitive$lamps;
     @Inject(method="submitArmWithItem",at=@At("HEAD"),cancellable=true)
