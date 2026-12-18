@@ -2,6 +2,7 @@ package dev.primitivesurvival.fire;
 
 import dev.primitivesurvival.world.SurfaceCoverBlock;
 import dev.primitivesurvival.world.SurfaceResources;
+import dev.primitivesurvival.world.TreeFire;
 import java.util.ArrayList;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -137,6 +138,9 @@ public final class FireBottle extends ThrownBottle {
             var lower=world.getBlockState(pos.below());
             if (lower.isAir() || removable(lower) || lower.getBlock() instanceof SurfaceCoverBlock) pos=pos.below();
         }
+        // A rising staircase has its next tread one block above the impact support.
+        if (face==Direction.UP && world.getBlockState(pos).getBlock() instanceof StairBlock
+                && TreeFire.canIgnite(world.getBlockState(pos))) pos=pos.above();
         var original=world.getBlockState(pos);
         boolean covered=original.getBlock() instanceof SurfaceCoverBlock && !removable(original);
         if (!original.getFluidState().isEmpty() || SurfaceCoverBlock.burning(original)
@@ -144,7 +148,9 @@ public final class FireBottle extends ThrownBottle {
         var base=wall ? pos.relative(face.getOpposite()) : pos.below();
         var support=world.getBlockState(base);
         boolean soul=SoulFireBlock.canSurviveOnBlock(support) && !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(world);
-        if (!soul && !support.isFaceSturdy(world,base,wall?face:Direction.UP)) return null;
+        // Partial wood faces (stairs, slabs and troughs) support fire by flammability.
+        if (!support.getFluidState().isEmpty() || !soul && !support.isFaceSturdy(world,base,wall?face:Direction.UP)
+                && !TreeFire.canIgnite(support)) return null;
         if (!world.mayInteract(player,pos) || !world.mayInteract(player,base)) return null;
         if (!pos.equals(center) && world.clip(new ClipContext(Vec3.atCenterOf(center),Vec3.atCenterOf(pos),
                 ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player) {

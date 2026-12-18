@@ -348,6 +348,162 @@ public final class DimensionGameTests {
         });
     }
 
+    @GameTest(maxTicks=60) public void woodFuelAndWetTrough(GameTestHelper h) throws ReflectiveOperationException {
+        var w=h.getLevel();
+        var at=h.absolutePos(new BlockPos(2,188,2));
+        var burn=FireBlock.class.getDeclaredMethod("checkBurnOut",Level.class,BlockPos.class,int.class,net.minecraft.util.RandomSource.class,int.class);
+        burn.setAccessible(true);
+        var wood=new ArrayList<Block>(dev.primitivesurvival.records.RecordShelves.BLOCKS.values());
+        wood.addAll(LogTroughs.BY_LOG.values());
+        wood.add(CampStandard.BLOCK);
+        wood.add(dev.primitivesurvival.equipment.FiberBed.BLOCK);
+        wood.addAll(List.of(SurfaceResources.SMALL_BRANCH,SurfaceResources.MEDIUM_BRANCH,SurfaceResources.LARGE_BRANCH,Yews.BRANCHES));
+        for(var block:wood)check(h,TreeFire.canIgnite(block.defaultBlockState()),"Wood needs fire registration: "+block);
+        for(var block:List.of(dev.primitivesurvival.records.RecordShelves.BLOCKS.get("oak"),LogTroughs.BY_LOG.get(Blocks.OAK_LOG))){
+            w.setBlockAndUpdate(at,block.defaultBlockState());
+            burn.invoke(Blocks.FIRE,w,at,1,net.minecraft.util.RandomSource.create(0),15);
+            check(h,!w.getBlockState(at).is(block),"Native fire can consume "+block);
+            w.removeBlock(at,false);
+        }
+        for(int level=1;level<=3;level++){
+            var pos=at.east(level*2);
+            var filled=LogTroughs.BY_LOG.get(Blocks.OAK_LOG).defaultBlockState().setValue(LogTroughs.LEVEL,level);
+            w.setBlockAndUpdate(pos,filled);
+            check(h,w.getBlockState(pos)==filled,"Filled fixture "+w.getBlockState(pos));
+            burn.invoke(Blocks.FIRE,w,pos,1,net.minecraft.util.RandomSource.create(0),15);
+            check(h,w.getBlockState(pos)==filled,"Water prevents wood loss at level "+level);
+            w.setBlockAndUpdate(pos.above(),BaseFireBlock.getState(w,pos.above()));
+            check(h,w.getBlockState(pos.above()).is(Blocks.FIRE),"Initial flame over the water");
+            var side=dev.primitivesurvival.fire.BottleWallFire.attached(Direction.NORTH,false);
+            w.setBlockAndUpdate(pos.south(),side);
+            check(h,w.getBlockState(pos.south())==side,"Initial flame on the wet side");
+        }
+        h.runAfterDelay(43,()->{
+            for(int level=1;level<=3;level++){
+                var pos=at.east(level*2);
+                check(h,w.isEmptyBlock(pos.above()) && w.isEmptyBlock(pos.south()) && w.getBlockState(pos).getValue(LogTroughs.LEVEL)==level,"Fire goes out without draining water "+level);
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest public void fireBottleOnWoodenStairs(GameTestHelper h){
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var at=p.blockPosition().east(4);
+        for(int layout=0;layout<3;layout++){
+            boolean wall=layout==1;
+            var stair=Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
+            for(int u=-1;u<=1;u++)for(int v=-1;v<=1;v++){
+                var pos=wall?at.offset(u,v,0):at.offset(u,layout==2?-v:0,v);
+                w.setBlockAndUpdate(pos,stair);
+            }
+            var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+            shot.setPos(Vec3.atCenterOf(at).add(0,wall?-.16:1,wall?1:.25));
+            shot.setDeltaMovement(0,wall?0:-1.4,wall?-1.3:0);
+            shot.tick();
+            check(h,shot.isRemoved(),"Bottle hit wooden stairs");
+            for(int u=-1;u<=1;u++)for(int v=-1;v<=1;v++){
+                var pos=wall?at.offset(u,v,0):at.offset(u,layout==2?-v:0,v);
+                var fire=wall?pos.south():pos.above();
+                check(h,w.getBlockState(fire).is(wall?dev.primitivesurvival.fire.BottleWallFire.BLOCK:Blocks.FIRE),
+                    "All nine incomplete faces ignite: layout="+layout+" cell="+u+","+v+" got "+w.getBlockState(fire));
+                w.removeBlock(fire,false);
+                w.removeBlock(pos,false);
+            }
+        }
+        for(var stair:List.of(Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.WATERLOGGED,true),Blocks.STONE_STAIRS.defaultBlockState())){
+            w.setBlockAndUpdate(at,stair);
+            var shot=new FireBottle(w,p,new ItemStack(FireBottle.LIT));
+            shot.setPos(Vec3.atCenterOf(at).add(0,1,.25));
+            shot.setDeltaMovement(0,-1.4,0);
+            shot.tick();
+            check(h,shot.isRemoved() && w.isEmptyBlock(at.above()),"No flame over wet or non-flammable open stair "+stair);
+            w.removeBlock(at,false);
+        }
+        p.discard();
+        h.succeed();
+    }
+
+    @GameTest public void tribeFireDetour(GameTestHelper h){
+        var w=h.getLevel();
+        var at=h.absolutePos(new BlockPos(2,202,2));
+        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++)
+            w.setBlock(at.offset(dx,-1,dz),Blocks.DIRT.defaultBlockState(),2);
+        for(String role:List.of("pale_tribesman","tribesman","neanderthal")){
+            var npc=Tribes.TYPES.get(role).create(w,EntitySpawnReason.COMMAND);
+            npc.setPos(Vec3.atBottomCenterOf(at.west(3)));
+            npc.setOnGround(true);
+            for(var fire:List.of(Blocks.FIRE.defaultBlockState(),SurfaceResources.SMALL_BRANCH.defaultBlockState().setValue(SurfaceCoverBlock.FLAME,1),
+                dev.primitivesurvival.fire.BottleWallFire.attached(Direction.NORTH,false),Blocks.CAMPFIRE.defaultBlockState())){
+                boolean wall=fire.is(dev.primitivesurvival.fire.BottleWallFire.BLOCK);
+                if(wall)w.setBlockAndUpdate(at.north(),Blocks.STONE.defaultBlockState());
+                w.setBlock(at,fire,2);
+                check(h,w.getBlockState(at).is(fire.getBlock()),"Hazard is present "+fire);
+                var route=npc.getNavigation().createPath(at.east(3),0);
+                check(h,route!=null && route.canReach(),"Detour available for "+role+" "+fire);
+                for(int i=0;i<route.getNodeCount();i++){
+                    var node=route.getNodePos(i);
+                    check(h,node.getX()!=at.getX()||node.getZ()!=at.getZ(),"Crosses fire "+role+" "+fire);
+                }
+                w.removeBlock(at,false);
+                if(wall)w.removeBlock(at.north(),false);
+            }
+            npc.discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest(maxTicks=45) public void tribesEscapeSpreadingFire(GameTestHelper h){
+        var w=h.getLevel();
+        var p=Molar2812GameTests.player(h);
+        var start=h.absolutePos(new BlockPos(2,216,2));
+        var types=List.of("pale_tribesman","tribesman","neanderthal","tribesman","tribesman","neanderthal");
+        var jobs=List.of("merchant","resident","warrior","guard","hunter","warrior");
+        var actors=new ArrayList<TribeNpc>();
+        var cells=new ArrayList<BlockPos>();
+        for(int i=0;i<types.size();i++){
+            var pos=start.offset(i%3*9,0,i/3*9);
+            for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++)w.setBlock(pos.offset(dx,-1,dz),Blocks.DIRT.defaultBlockState(),2);
+            var npc=Tribes.TYPES.get(types.get(i)).create(w,EntitySpawnReason.COMMAND);
+            npc.configure(UUID.randomUUID(),npc.pale()?"pale":npc.barbarian()?"neanderthal":"woodland",pos,false);
+            npc.job(jobs.get(i));
+            npc.setPos(Vec3.atBottomCenterOf(pos));
+            npc.nextActivity=npc.nextWork=Long.MAX_VALUE;
+            check(h,w.addFreshEntity(npc) && !npc.isRemoved(),"Live fixture "+jobs.get(i));
+            if(i<2)npc.acquireTrader(p);
+            actors.add(npc);
+            cells.add(pos);
+        }
+        h.runAfterDelay(5,()->{
+            for(int i=0;i<actors.size();i++){
+                var pos=actors.get(i).blockPosition();
+                cells.set(i,pos);
+                if(i==1)w.setBlockAndUpdate(pos.below(),Blocks.SOUL_SOIL.defaultBlockState());
+                if(i==4)w.setBlockAndUpdate(pos.north(),Blocks.STONE.defaultBlockState());
+                var fire=switch(i){
+                    case 1 -> Blocks.SOUL_FIRE.defaultBlockState();
+                    case 2 -> SurfaceResources.MEDIUM_BRANCH.defaultBlockState().setValue(SurfaceCoverBlock.FLAME,1);
+                    case 3 -> Blocks.CAMPFIRE.defaultBlockState();
+                    case 4 -> dev.primitivesurvival.fire.BottleWallFire.attached(Direction.NORTH,false);
+                    default -> Blocks.FIRE.defaultBlockState();
+                };
+                w.setBlockAndUpdate(pos,fire);
+                if(i==3)actors.get(i).setPos(Vec3.atBottomCenterOf(pos).add(0,7/16D,0));
+            }
+        });
+        h.runAfterDelay(25,()->{
+            for(int i=0;i<actors.size();i++){
+                var n=actors.get(i);
+                check(h,n.isAlive() && !new EscapeCampfireGoal(n).canUse()
+                    && !n.getBoundingBox().intersects(new AABB(cells.get(i))),"Escape "+types.get(i)+" "+jobs.get(i)+" "+n.position()+" from "+cells.get(i));
+                n.discard();
+            }
+            p.discard();
+            h.succeed();
+        });
+    }
+
     @GameTest public void fireBottleImpacts(GameTestHelper h) {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);

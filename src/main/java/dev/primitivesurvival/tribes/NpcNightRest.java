@@ -40,6 +40,7 @@ public final class NpcNightRest {
     public void beforeTick(){
         if(!(npc.level() instanceof ServerLevel w))return;
         if(npc.isSleeping()&&bed==null)bed=npc.getSleepingPos().orElse(null);
+        if(npc.isSleeping() && EscapeCampfireGoal.exposed(npc)){wake();retry=w.getGameTime()+100;return;}
         if((bed!=null||npc.isSleeping())&&(!w.isDarkOutside()||!eligible()||bed==null||!head(w,bed))){wake();return;}
         if(npc.isSleeping()){CLAIMS.computeIfAbsent(w,k->new HashMap<>()).put(bed,npc.getUUID());npc.getNavigation().stop();npc.setZza(0);}
     }

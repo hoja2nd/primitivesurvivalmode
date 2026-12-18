@@ -1,5 +1,6 @@
 package dev.primitivesurvival.fire;
 
+import dev.primitivesurvival.world.TreeFire;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
@@ -34,7 +35,7 @@ public final class BottleWallFire extends BaseFireBlock {
         var base=pos.relative(face);
         var support=world.getBlockState(base);
         return state.getValue(SOUL) ? SoulFireBlock.canSurviveOnBlock(support)
-            : support.isFaceSturdy(world,base,face.getOpposite());
+            : support.isFaceSturdy(world,base,face.getOpposite()) || TreeFire.canIgnite(support);
     }
     @Override protected BlockState updateShape(BlockState state,LevelReader world,ScheduledTickAccess ticks,
             BlockPos pos,Direction dir,BlockPos neighbor,BlockState other,RandomSource random) {
@@ -46,10 +47,11 @@ public final class BottleWallFire extends BaseFireBlock {
     }
     @Override protected void tick(BlockState state,ServerLevel world,BlockPos pos,RandomSource random) {
         var support=world.getBlockState(pos.relative(state.getValue(FACE)));
+        if(TreeFire.wetTrough(support)){world.removeBlock(pos,false);return;}
         if(!state.getValue(SOUL) && world.dimension()==Level.NETHER && support.is(Blocks.NETHERRACK))return;
         var next=BaseFireBlock.getState(world,pos);
         if(!state.getValue(SOUL) && next.canSurvive(world,pos) && next.is(Blocks.FIRE)
-                && next.getValue(FireBlock.PROPERTY_BY_DIRECTION.get(state.getValue(FACE))))
+                && (TreeFire.canIgnite(support) || next.getValue(FireBlock.PROPERTY_BY_DIRECTION.get(state.getValue(FACE)))))
             world.setBlockAndUpdate(pos,next);
         else world.removeBlock(pos,false);
     }

@@ -59,11 +59,13 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     public BlockPos destination;
     public long nextActivity,huntAfter,nextWork,nextMeal;
     public UUID huntVictim,raidTarget;
+    boolean escapingFire;
+    private long fireAlertUntil;
     public boolean retreating;
     public boolean returningFromCombat;
     public void beginCombatReturn(){if(hired())return;returningFromCombat=true;destination=getHomePosition();behavior="return";}
     public String behavior="roam";
-    public TribeNpc(EntityType<? extends TribeNpc> type,Level level){super(type,level);ambientSoundTime=-1200-(getUUID().hashCode()&255);setPersistenceRequired();if(!legacy())job(barbarian()?"warrior":"resident");}
+    public TribeNpc(EntityType<? extends TribeNpc> type,Level level){super(type,level);setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.FIRE,-1);ambientSoundTime=-1200-(getUUID().hashCode()&255);setPersistenceRequired();if(!legacy())job(barbarian()?"warrior":"resident");}
     @Override protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level){return new PenNavigation(this,level);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(CULTURE,"woodland");b.define(APPEARANCE,encode(AppearanceProfile.DEFAULT));b.define(RANGED,false);b.define(CROWD_PASS_WITH,-1);b.define(EMPLOYER,"");b.define(COMMAND,0);}
     public UUID employer(){String v=entityData.get(EMPLOYER);return v.isEmpty()?null:UUID.fromString(v);}
@@ -158,7 +160,7 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     }
     @Override protected void registerGoals(){
         goalSelector.addGoal(0,new FloatGoal(this));
-        goalSelector.addGoal(0,new EscapeCampfireGoal(this));
+        goalSelector.addGoal(-1,new EscapeCampfireGoal(this));
         goalSelector.addGoal(0,new TribeConversationGoal(this));
         goalSelector.addGoal(0,new Goal(){{setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}@Override public boolean canUse(){return drinkingMedicine();}@Override public void tick(){getNavigation().stop();}});
         goalSelector.addGoal(1,new CampDoors(this));
@@ -197,11 +199,20 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
         });
         goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.75){@Override public boolean canUse(){return !hired()&&super.canUse();}});goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,10));goalSelector.addGoal(7,new RandomLookAroundGoal(this));
     }
-    /** Gate native senses, goals and paths together; distant camps perform no searches. */
+    /** Keep distant camps idle, except for the local escape from a newly lit fire. */
     public boolean activeCampAi(){
-        if(hired()||trading())return true;if(legacy())return false;if(returningFromCombat)return true;long now=level().getGameTime();
+        if(hired() || trading() || escapingFire)return true;
+        if(legacy())return false;
+        if(returningFromCombat)return true;
+        long now=level().getGameTime();
+        if(now<fireAlertUntil)return true;
         if(now>=nextAwake){nextAwake=now+40;awake=level().hasNearbyAlivePlayer(getX(),getY(),getZ(),TribeData.get().sleep());if(!awake){boolean combat=getTarget()!=null&&!getTarget().getUUID().equals(huntVictim);setTarget(null);getNavigation().stop();getMoveControl().setWait();setZza(0);if(combat){beginCombatReturn();return true;}}}
-        return awake;
+        if(awake)return true;
+        if((isOnFire() || hurtTime>0 || (tickCount+getId())%10==0) && EscapeCampfireGoal.exposed(this)){
+            fireAlertUntil=now+6;
+            return true;
+        }
+        return false;
     }
     private CampLedger ledger(){return CampLedger.get((ServerLevel)level());}
     private void ensure(){ensure(true);}
@@ -248,6 +259,7 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     @Override protected void customServerAiStep(ServerLevel world){
         ensure();if(isRemoved())return;refreshStats();meleeOnlyArms();TribeLoadouts.enforce(this);long now=world.getGameTime();var r=TribeData.get();
         if(getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation nav)nav.setCanOpenDoors(true);
+        if(escapingFire || now<fireAlertUntil){super.customServerAiStep(world);return;}
         if(hired()){mercenary.update(world);super.customServerAiStep(world);return;}
         if(!job.equals("legacy")){CampLife.update(this,world);super.customServerAiStep(world);return;}
         var target=getTarget();if(target!=null&&!canPursue(target)){setTarget(null);getNavigation().stop();getMoveControl().setWait();}

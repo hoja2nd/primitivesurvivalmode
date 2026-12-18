@@ -252,6 +252,7 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Test')=='repairs') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampRepairClientTest']
             if(project.findProperty('beta1Test')=='lamps') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.CampLampClientTest']
             if(project.findProperty('beta1Test')=='revision26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RoamingRevisionClientTest','dev.primitivesurvival.test.PropertyVisitClientTest']
+            if(project.findProperty('beta1Test')=='campfire314') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireAndLampClientTest']
             if(project.findProperty('beta1Test')=='fire26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireAndLampClientTest','dev.primitivesurvival.test.RecipeBookOrderClientTest','dev.primitivesurvival.test.TorchPoseClientTest']
             if(project.findProperty('beta1Test')=='final26') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FireAndLampClientTest','dev.primitivesurvival.test.MetalWeaponsClientTest','dev.primitivesurvival.test.RoamingRevisionClientTest']
             if(project.findProperty('beta1Test')=='repair261') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Repair261ClientTest']

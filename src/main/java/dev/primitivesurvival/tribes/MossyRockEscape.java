@@ -38,6 +38,6 @@ final class MossyRockEscape {
             return;
         }
     }
-    private static boolean hazard(ServerLevel w,BlockPos p){var s=w.getBlockState(p);return !w.getFluidState(p).isEmpty()||s.is(BlockTags.FIRE)||s.is(Blocks.MAGMA_BLOCK)||s.is(Blocks.CACTUS)||s.is(Blocks.POWDER_SNOW)||s.is(Blocks.SWEET_BERRY_BUSH)||s.getBlock() instanceof CampfireBlock&&s.getValue(CampfireBlock.LIT);}
+    private static boolean hazard(ServerLevel w,BlockPos p){var s=w.getBlockState(p);return !w.getFluidState(p).isEmpty()||EscapeCampfireGoal.hot(s)||s.is(Blocks.MAGMA_BLOCK)||s.is(Blocks.CACTUS)||s.is(Blocks.POWDER_SNOW)||s.is(Blocks.SWEET_BERRY_BUSH);}
     private static boolean loaded(ServerLevel w,AABB b){for(int x=((int)Math.floor(b.minX))>>4;x<=((int)Math.floor(b.maxX))>>4;x++)for(int z=((int)Math.floor(b.minZ))>>4;z<=((int)Math.floor(b.maxZ))>>4;z++)if(w.getChunkSource().getChunkNow(x,z)==null)return false;return b.minY>=w.getMinY()&&b.maxY<w.getMaxY();}
 }

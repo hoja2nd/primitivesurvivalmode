@@ -29,6 +29,13 @@ public final class PenNavigation extends GroundPathNavigation {
     private static boolean nearGate(LivingEntity actor,BlockPos gate){double dx=actor.getX()-gate.getX()-.5,dz=actor.getZ()-gate.getZ()-.5;return dx*dx+dz*dz<=2.25*2.25&&Math.abs(actor.getY()-gate.getY())<=2;}
     public void open(Pen pen){if(!nearGate(mob,pen.gate)||!(level instanceof ServerLevel w)||w.getChunkSource().getChunkNow(pen.gate.getX()>>4,pen.gate.getZ()>>4)==null)return;var s=w.getBlockState(pen.gate);if(s.getBlock() instanceof FenceGateBlock&&!s.getValue(FenceGateBlock.OPEN)){w.setBlock(pen.gate,s.setValue(FenceGateBlock.OPEN,true),3);pendingClose=pen;}}
     @Override public void tick(){
+        if(path!=null && !path.isDone()){
+            var step=path.getNextNodePos();
+            if(EscapeCampfireGoal.hot(level.getBlockState(step)) || EscapeCampfireGoal.hot(level.getBlockState(step.above()))){
+                stop();
+                mob.getMoveControl().setWait();
+            }
+        }
         super.tick();if(pendingClose==null||!(level instanceof ServerLevel w)||w.getGameTime()<nextClose)return;
         nextClose=w.getGameTime()+20;var p=pendingClose;
         if(w.getChunkSource().getChunkNow(p.gate.getX()>>4,p.gate.getZ()>>4)==null)return;
@@ -39,6 +46,12 @@ public final class PenNavigation extends GroundPathNavigation {
         boolean entering=w.getEntitiesOfClass(Animal.class,new AABB(p.gate).inflate(3),a->{var own=CampLivestock.get(a);return a.isAlive()&&own!=null&&(p.camp!=null?p.camp.equals(own.camp):p.centre.equals(own.pen))&&!p.inside(a);}).stream().findAny().isPresent();
         if(!entering&&!PenExitQueue.pending(w,p)){w.setBlock(p.gate,s.setValue(FenceGateBlock.OPEN,false),3);pendingClose=null;}
     }
-    @Override protected PathFinder createPathFinder(int max){nodeEvaluator=new WalkNodeEvaluator(){private List<Pen> blocked=List.of();@Override public void prepare(PathNavigationRegion region,Mob entity){super.prepare(region,entity);blocked=pens().stream().filter(p->!p.contains(entity.getX(),entity.getY(),entity.getZ(),entity.getBbWidth()/2)).toList();}@Override public PathType getPathTypeOfMob(PathfindingContext context,int x,int y,int z,Mob entity){for(var p:blocked)if(p.contains(x+.5,y,z+.5,entity.getBbWidth()/2))return PathType.BLOCKED;return super.getPathTypeOfMob(context,x,y,z,entity);}};return new PathFinder(nodeEvaluator,max);}
+    @Override protected PathFinder createPathFinder(int max){nodeEvaluator=new WalkNodeEvaluator(){private List<Pen> blocked=List.of();@Override public void prepare(PathNavigationRegion region,Mob entity){super.prepare(region,entity);blocked=pens().stream().filter(p->!p.contains(entity.getX(),entity.getY(),entity.getZ(),entity.getBbWidth()/2)).toList();}@Override public PathType getPathTypeOfMob(PathfindingContext context,int x,int y,int z,Mob entity){for(var p:blocked)if(p.contains(x+.5,y,z+.5,entity.getBbWidth()/2))return PathType.BLOCKED;return super.getPathTypeOfMob(context,x,y,z,entity);}
+        @Override public PathType getPathType(PathfindingContext context,int x,int y,int z){
+            // Wall fire and burning ground cover do not have vanilla's static fire tag.
+            if(EscapeCampfireGoal.flame(context.getBlockState(new BlockPos(x,y,z))))return PathType.FIRE;
+            return super.getPathType(context,x,y,z);
+        }
+    };return new PathFinder(nodeEvaluator,max);}
     public Goal exitGoal(){return new Goal(){Pen leaving;long next;{setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}@Override public boolean canUse(){leaving=occupied();return leaving!=null;}@Override public boolean canContinueToUse(){return leaving!=null&&(leaving.contains(mob.getX(),mob.getY(),mob.getZ(),mob.getBbWidth()/2)||nearGate(mob,leaving.gate));}@Override public void start(){mob.stopRiding();PenNavigation.this.stop();if(mob instanceof TribeNpc n&&level instanceof ServerLevel)PenExitQueue.join(n,leaving);next=0;}@Override public void tick(){if(!(level instanceof ServerLevel w)||w.getGameTime()<next)return;next=w.getGameTime()+10;if(mob instanceof TribeNpc n&&!PenExitQueue.acquire(n,leaving)){var wait=leaving.stand(w,-3).relative(leaving.out.getClockWise(),(mob.getId()%2==0?1:-1)*2);moveTo(createPath(wait,0),1);return;}open(leaving);var state=w.getBlockState(leaving.gate);boolean closed=state.getBlock() instanceof FenceGateBlock&&!state.getValue(FenceGateBlock.OPEN);var dest=leaving.stand(w,closed?-1:3);moveTo(createPath(dest,0),1);}@Override public void stop(){PenNavigation.this.stop();if(leaving!=null&&mob instanceof TribeNpc n&&level instanceof ServerLevel)PenExitQueue.leave(n,leaving);leaving=null;}};}
 }
