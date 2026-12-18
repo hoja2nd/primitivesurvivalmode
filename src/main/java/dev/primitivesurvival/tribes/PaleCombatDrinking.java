@@ -33,10 +33,10 @@ final class PaleCombatDrinking {
     void afterTick(){
         if(!npc.pale()||!(npc.level() instanceof ServerLevel w)||!npc.isAlive())return;
         if(active){
-            if(npc.isUsingItem()){npc.getNavigation().stop();return;}
+            if(npc.isUsingItem()){if(!npc.escapingFire)npc.getNavigation().stop();return;}
             var inventory=inventory();var remains=npc.getMainHandItem();npc.setItemSlot(EquipmentSlot.MAINHAND,inventory.getItem(slot));inventory.setItem(slot,remains);active=false;next=w.getGameTime()+200;return;
         }
-        long now=w.getGameTime();if(now<next||npc.isNoAi()||npc.trading()||npc.isUsingItem()||!npc.validTarget(npc.getTarget()))return;next=now+20;
+        long now=w.getGameTime();if(npc.escapingFire||now<next||npc.isNoAi()||npc.trading()||npc.isUsingItem()||!npc.validTarget(npc.getTarget()))return;next=now+20;
         var bags=new SimpleContainer[]{npc.stock(),npc.cargo};
         for(int b=0;b<bags.length;b++)for(int i=0;i<bags[b].getContainerSize();i++){
             var bottle=bags[b].getItem(i);if(!(bottle.getItem() instanceof HerbalDrinkItem)||hasNetherHerb(bottle)||!useful(bottle))continue;

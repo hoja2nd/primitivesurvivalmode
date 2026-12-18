@@ -192,6 +192,13 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
                 double arrival=behavior.equals("herd")||behavior.equals("water_refill")||barbarian()?1:villageRoutine.precise()?2.25:4;
                 if(!isPassenger()&&destination.distToCenterSqr(position().add(0,.5,0))<=arrival){getNavigation().stop();if(!villageRoutine.look())getLookControl().setLookAt(destination.getX()+.5,getEyeY(),destination.getZ()+.5);return;}
                 if(level().getGameTime()<nextPath)return;nextPath=level().getGameTime()+TribeData.get().path();
+                // A job or combat return must not pull the survivor right back onto a burning site.
+                if(level().hasChunkAt(destination) && (EscapeCampfireGoal.hot(level().getBlockState(destination))
+                        || EscapeCampfireGoal.hot(level().getBlockState(destination.above())))){
+                    getNavigation().stop();
+                    if(returningFromCombat){returningFromCombat=false;destination=null;nextWork=0;}
+                    return;
+                }
                 if(isPassenger()){CampLivestock.steerMount(TribeNpc.this,destination);if(destination.distToCenterSqr(position())<16)stopRiding();return;}
                 if(destination.distToCenterSqr(position().add(0,.5,0))>(behavior.equals("herd")||behavior.equals("water_refill")||barbarian()?1:villageRoutine.precise()?2.25:4)){var at=net.minecraft.world.phys.Vec3.atBottomCenterOf(destination);var delta=at.subtract(position());if(delta.lengthSqr()>48*48)at=position().add(delta.normalize().scale(24));if(level().hasChunkAt(BlockPos.containing(at))){double speed=returningFromCombat||behavior.equals("flee")?1.25:.9;if(barbarian()||behavior.equals("water_refill"))getNavigation().moveTo(getNavigation().createPath(BlockPos.containing(at),0),speed);else getNavigation().moveTo(at.x,at.y,at.z,speed);}}
                 else {getNavigation().stop();if(!villageRoutine.look())getLookControl().setLookAt(destination.getX()+.5,getEyeY(),destination.getZ()+.5);}
@@ -206,13 +213,26 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
         if(returningFromCombat)return true;
         long now=level().getGameTime();
         if(now<fireAlertUntil)return true;
-        if(now>=nextAwake){nextAwake=now+40;awake=level().hasNearbyAlivePlayer(getX(),getY(),getZ(),TribeData.get().sleep());if(!awake){boolean combat=getTarget()!=null&&!getTarget().getUUID().equals(huntVictim);setTarget(null);getNavigation().stop();getMoveControl().setWait();setZza(0);if(combat){beginCombatReturn();return true;}}}
-        if(awake)return true;
-        if((isOnFire() || hurtTime>0 || (tickCount+getId())%10==0) && EscapeCampfireGoal.exposed(this)){
+        boolean refresh=now>=nextAwake;
+        if(refresh)awake=level().hasNearbyAlivePlayer(getX(),getY(),getZ(),TribeData.get().sleep());
+        if(!awake && (refresh || isOnFire() || hurtTime>0 || (tickCount+getId())%6==0)
+                && EscapeCampfireGoal.exposed(this)){
+            // A fire takes priority over putting distant combatants to sleep and clearing their target.
             fireAlertUntil=now+6;
             return true;
         }
-        return false;
+        if(refresh){
+            nextAwake=now+40;
+            if(!awake){
+                boolean combat=getTarget()!=null&&!getTarget().getUUID().equals(huntVictim);
+                setTarget(null);
+                getNavigation().stop();
+                getMoveControl().setWait();
+                setZza(0);
+                if(combat){beginCombatReturn();return true;}
+            }
+        }
+        return awake;
     }
     private CampLedger ledger(){return CampLedger.get((ServerLevel)level());}
     private void ensure(){ensure(true);}
