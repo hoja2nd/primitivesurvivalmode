@@ -51,6 +51,7 @@
     "GlowBerryIrisShaderMixin",
     "BlissItemFoilMixin",
     "MobMaterialIdsMixin",
+    "BlissLampMaterialMixin",
     "MatteMobsMixin",
     "GoldBlockColorMixin",
     "PrimitiveDifficultyCycleMixin",

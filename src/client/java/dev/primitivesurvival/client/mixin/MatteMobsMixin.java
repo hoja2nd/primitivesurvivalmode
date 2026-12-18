@@ -13,6 +13,8 @@ abstract class MatteMobsMixin {
     // The low byte (light) remains in the decoded fraction. Floor it before comparing.
     // 116 is inside its entity band (0.45 +/- 0.01), distinct from the default 114.
     @Unique private static final String BLISS_MATTE_MASK = "116.0";
+    // 192 is inside the hand band (0.75 +/- 0.01), distinct from the usual 191.
+    @Unique private static final String BLISS_LAMP_MASK = "192.0";
     @Unique private static final String COMPLEMENTARY_MOB =
         "currentRenderedItemId == 0 && (entityId == 50012 || (entityId >= 50020 && entityId <= 50068)"
         +" || entityId == 50080 || entityId == 50084 || entityId == 50100 || entityId == 50104"
@@ -26,12 +28,16 @@ abstract class MatteMobsMixin {
         boolean solid=source.contains(specular) && source.contains("encodeVec2(Albedo.x,data1.x)");
         boolean translucent=source.contains("bool isReflectiveEntity = abs(MATERIALS") && source.contains(reflection);
         if((solid || translucent) && source.contains("uniform vec4 entityColor;")) {
-            var uniforms="\n#ifdef ENTITIES\n"
-                +(source.contains("uniform int entityId;") ? "" : "uniform int entityId;\n")
-                +(source.contains("uniform int currentRenderedItemId;") ? "" : "uniform int currentRenderedItemId;\n")
-                +"#endif\n";
+            var uniforms=(source.contains("uniform int entityId;") ? "" : "\n#ifdef ENTITIES\nuniform int entityId;\n#endif\n")
+                +(source.contains("uniform int currentRenderedItemId;") ? "" :
+                    "\n#if defined(ENTITIES) || defined(HAND)\nuniform int currentRenderedItemId;\n#endif\n");
             source=source.replace("uniform vec4 entityColor;","uniform vec4 entityColor;"+uniforms);
-            if(solid) return source.replace(specular,specular+"""
+            if(solid) return source.replace(specular,"""
+                #ifdef HAND
+                // Suppress the landscape reflection on the opaque bowl, preserving hand lighting.
+                if (currentRenderedItemId == 927 && Albedo.a == 0.75) Albedo.a = (%s + 0.5) / 255.0;
+                #endif
+                """.formatted(BLISS_LAMP_MASK)+specular+"""
 
                 #ifdef ENTITIES
                 if (%s) {
@@ -58,7 +64,8 @@ abstract class MatteMobsMixin {
                 String ambient="Indirect_lighting = skyCloudsFromTexLOD2(normal, colortex4, 6).rgb / 30.0;";
                 source=source.replace(ambient,"if (primitiveMatte) SSAO_SSS.x = 1.0;\n"+ambient)
                     .replace("if(!hand) Indirect_lighting = ApplySSRT(", "if(!hand && !primitiveMatte) Indirect_lighting = ApplySSRT(");
-                return source.replace(call,"if (!primitiveMatte && SpecularTex.r + SpecularTex.g > 0.001) "+call);
+                return source.replace(call,"if (!primitiveMatte && floor(opaqueMasks * 255.0 + 0.001) != "
+                    +BLISS_LAMP_MASK+" && SpecularTex.r + SpecularTex.g > 0.001) "+call);
             }
             return source.replace(call,"if (SpecularTex.r + SpecularTex.g > 0.001) "+call);
         }
