@@ -312,7 +312,7 @@ public final class RecipeCatalog {
             output == null ? Set.of() : ToolFunctions.of(output), output != null && ToolFunctions.fragile(output), true);
         return new CraftingEngine.Recipe(id, data.get("category").getAsString(), materials, options, data.get("station").getAsString(), stack, materialOptions);
     }
-    private static List<CraftingEngine.Ingredient> materials(JsonArray entries, boolean resolveTags) {
+    static List<CraftingEngine.Ingredient> materials(JsonArray entries, boolean resolveTags) {
         List<CraftingEngine.Ingredient> materials = new ArrayList<>();
         for (var entry : entries) {
             var material = entry.getAsJsonObject();

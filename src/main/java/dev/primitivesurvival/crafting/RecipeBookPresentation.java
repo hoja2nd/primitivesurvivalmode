@@ -53,8 +53,6 @@ public final class RecipeBookPresentation {
                 &&!dev.primitivesurvival.equipment.TrophyFurs.operation(recipe)&&recipe.getAsJsonObject("result").get("item").getAsString().equals(item)));
         if(row.has("book_hide_meteoric_helmets"))choices.removeIf(item->
             dev.primitivesurvival.metallurgy.MeteoricFinish.gear(RecipeCatalog.item(item).getDefaultInstance()));
-        if(row.has("book_hide_nether_wood"))
-            choices.removeIf(id->id.startsWith("minecraft:")&&(id.contains("crimson_")||id.contains("warped_")));
         if (row.has("book_hidden_ingredients")) {
             for (var hidden : row.getAsJsonArray("book_hidden_ingredients")) choices.remove(hidden.getAsString());
         }

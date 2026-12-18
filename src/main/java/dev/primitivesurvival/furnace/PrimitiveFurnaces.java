@@ -124,11 +124,11 @@ public final class PrimitiveFurnaces {
     }
     public static String select(ServerPlayer player, PrimitiveFurnaceMenu menu, String id) {
         RecipeKnowledge.discover(player);
-        id=RecipeCatalog.bookChoice(id,((FurnaceAccess)menu.furnace()).primitive$recipe(),v->{var option=RecipeCatalog.forLevel(player.level()).get(v);return option!=null&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.furnace(),Set.of(0),Set.of());});
+        id=RecipeCatalog.bookChoice(id,((FurnaceAccess)menu.furnace()).primitive$recipe(),v->{var option=RecipeCatalog.forLevel(player.level()).get(v);return option!=null&&RecipeKnowledge.known(player).contains(v)&&RecipeKnowledge.bookVisible(player,v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.furnace(),Set.of(0),Set.of());});
         var row = RecipeCatalog.forLevel(player.level()).get(id);
         if(row == null || !row.has("native_recipe") || !row.get("station").getAsString().equals("furnace")) return "missing_station";
         RecipeKnowledge.discover(player);
-        if(!RecipeKnowledge.known(player).contains(id)) return "locked_recipe";
+        if(!RecipeKnowledge.known(player).contains(id)||!RecipeKnowledge.bookVisible(player,id)) return "locked_recipe";
         var furnace = menu.furnace(); var access = (FurnaceAccess)furnace;
         var recipe = RecipeCatalog.resolve(id, row, true);
         var valid = recipe.materials().getFirst().items();
@@ -170,8 +170,10 @@ public final class PrimitiveFurnaces {
         var recipes = new JsonArray();
         RecipeCatalog.bookEntries().forEach(e -> {
             if(!e.getValue().has("native_recipe") || !e.getValue().get("station").getAsString().equals("furnace") || RecipeCatalog.bookVariants(e.getKey()).stream().noneMatch(RecipeKnowledge.known(player)::contains)) return;
-            String active=RecipeCatalog.bookChoice(e.getKey(),((FurnaceAccess)menu.furnace()).primitive$recipe(),v->RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.forLevel(player.level()).get(v),true),menu.furnace(),Set.of(0),Set.of()));
-            var row = RecipeCatalog.bookRow(e.getKey(),active);
+            String active=RecipeCatalog.bookChoice(e.getKey(),((FurnaceAccess)menu.furnace()).primitive$recipe(),v->RecipeKnowledge.known(player).contains(v)&&RecipeKnowledge.bookVisible(player,v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.forLevel(player.level()).get(v),true),menu.furnace(),Set.of(0),Set.of()));
+            active = RecipeKnowledge.visibleVariant(player, e.getKey(), active);
+            if (active.isEmpty()) return;
+            var row = RecipeKnowledge.bookRow(player,e.getKey(),active);
             row.addProperty("available", HandCrafting.canPrepare(player, RecipeCatalog.resolve(active, row, true),menu.furnace(),Set.of(0),Set.of()));
             recipes.add(row);
         });

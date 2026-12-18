@@ -39,6 +39,26 @@ public final class FireRoaming2814GameTests {
         for(var state:List.of(Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT,false),Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.WATERLOGGED,true),Facilities.BLOCKS[Facilities.SMALL].defaultBlockState(),Blocks.STONE.defaultBlockState())){h.getLevel().setBlock(at,state,3);check(h,FireTransfer.use(p,h.getLevel(),InteractionHand.MAIN_HAND,hit(at))==InteractionResult.PASS&&p.getMainHandItem().getCount()==2,"A cold/wet/non-fire block spends nothing");}
         h.getLevel().setBlock(at,Lanterns.BLOCK.defaultBlockState().setValue(Lanterns.LIT,true),3);var lamp=(Lanterns.LanternEntity)h.getLevel().getBlockEntity(at);lamp.deadline=LightingClock.now()-1;check(h,FireTransfer.use(p,h.getLevel(),InteractionHand.MAIN_HAND,hit(at))==InteractionResult.PASS,"Server checks actual lantern lifetime despite stale lit state");h.succeed();
     }
+    @GameTest public void offhandTorchPrecedesOpeningTheHearth(GameTestHelper h) {
+        var p = Molar2812GameTests.player(h);
+        var at = h.absolutePos(new BlockPos(3,150,3));
+        var w = h.getLevel();
+        var torch = new ItemStack(Torches.ITEM);
+        Torches.start(torch);
+        p.setItemInHand(InteractionHand.OFF_HAND, torch);
+        var before = torch.copy();
+        for (int type : new int[]{Facilities.SMALL, Facilities.LARGE}) {
+            w.setBlock(at, Facilities.BLOCKS[type].defaultBlockState(), 3);
+            var f = (FacilityBlockEntity)w.getBlockEntity(at);
+            p.setItemInHand(InteractionHand.MAIN_HAND, type == Facilities.SMALL ? ItemStack.EMPTY : new ItemStack(Items.STICK));
+            f.setItem(FacilityBlockEntity.FUEL, new ItemStack(ModItems.KINDLING, 3));
+            p.gameMode.useItemOn(p, w, p.getMainHandItem(), InteractionHand.MAIN_HAND, hit(at));
+            check(h, f.burn > 0 && f.getItem(FacilityBlockEntity.FUEL).getCount() == 2 && p.containerMenu == p.inventoryMenu,
+                "Main-hand interaction lights the fueled hearth before its menu opens");
+            check(h, ItemStack.matches(p.getOffhandItem(), before), "Offhand torch keeps its original lifetime");
+        }
+        h.succeed();
+    }
     @GameTest public void torchIgnitionNeedsRealFuelAndAnOpenSlot(GameTestHelper h){
         var p=Molar2812GameTests.player(h);var at=h.absolutePos(new BlockPos(3,150,3));var torch=new ItemStack(Torches.ITEM);Torches.start(torch);p.setItemInHand(InteractionHand.OFF_HAND,torch);long deadline=torch.get(ModComponents.TORCH_DEADLINE);
         for(int station:new int[]{Facilities.SMALL,Facilities.LARGE}){

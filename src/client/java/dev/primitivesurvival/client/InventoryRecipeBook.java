@@ -162,9 +162,10 @@ public final class InventoryRecipeBook {
         var variant=RecipeBookPresentation.displayVariant(row,ticks);
         if(!variant.has("book_id"))return details(row);
         var shown=ghostRecipe.isEmpty()?row:variant;
-        return details(row)+"\n"+outputName(shown);
+        return details(row)+"\n"+variantName(shown);
     }
-    private String outputName(JsonObject variant){
+    private String variantName(JsonObject variant){
+        if (variant.has("book_variant_label")) return Component.translatable(variant.get("book_variant_label").getAsString()).getString();
         return RecipeCatalog.item(variant.getAsJsonObject("result").get("item").getAsString())
             .getDefaultInstance().getHoverName().getString();
     }
@@ -270,7 +271,7 @@ public final class InventoryRecipeBook {
                 displayStep=ticks/20;
                 displayedItem=row.has("book_interchangeable")?RecipeBookPresentation.resultStack(row,ticks):item;
                 var variant=RecipeBookPresentation.displayVariant(row,ticks);
-                if(variant.has("book_id"))setTooltip(Tooltip.create(Component.literal(details(row)+"\n"+outputName(variant))));
+                if(variant.has("book_id"))setTooltip(Tooltip.create(Component.literal(details(row)+"\n"+variantName(variant))));
             }
             extractDefaultSprite(graphics);
             if (row.get("id").getAsString().equals(selected)) graphics.fill(getX() + 1, getY() + 1, getX() + 21, getY() + 21, 0xFF8EBE62);

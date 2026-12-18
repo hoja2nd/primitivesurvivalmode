@@ -65,10 +65,10 @@ public final class HandCrafting {
     }
     private static String select(ServerPlayer player,String id,String preferred) {
         if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return "busy";
+        RecipeKnowledge.discover(player);
         id=bookVariant(player,id,preferred);
         if (!RecipeCatalog.forLevel(player.level()).containsKey(id)) return "unknown_recipe";
         if (!RecipeCatalog.forLevel(player.level()).get(id).get("station").getAsString().equals("hand")) return "missing_station";
-        RecipeKnowledge.discover(player);
         if (!RecipeKnowledge.known(player).contains(id)||!RecipeKnowledge.bookVisible(player,id)) return "locked_recipe";
         var selection = (SelectedRecipe)player.inventoryMenu;
         boolean same = id.equals(selected(player))&&(player.inventoryMenu.getCraftSlots().isEmpty()||matching(player,id,RecipeCatalog.forLevel(player.level()).get(id))!=null);
@@ -89,11 +89,13 @@ public final class HandCrafting {
         return status;
     }
     private static String bookVariant(ServerPlayer player,String id,String preferred){
-        return RecipeCatalog.bookChoice(id,"",preferred,variant->{
+        String choice = RecipeCatalog.bookChoice(id,"",preferred,variant->{
             var row=RecipeCatalog.forLevel(player.level()).get(variant);
             return row!=null&&RecipeKnowledge.known(player).contains(variant)&&RecipeKnowledge.bookVisible(player,variant)&&RecipeConditions.check(player,row).isEmpty()
                 &&canDiscover(player,RecipeCatalog.resolve(variant,row,true));
         });
+        String visible = RecipeKnowledge.visibleVariant(player, id, choice);
+        return visible.isEmpty() ? choice : visible;
     }
     public static boolean canDiscover(ServerPlayer player, CraftingEngine.Recipe recipe) {
         return canPrepare(player,recipe,null,Set.of(),Set.of());
@@ -395,9 +397,10 @@ public final class HandCrafting {
         JsonArray rows = new JsonArray();
         RecipeCatalog.bookEntries().forEach(entry -> {
             if (!entry.getValue().get("station").getAsString().equals("hand")) return;
-            if (!RecipeKnowledge.known(player).contains(entry.getKey())||!RecipeKnowledge.bookVisible(player,entry.getKey())) return;
+            if (!RecipeKnowledge.known(player).contains(entry.getKey())) return;
             if(!RecipeCatalog.bookGroup(entry.getKey()).equals(entry.getKey()))return;
             String active=bookVariant(player,entry.getKey(),"");
+            if (!RecipeKnowledge.bookVisible(player,active)) return;
             if(RecipeCatalog.bookGroup(selected(player)).equals(entry.getKey())&&RecipeKnowledge.bookVisible(player,selected(player))&&matching(player,selected(player),RecipeCatalog.forLevel(player.level()).get(selected(player)))!=null)active=selected(player);
             var data=RecipeCatalog.forLevel(player.level()).get(active);var recipe=RecipeCatalog.resolve(active,data,true);
             var row = dev.primitivesurvival.tutorial.TutorialRooms.bookRow(player,entry.getKey(),active);

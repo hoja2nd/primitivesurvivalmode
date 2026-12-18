@@ -1,7 +1,6 @@
 {
   "category": "building",
   "station": "hand",
-  "requires_nether_visit": true,
   "materials": [
     {
       "item": "minecraft:crimson_stem",

@@ -513,6 +513,15 @@
         "primitive_survival:warped_stem_trough"
       ],
       "cycle_recipe": true
+    },
+    {
+      "label": "item.primitive_survival.fire_bottle",
+      "recipes": [
+        "primitive_survival:fire_bottle",
+        "primitive_survival:fire_bottle_fat",
+        "primitive_survival:nether_flask"
+      ],
+      "cycle_recipe": true
     }
   ]
 }

@@ -63,6 +63,5 @@
       }
     ]
   ],
-  "book_hidden": true,
-  "requires_nether_visit": true
+  "book_hidden": true
 }

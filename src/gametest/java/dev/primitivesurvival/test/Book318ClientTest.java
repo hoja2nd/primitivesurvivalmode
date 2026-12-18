@@ -3,6 +3,8 @@ package dev.primitivesurvival.test;
 import com.google.gson.*;
 import dev.primitivesurvival.*;
 import dev.primitivesurvival.client.InventoryRecipeBook;
+import dev.primitivesurvival.client.PrimitiveDifficultyClient;
+import dev.primitivesurvival.difficulty.PrimitiveDifficulty;
 import dev.primitivesurvival.crafting.*;
 import java.util.*;
 import net.fabricmc.fabric.api.client.gametest.v1.*;
@@ -11,6 +13,11 @@ import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
+import dev.primitivesurvival.fire.Torches;
+import dev.primitivesurvival.metallurgy.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
@@ -21,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Book318ClientTest implements FabricClientGameTest {
     private static final String P="primitive_survival:";
     private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
-    private static void inspect(ClientGameTestContext c,boolean visited){
+    private static void inspect(ClientGameTestContext c,int stage){
         c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
         c.waitFor(mc->mc.gui.screen() instanceof InventoryScreen s&&InventoryRecipeBook.get(s).hasCatalog());
         c.runOnClient(mc->{
@@ -30,19 +37,30 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 var r=value.getAsJsonObject();
                 rows.put(r.get("id").getAsString(),r);
             }
+            var bottle = rows.get(P+"fire_bottle");
+            check(!rows.containsKey(P+"fire_bottle_fat") && !rows.containsKey(P+"nether_flask")
+                && bottle.getAsJsonArray("book_requirements").size()==(stage>=2?3:2), "One bottle card");
+            check(rows.containsKey(P+"blaze_powder")==(stage>=1), "Blaze rod discovery");
+            check(rows.containsKey(P+"ender_eye")==(stage>=2), "Both eye materials");
+            var brews = rows.get(P+"brewing/infuse_chili").getAsJsonArray("book_requirements");
+            check(brews.toString().contains("nether_wart")==(stage>=2), "Wart infusion and ultimate");
             for(String wood:List.of("crimson","warped")){
-                check(rows.containsKey(P+wood+"_door")==visited,"Door "+wood);
-                check(rows.containsKey(P+"crimson_stem_trough")==visited,"Trough card");
+                boolean stem = stage>=2 || stage==1 && wood.equals("warped");
+                boolean plank = stage>=2;
+                check(rows.containsKey(P+wood+"_door")==stem,"Door "+wood);
+                check(rows.containsKey(P+"crimson_stem_trough")==(stage>=1),"Trough card");
+                if (stage==1) check(!rows.get(P+"crimson_stem_trough").getAsJsonArray("book_requirements")
+                    .toString().contains("crimson_stem"), "Warped first");
                 for(String main:List.of("oak_planks","records/oak_record_shelf")){
                     var r=rows.get(P+main);
-                    check(r.getAsJsonArray("book_requirements").toString().contains(wood+"_")==visited,"Variant "+main);
+                    check(r.getAsJsonArray("book_requirements").toString().contains(wood+"_")==(main.equals("oak_planks")?stem:plank),"Variant "+main);
                 }
                 for(String id:List.of("bed","bellows","shield","chest","bow_drill")){
                     var r=rows.get(P+id);
                     var recipe=RecipeCatalog.resolve(id,r,true);
                     boolean shown=RecipeLayout.cells(r,0,recipe.materials()).stream()
                         .anyMatch(cell->RecipeBookPresentation.ingredientChoices(r,cell.slot()).contains("minecraft:"+wood+"_planks"));
-                    check(shown==visited,"Plank tag "+id+" "+wood);
+                    check(shown==plank,"Plank tag "+id+" "+wood);
                 }
             }
         });
@@ -68,6 +86,13 @@ public final class Book318ClientTest implements FabricClientGameTest {
         p.inventoryMenu.setCarried(ItemStack.EMPTY);
     }
     @Override public void runTest(ClientGameTestContext c){
+        var reload = new java.util.concurrent.atomic.AtomicReference<java.util.concurrent.CompletableFuture<Void>>();
+        c.runOnClient(mc -> {
+            mc.options.languageCode = "ko_kr";
+            mc.getLanguageManager().setSelected("ko_kr");
+            reload.set(mc.reloadResourcePacks());
+        });
+        c.waitFor(mc -> reload.get().isDone() && mc.gui.overlay()==null);
         TestWorldSave save;
         try(var world=c.worldBuilder().adjustSettings(ui->{ui.setName("Nether wood discovery");ui.setAllowCommands(true);}).create()){
             world.getConnection().waitForChunksRender();
@@ -75,7 +100,7 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 var p=world.getConnection().getServerPlayer();
                 p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();
             });
-            inspect(c,false);
+            inspect(c,0);
             search(c,"primitive.recipe.paint");
             c.clickScreenButton(Component.translatable("primitive.recipe.paint").getString());
             c.waitTicks(5);
@@ -91,13 +116,35 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 p.setPos(Vec3.atBottomCenterOf(at));p.setPortalCooldown();
                 p.teleport(((NetherPortalBlock)Blocks.NETHER_PORTAL).getPortalDestination(w,p,at));
                 check(p.level().dimension()==Level.NETHER,"Nether entry");
+            });
+            c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.NETHER&&mc.gui.overlay()==null,900);
+            inspect(c,0);
+            c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(4);
+            world.getServer().runOnServer(s->{
+                var p=world.getConnection().getServerPlayer();
+                p.getInventory().add(new ItemStack(Items.WARPED_STEM));
+                p.getInventory().add(new ItemStack(Items.BLAZE_ROD));
+                p.getInventory().add(new ItemStack(Items.BLAZE_POWDER));
+            });
+            inspect(c,1);
+            c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(4);
+            world.getServer().runOnServer(s->{
+                var p=world.getConnection().getServerPlayer();
+                p.getInventory().clearContent();
+                for (var item : List.of(Items.ENDER_PEARL,Items.NETHER_WART,Items.CRIMSON_STEM,Items.CRIMSON_PLANKS,Items.WARPED_PLANKS))
+                    p.getInventory().add(new ItemStack(item));
+                RecipeKnowledge.learn(p, RecipeLessons.NETHER_FLASK);
+                RecipeKnowledge.discover(p);
                 for(String wood:List.of("crimson","warped")){
                     var row=RecipeKnowledge.bookRow(p,P+"kiln_logs",P+"kiln_logs");
                     check(RecipeBookPresentation.ingredientChoices(row,4).contains("minecraft:"+wood+"_stem"),"Charcoal "+wood);
                 }
             });
-            c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.NETHER&&mc.gui.overlay()==null,900);
-            inspect(c,true);
+            inspect(c,2);
+            search(c,"item.primitive_survival.fire_bottle");
+            c.clickScreenButton(Component.translatable("item.primitive_survival.fire_bottle").getString());
+            c.waitTicks(5);
+            for(int i=0;i<3;i++){c.takeScreenshot("bottles-"+i);c.waitTicks(20);}
             search(c,"primitive.recipe.log_trough");
             c.clickScreenButton(Component.translatable("primitive.recipe.log_trough").getString());
             c.waitTicks(5);c.takeScreenshot("nether-trough");c.waitTicks(20);c.takeScreenshot("nether-trough-other");
@@ -117,15 +164,55 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 p.level().setBlockAndUpdate(p.blockPosition().below(),Blocks.STONE.defaultBlockState());
             });
             c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.OVERWORLD&&mc.gui.overlay()==null,900);
-            inspect(c,true);
+            inspect(c,2);
             c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(5);
             save=world.getWorldSave();
         }
         try(var world=save.open()){
             world.getConnection().waitForChunksRender();
-            inspect(c,true);
+            inspect(c,2);
             c.runOnClient(mc->mc.player.closeContainer());
+            c.waitTicks(5);
+            for (int type : new int[]{Facilities.SMALL, Facilities.LARGE}) {
+                var at = new BlockPos(0,151,2);
+                world.getServer().runOnServer(s -> {
+                    var p = world.getConnection().getServerPlayer();
+                    var w = p.level();
+                    w.setBlockAndUpdate(at, Facilities.BLOCKS[type].defaultBlockState());
+                    var f = (FacilityBlockEntity)w.getBlockEntity(at);
+                    f.setItem(FacilityBlockEntity.FUEL, new ItemStack(ModItems.KINDLING,3));
+                    var torch = new ItemStack(Torches.ITEM);
+                    Torches.start(torch);
+                    p.setItemInHand(InteractionHand.MAIN_HAND, type==Facilities.SMALL ? ItemStack.EMPTY : new ItemStack(Items.STICK));
+                    p.setItemInHand(InteractionHand.OFF_HAND,torch);
+                    p.inventoryMenu.broadcastChanges();
+                });
+                c.waitFor(mc -> mc.level.getBlockState(at).is(Facilities.BLOCKS[type]) && Torches.is(mc.player.getOffhandItem()));
+                c.runOnClient(mc -> mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(at).add(0,0,-.5),Direction.NORTH,at,false)));
+                c.waitTicks(7);
+                world.getServer().runOnServer(s -> {
+                    var p = world.getConnection().getServerPlayer();
+                    var f = (FacilityBlockEntity)p.level().getBlockEntity(at);
+                    check(f.burn>0 && f.getItem(FacilityBlockEntity.FUEL).getCount()==2
+                        && p.containerMenu==p.inventoryMenu && Torches.is(p.getOffhandItem()),"Offhand torch "+type);
+                });
+            }
+            PrimitiveSurvival.LOGGER.info("BOOK319_OFFHAND_OK both hearths");
         }
-        PrimitiveSurvival.LOGGER.info("BOOK318_NETHER_OK pre-entry, arrival, return, reopen");
+        try (var world = c.worldBuilder().adjustSettings(ui ->
+                PrimitiveDifficultyClient.select(ui,PrimitiveDifficulty.Choice.PRIMITIVE)).create()) {
+            world.getConnection().waitForChunksRender();
+            world.getServer().runOnServer(s -> {
+                var p = world.getConnection().getServerPlayer();
+                check(PrimitiveDifficulty.realistic(p.level()), "Fresh Primitive world");
+                check(RecipeKnowledge.bookVisible(p,P+"brewing/ultimate"), "Six herbs require no Nether discovery");
+                check(!RecipeKnowledge.hasLesson(p,RecipeLessons.NETHER_FLASK), "No lesson from the previous world");
+            });
+            inspect(c,0);
+            c.runOnClient(mc->mc.player.closeContainer());
+            PrimitiveSurvival.LOGGER.info("BOOK319_PRIMITIVE_OK six herbs, two bottle layouts, no leaked knowledge");
+        }
+        PrimitiveSurvival.LOGGER.info("BOOK319_NETHER_OK arrival hidden, warped first, ingredients, bottles, return, reopen");
     }
 }

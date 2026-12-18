@@ -17,6 +17,49 @@ public final class Recipe283GameTests {
     private static final String P="primitive_survival:";
     private static void check(GameTestHelper h,boolean ok,String why){h.assertTrue(ok,Component.literal(why));}
     private static ServerPlayer player(GameTestHelper h){return (ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);}
+    @GameTest public void noIronToolRecycling(GameTestHelper h) {
+        check(h, h.getLevel().getServer().getRecipeManager().getRecipes().stream()
+            .noneMatch(holder -> holder.id().identifier().getPath().startsWith("iron_nugget_from_")),
+            "No smelting or blasting equipment into iron nuggets");
+        check(h, RecipeCatalog.all().keySet().stream().noneMatch(id -> id.contains("/iron_nugget_from_"))
+            && RecipeCatalog.all().get(P+"iron_nuggets").getAsJsonObject("result").get("count").getAsInt() == 9,
+            "Hearth and furnace imports excluded, hand cutting retained");
+        h.succeed();
+    }
+
+    @GameTest public void individualNetherDiscoveryAndBottleLayouts(GameTestHelper h) {
+        var p = player(h);
+        var other = player(h);
+        String bottle = P+"fire_bottle";
+        var row = RecipeKnowledge.bookRow(p,bottle,bottle);
+        check(h, row.getAsJsonArray("book_requirements").size()==2 && !row.toString().contains("nether_flask"),
+            "Only ordinary recipes before learning");
+        RecipeKnowledge.learn(p, RecipeLessons.NETHER_FLASK);
+        row = RecipeKnowledge.bookRow(p,bottle,bottle);
+        for (int i=0; i<3; i++) {
+            String id = List.of(bottle, P+"fire_bottle_fat", P+"nether_flask").get(i);
+            var display = RecipeBookPresentation.displayVariant(row,20*i);
+            check(h, display.get("book_id").getAsString().equals(id)
+                && display.get("layouts").equals(RecipeCatalog.all().get(id).get("layouts")), "Bottle layout "+id);
+        }
+        p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.ENDER_PEARL));
+        RecipeKnowledge.discover(p);
+        check(h, !RecipeKnowledge.bookVisible(p,P+"ender_eye"), "Pearl alone does not reveal eye");
+        p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,ItemStack.EMPTY);
+        p.inventoryMenu.setCarried(new ItemStack(Items.BLAZE_POWDER));
+        RecipeKnowledge.discover(p);
+        check(h, RecipeKnowledge.bookVisible(p,P+"ender_eye") && !RecipeKnowledge.bookVisible(p,P+"blaze_powder")
+            && !RecipeKnowledge.bookVisible(other,P+"ender_eye"), "Separate acquisitions, inputs only, per player");
+        p.inventoryMenu.setCarried(new ItemStack(Items.STRIPPED_WARPED_STEM));
+        RecipeKnowledge.discover(p);
+        var door = P+"warped_door";
+        var shown = RecipeKnowledge.bookRow(p,door,door);
+        check(h, !shown.toString().contains("warped_planks") && RecipeBookPresentation.ingredientChoices(shown,1)
+            .equals(List.of("minecraft:stripped_warped_stem")) && !RecipeKnowledge.bookVisible(p,P+"warped_stem_trough"),
+            "Only the discovered door layout with its original two-stem cost");
+        h.succeed();
+    }
+
     @GameTest public void oneJavelinCardSelectsEveryRealPayloadWithoutChangingItsState(GameTestHelper h){
         check(h,RecipeCatalog.bookEntries().filter(e->e.getKey().endsWith("_javelin")).count()==1,"Six javelins have one book card");
         for(var entry:Javelins.ITEMS.entrySet()){
@@ -61,7 +104,7 @@ public final class Recipe283GameTests {
         Recipe282Cases.reset(p);p.getInventory().add(new ItemStack(ModItems.ROPE));p.getInventory().add(new ItemStack(ModItems.STONE_PEBBLE,3));check(h,HandCrafting.select(p,id).isEmpty(),"Book accepts a normal inventory stack");for(int slot:new int[]{6,7,8})check(h,grid.getItem(slot).is(ModItems.STONE_PEBBLE)&&grid.getItem(slot).getCount()==1,"Book separates the stack into three cells");h.succeed();
     }
     @GameTest public void groupedPlanksStillChooseCorrectWoodAndDoorsRejectMixedWood(GameTestHelper h){
-        for(String variant:RecipeCatalog.bookVariants(P+"oak_planks")){var p=player(h);var row=RecipeCatalog.all().get(variant);if(row.has("requires_nether_visit")){check(h,!RecipeKnowledge.bookVisible(p,variant),"Nether planks stay hidden until entry");continue;}var recipe=RecipeCatalog.resolve(variant,row,true);p.getInventory().add(new ItemStack(RecipeCatalog.item(recipe.materials().getFirst().items().iterator().next())));p.getInventory().add(new ItemStack(ModItems.STONE_AXE));p.getInventory().add(new ItemStack(ModItems.STONE_HAMMER));check(h,HandCrafting.select(p,P+"oak_planks").isEmpty()&&HandCrafting.craft(p,HandCrafting.selected(p),1,Map.of(),false).equals("crafted:1")&&p.inventoryMenu.getCarried().is(RecipeCatalog.item(recipe.result().item())),"A single plank card preserves the input wood's original result");}
+        for(String variant:RecipeCatalog.bookVariants(P+"oak_planks")){var p=player(h);var row=RecipeCatalog.all().get(variant);if(variant.endsWith("crimson_planks")||variant.endsWith("warped_planks"))check(h,!RecipeKnowledge.bookVisible(p,variant),"Nether planks stay hidden until the matching stem is acquired");var recipe=RecipeCatalog.resolve(variant,row,true);p.getInventory().add(new ItemStack(RecipeCatalog.item(recipe.materials().getFirst().items().iterator().next())));p.getInventory().add(new ItemStack(ModItems.STONE_AXE));p.getInventory().add(new ItemStack(ModItems.STONE_HAMMER));check(h,HandCrafting.select(p,P+"oak_planks").isEmpty()&&HandCrafting.craft(p,HandCrafting.selected(p),1,Map.of(),false).equals("crafted:1")&&p.inventoryMenu.getCarried().is(RecipeCatalog.item(recipe.result().item())),"A single plank card preserves the input wood's original result");}
         var p=player(h);var row=RecipeCatalog.all().get(P+"oak_door");var recipe=RecipeCatalog.resolve(P+"oak_door",row,true);for(var cell:RecipeLayout.cells(row,0,recipe.materials()))p.inventoryMenu.getCraftSlots().setItem(cell.slot(),new ItemStack(Items.OAK_PLANKS,cell.count()));var slot=RecipeLayout.cells(row,0,recipe.materials()).getFirst().slot();p.inventoryMenu.getCraftSlots().setItem(slot,new ItemStack(Items.BIRCH_PLANKS));check(h,RecipeLayout.forGrid(row,recipe,p.inventoryMenu.getCraftSlots())==null,"Mixed oak/birch cannot satisfy the oak door");h.succeed();
     }
     @GameTest public void oneSharpeningCardSupportsEveryWeaponAndKeepsOriginalBonusesAndWear(GameTestHelper h){
