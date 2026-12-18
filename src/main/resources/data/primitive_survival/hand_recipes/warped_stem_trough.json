@@ -1,0 +1,22 @@
+{
+  "category": "building",
+  "station": "hand",
+  "requires_nether_visit": true,
+  "materials": [
+    {
+      "item": "minecraft:warped_stem",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "metal_axe": 1,
+      "hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:warped_stem_trough",
+    "count": 1
+  },
+  "shapeless": true
+}

@@ -28,6 +28,25 @@ public final class PlateArmorClientTest implements FabricClientGameTest {
     private static FacilityBlockEntity be(ServerPlayer p,BlockPos pos){return (FacilityBlockEntity)p.level().getBlockEntity(pos);}
     private static void open(ClientGameTestContext c,Consumer<Consumer<ServerPlayer>> server,BlockPos at){server.accept(p->p.openMenu(be(p,at)));c.waitFor(mc->mc.gui.screen() instanceof FacilityScreen s&&InventoryRecipeBook.get(s).hasCatalog());}
     private static void select(ClientGameTestContext c,String id){c.runOnClient(mc->InventoryRecipeBook.get((FacilityScreen)mc.gui.screen()).select("primitive_survival:"+id));c.waitTicks(5);}
+    static com.google.gson.JsonArray catalog(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen){
+        try{
+            var field=InventoryRecipeBook.class.getDeclaredField("recipes");
+            field.setAccessible(true);
+            return (com.google.gson.JsonArray)field.get(InventoryRecipeBook.get(screen));
+        }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+    }
+    private static void checkCards(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen,String... expected){
+        var found=new java.util.ArrayList<String>();
+        for(var value:catalog(screen)){
+            var row=value.getAsJsonObject();
+            String id=row.get("id").getAsString();
+            if(!id.matches("primitive_survival:((bronze|brass|iron|gold|tin|lead|copper|zinc|netherite)_|meteoric_iron/)(plates|helmet|chestplate|nuggets)"))continue;
+            found.add(id.substring(id.indexOf(':')+1));
+            int count=id.endsWith("plates")||id.endsWith("nuggets")?8:4;
+            check(row.getAsJsonArray("book_requirements").size()==count,"Only available metal types in "+id);
+        }
+        check(found.equals(java.util.List.of(expected)),"Received metal cards "+found);
+    }
     private static void take(ClientGameTestContext c,int index){c.runOnClient(mc->{var screen=mc.gui.screen();var bounds=(ContainerScreenAccessor)(Object)screen;var slot=mc.player.containerMenu.getSlot(index);var event=new MouseButtonEvent(bounds.primitive$getLeft()+slot.x+8,bounds.primitive$getTop()+slot.y+8,new MouseButtonInfo(1,1));screen.mouseClicked(event,false);screen.mouseReleased(event);});c.waitTicks(4);}
     private static void close(ClientGameTestContext c){c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(3);}
     private static void equip(ClientGameTestContext c,Consumer<Consumer<ServerPlayer>> server,Item expected,EquipmentSlot slot){
@@ -36,14 +55,33 @@ public final class PlateArmorClientTest implements FabricClientGameTest {
     }
     @Override public void runTest(ClientGameTestContext c){TestWorldSave save;
         var reload=new java.util.concurrent.atomic.AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->{mc.options.languageCode="ko_kr";mc.getLanguageManager().setSelected("ko_kr");reload.set(mc.reloadResourcePacks());});c.waitFor(mc->reload.get().isDone()&&mc.gui.overlay()==null);
-        c.runOnClient(mc->{for(String m:new String[]{"bronze","brass","iron","gold"}){var armor=RecipeCatalog.item((m.equals("iron")||m.equals("gold")?"minecraft:":"primitive_survival:")+(m.equals("gold")?"golden":m)+"_chestplate").getDefaultInstance();check(armor.getHoverName().getString().endsWith("흉갑"),"All four Korean cuirass names use 흉갑");}});
         try(var world=c.worldBuilder().adjustSettings(ui->{ui.setWorldType(ui.getNormalPresetList().getFirst());ui.setSeed("42");ui.setName("Metal plates and upper armor");ui.setAllowCommands(true);ui.setDifficulty(Difficulty.PEACEFUL);}).create()){
             Consumer<Consumer<ServerPlayer>> server=a->world.getServer().runOnServer(s->a.accept(world.getConnection().getServerPlayer()));
             server.accept(p->{p.setGameMode(GameType.SURVIVAL);p.teleportTo(2.5,301,3.5);for(int x=-4;x<=10;x++)for(int z=-4;z<=10;z++)p.level().setBlock(new BlockPos(x,300,z),Blocks.STONE.defaultBlockState(),2);p.level().setBlock(SMALL,Facilities.BLOCKS[Facilities.SMALL].defaultBlockState(),3);p.level().setBlock(LARGE,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState(),3);p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(Items.COPPER_INGOT));p.getInventory().setItem(1,new ItemStack(Items.IRON_AXE));p.getInventory().setItem(2,new ItemStack(ModItems.STONE_HAMMER));p.getInventory().setItem(3,new ItemStack(ModItems.IRON_HAMMER));p.getInventory().setItem(4,new ItemStack(Minerals.BRONZE_INGOT));p.inventoryMenu.broadcastChanges();});world.getConnection().waitForChunksRender();
+            c.runOnClient(mc->{for(String m:new String[]{"bronze","brass","iron","gold"}){var armor=RecipeCatalog.item((m.equals("iron")||m.equals("gold")?"minecraft:":"primitive_survival:")+(m.equals("gold")?"golden":m)+"_chestplate").getDefaultInstance();check(armor.getHoverName().getString().endsWith("흉갑"),"All four Korean cuirass names use 흉갑");}});
             server.accept(p->{p.getInventory().setItem(5,new ItemStack(ModItems.SCENT_MASKING,2));p.inventoryMenu.broadcastChanges();});c.runOnClient(mc->mc.player.getInventory().setSelectedSlot(5));c.waitTicks(8);ShieldControlsClientTest.HONEY_SOUNDS.set(0);c.runOnClient(mc->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));c.waitTicks(8);server.accept(p->check(p.getInventory().getItem(5).getCount()==1,"Scent paste consumes one application"));check(ShieldControlsClientTest.HONEY_SOUNDS.get()==1,"Exactly one native honey-block placement sound is delivered for scent paste, observed without changing user audio");c.runOnClient(mc->mc.player.getInventory().setSelectedSlot(0));c.waitTicks(5);
-            c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));c.waitFor(mc->InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).hasCatalog());c.runOnClient(mc->InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).select("primitive_survival:copper_nuggets"));c.waitTicks(6);c.takeScreenshot("iron-axe-and-hammer-ingot-fracture");take(c,0);server.accept(p->check(p.getInventory().contains(s->s.is(Items.COPPER_NUGGET)&&s.getCount()==9)&&p.getInventory().getItem(1).getDamageValue()==1,"Actual native hand result click paid for nine fragments and iron axe wear"));close(c);
-            open(c,server,SMALL);select(c,"bronze_plates");server.accept(p->{check(be(p,SMALL).plan()!=null,"Book loads one ingot into small hearth");be(p,SMALL).setItem(10,new ItemStack(ModItems.EMBER));be(p,SMALL).setItem(11,new ItemStack(Items.CHARCOAL,8));});c.waitTicks(100);c.takeScreenshot("iron-hammer-plate-forging-in-progress");c.waitTicks(105);server.accept(p->check(be(p,SMALL).getItem(9).is(item("bronze_plate"))&&be(p,SMALL).getItem(9).getCount()==4,"Native timed hearth produces four plates"));take(c,9);close(c);
-            server.accept(p->{p.getInventory().add(new ItemStack(item("bronze_plate"),9));p.inventoryMenu.broadcastChanges();});open(c,server,LARGE);select(c,"bronze_helmet");server.accept(p->{check(be(p,LARGE).getItem(0).is(item("bronze_plate"))&&be(p,LARGE).getItem(5).is(item("bronze_plate"))&&be(p,LARGE).getItem(4).isEmpty(),"Native book uses exact helmet pattern");be(p,LARGE).setItem(10,new ItemStack(ModItems.EMBER));be(p,LARGE).setItem(11,new ItemStack(Items.CHARCOAL,8));});c.takeScreenshot("native-helmet-pattern-large-hearth-only");c.waitTicks(325);take(c,9);close(c);equip(c,server,item("bronze_helmet"),EquipmentSlot.HEAD);
+            c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));c.waitFor(mc->InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).hasCatalog());c.runOnClient(mc->{
+                var screen=(InventoryScreen)mc.gui.screen();
+                checkCards(screen,"bronze_nuggets");
+                screen.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                    .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow()
+                    .setValue(Items.COPPER_NUGGET.getDefaultInstance().getHoverName().getString());
+            });
+            c.waitFor(mc->{
+                var screen=(InventoryScreen)mc.gui.screen();
+                try{
+                    var ticks=InventoryRecipeBook.class.getDeclaredField("ticks");ticks.setAccessible(true);
+                    return ticks.getInt(InventoryRecipeBook.get(screen))%160==82;
+                }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+            });
+            c.takeScreenshot("grouped-nuggets-copper-search");
+            c.clickScreenButton("금속 조각");c.waitTicks(6);c.takeScreenshot("iron-axe-and-hammer-ingot-fracture");take(c,0);server.accept(p->check(p.getInventory().contains(s->s.is(Items.COPPER_NUGGET)&&s.getCount()==9)&&p.getInventory().getItem(1).getDamageValue()==1,"Actual native hand result click paid for nine fragments and iron axe wear"));close(c);
+            open(c,server,SMALL);
+            c.runOnClient(mc->checkCards((FacilityScreen)mc.gui.screen(),"bronze_plates"));
+            select(c,"bronze_plates");server.accept(p->{check(be(p,SMALL).plan()!=null,"Book loads one ingot into small hearth");be(p,SMALL).setItem(10,new ItemStack(ModItems.EMBER));be(p,SMALL).setItem(11,new ItemStack(Items.CHARCOAL,8));});c.waitTicks(100);c.takeScreenshot("iron-hammer-plate-forging-in-progress");c.waitTicks(105);server.accept(p->check(be(p,SMALL).getItem(9).is(item("bronze_plate"))&&be(p,SMALL).getItem(9).getCount()==4,"Native timed hearth produces four plates"));take(c,9);close(c);
+            server.accept(p->{p.getInventory().add(new ItemStack(item("bronze_plate"),9));p.inventoryMenu.broadcastChanges();});open(c,server,LARGE);
+            c.runOnClient(mc->checkCards((FacilityScreen)mc.gui.screen(),"bronze_helmet","bronze_chestplate","bronze_plates"));
+            select(c,"bronze_helmet");server.accept(p->{check(be(p,LARGE).getItem(0).is(item("bronze_plate"))&&be(p,LARGE).getItem(5).is(item("bronze_plate"))&&be(p,LARGE).getItem(4).isEmpty(),"Native book uses exact helmet pattern");be(p,LARGE).setItem(10,new ItemStack(ModItems.EMBER));be(p,LARGE).setItem(11,new ItemStack(Items.CHARCOAL,8));});c.takeScreenshot("native-helmet-pattern-large-hearth-only");c.waitTicks(325);take(c,9);close(c);equip(c,server,item("bronze_helmet"),EquipmentSlot.HEAD);
             open(c,server,LARGE);select(c,"bronze_chestplate");c.waitTicks(85);server.accept(p->check(be(p,LARGE).progress>0&&be(p,LARGE).getItem(9).isEmpty(),"Chestplate is partially heated before actual disk save"));c.takeScreenshot("native-chestplate-pattern-before-disk-save");close(c);save=world.getWorldSave();
         }
         try(var world=save.open()){

@@ -15,8 +15,11 @@ import net.minecraft.world.item.*;
 
 public final class FacilityCrafting {
     public static String select(ServerPlayer player,FacilityMenu menu,String id) {
+        return select(player,menu,id,"");
+    }
+    private static String select(ServerPlayer player,FacilityMenu menu,String id,String preferred) {
         RecipeKnowledge.discover(player);
-        id=RecipeCatalog.bookChoice(id,menu.facility.selected,v->{var option=RecipeCatalog.all().get(v);return option!=null&&menu.facility.supports(option)&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.facility,menu.facility.materials(),Set.of());});
+        id=RecipeCatalog.bookChoice(id,menu.facility.selected,preferred,v->{var option=RecipeCatalog.all().get(v);return option!=null&&menu.facility.supports(option)&&RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.facility,menu.facility.materials(),Set.of());});
         var row=RecipeCatalog.all().get(id); var be=menu.facility;
         if(row == null || !be.supports(row)) return "missing_station";
         if(!be.apparatusReady(row))return "distiller_required";
@@ -72,13 +75,13 @@ public final class FacilityCrafting {
     }
     public static void request(ServerPlayer player,JsonObject request) {
         if(!player.isAlive() || player.isSpectator() || !(player.containerMenu instanceof FacilityMenu menu) || !menu.stillValid(player)) return;
-        String status=request.has("select") ? select(player,menu,request.get("select").getAsString()) : "";
+        String status=request.has("select") ? select(player,menu,request.get("select").getAsString(),request.has("variant")?request.get("variant").getAsString():"") : "";
         RecipeKnowledge.discover(player); var message=new JsonObject(); message.addProperty("station",menu.stationName());
         message.addProperty("selected",RecipeKnowledge.permits(player,menu.facility.selected)?RecipeCatalog.bookGroup(menu.facility.selected):""); message.addProperty("status",status); var rows=new JsonArray();
         RecipeCatalog.bookEntries().forEach(e -> {
             if(!menu.facility.supports(e.getValue()) || RecipeCatalog.bookVariants(e.getKey()).stream().noneMatch(RecipeKnowledge.known(player)::contains)) return;
             String active=RecipeCatalog.bookChoice(e.getKey(),menu.facility.selected,v->RecipeKnowledge.known(player).contains(v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.all().get(v),true),menu.facility,menu.facility.materials(),Set.of()));
-            var row=RecipeCatalog.bookRow(e.getKey(),active,variant->RecipeKnowledge.permits(player,variant));var recipe=RecipeCatalog.resolve(active,row,true);row.addProperty("available",HandCrafting.canPrepare(player,recipe,menu.facility,menu.facility.materials(),Set.of())); row.addProperty("tools_available",HandCrafting.toolsAvailable(player,recipe,menu.facility,Set.of()));row.add("missing_tools",HandCrafting.missingTools(player,recipe,menu.facility,Set.of())); rows.add(row);
+            var row=RecipeKnowledge.bookRow(player,e.getKey(),active);var recipe=RecipeCatalog.resolve(active,row,true);row.addProperty("available",HandCrafting.canPrepare(player,recipe,menu.facility,menu.facility.materials(),Set.of())); row.addProperty("tools_available",HandCrafting.toolsAvailable(player,recipe,menu.facility,Set.of()));row.add("missing_tools",HandCrafting.missingTools(player,recipe,menu.facility,Set.of())); rows.add(row);
         });
         message.add("recipes",rows); ServerPlayNetworking.send(player,new HandPayloads.Sync(message.toString()));
     }

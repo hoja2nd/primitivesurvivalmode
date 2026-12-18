@@ -55,6 +55,12 @@ public final class RecipeCatalog {
         var options=bookVariants(id);if(options.contains(current)&&ready.test(current))return current;
         return options.stream().filter(ready).findFirst().orElse(id);
     }
+    /** A rotating card may suggest a variant. Only the server decides which ones are usable. */
+    public static String bookChoice(String id,String current,String preferred,java.util.function.Predicate<String> ready){
+        if(!preferred.isEmpty() && recipes.containsKey(id) && recipes.get(id).has("book_cycle_recipe")
+                && bookVariants(id).contains(preferred) && ready.test(preferred))return preferred;
+        return bookChoice(id,current,ready);
+    }
     public static List<String> bookVariants(String id){var row=recipes.get(id);return row!=null&&row.has("book_variants")?row.getAsJsonArray("book_variants").asList().stream().map(JsonElement::getAsString).toList():List.of(id);}
     public static JsonObject bookRow(String id,String active){
         return bookRow(id,active,variant->true);
@@ -68,7 +74,9 @@ public final class RecipeCatalog {
         if(main.has("book_variants")){
             var options=new JsonArray();
             for(String variant:bookVariants(id))if(allowed.test(variant)){
-                var option=catalog.get(variant).deepCopy();option.remove("book_variants");options.add(option);
+                var option=catalog.get(variant).deepCopy();option.remove("book_variants");
+                if(main.has("book_cycle_recipe"))option.addProperty("book_id",variant);
+                options.add(option);
             }
             row.add("book_requirements",options);
         }
@@ -133,6 +141,10 @@ public final class RecipeCatalog {
             if(policy.has("interchangeable_variants"))for(var value:policy.getAsJsonArray("interchangeable_variants")){
                 var group=value.getAsJsonObject();var ids=group.getAsJsonArray("recipes");var main=loaded.get(ids.get(0).getAsString());if(main==null)continue;
                 main.add("book_variants",ids.deepCopy());main.addProperty("book_interchangeable",true);main.add("recipe_label",group.get("label"));if(group.has("cycle_layout"))main.add("book_cycle_layout",group.get("cycle_layout"));
+                if(group.has("cycle_recipe")&&group.get("cycle_recipe").getAsBoolean()){
+                    main.addProperty("book_cycle_layout",true);
+                    main.addProperty("book_cycle_recipe",true);
+                }
                 for(int i=1;i<ids.size();i++){var other=loaded.get(ids.get(i).getAsString());if(other!=null)other.addProperty("book_hidden",true);}
             }
         } catch (Exception e) { throw new IllegalArgumentException("Failed to load recipe book order " + path, e); }
@@ -161,7 +173,7 @@ public final class RecipeCatalog {
                     var groups=new HashMap<String,String>();
                     loaded.forEach((id,row)->{if(row.has("book_variants"))for(var value:row.getAsJsonArray("book_variants")){
                         String variant=value.getAsString();var other=loaded.get(variant);
-                        if(other==null||!other.get("station").getAsString().equals("hand")||!row.has("book_interchangeable")&&!row.getAsJsonObject("result").equals(other.getAsJsonObject("result"))||groups.putIfAbsent(variant,id)!=null)throw new IllegalArgumentException("Invalid recipe book variant: "+variant);
+                        if(other==null||!other.get("station").equals(row.get("station"))||!row.has("book_interchangeable")&&!row.getAsJsonObject("result").equals(other.getAsJsonObject("result"))||groups.putIfAbsent(variant,id)!=null)throw new IllegalArgumentException("Invalid recipe book variant: "+variant);
                     }});
                     bookGroups=Map.copyOf(groups);
                     publish(loaded);

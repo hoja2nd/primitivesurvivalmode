@@ -43,7 +43,7 @@ public final class HandCrafting {
                 if (request.has("brewing")) { dev.primitivesurvival.brewing.BrewingCrafting.request(player,request); return; }
                 if (request.has("furnace")) { dev.primitivesurvival.furnace.PrimitiveFurnaces.request(player, request); return; }
                 String status = "";
-                if (request.has("select")) status = select(player, request.get("select").getAsString());
+                if (request.has("select")) status = select(player, request.get("select").getAsString(),request.has("variant")?request.get("variant").getAsString():"");
                 if (request.has("craft")) {
                     int tick = player.tickCount;
                     if (tick - LAST_CRAFT.getOrDefault(player.getUUID(), tick - 4) < 4) return;
@@ -61,12 +61,15 @@ public final class HandCrafting {
     }
     public static String selected(ServerPlayer player) { return ((SelectedRecipe)player.inventoryMenu).primitive$selected(); }
     public static String select(ServerPlayer player, String id) {
+        return select(player,id,"");
+    }
+    private static String select(ServerPlayer player,String id,String preferred) {
         if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu) return "busy";
-        id=bookVariant(player,id);
+        id=bookVariant(player,id,preferred);
         if (!RecipeCatalog.forLevel(player.level()).containsKey(id)) return "unknown_recipe";
         if (!RecipeCatalog.forLevel(player.level()).get(id).get("station").getAsString().equals("hand")) return "missing_station";
         RecipeKnowledge.discover(player);
-        if (!RecipeKnowledge.known(player).contains(id)) return "locked_recipe";
+        if (!RecipeKnowledge.known(player).contains(id)||!RecipeKnowledge.bookVisible(player,id)) return "locked_recipe";
         var selection = (SelectedRecipe)player.inventoryMenu;
         boolean same = id.equals(selected(player))&&(player.inventoryMenu.getCraftSlots().isEmpty()||matching(player,id,RecipeCatalog.forLevel(player.level()).get(id))!=null);
         if(!same&&!CraftingGridReturns.returnGrid(player))return "return_space";
@@ -85,12 +88,12 @@ public final class HandCrafting {
         refresh(player); player.inventoryMenu.broadcastChanges();
         return status;
     }
-    private static String bookVariant(ServerPlayer player,String id){
-        for(String variant:RecipeCatalog.bookVariants(id)){
+    private static String bookVariant(ServerPlayer player,String id,String preferred){
+        return RecipeCatalog.bookChoice(id,"",preferred,variant->{
             var row=RecipeCatalog.forLevel(player.level()).get(variant);
-            if(row!=null&&RecipeKnowledge.known(player).contains(variant)&&RecipeConditions.check(player,row).isEmpty()&&canDiscover(player,RecipeCatalog.resolve(variant,row,true)))return variant;
-        }
-        return id;
+            return row!=null&&RecipeKnowledge.known(player).contains(variant)&&RecipeKnowledge.bookVisible(player,variant)&&RecipeConditions.check(player,row).isEmpty()
+                &&canDiscover(player,RecipeCatalog.resolve(variant,row,true));
+        });
     }
     public static boolean canDiscover(ServerPlayer player, CraftingEngine.Recipe recipe) {
         return canPrepare(player,recipe,null,Set.of(),Set.of());
@@ -388,20 +391,20 @@ public final class HandCrafting {
             player.inventoryMenu.getResultSlot().getItem().copy()));
         JsonObject message = new JsonObject();
         message.addProperty("station", "hand");
-        message.addProperty("status", status); message.addProperty("selected", RecipeKnowledge.permits(player,selected(player))?RecipeCatalog.bookGroup(selected(player)):"");
+        message.addProperty("status", status); message.addProperty("selected", RecipeKnowledge.bookVisible(player,selected(player))?RecipeCatalog.bookGroup(selected(player)):"");
         JsonArray rows = new JsonArray();
         RecipeCatalog.bookEntries().forEach(entry -> {
             if (!entry.getValue().get("station").getAsString().equals("hand")) return;
-            if (!RecipeKnowledge.known(player).contains(entry.getKey())) return;
+            if (!RecipeKnowledge.known(player).contains(entry.getKey())||!RecipeKnowledge.bookVisible(player,entry.getKey())) return;
             if(!RecipeCatalog.bookGroup(entry.getKey()).equals(entry.getKey()))return;
-            String active=bookVariant(player,entry.getKey());
-            if(RecipeCatalog.bookGroup(selected(player)).equals(entry.getKey())&&matching(player,selected(player),RecipeCatalog.forLevel(player.level()).get(selected(player)))!=null)active=selected(player);
+            String active=bookVariant(player,entry.getKey(),"");
+            if(RecipeCatalog.bookGroup(selected(player)).equals(entry.getKey())&&RecipeKnowledge.bookVisible(player,selected(player))&&matching(player,selected(player),RecipeCatalog.forLevel(player.level()).get(selected(player)))!=null)active=selected(player);
             var data=RecipeCatalog.forLevel(player.level()).get(active);var recipe=RecipeCatalog.resolve(active,data,true);
             var row = dev.primitivesurvival.tutorial.TutorialRooms.bookRow(player,entry.getKey(),active);
             var availableResults=new JsonArray();
             for(String variant:RecipeCatalog.bookVariants(entry.getKey())){
                 var option=RecipeCatalog.forLevel(player.level()).get(variant);
-                if(RecipeKnowledge.permits(player,variant)&&RecipeConditions.check(player,option).isEmpty()&&canDiscover(player,RecipeCatalog.resolve(variant,option,true))){
+                if(RecipeKnowledge.bookVisible(player,variant)&&RecipeConditions.check(player,option).isEmpty()&&canDiscover(player,RecipeCatalog.resolve(variant,option,true))){
                     var output=option.getAsJsonObject("result").get("item");if(!availableResults.contains(output))availableResults.add(output.deepCopy());
                 }
             }

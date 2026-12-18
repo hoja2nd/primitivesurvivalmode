@@ -29,6 +29,12 @@
       "denominator": 1
     }
   },
+  "minecraft:crimson_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
   "minecraft:dark_oak_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
@@ -144,6 +150,12 @@
     }
   },
   "minecraft:spruce_door": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "minecraft:warped_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
       "denominator": 4

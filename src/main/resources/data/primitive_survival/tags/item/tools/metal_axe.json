@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_axe",
+    "primitive_survival:bronze_axe",
+    "primitive_survival:gold_axe"
+  ]
+}

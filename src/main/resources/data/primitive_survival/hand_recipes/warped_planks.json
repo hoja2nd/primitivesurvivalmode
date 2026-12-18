@@ -1,0 +1,52 @@
+{
+  "tools": [
+    {
+      "axe": 1,
+      "hammer": 1
+    }
+  ],
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:warped_stem",
+      "count": 1
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "minecraft:warped_planks"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ],
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "allow_translation": true,
+  "shapeless": true,
+  "book_hidden": true,
+  "requires_nether_visit": true,
+  "material_options": [
+    [
+      {
+        "items": [
+          "minecraft:stripped_warped_stem",
+          "minecraft:warped_hyphae",
+          "minecraft:stripped_warped_hyphae"
+        ],
+        "count": 1
+      }
+    ]
+  ]
+}

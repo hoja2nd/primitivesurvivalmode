@@ -42,7 +42,7 @@ public final class ShapelessHandGameTests {
                 check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Unrelated extra cell rejects "+entry.getKey());
             }
         }
-        check(h,recipes==184,"The free-position catalog includes the six-herb infusion and gold block breakdown");
+        check(h,recipes==188,"The free-position catalog includes both Nether plank and trough pairs");
         PrimitiveSurvival.LOGGER.info("PRIMITIVE_SHAPELESS_CATALOG recipes={} scatteredPlacements={} extrasRejected={}",recipes,placements,placements);h.succeed();
     }
     @GameTest public void hematiteGrindingAcceptsEveryHammerAndConsumesOneUse(GameTestHelper h) {

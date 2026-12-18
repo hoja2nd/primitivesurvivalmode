@@ -1,6 +1,8 @@
 package dev.primitivesurvival.crafting;
 
 import com.google.gson.*;
+import dev.primitivesurvival.painting.*;
+import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 /** Book-only categories and ingredient links; never changes a recipe's crafting rules. */
@@ -9,6 +11,11 @@ public final class RecipeBookPresentation {
         var rgb = dev.primitivesurvival.painting.PaintRecipes.slotColour(row, slot);
         if (rgb != null && item.equals("primitive_survival:paint")) {
             return dev.primitivesurvival.painting.Paints.stack(dev.primitivesurvival.painting.PaintColour.base(rgb));
+        }
+        if(item.equals("primitive_survival:paint") && PaintRecipes.operation(row)
+                && row.get("operation").getAsString().equals("paint_mix")){
+            // The two example pots use the default centre and left material slots.
+            return Paints.stack(PaintColour.base(Paints.PIGMENTS.get(slot==4?2:3).rgb()));
         }
         var stack=new net.minecraft.world.item.ItemStack(RecipeCatalog.item(item),count);
         if(item.equals("primitive_survival:filled_pot")&&row.has("pot_slots")&&row.getAsJsonObject("pot_slots").has(Integer.toString(slot))){
@@ -19,8 +26,21 @@ public final class RecipeBookPresentation {
         if(!row.has("book_cycle_layout")||!row.get("book_cycle_layout").getAsBoolean()||!row.has("book_requirements"))return row;
         var variants=row.getAsJsonArray("book_requirements");return variants.get((int)Math.floorMod(ticks/20,variants.size())).getAsJsonObject();
     }
+    public static ItemStack resultStack(JsonObject row,long ticks){
+        var variant=displayVariant(row,ticks);
+        if(PaintRecipes.operation(variant)){
+            var preview=new net.minecraft.world.SimpleContainer(9);
+            if(variant.get("operation").getAsString().equals("paint_mix")){
+                for(int slot:new int[]{4,3})preview.setItem(slot,ingredientStack(variant,slot,"primitive_survival:paint",1));
+            }
+            return PaintRecipes.output(variant,preview);
+        }
+        return RecipeCatalog.item(resultItem(row,ticks)).getDefaultInstance();
+    }
     public static String resultItem(JsonObject row,long ticks){
         if(!row.has("book_interchangeable")||!row.has("book_requirements"))return row.getAsJsonObject("result").get("item").getAsString();
+        var displayed=displayVariant(row,ticks);
+        if(displayed.has("book_id"))return displayed.getAsJsonObject("result").get("item").getAsString();
         var choices=row.getAsJsonArray("book_requirements").asList().stream().map(JsonElement::getAsJsonObject).map(option->option.getAsJsonObject("result").get("item").getAsString()).distinct().sorted().toList();return choices.get((int)Math.floorMod(ticks/20,choices.size()));
     }
     public static List<String> ingredientChoices(JsonObject row,int slot){
@@ -33,12 +53,16 @@ public final class RecipeBookPresentation {
                 &&!dev.primitivesurvival.equipment.TrophyFurs.operation(recipe)&&recipe.getAsJsonObject("result").get("item").getAsString().equals(item)));
         if(row.has("book_hide_meteoric_helmets"))choices.removeIf(item->
             dev.primitivesurvival.metallurgy.MeteoricFinish.gear(RecipeCatalog.item(item).getDefaultInstance()));
+        if(row.has("book_hide_nether_wood"))
+            choices.removeIf(id->id.startsWith("minecraft:")&&(id.contains("crimson_")||id.contains("warped_")));
         if (row.has("book_hidden_ingredients")) {
             for (var hidden : row.getAsJsonArray("book_hidden_ingredients")) choices.remove(hidden.getAsString());
         }
         return List.copyOf(choices);
     }
     public static String ingredientItem(JsonObject row,int slot,long ticks){
+        var displayed=displayVariant(row,ticks);
+        if(displayed!=row&&displayed.has("book_id"))return ingredientItem(displayed,slot,ticks);
         // A wood-family result and its six matching planks must advance together.
         if(row.has("book_linked_variants")&&row.get("book_linked_variants").getAsBoolean()&&row.has("book_requirements")){
             String result=resultItem(row,ticks);var variant=row.getAsJsonArray("book_requirements").asList().stream().map(JsonElement::getAsJsonObject).filter(option->option.getAsJsonObject("result").get("item").getAsString().equals(result)).findFirst().orElseThrow();var choices=ingredientChoices(variant,slot);return choices.get((int)Math.floorMod(ticks/20,choices.size()));

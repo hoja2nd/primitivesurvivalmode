@@ -825,5 +825,11 @@
   "item.primitive_survival.tiger_spawn_egg": "Tiger Spawn Egg",
   "item.primitive_survival.white_tiger_spawn_egg": "White Tiger Spawn Egg",
   "item.primitive_survival.silver_fox_spawn_egg": "Silver Fox Spawn Egg",
-  "entity.primitive_survival.white_tiger": "White Tiger"
+  "entity.primitive_survival.white_tiger": "White Tiger",
+  "primitive.recipe.helmet": "Helmet",
+  "primitive.recipe.chestplate": "Chestplate",
+  "primitive.recipe.metal_plate": "Metal Plate",
+  "primitive.recipe.metal_nugget": "Metal Nugget",
+  "primitive.recipe.log_trough": "Log Trough",
+  "primitive.function.metal_axe": "Metal Axe"
 }

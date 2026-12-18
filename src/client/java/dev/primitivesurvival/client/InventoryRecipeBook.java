@@ -93,7 +93,10 @@ public final class InventoryRecipeBook {
     private void open(String id) {
         selected=id;previewChoice=id;status = "";
         ghostRecipe=java.util.stream.StreamSupport.stream(recipes.spliterator(),false).map(JsonElement::getAsJsonObject).anyMatch(row->row.get("id").getAsString().equals(id)&&!row.get("available").getAsBoolean())?id:"";
-        JsonObject json = new JsonObject(); json.addProperty("select", id); send(json);reveal(id);
+        JsonObject json = new JsonObject(); json.addProperty("select", id);
+        displayed().map(row->RecipeBookPresentation.displayVariant(row,ticks))
+            .filter(option->option.has("book_id")).ifPresent(option->json.add("variant",option.get("book_id")));
+        send(json);reveal(id);
     }
     private void setCraftableOnly(boolean value){
         if(craftable.selected()!=value)craftable.onPress(new MouseButtonEvent(0,0,new net.minecraft.client.input.MouseButtonInfo(1,0)));
@@ -156,7 +159,14 @@ public final class InventoryRecipeBook {
     }
     public boolean contains(double x, double y) { return x >= left-19 && x < left + width && y >= top && y < top + 226; }
     private String panelDetails(JsonObject row){
-        return details(row);
+        var variant=RecipeBookPresentation.displayVariant(row,ticks);
+        if(!variant.has("book_id"))return details(row);
+        var shown=ghostRecipe.isEmpty()?row:variant;
+        return details(row)+"\n"+outputName(shown);
+    }
+    private String outputName(JsonObject variant){
+        return RecipeCatalog.item(variant.getAsJsonObject("result").get("item").getAsString())
+            .getDefaultInstance().getHoverName().getString();
     }
     public boolean clickResult(MouseButtonEvent event) {
         int x = ((ContainerScreenAccessor)screen).primitive$getLeft(), y = ((ContainerScreenAccessor)screen).primitive$getTop();
@@ -246,6 +256,8 @@ public final class InventoryRecipeBook {
     private final class RecipeButton extends Button {
         private final JsonObject row;
         private final ItemStack item;
+        private int displayStep=-1;
+        private ItemStack displayedItem;
         RecipeButton(int x, int y, JsonObject row) {
             super(x, y, 22, 22, Component.literal(name(row)), button -> select(row.get("id").getAsString()), DEFAULT_NARRATION);
             this.row = row; item = RecipeCatalog.item(row.getAsJsonObject("result").get("item").getAsString()).getDefaultInstance();
@@ -254,9 +266,15 @@ public final class InventoryRecipeBook {
             setTooltip(Tooltip.create(Component.literal(details(row))));
         }
         @Override protected void extractContents(GuiGraphicsExtractor graphics, int mx, int my, float delta) {
+            if(displayStep!=ticks/20){
+                displayStep=ticks/20;
+                displayedItem=row.has("book_interchangeable")?RecipeBookPresentation.resultStack(row,ticks):item;
+                var variant=RecipeBookPresentation.displayVariant(row,ticks);
+                if(variant.has("book_id"))setTooltip(Tooltip.create(Component.literal(details(row)+"\n"+outputName(variant))));
+            }
             extractDefaultSprite(graphics);
             if (row.get("id").getAsString().equals(selected)) graphics.fill(getX() + 1, getY() + 1, getX() + 21, getY() + 21, 0xFF8EBE62);
-            graphics.item(row.has("book_interchangeable")?RecipeCatalog.item(RecipeBookPresentation.resultItem(row,ticks)).getDefaultInstance():item, getX() + 3, getY() + 3);
+            graphics.item(displayedItem, getX() + 3, getY() + 3);
             if (row.get("available").getAsBoolean()) graphics.fill(getX() + 18, getY() + 2, getX() + 21, getY() + 5, 0xFF47D54A);
         }
     }

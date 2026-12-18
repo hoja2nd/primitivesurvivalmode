@@ -238,7 +238,11 @@
         "primitive_survival:mangrove_door",
         "primitive_survival:cherry_door",
         "primitive_survival:poplar_door",
-        "primitive_survival:unfired_coin_mold"
+        "primitive_survival:warped_door",
+        "primitive_survival:crimson_door",
+        "primitive_survival:unfired_coin_mold",
+        "primitive_survival:crimson_stem_trough",
+        "primitive_survival:warped_stem_trough"
       ]
     }
   ],
@@ -323,8 +327,11 @@
         "primitive_survival:spruce_planks",
         "primitive_survival:tea_planks",
         "primitive_survival:willow_planks",
-        "primitive_survival:yew_planks"
-      ]
+        "primitive_survival:yew_planks",
+        "primitive_survival:crimson_planks",
+        "primitive_survival:warped_planks"
+      ],
+      "cycle_recipe": true
     },
     {
       "label": "primitive.recipe.sharpen",
@@ -355,8 +362,11 @@
         "primitive_survival:records/poplar_record_shelf",
         "primitive_survival:records/pine_record_shelf",
         "primitive_survival:records/willow_record_shelf",
-        "primitive_survival:records/yew_record_shelf"
-      ]
+        "primitive_survival:records/yew_record_shelf",
+        "primitive_survival:records/crimson_record_shelf",
+        "primitive_survival:records/warped_record_shelf"
+      ],
+      "cycle_recipe": true
     },
     {
       "label": "primitive.recipe.infusion",
@@ -445,6 +455,64 @@
         "primitive_survival:painting/paint_mix"
       ],
       "cycle_layout": true
+    },
+    {
+      "label": "primitive.recipe.helmet",
+      "recipes": [
+        "primitive_survival:bronze_helmet",
+        "primitive_survival:brass_helmet",
+        "primitive_survival:iron_helmet",
+        "primitive_survival:gold_helmet",
+        "primitive_survival:meteoric_iron/helmet"
+      ],
+      "cycle_recipe": true
+    },
+    {
+      "label": "primitive.recipe.chestplate",
+      "recipes": [
+        "primitive_survival:bronze_chestplate",
+        "primitive_survival:brass_chestplate",
+        "primitive_survival:iron_chestplate",
+        "primitive_survival:gold_chestplate",
+        "primitive_survival:meteoric_iron/chestplate"
+      ],
+      "cycle_recipe": true
+    },
+    {
+      "label": "primitive.recipe.metal_plate",
+      "recipes": [
+        "primitive_survival:bronze_plates",
+        "primitive_survival:brass_plates",
+        "primitive_survival:iron_plates",
+        "primitive_survival:gold_plates",
+        "primitive_survival:copper_plates",
+        "primitive_survival:tin_plates",
+        "primitive_survival:lead_plates",
+        "primitive_survival:zinc_plates"
+      ],
+      "cycle_recipe": true
+    },
+    {
+      "label": "primitive.recipe.metal_nugget",
+      "recipes": [
+        "primitive_survival:bronze_nuggets",
+        "primitive_survival:brass_nuggets",
+        "primitive_survival:iron_nuggets",
+        "primitive_survival:gold_nuggets",
+        "primitive_survival:copper_nuggets",
+        "primitive_survival:tin_nuggets",
+        "primitive_survival:lead_nuggets",
+        "primitive_survival:zinc_nuggets"
+      ],
+      "cycle_recipe": true
+    },
+    {
+      "label": "primitive.recipe.log_trough",
+      "recipes": [
+        "primitive_survival:crimson_stem_trough",
+        "primitive_survival:warped_stem_trough"
+      ],
+      "cycle_recipe": true
     }
   ]
 }

@@ -1,0 +1,118 @@
+{
+  "tools": [
+    {
+      "axe": 1,
+      "hammer": 1
+    }
+  ],
+  "category": "building",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:crimson_planks",
+      "count": 6
+    },
+    {
+      "item": "primitive_survival:metal_nail",
+      "count": 4
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "minecraft:crimson_door"
+  },
+  "material_options": [
+    [
+      {
+        "items": [
+          "minecraft:crimson_stem",
+          "minecraft:stripped_crimson_stem",
+          "minecraft:crimson_hyphae",
+          "minecraft:stripped_crimson_hyphae"
+        ],
+        "count": 2
+      },
+      {
+        "item": "primitive_survival:metal_nail",
+        "count": 4
+      }
+    ]
+  ],
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 2,
+        "count": 2,
+        "ingredient": 1
+      },
+      {
+        "slot": 3,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 6,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 7,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 1
+      }
+    ],
+    [
+      {
+        "slot": 1,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 2,
+        "count": 2,
+        "ingredient": 1
+      },
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      },
+      {
+        "slot": 5,
+        "count": 1,
+        "ingredient": 1
+      },
+      {
+        "slot": 8,
+        "count": 1,
+        "ingredient": 1
+      }
+    ]
+  ],
+  "requires_nether_visit": true
+}

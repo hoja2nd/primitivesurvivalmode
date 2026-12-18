@@ -825,5 +825,11 @@
   "item.primitive_survival.tiger_spawn_egg": "호랑이 생성알",
   "item.primitive_survival.white_tiger_spawn_egg": "백호 생성알",
   "item.primitive_survival.silver_fox_spawn_egg": "은여우 생성알",
-  "entity.primitive_survival.white_tiger": "백호"
+  "entity.primitive_survival.white_tiger": "백호",
+  "primitive.recipe.helmet": "투구",
+  "primitive.recipe.chestplate": "흉갑",
+  "primitive.recipe.metal_plate": "금속 판",
+  "primitive.recipe.metal_nugget": "금속 조각",
+  "primitive.recipe.log_trough": "통나무 급수통",
+  "primitive.function.metal_axe": "금속 도끼"
 }

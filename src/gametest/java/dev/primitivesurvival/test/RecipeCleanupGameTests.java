@@ -21,7 +21,7 @@ public final class RecipeCleanupGameTests {
             check(h,book.indexOf(root+"minecraft/cooked_beef")>=0&&book.indexOf(root+"minecraft/cooked_beef")>book.indexOf(P+"glass"),"Food follows all non-cooking hearth recipes");
             check(h,!book.contains(root+"minecraft/glass"),"Direct-sand glass is replaced by the explicit large-hearth processing route");
         }
-        var ids=List.of(P+"fired_pot",P+"hearth/minecraft/charcoal",P+"smelt_cassiterite",P+"copper_ingot",P+"iron_knife_blade",P+"bronze_plates",P+"bronze_helmet",P+"glass_bottles",P+"gold_coin");
+        var ids=List.of(P+"fired_pot",P+"hearth/minecraft/charcoal",P+"smelt_cassiterite",P+"copper_ingot",P+"iron_knife_blade",P+"bronze_helmet",P+"bronze_chestplate",P+"bronze_plates",P+"glass_bottles",P+"gold_coin");
         int previous=-1;for(String id:ids){int at=book.indexOf(id);check(h,at>previous,"Hearth progression retains every stage: "+id);previous=at;}
         for(var e:RecipeCatalog.all().entrySet()) {
             boolean duplicate=e.getKey().contains("netherite")||e.getValue().toString().contains("netherite")||e.getValue().has("book_hidden")&&e.getValue().get("book_hidden").getAsBoolean();

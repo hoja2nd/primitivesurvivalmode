@@ -124,20 +124,6 @@
       ]
     },
     {
-      "name": "metal_plates",
-      "recipes": [
-        "primitive_survival:bronze_plates",
-        "primitive_survival:brass_plates",
-        "primitive_survival:iron_plates",
-        "primitive_survival:gold_plates",
-        "primitive_survival:copper_plates",
-        "primitive_survival:tin_plates",
-        "primitive_survival:lead_plates",
-        "primitive_survival:zinc_plates",
-        "primitive_survival:netherite_plates"
-      ]
-    },
-    {
       "name": "armor",
       "recipes": [
         "primitive_survival:bronze_helmet",
@@ -150,6 +136,20 @@
         "primitive_survival:gold_chestplate",
         "primitive_survival:meteoric_iron/helmet",
         "primitive_survival:meteoric_iron/chestplate"
+      ]
+    },
+    {
+      "name": "metal_plates",
+      "recipes": [
+        "primitive_survival:bronze_plates",
+        "primitive_survival:brass_plates",
+        "primitive_survival:iron_plates",
+        "primitive_survival:gold_plates",
+        "primitive_survival:copper_plates",
+        "primitive_survival:tin_plates",
+        "primitive_survival:lead_plates",
+        "primitive_survival:zinc_plates",
+        "primitive_survival:netherite_plates"
       ]
     },
     {

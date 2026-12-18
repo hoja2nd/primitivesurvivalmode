@@ -1,4 +1,4 @@
-# 거래 가치 기준표 — 0.31.7
+# 거래 가치 기준표 — 0.31.8
 
 금화1개=가치1. 아래는 개당 기본값이며 부족민·창백한 부족민·떠돌이 상인이 함께 사용한다. 게임 화면에는 물품별 가격을 표시하지 않는다. 일반 부족민과 창백한 부족민의 가격은 귀속 어금니 수에 비례해 정가에 가까워지며 128개부터 매입·판매 모두 100%다.
 
@@ -117,7 +117,7 @@
 
 ## 전체 명시 항목
 
-아이템/태그 258항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
+아이템/태그 260항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
 
 | 물품/범위 | 개당 기본값 | 아이템/태그 ID |
 |---|---:|---|
@@ -152,6 +152,7 @@
 | 구리 주괴 | 2 | `minecraft:copper_ingot` |
 | 구리 조각 | 0.222222 | `minecraft:copper_nugget` |
 | 수레국화 | 0 | `minecraft:cornflower` |
+| crimson_door | 0.111111 | `minecraft:crimson_door` |
 | 청록색 색유리 | 0.1 | `minecraft:cyan_stained_glass` |
 | 청록색 색유리판 | 0.1 | `minecraft:cyan_stained_glass_pane` |
 | 민들레 | 0 | `minecraft:dandelion` |
@@ -228,6 +229,7 @@
 | 차광 유리 | 0.1 | `minecraft:tinted_glass` |
 | 횃불 | 0.2 | `minecraft:torch` |
 | 열대어 | 0.2 | `minecraft:tropical_fish` |
+| warped_door | 0.111111 | `minecraft:warped_door` |
 | 밀 | 0.15 | `minecraft:wheat` |
 | 흰색 색유리 | 0.1 | `minecraft:white_stained_glass` |
 | 흰색 색유리판 | 0.1 | `minecraft:white_stained_glass_pane` |

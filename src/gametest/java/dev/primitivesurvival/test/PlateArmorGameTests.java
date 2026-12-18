@@ -35,6 +35,43 @@ public final class PlateArmorGameTests {
     private static String id(String metal,String suffix){return (List.of("copper","iron","gold").contains(metal)||metal.equals("netherite")&&suffix.equals("ingot")?"minecraft:":P)+metal+"_"+suffix;}
     private static Item item(String id){return RecipeCatalog.item(id);}
     private static int count(ServerPlayer p,Item item){return p.getInventory().getNonEquipmentItems().stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum();}
+    @GameTest public void groupedMetalBookCyclesOnlyKnownMatchingRecipes(GameTestHelper h){
+        var p=player(h);
+        var cards=RecipeCatalog.bookEntries().map(Map.Entry::getKey).toList();
+        var metals=List.of("bronze","brass","iron","gold","copper","tin","lead","zinc");
+        for(String kind:List.of("helmet","chestplate","plates","nuggets")){
+            boolean armor=kind.equals("helmet")||kind.equals("chestplate");
+            String main=P+"bronze_"+kind;
+            var ids=new ArrayList<String>();
+            for(String metal:metals.subList(0,armor?4:8))ids.add(P+metal+"_"+kind);
+            if(armor)ids.add(P+"meteoric_iron/"+kind);
+            check(h,RecipeCatalog.bookVariants(main).equals(ids),"Declared metal order "+kind);
+            check(h,cards.stream().filter(ids::contains).toList().equals(List.of(main)),"Single book card "+kind);
+            for(String id:ids)check(h,RecipeCatalog.bookGroup(id).equals(main),"Manual variant links back "+id);
+            var locked=RecipeCatalog.bookRow(main,ids.get(1),v->RecipeKnowledge.permits(p,v));
+            check(h,locked.getAsJsonArray("book_requirements").size()==(armor?4:8),"No locked armor leaked "+kind);
+            check(h,RecipeCatalog.bookChoice(main,"",ids.getLast(),v->RecipeKnowledge.permits(p,v))
+                .equals(armor?main:ids.getLast()),"Prefer only permitted results "+kind);
+            check(h,RecipeCatalog.bookChoice(main,"",P+"rope",v->true).equals(main),"Reject cross-group choice");
+        }
+        RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);
+        for(String kind:List.of("helmet","chestplate","plates","nuggets")){
+            String main=P+"bronze_"+kind;
+            var ids=RecipeCatalog.bookVariants(main);
+            var row=RecipeCatalog.bookRow(main,ids.get(1),v->RecipeKnowledge.permits(p,v));
+            for(int step=0;step<=ids.size();step++){
+                String id=ids.get(step%ids.size());
+                var expected=RecipeCatalog.all().get(id);
+                for(long tick:new long[]{20L*step,20L*step+19}){
+                    var variant=RecipeBookPresentation.displayVariant(row,tick);
+                    check(h,variant.get("book_id").getAsString().equals(id)
+                        &&RecipeBookPresentation.resultItem(row,tick).equals(expected.getAsJsonObject("result").get("item").getAsString())
+                        &&variant.get("materials").equals(expected.get("materials")),"Synchronized result and inputs "+id);
+                }
+            }
+        }
+        h.succeed();
+    }
     @GameTest public void nineIngotFracturesRequireIronAxeAndAnyActualHammer(GameTestHelper h){
         var p=player(h);var grid=p.inventoryMenu.getCraftSlots();
         for(String m:METALS){p.getInventory().clearContent();grid.clearContent();p.inventoryMenu.setCarried(ItemStack.EMPTY);grid.setItem(8,new ItemStack(item(id(m,"ingot"))));p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));

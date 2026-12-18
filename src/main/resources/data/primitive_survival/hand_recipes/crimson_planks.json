@@ -1,0 +1,52 @@
+{
+  "tools": [
+    {
+      "axe": 1,
+      "hammer": 1
+    }
+  ],
+  "category": "materials",
+  "station": "hand",
+  "materials": [
+    {
+      "item": "minecraft:crimson_stem",
+      "count": 1
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "minecraft:crimson_planks"
+  },
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ],
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ],
+  "allow_translation": true,
+  "shapeless": true,
+  "book_hidden": true,
+  "requires_nether_visit": true,
+  "material_options": [
+    [
+      {
+        "items": [
+          "minecraft:stripped_crimson_stem",
+          "minecraft:crimson_hyphae",
+          "minecraft:stripped_crimson_hyphae"
+        ],
+        "count": 1
+      }
+    ]
+  ]
+}

@@ -147,7 +147,7 @@ public final class TutorialRooms {
         return y>=floor&&y<floor+6&&(x==0||x==22||Math.abs(pos.getZ())==7||x==23&&Math.abs(pos.getZ()-(pos.getX()==119?5:0))==2);
     }
     public static com.google.gson.JsonObject bookRow(ServerPlayer player,String id,String active){
-        var row=dev.primitivesurvival.crafting.RecipeCatalog.bookRow(dev.primitivesurvival.crafting.RecipeCatalog.forLevel(player.level()),id,active,variant->dev.primitivesurvival.crafting.RecipeKnowledge.permits(player,variant));
+        var row=dev.primitivesurvival.crafting.RecipeKnowledge.bookRow(player,id,active);
         if ((dev.primitivesurvival.equipment.HelmetHorns.operation(row) || dev.primitivesurvival.equipment.TrophyFurs.operation(row))
                 && !dev.primitivesurvival.crafting.RecipeKnowledge.hasLesson(player,dev.primitivesurvival.crafting.RecipeLessons.METEORIC_IRON)) {
             row.addProperty("book_hide_meteoric_helmets",true);

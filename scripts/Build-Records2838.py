@@ -23,9 +23,10 @@ for wood in WOODS:
     else:
         row={'book_linked_variants':True,'category':'building','station':'hand','materials':[{'item':plank,'count':6},{'item':'primitive_survival:metal_nail','count':2}],'tools':[{}],'result':{'item':'primitive_survival:'+name,'count':1},'layouts':[[{'slot':slot,'ingredient':0,'count':1} for slot in [1,3,5,6,7,8]]+[{'slot':slot,'ingredient':1,'count':1} for slot in [0,2]]]}
         if wood not in AVAILABLE:row['book_hidden']=True
+        if wood in ('crimson','warped'):row['requires_nether_visit']=True
         write(recipe,row)
     write(DATA/'loot_table/blocks'/f'{name}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'primitive_survival:'+name}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
-p=DATA/'recipe_book/order.json';j=json.loads(p.read_text(encoding='utf-8'));groups=j['interchangeable_variants'];group={'label':'primitive.recipe.record_shelf','recipes':['primitive_survival:records/'+w+'_record_shelf' for w in AVAILABLE]};index=next((i for i,g in enumerate(groups) if g['label']=='primitive.recipe.record_shelf'),None)
+p=DATA/'recipe_book/order.json';j=json.loads(p.read_text(encoding='utf-8'));groups=j['interchangeable_variants'];group={'label':'primitive.recipe.record_shelf','recipes':['primitive_survival:records/'+w+'_record_shelf' for w in AVAILABLE+['crimson','warped']],'cycle_recipe':True};index=next((i for i,g in enumerate(groups) if g['label']=='primitive.recipe.record_shelf'),None)
 if index is None:groups.append(group)
 else:groups[index]=group
 write(p,j)

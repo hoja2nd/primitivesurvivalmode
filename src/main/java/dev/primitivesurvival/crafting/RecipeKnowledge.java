@@ -35,6 +35,32 @@ public final class RecipeKnowledge {
         return required == null || hasLesson(player, required);
     }
 
+    private static final AttachmentType<Boolean> NETHER_VISIT=AttachmentRegistry.create(
+        Identifier.parse("primitive_survival:visited_nether"),builder->builder.persistent(Codec.BOOL).copyOnDeath());
+
+    public static boolean netherWoodVisible(ServerPlayer player){
+        if(dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return false;
+        if(player.getAttachedOrElse(NETHER_VISIT,false))return true;
+        if(player.level().dimension()!=net.minecraft.world.level.Level.NETHER)return false;
+        player.setAttached(NETHER_VISIT,true);
+        VISIBLE.remove(player); // also invalidate the navigation snapshot keyed by the known set
+        return true;
+    }
+
+    /** Discovery affects the book, not pre-existing manual recipes or the shared registry. */
+    public static boolean bookVisible(ServerPlayer player,String id){
+        if(!permits(player,id))return false;
+        var row=RecipeCatalog.forLevel(player.level()).get(id);
+        return !row.has("requires_nether_visit")||!row.get("requires_nether_visit").getAsBoolean()||netherWoodVisible(player);
+    }
+
+    public static com.google.gson.JsonObject bookRow(ServerPlayer player,String id,String active){
+        var row=RecipeCatalog.bookRow(RecipeCatalog.forLevel(player.level()),id,active,v->bookVisible(player,v));
+        // Shared wood tags must not advertise Nether wood before the first visit.
+        if(!netherWoodVisible(player))row.addProperty("book_hide_nether_wood",true);
+        return row;
+    }
+
     private record Seen(List<ItemStack> stacks, List<net.minecraft.core.component.DataComponentPatch> components, Object catalog) {}
     private static final Map<ServerPlayer, Seen> LAST = new WeakHashMap<>();
     private static final Set<DataComponentType<?>> VOLATILE = Set.of(DataComponents.DAMAGE,
@@ -61,6 +87,7 @@ public final class RecipeKnowledge {
         var result=Set.copyOf(visible);VISIBLE.put(player,new Visibility(saved,learned,catalog,room,stage,result));return result;
     }
     public static void discover(ServerPlayer player) {
+        if(player.level().dimension()==net.minecraft.world.level.Level.NETHER)netherWoodVisible(player);
         var last = LAST.get(player);
         boolean changed = last == null || last.catalog != RecipeCatalog.forLevel(player.level());
         if (!changed) for (int i = 0; i < 100; i++) if (!possessionMatches(slot(player,i),last.stacks.get(i),last.components.get(i))) { changed = true; break; }
