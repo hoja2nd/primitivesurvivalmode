@@ -3,6 +3,7 @@ package dev.primitivesurvival.test;
 import com.google.gson.*;
 import dev.primitivesurvival.*;
 import dev.primitivesurvival.client.InventoryRecipeBook;
+import dev.primitivesurvival.client.FacilityScreen;
 import dev.primitivesurvival.client.PrimitiveDifficultyClient;
 import dev.primitivesurvival.difficulty.PrimitiveDifficulty;
 import dev.primitivesurvival.crafting.*;
@@ -15,6 +16,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.phys.BlockHitResult;
 import dev.primitivesurvival.fire.Torches;
 import dev.primitivesurvival.metallurgy.*;
@@ -43,7 +45,9 @@ public final class Book318ClientTest implements FabricClientGameTest {
             check(rows.containsKey(P+"blaze_powder")==(stage>=1), "Blaze rod discovery");
             check(rows.containsKey(P+"ender_eye")==(stage>=2), "Both eye materials");
             var brews = rows.get(P+"brewing/infuse_chili").getAsJsonArray("book_requirements");
-            check(brews.toString().contains("nether_wart")==(stage>=2), "Wart infusion and ultimate");
+            check(brews.toString().contains("nether_wart")==(stage>=2), "Wart infusion");
+            check(rows.containsKey(P+"brewing/ultimate")==(stage==3 || stage==-1), "Ultimate has its own discovery gate "+stage);
+            if (stage>=2) check(brews.get(1).getAsJsonObject().get("book_id").getAsString().equals(P+"brewing/nether_wart"),"Wart shown second");
             for(String wood:List.of("crimson","warped")){
                 boolean stem = stage>=2 || stage==1 && wood.equals("warped");
                 boolean plank = stage>=2;
@@ -141,6 +145,23 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 }
             });
             inspect(c,2);
+            search(c,"primitive.recipe.infusion");
+            c.clickScreenButton(Component.translatable("primitive.recipe.infusion").getString());
+            c.waitTicks(4);
+            c.takeScreenshot("bracelet-slot-empty");
+            c.waitTicks(20);c.takeScreenshot("wart-infusion");
+            c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(4);
+            world.getServer().runOnServer(s->{
+                var p=world.getConnection().getServerPlayer();
+                var row=RecipeCatalog.all().get(P+"brewing/ultimate");
+                for(var mat:row.getAsJsonArray("materials"))
+                    p.getInventory().add(new ItemStack(RecipeCatalog.item(mat.getAsJsonObject().get("item").getAsString())));
+                RecipeKnowledge.discover(p);
+            });
+            inspect(c,3);
+            search(c,"item.primitive_survival.ultimate_potion");
+            c.clickScreenButton(Component.translatable("item.primitive_survival.ultimate_potion").getString());
+            c.waitTicks(5);c.takeScreenshot("ultimate-seven");
             search(c,"item.primitive_survival.fire_bottle");
             c.clickScreenButton(Component.translatable("item.primitive_survival.fire_bottle").getString());
             c.waitTicks(5);
@@ -160,17 +181,24 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     craftWood(p,wood,wood+"_door","minecraft:"+wood+"_door",new ItemStack(planks,6),new ItemStack(ModItems.METAL_NAIL,4));
                     craftWood(p,wood,"records/oak_record_shelf",P+wood+"_record_shelf",new ItemStack(planks,6),new ItemStack(ModItems.METAL_NAIL,2));
                 }
+                p.getInventory().setItem(0,new ItemStack(ModItems.GOLD_BRACELET));
+                p.inventoryMenu.quickMoveStack(p,36);
+                check(p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET), "Equipped bracelet");
                 p.teleportTo(s.overworld(),.5,151,.5,Set.of(),0,0,true);
                 p.level().setBlockAndUpdate(p.blockPosition().below(),Blocks.STONE.defaultBlockState());
             });
             c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.OVERWORLD&&mc.gui.overlay()==null,900);
-            inspect(c,2);
+            inspect(c,3);
+            c.waitFor(mc->mc.player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET));
+            c.takeScreenshot("bracelet-equipped");
             c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(5);
             save=world.getWorldSave();
         }
         try(var world=save.open()){
             world.getConnection().waitForChunksRender();
-            inspect(c,2);
+            inspect(c,3);
+            c.waitFor(mc->mc.player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET));
+            c.takeScreenshot("bracelet-equipped");
             c.runOnClient(mc->mc.player.closeContainer());
             c.waitTicks(5);
             for (int type : new int[]{Facilities.SMALL, Facilities.LARGE}) {
@@ -196,7 +224,23 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     var f = (FacilityBlockEntity)p.level().getBlockEntity(at);
                     check(f.burn>0 && f.getItem(FacilityBlockEntity.FUEL).getCount()==2
                         && p.containerMenu==p.inventoryMenu && Torches.is(p.getOffhandItem()),"Offhand torch "+type);
+                    p.getInventory().setItem(1,new ItemStack(ModItems.IRON_HAMMER));
+                    p.getInventory().setItem(2,new ItemStack(Items.GOLD_NUGGET,8));
+                    p.inventoryMenu.broadcastChanges();
+                    p.openMenu(f);
                 });
+                c.waitFor(mc->mc.gui.screen() instanceof FacilityScreen screen && InventoryRecipeBook.get(screen).hasCatalog());
+                search(c,"item.primitive_survival.gold_bracelet");
+                c.clickScreenButton(Component.translatable("item.primitive_survival.gold_bracelet").getString());
+                c.waitTicks(8);
+                c.takeScreenshot("bracelet-hearth-"+type);
+                world.getServer().runOnServer(s -> {
+                    var p=world.getConnection().getServerPlayer();
+                    var f=(FacilityBlockEntity)p.level().getBlockEntity(at);
+                    check(f.selected.equals(P+"gold_bracelet") && f.progress>0, "Real bracelet selection "+type);
+                    for(int i=0;i<9;i++) check(f.getItem(i).getCount()==(f.large()?(i==4?0:1):(i==4?8:0)), "Hearth placement "+i);
+                });
+                c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(5);
             }
             PrimitiveSurvival.LOGGER.info("BOOK319_OFFHAND_OK both hearths");
         }
@@ -209,8 +253,9 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 check(RecipeKnowledge.bookVisible(p,P+"brewing/ultimate"), "Six herbs require no Nether discovery");
                 check(!RecipeKnowledge.hasLesson(p,RecipeLessons.NETHER_FLASK), "No lesson from the previous world");
             });
-            inspect(c,0);
+            inspect(c,-1);
             c.runOnClient(mc->mc.player.closeContainer());
+            PrimitiveSurvival.LOGGER.info("BRACELET320_OK bracelet save and discovery");
             PrimitiveSurvival.LOGGER.info("BOOK319_PRIMITIVE_OK six herbs, two bottle layouts, no leaked knowledge");
         }
         PrimitiveSurvival.LOGGER.info("BOOK319_NETHER_OK arrival hidden, warped first, ingredients, bottles, return, reopen");

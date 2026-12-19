@@ -15,10 +15,15 @@ final class NetherMaterials {
         "minecraft:warped_stem", "minecraft:stripped_warped_stem", "minecraft:warped_hyphae",
         "minecraft:stripped_warped_hyphae", "minecraft:warped_planks");
 
-    static boolean tracked(String id) { return INPUTS.contains(id); }
+    // Ordinary infusions remain available. Only the seven-herb recipe needs the complete collection.
+    private static final Set<String> HERBS = Set.of("primitive_survival:chili", "primitive_survival:tea_leaves",
+        "primitive_survival:coca_leaves", "primitive_survival:ginseng", "primitive_survival:willow_bark",
+        "minecraft:shelf_mushroom", "minecraft:nether_wart");
+
+    static boolean tracked(String id) { return INPUTS.contains(id) || HERBS.contains(id); }
 
     private static boolean visible(String id, Set<String> found) {
-        return !tracked(id) || found.contains(id);
+        return !INPUTS.contains(id) || found.contains(id);
     }
 
     private static boolean available(JsonArray materials, Set<String> found) {
@@ -32,6 +37,7 @@ final class NetherMaterials {
     }
 
     static boolean discovered(JsonObject row, Set<String> found) {
+        if (row.has("herbs") && row.getAsJsonArray("herbs").size()==HERBS.size() && !found.containsAll(HERBS)) return false;
         if (available(row.getAsJsonArray("materials"), found)) return true;
         if (row.has("material_options")) for (var option : row.getAsJsonArray("material_options"))
             if (available(option.getAsJsonArray(), found)) return true;

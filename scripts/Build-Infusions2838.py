@@ -12,7 +12,9 @@ def infusion(herbs, items, ultimate=False):
                result=dict(item=P+('ultimate_potion' if ultimate else 'stimulant_liquor'),count=1),
                layouts=[[dict(slot=slots[i],ingredient=i,count=1) for i in range(len(ingredients))]],
                herbs=herbs,shapeless=True)
-    if not ultimate:
+    if ultimate:
+        row['recipe_label']='item.primitive_survival.ultimate_potion'
+    else:
         row.update(duration=600,legacy_station='fermentation_vat')
     return row
 

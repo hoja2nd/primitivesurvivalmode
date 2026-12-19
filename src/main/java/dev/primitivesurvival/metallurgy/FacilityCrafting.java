@@ -20,7 +20,7 @@ public final class FacilityCrafting {
     private static String select(ServerPlayer player,FacilityMenu menu,String id,String preferred) {
         RecipeKnowledge.discover(player);
         id=RecipeCatalog.bookChoice(id,menu.facility.selected,preferred,v->{var option=RecipeCatalog.all().get(v);return option!=null&&menu.facility.supports(option)&&RecipeKnowledge.known(player).contains(v)&&RecipeKnowledge.bookVisible(player,v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,option,true),menu.facility,menu.facility.materials(),Set.of());});
-        var row=RecipeCatalog.all().get(id); var be=menu.facility;
+        var be=menu.facility; var row=be.layout(RecipeCatalog.all().get(id));
         if(row == null || !be.supports(row)) return "missing_station";
         if(!be.apparatusReady(row))return "distiller_required";
         RecipeKnowledge.discover(player); if(!RecipeKnowledge.known(player).contains(id)||!RecipeKnowledge.bookVisible(player,id)) return "locked_recipe";
@@ -83,7 +83,7 @@ public final class FacilityCrafting {
             String active=RecipeCatalog.bookChoice(e.getKey(),menu.facility.selected,v->RecipeKnowledge.known(player).contains(v)&&RecipeKnowledge.bookVisible(player,v)&&HandCrafting.canPrepare(player,RecipeCatalog.resolve(v,RecipeCatalog.all().get(v),true),menu.facility,menu.facility.materials(),Set.of()));
             active = RecipeKnowledge.visibleVariant(player, e.getKey(), active);
             if (active.isEmpty()) return;
-            var row=RecipeKnowledge.bookRow(player,e.getKey(),active);var recipe=RecipeCatalog.resolve(active,row,true);row.addProperty("available",HandCrafting.canPrepare(player,recipe,menu.facility,menu.facility.materials(),Set.of())); row.addProperty("tools_available",HandCrafting.toolsAvailable(player,recipe,menu.facility,Set.of()));row.add("missing_tools",HandCrafting.missingTools(player,recipe,menu.facility,Set.of())); rows.add(row);
+            var row=menu.facility.layout(RecipeKnowledge.bookRow(player,e.getKey(),active));var recipe=RecipeCatalog.resolve(active,row,true);row.addProperty("available",HandCrafting.canPrepare(player,recipe,menu.facility,menu.facility.materials(),Set.of())); row.addProperty("tools_available",HandCrafting.toolsAvailable(player,recipe,menu.facility,Set.of()));row.add("missing_tools",HandCrafting.missingTools(player,recipe,menu.facility,Set.of())); rows.add(row);
         });
         message.add("recipes",rows); ServerPlayNetworking.send(player,new HandPayloads.Sync(message.toString()));
     }

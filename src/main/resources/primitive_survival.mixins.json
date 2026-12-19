@@ -68,6 +68,7 @@
     "EarthSpawnMixin",
     "EarthMapSampleMixin",
     "InventoryMenuMixin",
+    "BraceletSlotMixin",
     "CraftingGridReturnClickMixin",
     "CraftingMenuMixin",
     "RecipeManagerMixin",

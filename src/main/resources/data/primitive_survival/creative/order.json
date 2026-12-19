@@ -307,7 +307,8 @@
       "minecraft:iron_helmet",
       "minecraft:iron_chestplate",
       "minecraft:golden_helmet",
-      "minecraft:golden_chestplate"
+      "minecraft:golden_chestplate",
+      "primitive_survival:gold_bracelet"
     ],
     "meteoric_iron": [
       "primitive_survival:meteoric_iron",

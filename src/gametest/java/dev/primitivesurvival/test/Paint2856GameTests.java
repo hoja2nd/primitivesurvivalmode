@@ -85,7 +85,15 @@ public final class Paint2856GameTests {
         var p=player(h);clear(p);var pos=h.absolutePos(new BlockPos(3,140,3));h.getLevel().setBlock(pos,Blocks.OAK_PLANKS.defaultBlockState(),3);var face=new PaintedChunk.Face("minecraft:oak_planks",new ArrayList<>(Collections.nCopies(256,0x123456)));h.getLevel().getChunkAt(pos).setAttached(Painting.DATA,new PaintedChunk(Map.of(PaintedChunk.key(pos,Direction.NORTH),face)));h.getLevel().setBlock(pos,Blocks.AIR.defaultBlockState(),3);check(h,h.getLevel().getChunkAt(pos).getAttached(Painting.DATA)==null,"Destroying a painted block removes its saved overlay");h.getLevel().setBlock(pos,Blocks.OAK_PLANKS.defaultBlockState(),3);p.setPos(pos.getX(),pos.getY(),pos.getZ()-2);Painting.open(p,pos,Direction.NORTH);var j=new JsonObject();j.addProperty("colour",0x123456);j.add("stroke",JsonParser.parseString("[1]"));Painting.stroke(p,j);check(h,h.getLevel().getChunkAt(pos).getAttached(Painting.DATA)==null,"A forged stroke without a brush cannot allocate data");h.succeed();
     }
     @GameTest public void creativeContainsExactlyTenBasePaintsAndInfusionsHaveOneVisibleEntry(GameTestHelper h){
-        var paints=CreativeCatalog.entries().stream().filter(s->s.is(Paints.PAINT)).toList();check(h,paints.size()==10&&paints.stream().allMatch(s->Paints.colour(s)!=null&&Paints.colour(s).remaining()==64),"Only ten base paints appear in creative");var rows=RecipeCatalog.bookEntries().filter(e->e.getValue().has("herbs")&&e.getValue().get("station").getAsString().equals("hand")).toList();check(h,rows.size()==1&&RecipeCatalog.bookVariants(rows.getFirst().getKey()).size()==65,"65 infusions share one survival book entry");h.succeed();
+        var paints=CreativeCatalog.entries().stream().filter(s->s.is(Paints.PAINT)).toList();check(h,paints.size()==10&&paints.stream().allMatch(s->Paints.colour(s)!=null&&Paints.colour(s).remaining()==64),"Only ten base paints appear in creative");var rows=RecipeCatalog.bookEntries().filter(e->e.getValue().has("herbs")&&e.getValue().get("station").getAsString().equals("hand")).toList();
+        var ids=rows.stream().map(e->e.getKey()).toList();
+        String main="primitive_survival:brewing/infuse_chili",ultimate="primitive_survival:brewing/ultimate";
+        var variants=RecipeCatalog.bookVariants(main);
+        check(h,ids.size()==2 && ids.containsAll(List.of(main,ultimate))
+            && variants.size()==64 && variants.contains("primitive_survival:brewing/nether_wart")
+            && !variants.contains(ultimate) && RecipeCatalog.bookVariants(ultimate).equals(List.of(ultimate)),
+            "64 infusions share one card while the ultimate potion unlocks separately");
+        h.succeed();
     }
     @GameTest public void extinguishedTobaccoKeepsRemainingFuelAndConsumedCigarLength(GameTestHelper h){
         var cigar=dev.primitivesurvival.tobacco.Tobacco.ignite(new ItemStack(dev.primitivesurvival.tobacco.Tobacco.CIGAR));cigar.set(dev.primitivesurvival.tobacco.Tobacco.FUEL,new dev.primitivesurvival.tobacco.PipeFuel(4300,true,dev.primitivesurvival.tobacco.Tobacco.now()));dev.primitivesurvival.tobacco.Tobacco.update(cigar,0);int left=dev.primitivesurvival.tobacco.Tobacco.fuel(cigar).remaining(dev.primitivesurvival.tobacco.Tobacco.now());

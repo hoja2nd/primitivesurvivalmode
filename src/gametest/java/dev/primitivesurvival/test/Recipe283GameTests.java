@@ -17,6 +17,25 @@ public final class Recipe283GameTests {
     private static final String P="primitive_survival:";
     private static void check(GameTestHelper h,boolean ok,String why){h.assertTrue(ok,Component.literal(why));}
     private static ServerPlayer player(GameTestHelper h){return (ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);}
+    @GameTest public void wartInfusionAndUltimateDiscovery(GameTestHelper h) {
+        var p=player(h);
+        String ultimate=P+"brewing/ultimate";
+        var materials=RecipeCatalog.all().get(ultimate).getAsJsonArray("materials");
+        for(int i=1;i<materials.size();i++) {
+            check(h,!RecipeKnowledge.bookVisible(p,ultimate),"All seven herbs required "+i);
+            var ingredient=RecipeCatalog.item(materials.get(i).getAsJsonObject().get("item").getAsString());
+            p.getInventory().setItem(0,new ItemStack(ingredient));
+            RecipeKnowledge.discover(p);
+        }
+        p.getInventory().clearContent();
+        RecipeKnowledge.discover(p);
+        check(h,RecipeKnowledge.bookVisible(p,ultimate)&&RecipeCatalog.bookGroup(ultimate).equals(ultimate),
+            "Seven separate acquisitions reveal the ultimate card after consumption");
+        String main=P+"brewing/infuse_chili";
+        var shown=RecipeBookPresentation.displayVariant(RecipeKnowledge.bookRow(p,main,main),20);
+        check(h,RecipeBookPresentation.ingredientItem(shown,0,20).equals("minecraft:nether_wart"),"Wart is visible in the infusion cycle");
+        h.succeed();
+    }
     @GameTest public void noIronToolRecycling(GameTestHelper h) {
         check(h, h.getLevel().getServer().getRecipeManager().getRecipes().stream()
             .noneMatch(holder -> holder.id().identifier().getPath().startsWith("iron_nugget_from_")),

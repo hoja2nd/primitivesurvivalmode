@@ -28,6 +28,12 @@ public final class GreekUpperArmorModels {
             var part=root.addOrReplaceChild(bone,CubeListBuilder.create(),PartPose.ZERO);
             if(bone.equals("head"))part.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
         }
+        if(slot==EquipmentSlot.FEET) {
+            // The native equipment index stays FEET, while the band follows the left wrist.
+            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(.32f,.02f,.32f));
+            root.addOrReplaceChild("left_arm", band, PartPose.offset(5,2,0));
+            return new HumanoidModel<>(LayerDefinition.create(mesh,16,8).bakeRoot());
+        }
         String bone=slot==EquipmentSlot.HEAD?"head":"body";
         try(var reader=Minecraft.getInstance().getResourceManager().getResourceOrThrow(Identifier.parse("primitive_survival:armor_models/greek_upper.json")).openAsReader()){
             var data=JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("parts").getAsJsonObject(bone);

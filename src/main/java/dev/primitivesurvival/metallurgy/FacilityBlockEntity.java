@@ -101,6 +101,13 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public int station() { int value=((Facilities.FacilityBlock)getBlockState().getBlock()).station; return value < Facilities.SMALL ? Facilities.LARGE : value; }
     public boolean large() { return station()==Facilities.LARGE; }
     public Set<Integer> materials() { return large()?Set.of(0,1,2,3,4,5,6,7,8):Set.of(4); }
+    /** A single-cell hearth accepts the entire material stack in its only input. */
+    com.google.gson.JsonObject layout(com.google.gson.JsonObject row) {
+        if (row == null || large() || !row.has("single_slot_hearth") || !row.get("single_slot_hearth").getAsBoolean()) return row;
+        var copy = row.deepCopy();
+        copy.remove("layouts");
+        return copy;
+    }
     public int fuelEnd() { return large()?20:15; }
     public int emberSlot() { for(int i=10;i<fuelEnd();i++) if(Embers.is(getItem(i))) return i; return -1; }
     @Override public int[] getSlotsForFace(Direction direction) {
@@ -184,7 +191,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
                 var input=snapshot(recipe);var tools=java.util.stream.IntStream.range(22,input.size()).boxed().collect(java.util.stream.Collectors.toSet());
                 if(!new CraftingEngine().hasTools(input,recipe,tools))continue;
             }
-            if(large() && RecipeLayout.forGrid(candidate,recipe,this)!=null) {
+            if((large() || candidate.has("single_slot_hearth")) && RecipeLayout.forGrid(layout(candidate),recipe,this)!=null) {
                 if(!selected.equals(entry.getKey()))progress=0;selected=entry.getKey();return;
             }
             if (!fallback.isEmpty() || recipe.materials().size() != 1 || recipe.materials().getFirst().count() != 1
@@ -222,7 +229,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
             for(int i:materials()) if(ingredient.items().contains(BuiltInRegistries.ITEM.getKey(getItem(i).getItem()).toString()) && !getItem(i).isEmpty()&&dev.primitivesurvival.crafting.RecipeInputs.validMaterial(row,getItem(i))) { match=i;break; }
             if(match<0)return null;
             recipe=new CraftingEngine.Recipe(recipe.id(),recipe.category(),List.of(new CraftingEngine.Ingredient(ingredient.items(),1,Set.of(match))),recipe.alternatives(),recipe.station(),recipe.result());
-        } else { recipe=RecipeLayout.forGrid(row,recipe,this);if(recipe==null)return null; }
+        } else { recipe=RecipeLayout.forGrid(layout(row),recipe,this);if(recipe==null)return null; }
         var snapshot=snapshot(recipe);var tools=new HashSet<Integer>();for(int i=22;i<snapshot.size();i++)tools.add(i);
         var result=new CraftingEngine().craft(snapshot,recipe,1,Map.of(),Set.of(stationName(),"hearth"),
             new CraftingEngine.Scope(materials(),tools,Set.of(OUTPUT)));

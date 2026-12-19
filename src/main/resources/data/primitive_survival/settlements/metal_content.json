@@ -347,6 +347,12 @@
       "denominator": 1
     }
   },
+  "primitive_survival:gold_bracelet": {
+    "minecraft:gold_nugget": {
+      "numerator": 8,
+      "denominator": 1
+    }
+  },
   "primitive_survival:gold_coin": {
     "minecraft:gold_nugget": {
       "numerator": 1,

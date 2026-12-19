@@ -1,5 +1,6 @@
 {
   "station": "hand",
+  "recipe_label": "item.primitive_survival.ultimate_potion",
   "category": "technology",
   "materials": [
     {

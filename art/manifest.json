@@ -2626,6 +2626,28 @@
     "sha256": "2018AB46A95A1B77BF0735C3DABA9FD1646A72DB727081F943A53065B80086B2"
   },
   {
+    "item": "gold_bracelet",
+    "texture": "assets/primitive_survival/textures/item/gold_bracelet.png",
+    "source": "art/source/gold_bracelet.png",
+    "pixel_source": "scripts/pixel_art/gold_bracelet.py",
+    "pixel_grid": "art/pixels/catalog.json#item/gold_bracelet",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#543316ff",
+      "1": "#825021ff",
+      "2": "#aa6e29ff",
+      "3": "#cf9136ff",
+      "4": "#f2bd4cff",
+      "5": "#ffda70ff",
+      "6": "#fff2a3ff",
+      "7": "#fffbd2ff"
+    },
+    "sha256": "0D45D99F1556B934110F412F577495F4B397FF373AA0283CFB56A6FA01295CFD"
+  },
+  {
     "item": "gold_chestplate",
     "texture": "assets/primitive_survival/textures/item/gold_chestplate.png",
     "source": "art/source/gold_chestplate.png",

@@ -1888,6 +1888,22 @@
     "sha256": "2018AB46A95A1B77BF0735C3DABA9FD1646A72DB727081F943A53065B80086B2"
   },
   {
+    "id": "gold_bracelet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      3,
+      30,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "0D45D99F1556B934110F412F577495F4B397FF373AA0283CFB56A6FA01295CFD"
+  },
+  {
     "id": "gold_chestplate",
     "category": "item",
     "width": 32,

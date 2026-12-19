@@ -24,6 +24,11 @@ public abstract class InventoryMenuMixin extends AbstractCraftingMenu implements
     @Override public void primitive$select(String recipe) { primitive$recipe = recipe; if(recipe.isEmpty())primitive$bookChoice=false; }
     @ModifyArgs(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractCraftingMenu;<init>(Lnet/minecraft/world/inventory/MenuType;III)V"))
     private static void primitive$threeByThree(Args args) { args.set(2, 3); args.set(3, 3); }
+    @ModifyArgs(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;<init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"))
+    private void primitive$braceletIcon(Args args) {
+        if (args.get(2) == net.minecraft.world.entity.EquipmentSlot.FEET)
+            args.set(6, net.minecraft.resources.Identifier.parse("primitive_survival:slot_hints/bracelet"));
+    }
     @Override protected Slot addResultSlot(Player player, int x, int y) {
         // Preview cannot be transferred by vanilla clicks, number keys, pick-all or shift.
         return addSlot(new Slot(resultSlots, 0, 164, 34) {

@@ -1,0 +1,66 @@
+{
+  "category": "technology",
+  "station": "hearth",
+  "materials": [
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 8
+    }
+  ],
+  "tools": [
+    {
+      "iron_hammer": 1
+    }
+  ],
+  "result": {
+    "item": "primitive_survival:gold_bracelet",
+    "count": 1
+  },
+  "duration": 200,
+  "completion_sound": "minecraft:block.anvil.use",
+  "single_slot_hearth": true,
+  "layouts": [
+    [
+      {
+        "slot": 0,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "ingredient": 0,
+        "count": 1
+      }
+    ]
+  ]
+}

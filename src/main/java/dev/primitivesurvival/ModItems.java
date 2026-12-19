@@ -14,6 +14,12 @@ public final class ModItems {
     public static final Item SMALL_BRANCH = add("small_branch", new Item.Properties().component(net.minecraft.core.component.DataComponents.COOKING_FUEL, fuel(50)));
     public static final Item BRANCH = add("branch", new Item.Properties().component(net.minecraft.core.component.DataComponents.COOKING_FUEL, fuel(100)));
     public static final Item THICK_BRANCH = add("thick_branch", new Item.Properties().stacksTo(16).component(net.minecraft.core.component.DataComponents.COOKING_FUEL, fuel(200)));
+    public static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> BRACELET_ASSET =
+        ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Identifier.parse("primitive_survival:gold_bracelet"));
+    public static final Item GOLD_BRACELET = add("gold_bracelet", new Item.Properties().stacksTo(1)
+        .component(net.minecraft.core.component.DataComponents.EQUIPPABLE,
+            net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.FEET)
+                .setAsset(BRACELET_ASSET).setEquipSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_GOLD).build()));
     public static final Item METAL_NAIL = add("metal_nail", new Item.Properties());
     public static final Item UNLIT_TORCH = add("unlit_torch",new Item.Properties().component(net.minecraft.core.component.DataComponents.COOKING_FUEL,fuel(100)));
     public static final Item PLANT_FIBER = add("plant_fiber", new Item.Properties());

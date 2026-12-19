@@ -119,7 +119,7 @@ public final class InventoryRecipeBook {
     private List<JsonObject> filtered() {
         String value = search.getValue().toLowerCase(Locale.ROOT);
         return java.util.stream.StreamSupport.stream(recipes.spliterator(), false).map(JsonElement::getAsJsonObject)
-            .filter(row -> name(row).toLowerCase(Locale.ROOT).contains(value)||row.has("book_interchangeable")&&row.getAsJsonArray("book_requirements").asList().stream().map(JsonElement::getAsJsonObject).anyMatch(option->RecipeCatalog.item(option.getAsJsonObject("result").get("item").getAsString()).getDefaultInstance().getHoverName().getString().toLowerCase(Locale.ROOT).contains(value)))
+            .filter(row -> name(row).toLowerCase(Locale.ROOT).contains(value)||row.has("book_interchangeable")&&row.getAsJsonArray("book_requirements").asList().stream().map(JsonElement::getAsJsonObject).anyMatch(option->option.has("herbs") && name(option).toLowerCase(Locale.ROOT).contains(value) || RecipeCatalog.item(option.getAsJsonObject("result").get("item").getAsString()).getDefaultInstance().getHoverName().getString().toLowerCase(Locale.ROOT).contains(value)))
             .filter(row -> category.isEmpty()||RecipeBookPresentation.category(row).equals(category))
             .filter(row -> !craftableOnly||row.get("available").getAsBoolean()).toList();
     }
@@ -165,6 +165,8 @@ public final class InventoryRecipeBook {
         return details(row)+"\n"+variantName(shown);
     }
     private String variantName(JsonObject variant){
+        if (variant.has("herbs")) return String.join(", ", variant.getAsJsonArray("herbs").asList().stream()
+            .map(e -> dev.primitivesurvival.brewing.BrewingItems.herbName(e.getAsString()).getString()).toList());
         if (variant.has("book_variant_label")) return Component.translatable(variant.get("book_variant_label").getAsString()).getString();
         return RecipeCatalog.item(variant.getAsJsonObject("result").get("item").getAsString())
             .getDefaultInstance().getHoverName().getString();

@@ -82,6 +82,59 @@ public final class PlateArmorGameTests {
             check(h,count(p,item(id(m,"nugget")))==9&&grid.isEmpty()&&p.getInventory().getItem(0).getDamageValue()==1&&p.getInventory().getItem(1).getDamageValue()==1,"Nine fragments, exact input and both real tool wear: "+m);
         }h.succeed();
     }
+    @GameTest public void goldBraceletRequiresEightNuggetsAndAnIronHammer(GameTestHelper h) {
+        for (int station : new int[]{Facilities.SMALL, Facilities.LARGE}) {
+            var p = player(h);
+            var be = facility(h,station);
+            p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));
+            var menu = new FacilityMenu(1,p.getInventory(),be);
+            p.containerMenu = menu;
+            var id = P+"gold_bracelet";
+            p.getInventory().setItem(0,new ItemStack(ModItems.STONE_HAMMER));
+            p.getInventory().setItem(1,new ItemStack(Items.GOLD_NUGGET,8));
+            check(h,!FacilityCrafting.select(p,menu,id).isEmpty(),"Stone hammer rejected");
+            p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+            check(h,FacilityCrafting.select(p,menu,id).isEmpty(),"Book loads bracelet in either hearth");
+            for (int i=0;i<9;i++) {
+                int count = be.large() ? (i==4?0:1) : (i==4?8:0);
+                check(h,be.getItem(i).getCount()==count,"Ring in large hearth, stack in small hearth "+i);
+            }
+            if (be.large()) {
+                be.setItem(4,new ItemStack(Items.GOLD_NUGGET));
+                check(h,be.plan()==null,"Reject filled center");
+                be.setItem(4,ItemStack.EMPTY);
+            }
+            tick(h,be,205);
+            check(h,be.getItem(9).isEmpty(),"Cold hearth cannot forge bracelet");
+            be.burn=500;
+            tick(h,be,200);
+            check(h,be.getItem(9).is(ModItems.GOLD_BRACELET) && be.materials().stream().allMatch(i->be.getItem(i).isEmpty())
+                && p.getInventory().getItem(0).getDamageValue()==1,"One bracelet, eight nuggets and one wear");
+        }
+        h.succeed();
+    }
+
+    @GameTest public void braceletSlotAndPiglinProtection(GameTestHelper h) {
+        var p=player(h);
+        var slot=p.inventoryMenu.getSlot(8);
+        var cuff=new ItemStack(ModItems.GOLD_BRACELET);
+        check(h,slot.mayPlace(cuff) && !slot.mayPlace(new ItemStack(Items.GOLDEN_BOOTS))
+            && slot.getNoItemIcon().toString().equals(P+"slot_hints/bracelet"),"Dedicated bracelet slot");
+        p.getInventory().setItem(0,cuff);
+        check(h,!net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingSafeArmor(p),"Holding is not wearing");
+        p.inventoryMenu.quickMoveStack(p,36);
+        check(h,p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET) && p.getArmorValue()==0
+            && net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingSafeArmor(p),"Shift equip grants protection without armor points");
+        for (var type:List.of(net.minecraft.world.entity.EntityTypes.PIGLIN,net.minecraft.world.entity.EntityTypes.PIGLIN_BRUTE)) {
+            var pig=type.create(h.getLevel(),net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            check(h,dev.primitivesurvival.dimensions.PiglinMarket.safe(pig,p),"Protected while neutral");
+            pig.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ANGRY_AT,p.getUUID());
+            check(h,!dev.primitivesurvival.dimensions.PiglinMarket.safe(pig,p),"Anger not erased");
+        }
+        p.inventoryMenu.quickMoveStack(p,8);
+        check(h,!net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingSafeArmor(p),"Removing bracelet removes passive protection");
+        h.succeed();
+    }
     @GameTest public void platesUseLiveIronHammerHeatAndBothHearths(GameTestHelper h){
         var p=player(h);
         for(int station:new int[]{Facilities.SMALL,Facilities.LARGE}){var be=facility(h,station);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
