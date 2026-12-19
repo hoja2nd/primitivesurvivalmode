@@ -12,6 +12,7 @@ import java.util.*;
 import net.fabricmc.fabric.api.client.gametest.v1.*;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.Direction;
@@ -196,7 +197,7 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(RecipeCatalog.item(P+"bronze_greaves")));
                 p.inventoryMenu.quickMoveStack(p,36);
                 check(p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET), "Equipped bracelet");
-                p.teleportTo(s.overworld(),.5,151,.5,Set.of(),0,0,true);
+                p.teleportTo(s.overworld(),.5,301,.5,Set.of(),0,0,true);
                 p.level().setBlockAndUpdate(p.blockPosition().below(),Blocks.STONE.defaultBlockState());
             });
             c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.OVERWORLD&&mc.gui.overlay()==null,900);
@@ -229,8 +230,43 @@ public final class Book318ClientTest implements FabricClientGameTest {
             System.out.println("GEMS321_OK ordered gem setting and greaves reloaded");
             c.runOnClient(mc->mc.player.closeContainer());
             c.waitTicks(5);
+            world.getServer().runOnServer(s->{
+                var p=world.getConnection().getServerPlayer();
+                p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(RecipeCatalog.item(P+"bronze_greaves")));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.runOnClient(mc->{
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                mc.options.fov().set(54);
+            });
+            c.getInput().lookAt(0,2);
+            c.waitTicks(8);
+            c.takeScreenshot("laced-greaves-back");
+            c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            c.getInput().lookAt(0,-2);
+            c.waitTicks(8);
+            c.takeScreenshot("laced-greaves-front");
+            c.runOnClient(mc->{
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.fov().set(30);
+                var model=new net.minecraft.client.player.RemotePlayer(mc.level,
+                    new com.mojang.authlib.GameProfile(UUID.randomUUID(),"LaceTest"));
+                model.setId(900322);
+                model.setPos(mc.player.position().add(0,1.2,2));
+                model.setNoGravity(true);
+                model.setItemSlot(EquipmentSlot.LEGS,mc.player.getItemBySlot(EquipmentSlot.LEGS).copy());
+                mc.level.addEntity(model);
+            });
+            c.getInput().lookAt(0,0);
+            c.waitTicks(6);
+            c.takeScreenshot("laced-greaves-detail");
+            c.runOnClient(mc->{
+                mc.level.removeEntity(900322,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+                mc.options.fov().set(70);
+            });
+            c.waitTicks(4);
             for (int type : new int[]{Facilities.SMALL, Facilities.LARGE}) {
-                var at = new BlockPos(0,151,2);
+                var at = new BlockPos(0,301,2);
                 world.getServer().runOnServer(s -> {
                     var p = world.getConnection().getServerPlayer();
                     var w = p.level();
@@ -268,6 +304,28 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     check(f.selected.equals(P+"gold_bracelet") && f.progress>0, "Real bracelet selection "+type);
                     for(int i=0;i<9;i++) check(f.getItem(i).getCount()==(f.large()?(i==4?0:1):(i==4?8:0)), "Hearth placement "+i);
                 });
+                if(type==Facilities.LARGE){
+                    world.getServer().runOnServer(s->{
+                        var p=world.getConnection().getServerPlayer();
+                        p.getInventory().setItem(3,new ItemStack(RecipeCatalog.item(P+"bronze_plate"),4));
+                        p.getInventory().setItem(4,new ItemStack(Items.LEAD,2));
+                        p.inventoryMenu.broadcastChanges();
+                    });
+                    c.waitTicks(5);
+                    search(c,"primitive.recipe.greaves");
+                    c.clickScreenButton(Component.translatable("primitive.recipe.greaves").getString());
+                    c.waitTicks(8);
+                    c.takeScreenshot("laced-greaves-recipe");
+                    world.getServer().runOnServer(s->{
+                        var p=world.getConnection().getServerPlayer();
+                        var f=(FacilityBlockEntity)p.level().getBlockEntity(at);
+                        check(f.selected.equals(P+"bronze_greaves") && f.progress>0,"Heating greaves");
+                        for(int i=0;i<9;i++)check(i>=6 ? f.getItem(i).isEmpty() :
+                            f.getItem(i).getCount()==1 && f.getItem(i).is(i%3==1?Items.LEAD:RecipeCatalog.item(P+"bronze_plate")),
+                            "Greaves placement "+i);
+                    });
+                    PrimitiveSurvival.LOGGER.info("LACES322_OK rear and front views, large hearth autofill");
+                }
                 c.runOnClient(mc->mc.player.closeContainer());c.waitTicks(5);
             }
             PrimitiveSurvival.LOGGER.info("BOOK319_OFFHAND_OK both hearths");

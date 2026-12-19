@@ -34,12 +34,29 @@ public final class GreekUpperArmorModels {
         if (slot==EquipmentSlot.LEGS) {
             // Fit each shin to its own leg pivot. Leave the thigh and foot uncovered.
             for (int side : new int[]{-1,1}) {
+                // Raise the entire piece by one texel without moving the animated hip pivot.
+                var leg=root.addOrReplaceChild(side<0?"right_leg":"left_leg", CubeListBuilder.create(),
+                    PartPose.offset(side*1.9f,12,0));
                 var shell = CubeListBuilder.create()
-                    .texOffs(0,0).addBox(-2, 5, -2, 4, 6, 4, new CubeDeformation(.31f,.02f,.34f))
+                    // A front plate and two flanges, with no metal across the back of the calf.
+                    .texOffs(0,0).addBox(-2, 5, -2.66f, 4, 6, 1, new CubeDeformation(.31f,.02f,-.32f))
+                    .texOffs(0,18).addBox(-2.66f, 5, -1.82f, 1, 6, 4, new CubeDeformation(-.35f,.02f,.16f))
+                    .texOffs(0,18).addBox(1.66f, 5, -1.82f, 1, 6, 4, new CubeDeformation(-.35f,.02f,.16f))
                     .texOffs(0,10).addBox(-2, 4, -3, 4, 3, 1, new CubeDeformation(.16f,.06f,-.04f))
                     .texOffs(10,10).addBox(-1, 3, -3, 2, 1, 1)
                     .texOffs(10,12).addBox(-1, 7, -3, 2, 4, 1, new CubeDeformation(-.1f,0,-.17f));
-                root.addOrReplaceChild(side<0?"right_leg":"left_leg", shell, PartPose.offset(side*1.9f,12,0));
+                for (int edge : new int[]{-1,1}) for (int height : new int[]{6,10}) {
+                    shell.texOffs(10,26).addBox(edge*2.14f-.5f, height-.5f, 1.67f, 1, 1, 1,
+                        new CubeDeformation(-.26f,.02f,-.08f));
+                }
+                var greave=leg.addOrReplaceChild("greave",shell,PartPose.offset(0,-1,0));
+                // Offset one tie toward the viewer so the two straps cross without z-fighting.
+                for (int slope : new int[]{-1,1}) {
+                    var tie=CubeListBuilder.create().texOffs(10,18)
+                        .addBox(-.5f,-3,-.5f,1,6,1,new CubeDeformation(-.18f,-.1f,-.43f));
+                    greave.addOrReplaceChild(slope<0?"inner_tie":"outer_tie",tie,
+                        PartPose.offsetAndRotation(0,8,2.44f+slope*.08f,0,0,slope*(float)(Math.PI/4)));
+                }
             }
             return new HumanoidModel<>(LayerDefinition.create(mesh,16,32).bakeRoot());
         }

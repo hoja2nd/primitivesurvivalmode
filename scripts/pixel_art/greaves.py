@@ -39,18 +39,19 @@ ICON = """
 ..067655430..
 ..000000000..
 """
-# The first ten rows wrap the calf, followed by the knee, crest and shin ridge.
+# Front and knee at the top, side flanges below. Leather uses a fixed palette
+# in the spare UV area, including on the etched meteoric variant.
 SHELL = """
-....34543212....
-....43212111....
-....43212111....
-....34543212....
-4553433235421332
-3442255334321221
-2442255334311221
-2432255324311221
-2332255323311221
-3553466445422332
+.34543212.
+4433231332
+2255331221
+2255331221
+2255321221
+2255321221
+3466442332
+.
+.
+.
 .56643211..6543.
 3576422111354121
 2465322111.5421.
@@ -58,7 +59,20 @@ SHELL = """
 ..........254121
 ..........254121
 ..........365232
+.
+....32
+....32
+....32
+....32
+4553235422
+3442234322
+2442234312
+2432224312
+2332223312
+3553245422
 """
+LEATHER = {"d":"#512913","s":"#774021","b":"#aa5e30","h":"#d78c50"}
+TIES = (".bs.", "dsbh", "dsbb", "dsbs", "dsbb", "dsbh", "dsbb", "....", ".hb.", "sbds")
 
 def pixels(grid, metal):
     for y, line in enumerate(grid.strip().splitlines()):
@@ -90,6 +104,10 @@ if __name__ == "__main__":
         tex = Image.new("RGBA",(16,32))
         for x,y,color in pixels(SHELL, metal):
             tex.putpixel((x,y), (*bytes.fromhex(color[1:]),255))
+        for y,row in enumerate(TIES,18):
+            for x,tone in enumerate(row,10):
+                if tone != ".":
+                    tex.putpixel((x,y), (*bytes.fromhex(LEATHER[tone][1:]),255))
         path = root / (name(metal)+".png")
         if "--check" in sys.argv:
             with Image.open(path) as old:

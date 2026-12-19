@@ -5,6 +5,10 @@
     {
       "item": "primitive_survival:meteoric_iron_chunk",
       "count": 4
+    },
+    {
+      "item": "minecraft:lead",
+      "count": 2
     }
   ],
   "tools": [
@@ -17,11 +21,18 @@
     "count": 1
   },
   "duration": 480,
+  "allow_translation": false,
+  "completion_sound": "minecraft:block.anvil.use",
   "layouts": [
     [
       {
         "slot": 0,
         "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "ingredient": 1,
         "count": 1
       },
       {
@@ -35,11 +46,15 @@
         "count": 1
       },
       {
+        "slot": 4,
+        "ingredient": 1,
+        "count": 1
+      },
+      {
         "slot": 5,
         "ingredient": 0,
         "count": 1
       }
     ]
-  ],
-  "completion_sound": "minecraft:block.anvil.use"
+  ]
 }

@@ -1,5 +1,6 @@
 """Direct integer 16px meteorite surface /32px equipment /64x32 native armor UV, and isolated data."""
 from pathlib import Path
+from greaves_recipe import greaves_recipe
 from PIL import Image,ImageDraw
 import json,hashlib,argparse
 from pixel_art.greek_armor import armor,ARMOR_PALETTES
@@ -102,8 +103,9 @@ def main():
         write(D/f'hand_recipes/meteoric_iron/{name}.json',dict(category='technology',station=station,materials=[dict(item=item,count=n) for item,n in materials],tools=[tools],result=dict(item=P+result,count=count),**extra))
     recipe('refine',[(P+'meteoric_iron',1)],dict(iron_axe=1,iron_hammer=1),'meteoric_iron_chunk',16,auto_process=True,duration=400,completion_sound='minecraft:block.anvil.use')
     recipe('knife',[(P+'meteoric_iron_chunk',2),(P+'branch',1)],dict(iron_hammer=1),'meteoric_iron_knife',duration=320,layouts=[[dict(slot=1,ingredient=0,count=1),dict(slot=4,ingredient=0,count=1),dict(slot=7,ingredient=1,count=1)]],completion_sound='minecraft:block.anvil.use')
-    for kind,slots in [('helmet',[0,1,2,3,5]),('chestplate',[0,2,3,4,5,6,7,8]),('greaves',[0,2,3,5])]:
+    for kind,slots in [('helmet',[0,1,2,3,5]),('chestplate',[0,2,3,4,5,6,7,8])]:
         recipe(kind,[(P+'meteoric_iron_chunk',len(slots))],dict(iron_hammer=1),'meteoric_iron_'+kind,duration=480,layouts=[[dict(slot=s,ingredient=0,count=1) for s in slots]],completion_sound='minecraft:block.anvil.use')
+    write(D/'hand_recipes/meteoric_iron/greaves.json',greaves_recipe('meteoric_iron'))
     for kind in ['knife','helmet','chestplate','greaves']:
         recipe('etch_'+kind,[(P+'meteoric_iron_'+kind,1),(P+'filled_pot',1),(P+'whetstone',1)],{},'meteoric_iron_'+kind,station='hand',shapeless=True,operation='meteor_etch',pot_slots={'3':'vinegar'})
     for tag in ['tools/knife','repairs_meteoric_iron_armor']:

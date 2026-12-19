@@ -45,6 +45,10 @@ LEGACY_NAILS={M+'pale_oak_door':4,P+'pale_oak_record_shelf':2}
 # No crafting outputs for piglin loot. Use the metal quantities of the matching bronze tools.
 PIGLIN_GOLD_INGOTS = {P+'gold_axe':3, P+'gold_longsword':3, P+'gold_spear':1}
 
+def metal_candidate(key):
+ # The vanilla lead is a leather leash, not the metal lead.
+ return key != M+'lead' and any(root in key.split(':')[-1] for root in ROOTS)
+
 def build():
  units={k:F(v) for k,v in METALS.items()};basis={k:'금속 기준 단가' for k in units}
  # Native26.3 spear consumes one ingot (VanillaRecipeProvider), and remains obtainable in trader equipment.
@@ -64,10 +68,10 @@ def build():
    # Reverse one-material metal refining, e.g. four blooms -> one iron ingot.
    if len(mats)==1 and out in units:
     m=mats[0];key=m['item']
-    if not key.startswith('#') and key not in units and any(root in key.split(':')[1] for root in ROOTS):
+    if not key.startswith('#') and key not in units and metal_candidate(key):
      units[key]=units[out]*count/m['count'];basis[key]=name+' (역산)';changed=True
    known=[m for m in mats if m['item'] in units]
-   unresolved=[m for m in mats if m['item'] not in units and any(root in m['item'].split(':')[1] for root in ROOTS)]
+   unresolved=[m for m in mats if m['item'] not in units and metal_candidate(m['item'])]
    if known and not unresolved and out not in units:
     units[out]=sum((units[m['item']]*m['count'] for m in known),F())/count;basis[out]=name;changed=True
   if not changed:break
@@ -97,10 +101,10 @@ def metal_content():
  for _ in range(30):
   changed=False
   for out,count,mats in rows:
-   if len(mats)==1 and out in contents and (key:=mats[0].get('item')) and key not in contents and any(root in key.split(':')[1] for root in ROOTS):
+   if len(mats)==1 and out in contents and (key:=mats[0].get('item')) and key not in contents and metal_candidate(key):
     contents[key]={f:v*count/mats[0]['count'] for f,v in contents[out].items()};changed=True
    known=[m for m in mats if m.get('item') in contents]
-   unresolved=[m for m in mats if m.get('item') not in contents and any(root in m.get('item','').split(':')[-1] for root in ROOTS)]
+   unresolved=[m for m in mats if m.get('item') not in contents and metal_candidate(m.get('item',''))]
    if known and not unresolved and out not in contents:
     total={}
     for m in known:

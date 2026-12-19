@@ -1,5 +1,6 @@
 """Data-driven metal processing and helmet/chest armor. Existing item IDs and recipes are retained."""
 from pathlib import Path
+from greaves_recipe import greaves_recipe
 import json,sys
 from PIL import Image,ImageDraw
 from pixel_art.distillation_revision import PALETTES
@@ -38,6 +39,7 @@ def main():
         recipe(m+'_plates',m,'hearth',1,iid(m,'plate'),{'iron_hammer':1},auto_process=True,duration=200,completion_sound='minecraft:block.anvil.use');custom.append(m+'_plate')
         if m in ['brass','netherite']:custom.append(m+'_nugget')
     for m in ['bronze','brass','iron','gold']:
+        write(DATA/f"hand_recipes/{m}_greaves.json",greaves_recipe(m))
         for kind,slots,duration in [('helmet',[0,1,2,3,5],320),('chestplate',[0,2,3,4,5,6,7,8],480)]:
             result=('minecraft:' if m in ['iron','gold'] else 'primitive_survival:')+('golden' if m=='gold' else m)+'_'+kind
             recipe(m+'_'+kind,m,'large_hearth',len(slots),result,{'iron_hammer':1},duration=duration,allow_translation=kind=='helmet',completion_sound='minecraft:block.anvil.use',layouts=[[{'slot':s,'ingredient':0,'count':1} for s in slots]])

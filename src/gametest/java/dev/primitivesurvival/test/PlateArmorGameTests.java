@@ -231,13 +231,20 @@ public final class PlateArmorGameTests {
             }
             p.getInventory().clearContent();
             for(int slot:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
+            check(h,be.plan()==null,"Old all-metal pattern rejected "+metal);
+            be.setItem(1,new ItemStack(Items.LEAD,2));
+            check(h,be.plan()==null,"Each lace needs its own cell "+metal);
+            be.setItem(1,new ItemStack(Items.LEAD));
+            be.setItem(4,new ItemStack(Items.LEATHER));
+            check(h,be.plan()==null,"Raw hide cannot replace the second lace "+metal);
+            be.setItem(4,new ItemStack(Items.LEAD));
             check(h,be.plan()!=null && be.plan().crafted()==0,"No output without iron hammer "+metal);
             p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
             check(h,be.plan()!=null && be.plan().crafted()==1,"Forge "+metal);
             tick(h,be,be.duration());
             var result=be.getItem(9).copy();
             check(h,result.is(item(key))&&be.materials().stream().allMatch(i->be.getItem(i).isEmpty())
-                &&p.getInventory().getItem(0).getDamageValue()==1,"Four inputs and hammer wear "+metal);
+                &&p.getInventory().getItem(0).getDamageValue()==1,"Four metal pieces, two leads and hammer wear "+metal);
             if(meteor){
                 result=MeteoricFinish.finish(result);
                 check(h,MeteoricFinish.etched(result)&&result.is(item(key)),"Etched greaves");
