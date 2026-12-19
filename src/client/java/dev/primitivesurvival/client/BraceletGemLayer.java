@@ -28,6 +28,7 @@ public final class BraceletGemLayer {
     private static ModelPart[] stones() {
         var mesh=new MeshDefinition();
         for(int column=0;column<4;column++){
+            // Sample the existing four shades independently of the physical row.
             var pixel=CubeListBuilder.create().texOffs(4+column,4+column%2)
                 .addBox(-.5f,-.5f,0,1,1,0,Set.of(Direction.NORTH));
             mesh.getRoot().addOrReplaceChild("pixel"+column,pixel,PartPose.ZERO);
@@ -60,7 +61,7 @@ public final class BraceletGemLayer {
         pose.pushPose();
         MODEL.root().translateAndRotate(pose);
         MODEL.leftArm.translateAndRotate(pose);
-        pose.translate(1/16f,7/16f,0);
+        MODEL.leftArm.getChild("bracelet").translateAndRotate(pose);
         // Render only the occupied quads with the same moving foil as etched armor.
         var layer=MeteoricArmorGlint.fused(INLAY);
         for(int i=0;i<gems.size();i++){
@@ -69,9 +70,8 @@ public final class BraceletGemLayer {
             int face=i/4, column=i%4;
             pose.pushPose();
             pose.rotateDegrees(Axis.YP,YAW[face]);
-            // The band is 4.64 by 2.04 model pixels after inflation.
-            pose.translate((column-1.5f)*1.16f/16f,(column%2==0?-.51f:.51f)/16f,-2.36f/16f);
-            pose.scale(1.16f,1.02f,1);
+            // Four adjacent pixels in the center row, just above the metal surface.
+            pose.translate((column-1.5f)/16f,0,-2.035f/16f);
             collector.submitModelPart(STONES[column],pose,layer,light,OverlayTexture.NO_OVERLAY,
                 null,color,state.outlineColor);
             pose.popPose();

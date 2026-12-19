@@ -2,6 +2,7 @@ package dev.primitivesurvival.client;
 
 import com.google.gson.*;
 import java.util.Set;
+import net.minecraft.core.Direction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.PartPose;
@@ -68,8 +69,14 @@ public final class GreekUpperArmorModels {
         }
         if(slot==EquipmentSlot.FEET) {
             // The native equipment index stays FEET, while the band follows the left wrist.
-            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(.32f,.02f,.32f));
-            root.addOrReplaceChild("left_arm", band, PartPose.offset(5,2,0));
+            // Reuse the bright first UV row for both rims. Omit both faces at the shared seam.
+            var band = CubeListBuilder.create().texOffs(0,0)
+                .addBox(-2,-1.5f,-2,4,2,4,
+                    Set.of(Direction.UP,Direction.NORTH,Direction.SOUTH,Direction.WEST,Direction.EAST))
+                .texOffs(0,0).addBox(-2,.5f,-2,4,1,4,
+                    Set.of(Direction.DOWN,Direction.NORTH,Direction.SOUTH,Direction.WEST,Direction.EAST));
+            var arm=root.addOrReplaceChild("left_arm",CubeListBuilder.create(),PartPose.offset(5,2,0));
+            arm.addOrReplaceChild("bracelet",band,PartPose.ZERO.scaled(1.16f,1,1.16f).translated(1,7,0));
             return new HumanoidModel<>(LayerDefinition.create(mesh,16,8).bakeRoot());
         }
         String bone=slot==EquipmentSlot.HEAD?"head":"body";

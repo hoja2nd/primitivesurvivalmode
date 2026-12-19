@@ -32,6 +32,18 @@ import net.minecraft.world.phys.Vec3;
 public final class Book318ClientTest implements FabricClientGameTest {
     private static final String P="primitive_survival:";
     private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static void checkBraceletRows() {
+        var model=dev.primitivesurvival.client.GreekUpperArmorModels.create(EquipmentSlot.FEET);
+        var heights=new TreeSet<Integer>();
+        model.leftArm.visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            for(var face:cube.polygons)for(var v:face.vertices()){
+                heights.add(Math.round(v.y()*2));
+            }
+        });
+        check(heights.equals(Set.of(-3,1,3)),"Three rows centered on wrist");
+        PrimitiveSurvival.LOGGER.info("BAND324_OK three rows centered on wrist");
+    }
+
     private static void checkGreaveTies() {
         var model=dev.primitivesurvival.client.GreekUpperArmorModels.create(EquipmentSlot.LEGS);
         var ends=new ArrayList<org.joml.Vector3f>();
@@ -290,7 +302,7 @@ public final class Book318ClientTest implements FabricClientGameTest {
             c.getInput().lookAt(0,0);
             c.waitTicks(6);
             c.takeScreenshot("laced-greaves-detail");
-            c.runOnClient(mc->checkGreaveTies());
+            c.runOnClient(mc->{checkGreaveTies();checkBraceletRows();});
             for(int angle:new int[]{-45,30,60}){
                 c.runOnClient(mc->{
                     var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
@@ -308,7 +320,7 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 if(frame==3||frame==7)c.takeScreenshot("greave-motion-"+frame);
             }
             PrimitiveSurvival.LOGGER.info("KNOTS323_OK buried endpoints and separated crossings");
-            for(int count:new int[]{1,4,5,8,12,16}){
+            for(int count:new int[]{0,1,4,5,8,12,16}){
                 c.runOnClient(mc->{
                     var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
                     double offset=switch(count){case 5,8->-.38;case 12,16->0;default->.38;};
@@ -316,7 +328,8 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     int yaw=switch(count){case 5,8->0;case 12->-90;case 16->90;default->180;};
                     model.setYRot(yaw);model.setYBodyRot(yaw);model.setYHeadRot(yaw);
                     var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
-                    band.set(ModComponents.BRACELET_GEMS,List.copyOf(BraceletGems.stones(band).subList(0,count)));
+                    if(count==0)band.remove(ModComponents.BRACELET_GEMS);
+                    else band.set(ModComponents.BRACELET_GEMS,List.copyOf(BraceletGems.stones(band).subList(0,count)));
                     check(!band.hasFoil(),"The gold band itself must not have glint");
                     model.setItemSlot(EquipmentSlot.FEET,band);
                 });
