@@ -9,7 +9,7 @@ import net.minecraft.resources.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 
-/** Native armor shader, mask and scrolling, with the clearer native item foil only on etched meteorite armor. */
+/** Native armor shader, mask and scrolling, with the clearer native item foil on etched meteorite armor and bracelet gemstones. */
 public final class MeteoricArmorGlint {
     private static final Identifier ETCHED=Identifier.parse("primitive_survival:meteoric_iron_etched");
     private static final Map<Identifier,RenderType> FUSED=new HashMap<>();

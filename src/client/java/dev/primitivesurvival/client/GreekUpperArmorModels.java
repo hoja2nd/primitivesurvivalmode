@@ -23,9 +23,6 @@ public final class GreekUpperArmorModels {
         return id.getNamespace().equals("primitive_survival")&&ASSETS.contains(id.getPath());
     }
     public static HumanoidModel<HumanoidRenderState> create(EquipmentSlot slot){
-        return create(slot, false);
-    }
-    static HumanoidModel<HumanoidRenderState> create(EquipmentSlot slot, boolean setting){
         var mesh=new MeshDefinition();var root=mesh.getRoot();
         for(String bone:new String[]{"head","body","right_arm","left_arm","right_leg","left_leg"}){
             var part=root.addOrReplaceChild(bone,CubeListBuilder.create(),PartPose.ZERO);
@@ -45,24 +42,33 @@ public final class GreekUpperArmorModels {
                     .texOffs(0,10).addBox(-2, 4, -3, 4, 3, 1, new CubeDeformation(.16f,.06f,-.04f))
                     .texOffs(10,10).addBox(-1, 3, -3, 2, 1, 1)
                     .texOffs(10,12).addBox(-1, 7, -3, 2, 4, 1, new CubeDeformation(-.1f,0,-.17f));
-                for (int edge : new int[]{-1,1}) for (int height : new int[]{6,10}) {
-                    shell.texOffs(10,26).addBox(edge*2.14f-.5f, height-.5f, 1.67f, 1, 1, 1,
-                        new CubeDeformation(-.26f,.02f,-.08f));
+                // Keep the inner fasteners on their own leg, even in the resting pose.
+                // The return folds sit at different depths where the two flanges meet.
+                for (int height : new int[]{6,10}) {
+                    for (float x : new float[]{side*2.06f, -side*1.54f}) {
+                        shell.texOffs(10,26).addBox(x-.5f, height-.5f, 1.86f, 1, 1, 1,
+                            new CubeDeformation(-.19f,.02f,-.08f));
+                    }
+                    shell.texOffs(10,26).addBox(-side*1.93f-.5f, height-.5f, 1.67f+side*.08f, 1, 1, 1,
+                        new CubeDeformation(-.21f,-.14f,-.43f));
                 }
                 var greave=leg.addOrReplaceChild("greave",shell,PartPose.offset(0,-1,0));
-                // Offset one tie toward the viewer so the two straps cross without z-fighting.
+                // Both ends terminate inside the fasteners. The two straps occupy separate depth ranges.
+                float halfSpan=1.8f, halfRise=2;
+                float angle=(float)Math.atan2(halfSpan,halfRise);
+                float halfLength=(float)Math.hypot(halfSpan,halfRise);
                 for (int slope : new int[]{-1,1}) {
                     var tie=CubeListBuilder.create().texOffs(10,18)
-                        .addBox(-.5f,-3,-.5f,1,6,1,new CubeDeformation(-.18f,-.1f,-.43f));
+                        .addBox(-.5f,-3,-.5f,1,6,1,new CubeDeformation(-.18f,halfLength-3,-.43f));
                     greave.addOrReplaceChild(slope<0?"inner_tie":"outer_tie",tie,
-                        PartPose.offsetAndRotation(0,8,2.44f+slope*.08f,0,0,slope*(float)(Math.PI/4)));
+                        PartPose.offsetAndRotation(side*.26f,8,2.48f+slope*.1f,0,0,slope*angle));
                 }
             }
             return new HumanoidModel<>(LayerDefinition.create(mesh,16,32).bakeRoot());
         }
         if(slot==EquipmentSlot.FEET) {
             // The native equipment index stays FEET, while the band follows the left wrist.
-            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(setting?.35f:.32f,.02f,setting?.35f:.32f));
+            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(.32f,.02f,.32f));
             root.addOrReplaceChild("left_arm", band, PartPose.offset(5,2,0));
             return new HumanoidModel<>(LayerDefinition.create(mesh,16,8).bakeRoot());
         }

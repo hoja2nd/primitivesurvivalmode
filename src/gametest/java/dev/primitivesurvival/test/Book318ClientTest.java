@@ -32,6 +32,29 @@ import net.minecraft.world.phys.Vec3;
 public final class Book318ClientTest implements FabricClientGameTest {
     private static final String P="primitive_survival:";
     private static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
+    private static void checkGreaveTies() {
+        var model=dev.primitivesurvival.client.GreekUpperArmorModels.create(EquipmentSlot.LEGS);
+        var ends=new ArrayList<org.joml.Vector3f>();
+        var tabs=new ArrayList<net.minecraft.world.phys.AABB>();
+        model.root().visit(new com.mojang.blaze3d.vertex.PoseStack(),(pose,path,index,cube)->{
+            if(!path.contains("greave"))return;
+            var lo=new org.joml.Vector3f(Float.POSITIVE_INFINITY);
+            var hi=new org.joml.Vector3f(Float.NEGATIVE_INFINITY);
+            boolean tie=path.endsWith("_tie");
+            for(var face:cube.polygons)for(var v:face.vertices()){
+                var xyz=pose.pose().transformPosition(new org.joml.Vector3f(v.worldX(),v.worldY(),v.worldZ())).mul(16);
+                lo.min(xyz);hi.max(xyz);
+                if(tie)ends.add(xyz);
+            }
+            if(!tie && hi.z>2.7f)tabs.add(new net.minecraft.world.phys.AABB(lo.x,lo.y,lo.z,hi.x,hi.y,hi.z));
+            if(tie || hi.z>2.7f)check(lo.x>.03f || hi.x<-.03f,"Fastener crosses leg centerline");
+            if(tie)check(path.endsWith("inner_tie") ? hi.z<2.46f : lo.z>2.50f,"Tie depth separation");
+        });
+        check(tabs.size()==8 && ends.size()==96,"Four ties and eight fasteners");
+        for(var v:ends)check(tabs.stream().anyMatch(tab->tab.deflate(.04).contains(v.x,v.y,v.z)),
+            "Strap end must be buried inside a fastener "+v);
+    }
+
     private static void inspect(ClientGameTestContext c,int stage){
         c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
         c.waitFor(mc->mc.gui.screen() instanceof InventoryScreen s&&InventoryRecipeBook.get(s).hasCatalog());
@@ -187,10 +210,13 @@ public final class Book318ClientTest implements FabricClientGameTest {
                 grid.setItem(0,new ItemStack(Items.DIAMOND));
                 grid.setItem(3,new ItemStack(Items.EMERALD,2));
                 grid.setItem(4,new ItemStack(ModItems.GOLD_BRACELET));
+                grid.setItem(5,new ItemStack(Items.LAPIS_LAZULI,4));
+                grid.setItem(6,new ItemStack(Items.DIAMOND,4));
+                grid.setItem(7,new ItemStack(Items.EMERALD,4));
                 grid.setItem(8,new ItemStack(Items.AMETHYST_SHARD));
                 RecipeKnowledge.discover(p);
                 HandCrafting.refresh(p);
-                check(BraceletGems.stones(p.inventoryMenu.getResultSlot().getItem()).size()==4,"Multi-gem preview");
+                check(BraceletGems.stones(p.inventoryMenu.getResultSlot().getItem()).size()==16,"Multi-gem preview");
                 check(HandCrafting.craft(p,P+"bracelet_gems",1,Map.of(),false).equals("crafted:1"),"Inlay");
                 p.getInventory().setItem(0,p.inventoryMenu.getCarried());
                 p.inventoryMenu.setCarried(ItemStack.EMPTY);
@@ -213,7 +239,11 @@ public final class Book318ClientTest implements FabricClientGameTest {
             c.waitFor(mc->mc.player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET));
             c.runOnClient(mc->{
                 check(BraceletGems.stones(mc.player.getItemBySlot(EquipmentSlot.FEET)).equals(
-                    List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald","minecraft:amethyst_shard")),"Saved gem order");
+                    List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald",
+                        "minecraft:lapis_lazuli","minecraft:lapis_lazuli","minecraft:lapis_lazuli","minecraft:lapis_lazuli",
+                        "minecraft:diamond","minecraft:diamond","minecraft:diamond","minecraft:diamond",
+                        "minecraft:emerald","minecraft:emerald","minecraft:emerald","minecraft:emerald",
+                        "minecraft:amethyst_shard")),"Saved gem order");
                 check(mc.player.getItemBySlot(EquipmentSlot.LEGS).is(RecipeCatalog.item(P+"bronze_greaves")),"Saved bronze greaves");
             });
             c.takeScreenshot("bracelet-equipped");
@@ -260,6 +290,51 @@ public final class Book318ClientTest implements FabricClientGameTest {
             c.getInput().lookAt(0,0);
             c.waitTicks(6);
             c.takeScreenshot("laced-greaves-detail");
+            c.runOnClient(mc->checkGreaveTies());
+            for(int angle:new int[]{-45,30,60}){
+                c.runOnClient(mc->{
+                    var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                    model.setYRot(angle);model.setYBodyRot(angle);model.setYHeadRot(angle);
+                });
+                c.waitTicks(5);
+                c.takeScreenshot("greave-knots-"+angle);
+            }
+            for(int frame=0;frame<8;frame++){
+                c.runOnClient(mc->{
+                    var model=mc.level.getEntity(900322);
+                    model.setPos(model.position().add(.055,0,.03));
+                });
+                c.waitTicks(1);
+                if(frame==3||frame==7)c.takeScreenshot("greave-motion-"+frame);
+            }
+            PrimitiveSurvival.LOGGER.info("KNOTS323_OK buried endpoints and separated crossings");
+            for(int count:new int[]{1,4,5,8,12,16}){
+                c.runOnClient(mc->{
+                    var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                    double offset=switch(count){case 5,8->-.38;case 12,16->0;default->.38;};
+                    model.setPos(mc.player.position().add(offset,.90,1.55));
+                    int yaw=switch(count){case 5,8->0;case 12->-90;case 16->90;default->180;};
+                    model.setYRot(yaw);model.setYBodyRot(yaw);model.setYHeadRot(yaw);
+                    var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
+                    band.set(ModComponents.BRACELET_GEMS,List.copyOf(BraceletGems.stones(band).subList(0,count)));
+                    check(!band.hasFoil(),"The gold band itself must not have glint");
+                    model.setItemSlot(EquipmentSlot.FEET,band);
+                });
+                c.waitTicks(10);
+                if(count==16){
+                    // Swing the left wrist out from behind the torso to see the inner face.
+                    c.runOnClient(mc->{
+                        var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                        model.setPos(mc.player.position().add(-.48,.42,2.1));
+                        model.swing(InteractionHand.OFF_HAND,net.minecraft.world.item.component.SwingAnimation.DEFAULT,false);
+                    });
+                    c.waitTicks(2);
+                    c.takeScreenshot("bracelet-inner");
+                    c.waitTicks(1);
+                }
+                c.takeScreenshot("bracelet-pixels-"+count);
+                if(count==4){c.waitTicks(8);c.takeScreenshot("bracelet-glint");}
+            }
             c.runOnClient(mc->{
                 mc.level.removeEntity(900322,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
                 mc.options.fov().set(70);

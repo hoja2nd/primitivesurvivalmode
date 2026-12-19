@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** A permanent, ordered setting. Face order is front, back, wearer's left, wearer's right. */
 public final class BraceletGems {
-    public static final int CAPACITY = 4;
+    public static final int CAPACITY = 16;
     public static boolean operation(JsonObject row) {
         return row.has("operation") && row.get("operation").getAsString().equals("bracelet_gems");
     }
@@ -79,7 +79,7 @@ public final class BraceletGems {
             var key = net.minecraft.resources.Identifier.tryParse(id);
             if (key == null) return;
             BuiltInRegistries.ITEM.getOptional(key).ifPresent(item -> {
-                var line = Component.translatable("primitive.bracelet.gem",item.getDefaultInstance().getHoverName());
+                var line = item.getDefaultInstance().getHoverName().copy();
                 if (count>1) line.append(" x"+count);
                 lines.add(line.withColor(0xC8B58A));
             });

@@ -97,8 +97,15 @@ coyocygocoyocgyo
 .
 """)
 
-    # Native cube UVs are west/north/east/south. Positive model X is the wearer's left.
+    # Four shades shared by the single-pixel inlays on every face.
     GOLD.update({"A":"ffffff", "B":"cccccc", "C":"989898", "D":"eaeaea"})
-    for face, x in (("front",4), ("back",12), ("left",8), ("right",0)):
-        rows = ["."] * 4 + ["."*x + "A.B.", "."*x + ".C.D"] + ["."] * 2
-        grid("entity/equipment/humanoid/bracelet_" + face,16,8,"\n".join(rows))
+    grid("entity/equipment/humanoid/bracelet_inlay",16,8,"""
+.
+.
+.
+.
+....A.B.
+.....C.D
+.
+.
+""")

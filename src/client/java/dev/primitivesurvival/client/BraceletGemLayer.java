@@ -1,22 +1,41 @@
 package dev.primitivesurvival.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.core.Direction;
+import java.util.Set;
 import dev.primitivesurvival.equipment.BraceletGems;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 
-/** One cutout per occupied face. The native left arm animates the band and the inlay together. */
+/** Fill one face at a time in wearer-relative order. Each stone uses one quad on the moving wrist. */
 public final class BraceletGemLayer {
-    private static final Identifier[] MASKS = java.util.stream.Stream.of("front","back","left","right")
-        .map(face->Identifier.parse("primitive_survival:textures/entity/equipment/humanoid/bracelet_"+face+".png"))
-        .toArray(Identifier[]::new);
+    private static final Identifier INLAY =
+        Identifier.parse("primitive_survival:textures/entity/equipment/humanoid/bracelet_inlay.png");
     private static final HumanoidModel<HumanoidRenderState> MODEL =
-        GreekUpperArmorModels.create(EquipmentSlot.FEET,true);
+        GreekUpperArmorModels.create(EquipmentSlot.FEET);
+    // Model north is forward, positive X is the wearer's left.
+    private static final int[] YAW = {0,180,-90,90};
+    private static final ModelPart[] STONES = stones();
+
+    private static ModelPart[] stones() {
+        var mesh=new MeshDefinition();
+        for(int column=0;column<4;column++){
+            var pixel=CubeListBuilder.create().texOffs(4+column,4+column%2)
+                .addBox(-.5f,-.5f,0,1,1,0,Set.of(Direction.NORTH));
+            mesh.getRoot().addOrReplaceChild("pixel"+column,pixel,PartPose.ZERO);
+        }
+        var root=LayerDefinition.create(mesh,16,8).bakeRoot();
+        return new ModelPart[]{root.getChild("pixel0"),root.getChild("pixel1"),
+            root.getChild("pixel2"),root.getChild("pixel3")};
+    }
 
     private static int tint(String id) {
         return switch (id) {
@@ -36,11 +55,28 @@ public final class BraceletGemLayer {
     public static void submit(PoseStack pose, SubmitNodeCollector collector, int light, HumanoidRenderState state) {
         if (state.isBaby) return;
         var gems = BraceletGems.stones(state.feetEquipment);
-        for (int face=0; face<gems.size(); face++) {
-            int color = tint(gems.get(face));
-            if (color!=0) collector.submitModel(MODEL,state,pose,RenderTypes.entityCutout(MASKS[face]),
-                light,OverlayTexture.NO_OVERLAY,color,null,state.outlineColor);
+        if(gems.isEmpty())return;
+        MODEL.setupAnim(state);
+        pose.pushPose();
+        MODEL.root().translateAndRotate(pose);
+        MODEL.leftArm.translateAndRotate(pose);
+        pose.translate(1/16f,7/16f,0);
+        // Render only the occupied quads with the same moving foil as etched armor.
+        var layer=MeteoricArmorGlint.fused(INLAY);
+        for(int i=0;i<gems.size();i++){
+            int color=tint(gems.get(i));
+            if(color==0)continue;
+            int face=i/4, column=i%4;
+            pose.pushPose();
+            pose.rotateDegrees(Axis.YP,YAW[face]);
+            // The band is 4.64 by 2.04 model pixels after inflation.
+            pose.translate((column-1.5f)*1.16f/16f,(column%2==0?-.51f:.51f)/16f,-2.36f/16f);
+            pose.scale(1.16f,1.02f,1);
+            collector.submitModelPart(STONES[column],pose,layer,light,OverlayTexture.NO_OVERLAY,
+                null,color,state.outlineColor);
+            pose.popPose();
         }
+        pose.popPose();
     }
 
     private BraceletGemLayer() {}

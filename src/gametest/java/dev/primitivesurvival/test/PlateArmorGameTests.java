@@ -193,23 +193,37 @@ public final class PlateArmorGameTests {
         check(h,BraceletGems.stones(partial).equals(three)&&partial.getHoverName().getString().equals("Band"),"Keep prior components");
         menu.setCarried(ItemStack.EMPTY);
         grid.setItem(0,partial);
-        grid.setItem(1,new ItemStack(Items.DIAMOND,2));
+        grid.setItem(1,new ItemStack(Items.DIAMOND,14));
         HandCrafting.refresh(p);
         check(h,menu.getResultSlot().getItem().isEmpty()&&!HandCrafting.craft(p,id,1,Map.of(),false).startsWith("crafted")
-            &&grid.getItem(1).getCount()==2&&BraceletGems.stones(grid.getItem(0)).equals(three),"No overfill or loss");
-        grid.setItem(1,new ItemStack(Items.DIAMOND));
+            &&grid.getItem(1).getCount()==14&&BraceletGems.stones(grid.getItem(0)).equals(three),"No overfill or loss");
+        grid.setItem(1,new ItemStack(Items.DIAMOND,12));
+        grid.setItem(3,new ItemStack(Items.AMETHYST_SHARD));
         HandCrafting.refresh(p);
-        check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1"),"Fourth stone");
+        check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1") && grid.isEmpty(),"Append 13 gems");
         var full=menu.getCarried();
         var lines=new ArrayList<Component>();
         BraceletGems.tooltip(BraceletGems.stones(full),lines);
-        check(h,BraceletGems.stones(full).equals(List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald","minecraft:diamond"))
-            && lines.size()==2 && lines.stream().allMatch(line->line.getString().endsWith(" x2")),"Group duplicates in first-seen order");
+        var expected=new ArrayList<>(three);
+        expected.addAll(Collections.nCopies(12,"minecraft:diamond"));
+        expected.add("minecraft:amethyst_shard");
+        check(h,BraceletGems.stones(full).equals(expected)
+            && lines.stream().map(Component::getString).toList().equals(List.of(
+                Items.DIAMOND.getDefaultInstance().getHoverName().getString()+" x13",
+                Items.EMERALD.getDefaultInstance().getHoverName().getString()+" x2",
+                Items.AMETHYST_SHARD.getDefaultInstance().getHoverName().getString())),
+                "Only gem names and repeated counts, ordered by first use");
         menu.setCarried(ItemStack.EMPTY);
         grid.setItem(0,full);
         grid.setItem(2,new ItemStack(Items.AMETHYST_SHARD));
         HandCrafting.refresh(p);
         check(h,menu.getResultSlot().getItem().isEmpty(),"Full band cannot be reset");
+        grid.setItem(0,new ItemStack(ModItems.GOLD_BRACELET));
+        grid.setItem(2,new ItemStack(Items.DIAMOND,16));
+        HandCrafting.refresh(p);
+        check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1") && grid.isEmpty()
+            && BraceletGems.stones(menu.getCarried()).equals(Collections.nCopies(16,"minecraft:diamond")),
+            "A single stack fills all sixteen positions");
         h.succeed();
     }
 
@@ -252,8 +266,8 @@ public final class PlateArmorGameTests {
             p.setItemSlot(EquipmentSlot.LEGS,result);
             p.doTick();
             double armor=p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
-            double expected=switch(metal){case "gold"->.5;case "brass"->2;case "meteoric_iron"->4;default->3;};
-            check(h,armor==expected,"Equipped "+metal+" armor "+armor);
+            double expected=switch(metal){case "gold"->1;case "brass"->2;case "meteoric_iron"->4;default->3;};
+            check(h,armor==expected && p.getArmorValue()==expected,"Equipped "+metal+" armor "+armor);
             check(h,net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingSafeArmor(p)==metal.equals("gold"),"Only gold pacifies");
             if(metal.equals("gold")){
                 var wolf=net.minecraft.world.entity.EntityTypes.WOLF.create(h.getLevel(),net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -262,7 +276,7 @@ public final class PlateArmorGameTests {
                 float before=p.getHealth();
                 p.hurtServer(h.getLevel(),p.damageSources().mobAttack(wolf),10);
                 float dealt=before-p.getHealth();
-                check(h,dealt>9.95F&&dealt<10,"Gold uses the fractional armor point in damage "+dealt);
+                check(h,Math.abs(dealt-9.92F)<.001F,"One gold armor point reduces a ten-point hit to 9.92, got "+dealt);
             }
         }
         h.succeed();

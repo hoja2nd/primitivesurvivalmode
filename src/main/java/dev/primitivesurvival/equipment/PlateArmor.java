@@ -8,7 +8,6 @@ import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.TagKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.*;
 
@@ -57,14 +56,7 @@ public final class PlateArmor {
             base.enchantmentValue(),base.equipSound(),stats.get("toughness").getAsFloat(),
             stats.get("knockback_resistance").getAsFloat(),base.repairIngredient(),
             ResourceKey.create(EquipmentAssets.ROOT_ID,Identifier.parse("primitive_survival:"+metal+"_greaves")));
-        var properties=new Item.Properties().humanoidArmor(material,ArmorType.LEGGINGS);
-        if (helmet==1) {
-            var attrs=material.createAttributes(ArmorType.LEGGINGS);
-            var armor=attrs.modifiers().stream().filter(e->e.attribute().equals(Attributes.ARMOR)).findFirst().orElseThrow();
-            properties.attributes(attrs.withModifierAdded(Attributes.ARMOR,
-                new AttributeModifier(armor.modifier().id(),.5,AttributeModifier.Operation.ADD_VALUE),armor.slot()));
-        }
-        return properties;
+        return new Item.Properties().humanoidArmor(material,ArmorType.LEGGINGS);
     }
     private PlateArmor(){}
 }
