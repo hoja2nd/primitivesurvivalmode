@@ -7,6 +7,7 @@ import dev.primitivesurvival.client.FacilityScreen;
 import dev.primitivesurvival.client.PrimitiveDifficultyClient;
 import dev.primitivesurvival.difficulty.PrimitiveDifficulty;
 import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.equipment.BraceletGems;
 import java.util.*;
 import net.fabricmc.fabric.api.client.gametest.v1.*;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -181,7 +182,18 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     craftWood(p,wood,wood+"_door","minecraft:"+wood+"_door",new ItemStack(planks,6),new ItemStack(ModItems.METAL_NAIL,4));
                     craftWood(p,wood,"records/oak_record_shelf",P+wood+"_record_shelf",new ItemStack(planks,6),new ItemStack(ModItems.METAL_NAIL,2));
                 }
-                p.getInventory().setItem(0,new ItemStack(ModItems.GOLD_BRACELET));
+                var grid=p.inventoryMenu.getCraftSlots();
+                grid.setItem(0,new ItemStack(Items.DIAMOND));
+                grid.setItem(3,new ItemStack(Items.EMERALD,2));
+                grid.setItem(4,new ItemStack(ModItems.GOLD_BRACELET));
+                grid.setItem(8,new ItemStack(Items.AMETHYST_SHARD));
+                RecipeKnowledge.discover(p);
+                HandCrafting.refresh(p);
+                check(BraceletGems.stones(p.inventoryMenu.getResultSlot().getItem()).size()==4,"Multi-gem preview");
+                check(HandCrafting.craft(p,P+"bracelet_gems",1,Map.of(),false).equals("crafted:1"),"Inlay");
+                p.getInventory().setItem(0,p.inventoryMenu.getCarried());
+                p.inventoryMenu.setCarried(ItemStack.EMPTY);
+                p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(RecipeCatalog.item(P+"bronze_greaves")));
                 p.inventoryMenu.quickMoveStack(p,36);
                 check(p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET), "Equipped bracelet");
                 p.teleportTo(s.overworld(),.5,151,.5,Set.of(),0,0,true);
@@ -198,7 +210,23 @@ public final class Book318ClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();
             inspect(c,3);
             c.waitFor(mc->mc.player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.GOLD_BRACELET));
+            c.runOnClient(mc->{
+                check(BraceletGems.stones(mc.player.getItemBySlot(EquipmentSlot.FEET)).equals(
+                    List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald","minecraft:amethyst_shard")),"Saved gem order");
+                check(mc.player.getItemBySlot(EquipmentSlot.LEGS).is(RecipeCatalog.item(P+"bronze_greaves")),"Saved bronze greaves");
+            });
             c.takeScreenshot("bracelet-equipped");
+            for(String metal:List.of("brass","iron","gold","meteoric_iron","meteoric_iron_etched")){
+                world.getServer().runOnServer(s->{
+                    var p=world.getConnection().getServerPlayer();
+                    var pair=new ItemStack(RecipeCatalog.item(P+metal.replace("_etched","")+"_greaves"));
+                    p.setItemSlot(EquipmentSlot.LEGS,metal.endsWith("_etched")?MeteoricFinish.finish(pair):pair);
+                    p.inventoryMenu.broadcastChanges();
+                });
+                c.waitTicks(8);
+                c.takeScreenshot("greaves-"+metal);
+            }
+            System.out.println("GEMS321_OK ordered gem setting and greaves reloaded");
             c.runOnClient(mc->mc.player.closeContainer());
             c.waitTicks(5);
             for (int type : new int[]{Facilities.SMALL, Facilities.LARGE}) {

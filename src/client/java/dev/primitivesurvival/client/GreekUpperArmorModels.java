@@ -23,14 +23,29 @@ public final class GreekUpperArmorModels {
         return id.getNamespace().equals("primitive_survival")&&ASSETS.contains(id.getPath());
     }
     public static HumanoidModel<HumanoidRenderState> create(EquipmentSlot slot){
+        return create(slot, false);
+    }
+    static HumanoidModel<HumanoidRenderState> create(EquipmentSlot slot, boolean setting){
         var mesh=new MeshDefinition();var root=mesh.getRoot();
         for(String bone:new String[]{"head","body","right_arm","left_arm","right_leg","left_leg"}){
             var part=root.addOrReplaceChild(bone,CubeListBuilder.create(),PartPose.ZERO);
             if(bone.equals("head"))part.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
         }
+        if (slot==EquipmentSlot.LEGS) {
+            // Fit each shin to its own leg pivot. Leave the thigh and foot uncovered.
+            for (int side : new int[]{-1,1}) {
+                var shell = CubeListBuilder.create()
+                    .texOffs(0,0).addBox(-2, 5, -2, 4, 6, 4, new CubeDeformation(.31f,.02f,.34f))
+                    .texOffs(0,10).addBox(-2, 4, -3, 4, 3, 1, new CubeDeformation(.16f,.06f,-.04f))
+                    .texOffs(10,10).addBox(-1, 3, -3, 2, 1, 1)
+                    .texOffs(10,12).addBox(-1, 7, -3, 2, 4, 1, new CubeDeformation(-.1f,0,-.17f));
+                root.addOrReplaceChild(side<0?"right_leg":"left_leg", shell, PartPose.offset(side*1.9f,12,0));
+            }
+            return new HumanoidModel<>(LayerDefinition.create(mesh,16,32).bakeRoot());
+        }
         if(slot==EquipmentSlot.FEET) {
             // The native equipment index stays FEET, while the band follows the left wrist.
-            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(.32f,.02f,.32f));
+            var band=CubeListBuilder.create().texOffs(0,0).addBox(-1,6,-2,4,2,4,new CubeDeformation(setting?.35f:.32f,.02f,setting?.35f:.32f));
             root.addOrReplaceChild("left_arm", band, PartPose.offset(5,2,0));
             return new HumanoidModel<>(LayerDefinition.create(mesh,16,8).bakeRoot());
         }

@@ -308,7 +308,11 @@
       "minecraft:iron_chestplate",
       "minecraft:golden_helmet",
       "minecraft:golden_chestplate",
-      "primitive_survival:gold_bracelet"
+      "primitive_survival:gold_bracelet",
+      "primitive_survival:bronze_greaves",
+      "primitive_survival:brass_greaves",
+      "primitive_survival:iron_greaves",
+      "primitive_survival:gold_greaves"
     ],
     "meteoric_iron": [
       "primitive_survival:meteoric_iron",
@@ -318,7 +322,8 @@
       "primitive_survival:meteoric_iron_longsword",
       "primitive_survival:meteoric_iron_longsword_blade",
       "primitive_survival:meteoric_iron_helmet",
-      "primitive_survival:meteoric_iron_chestplate"
+      "primitive_survival:meteoric_iron_chestplate",
+      "primitive_survival:meteoric_iron_greaves"
     ],
     "tribal_spawn_eggs": [
       "primitive_survival:tribesman_spawn_egg",

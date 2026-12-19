@@ -11,12 +11,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(HumanoidArmorLayer.class)
 public abstract class GreekArmorLayerMixin {
+    @Unique private HumanoidModel<HumanoidRenderState> primitive$greaves;
     @Unique private HumanoidModel<HumanoidRenderState> primitive$bracelet;
     @Unique private HumanoidModel<HumanoidRenderState> primitive$helmet;
     @Unique private HumanoidModel<HumanoidRenderState> primitive$cuirass;
     @Inject(method="getArmorModel",at=@At("RETURN"),cancellable=true)
     private void primitive$userShell(HumanoidRenderState state,EquipmentSlot slot,CallbackInfoReturnable<HumanoidModel<?>> ci){
         if(state.isBaby)return;
+        if(slot==EquipmentSlot.LEGS && dev.primitivesurvival.equipment.PlateArmor.isGreaves(state.legsEquipment)) {
+            if(primitive$greaves==null)primitive$greaves=GreekUpperArmorModels.create(slot);
+            ci.setReturnValue(primitive$greaves);
+            return;
+        }
         if(slot==EquipmentSlot.FEET && state.feetEquipment.is(dev.primitivesurvival.ModItems.GOLD_BRACELET)) {
             if(primitive$bracelet==null)primitive$bracelet=GreekUpperArmorModels.create(slot);
             ci.setReturnValue(primitive$bracelet);

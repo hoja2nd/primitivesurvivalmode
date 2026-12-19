@@ -86,7 +86,7 @@ def main():
         images['item/meteoric_iron_knife'+suffix]=knife(etched)
         for kind,chest in [('helmet',False),('chestplate',True)]:images['item/meteoric_iron_'+kind+suffix]=equipment(chest,etched)
         images['entity/equipment/humanoid/meteoric_iron'+suffix]=atlas(etched)
-        write(A/f'equipment/meteoric_iron{suffix}.json',dict(layers=dict(humanoid=[dict(texture=P+'meteoric_iron'+suffix)])))
+        write(A/f'equipment/meteoric_iron{suffix}.json',dict(layers=dict(humanoid=[dict(texture=P+'meteoric_iron'+suffix)],**({'humanoid_leggings':[dict(texture=P+'meteoric_iron_greaves_etched')]} if etched else {}))))
     manifest={}
     for name,im in images.items():
         assert all(p[3] in (0,255) for p in im.get_flattened_data());assert len(set(im.get_flattened_data()))<=24
@@ -102,9 +102,9 @@ def main():
         write(D/f'hand_recipes/meteoric_iron/{name}.json',dict(category='technology',station=station,materials=[dict(item=item,count=n) for item,n in materials],tools=[tools],result=dict(item=P+result,count=count),**extra))
     recipe('refine',[(P+'meteoric_iron',1)],dict(iron_axe=1,iron_hammer=1),'meteoric_iron_chunk',16,auto_process=True,duration=400,completion_sound='minecraft:block.anvil.use')
     recipe('knife',[(P+'meteoric_iron_chunk',2),(P+'branch',1)],dict(iron_hammer=1),'meteoric_iron_knife',duration=320,layouts=[[dict(slot=1,ingredient=0,count=1),dict(slot=4,ingredient=0,count=1),dict(slot=7,ingredient=1,count=1)]],completion_sound='minecraft:block.anvil.use')
-    for kind,slots in [('helmet',[0,1,2,3,5]),('chestplate',[0,2,3,4,5,6,7,8])]:
+    for kind,slots in [('helmet',[0,1,2,3,5]),('chestplate',[0,2,3,4,5,6,7,8]),('greaves',[0,2,3,5])]:
         recipe(kind,[(P+'meteoric_iron_chunk',len(slots))],dict(iron_hammer=1),'meteoric_iron_'+kind,duration=480,layouts=[[dict(slot=s,ingredient=0,count=1) for s in slots]],completion_sound='minecraft:block.anvil.use')
-    for kind in ['knife','helmet','chestplate']:
+    for kind in ['knife','helmet','chestplate','greaves']:
         recipe('etch_'+kind,[(P+'meteoric_iron_'+kind,1),(P+'filled_pot',1),(P+'whetstone',1)],{},'meteoric_iron_'+kind,station='hand',shapeless=True,operation='meteor_etch',pot_slots={'3':'vinegar'})
     for tag in ['tools/knife','repairs_meteoric_iron_armor']:
         path=D/f'tags/item/{tag}.json';value=json.loads(path.read_text(encoding='utf-8')) if path.exists() else dict(replace=False,values=[]);item=P+('meteoric_iron_knife' if tag=='tools/knife' else 'meteoric_iron_chunk')
@@ -114,20 +114,20 @@ def main():
         path=RES/f'data/minecraft/tags/item/{tag}.json';value=json.loads(path.read_text(encoding='utf-8'));item=P+'meteoric_iron_'+suffix
         if item not in value['values']:value['values'].append(item)
         write(path,value)
-    path=D/'creative/order.json';value=json.loads(path.read_text(encoding='utf-8'));value['groups']['meteoric_iron']=[P+v for v in ['meteoric_iron','meteoric_iron_chunk','meteoric_iron_knife','meteoric_iron_knife_blade','meteoric_iron_longsword','meteoric_iron_longsword_blade','meteoric_iron_helmet','meteoric_iron_chestplate']];write(path,value)
+    path=D/'creative/order.json';value=json.loads(path.read_text(encoding='utf-8'));value['groups']['meteoric_iron']=[P+v for v in ['meteoric_iron','meteoric_iron_chunk','meteoric_iron_knife','meteoric_iron_knife_blade','meteoric_iron_longsword','meteoric_iron_longsword_blade','meteoric_iron_helmet','meteoric_iron_chestplate','meteoric_iron_greaves']];write(path,value)
     path=D/'recipe_book/order.json';value=json.loads(path.read_text(encoding='utf-8'));group=next(g for g in value['groups'] if g['name']=='metalworking_and_iron_equipment')
-    for name in ['refine','knife','helmet','chestplate','etch_knife','etch_helmet','etch_chestplate']:
+    for name in ['refine','knife','helmet','chestplate','etch_knife','etch_helmet','etch_chestplate','greaves','etch_greaves']:
         key=P+'meteoric_iron/'+name
         if key not in group['recipes']:group['recipes'].append(key)
     write(path,value)
     for locale in ['ko_kr','en_us']:
         path=A/f'lang/{locale}.json';value=json.loads(path.read_text(encoding='utf-8'));ko=locale=='ko_kr'
         value['block.primitive_survival.meteoric_iron']='운철' if ko else 'Meteoric Iron'
-        for kind,korean,english in [('chunk','덩어리','Chunk'),('knife','단검','Dagger'),('helmet','투구','Helmet'),('chestplate','흉갑','Cuirass')]:
+        for kind,korean,english in [('chunk','덩어리','Chunk'),('knife','단검','Dagger'),('helmet','투구','Helmet'),('chestplate','흉갑','Cuirass'),('greaves','각반','Greaves')]:
             value['item.primitive_survival.meteoric_iron_'+kind]=('운철 '+korean) if ko else 'Meteoric Iron '+english
             if kind!='chunk':value['item.primitive_survival.meteoric_iron_'+kind+'_etched']=('무늬 처리 운철 '+korean) if ko else 'Etched Meteoric Iron '+english
         write(path,value)
-    print('METEORIC_IRON_RESOURCES_OK',len(images),'direct pixel assets; 7 recipes; surface-only single deposit; 1/4096 eligible chunks')
+    print('METEORIC_IRON_RESOURCES_OK',len(images),'direct pixel assets; 9 recipes; surface-only single deposit; 1/4096 eligible chunks')
     if not check:
         sheet=Image.new('RGB',(600,480),'#323b3e');draw=ImageDraw.Draw(sheet)
         keys=['item/meteoric_iron_chunk','item/meteoric_iron_knife','item/meteoric_iron_helmet','item/meteoric_iron_chestplate','item/meteoric_iron_knife_etched','item/meteoric_iron_helmet_etched','item/meteoric_iron_chestplate_etched','block/meteoric_iron']

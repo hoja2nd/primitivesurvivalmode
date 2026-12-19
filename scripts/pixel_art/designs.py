@@ -64,6 +64,8 @@ def designs():
     result['item'].update(trophy_fur_items())
     from pixel_art.nether_flask import flasks
     result['item'].update(flasks())
+    from pixel_art.greaves import greaves
+    result["item"].update(greaves())
     from pixel_art.gold_bracelet import bracelet
     result["item"]["gold_bracelet"] = bracelet()
     from pixel_art.fire_bottle import bottles

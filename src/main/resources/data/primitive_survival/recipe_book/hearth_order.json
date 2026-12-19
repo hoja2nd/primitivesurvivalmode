@@ -135,7 +135,12 @@
         "primitive_survival:gold_helmet",
         "primitive_survival:gold_chestplate",
         "primitive_survival:meteoric_iron/helmet",
-        "primitive_survival:meteoric_iron/chestplate"
+        "primitive_survival:meteoric_iron/chestplate",
+        "primitive_survival:bronze_greaves",
+        "primitive_survival:brass_greaves",
+        "primitive_survival:iron_greaves",
+        "primitive_survival:gold_greaves",
+        "primitive_survival:meteoric_iron/greaves"
       ]
     },
     {

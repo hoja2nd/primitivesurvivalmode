@@ -65,6 +65,7 @@ public final class RecipeLayout {
         return null;
     }
     public static CraftingEngine.Recipe forGrid(JsonObject data,CraftingEngine.Recipe recipe,Container grid){
+        if(dev.primitivesurvival.equipment.BraceletGems.operation(data))return dev.primitivesurvival.equipment.BraceletGems.forGrid(grid,recipe);
         if(dev.primitivesurvival.painting.PaintRecipes.operation(data))return dev.primitivesurvival.painting.PaintRecipes.forGrid(data,recipe,grid);
         if(dev.primitivesurvival.food.BreadRecipes.mix(data))return dev.primitivesurvival.food.BreadRecipes.forGrid(recipe,grid);
         if(!dev.primitivesurvival.food.BreadRecipes.validInputs(data,grid))return null;

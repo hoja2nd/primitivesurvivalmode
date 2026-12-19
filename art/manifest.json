@@ -358,6 +358,28 @@
     "sha256": "F887E37501CA8021F6D80711B1D08B68FAD6E932FA19F80A133F36BDCE002E3C"
   },
   {
+    "item": "brass_greaves",
+    "texture": "assets/primitive_survival/textures/item/brass_greaves.png",
+    "source": "art/source/brass_greaves.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/brass_greaves",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#71602bff",
+      "1": "#8c7734ff",
+      "2": "#a18b3fff",
+      "3": "#b39f4eff",
+      "4": "#c8b765ff",
+      "5": "#d9cd8aff",
+      "6": "#ece3adff",
+      "7": "#fff5d1ff"
+    },
+    "sha256": "B7718E0A4612CB79BB79E1208CE69F09699F523EA5721D8F5AA02210AE7EAA66"
+  },
+  {
     "item": "brass_helmet",
     "texture": "assets/primitive_survival/textures/item/brass_helmet.png",
     "source": "art/source/brass_helmet.png",
@@ -585,6 +607,28 @@
       "6": "#fff0b5ff"
     },
     "sha256": "6F692FAA34EFA5A2728843EE652B037CC498E4FFCC5B0283EADD6B46E1915C30"
+  },
+  {
+    "item": "bronze_greaves",
+    "texture": "assets/primitive_survival/textures/item/bronze_greaves.png",
+    "source": "art/source/bronze_greaves.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/bronze_greaves",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#644120ff",
+      "1": "#81562aff",
+      "2": "#936332ff",
+      "3": "#a16f38ff",
+      "4": "#b78746ff",
+      "5": "#cba562ff",
+      "6": "#e4c78aff",
+      "7": "#f6e4b4ff"
+    },
+    "sha256": "0127EDAB656B96416488583D34EA6445D5ED9B2B71A16C587E7459402F27856D"
   },
   {
     "item": "bronze_helmet",
@@ -2691,6 +2735,28 @@
     "sha256": "5F53B4B4A5B50520AECBAD590F325FDAB7818BE57C1C8BE1B7618BE79098816B"
   },
   {
+    "item": "gold_greaves",
+    "texture": "assets/primitive_survival/textures/item/gold_greaves.png",
+    "source": "art/source/gold_greaves.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/gold_greaves",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#805324ff",
+      "1": "#986324ff",
+      "2": "#ac792cff",
+      "3": "#b78735ff",
+      "4": "#c5973eff",
+      "5": "#d7ab4bff",
+      "6": "#f0cd70ff",
+      "7": "#fff1b5ff"
+    },
+    "sha256": "BBAB2CEE8D9969CB4BA32581BDE8C1D3DEE9C313304DCA1BAEAFD1E362BC953C"
+  },
+  {
     "item": "gold_helmet",
     "texture": "assets/primitive_survival/textures/item/gold_helmet.png",
     "source": "art/source/gold_helmet.png",
@@ -3328,6 +3394,28 @@
       "6": "#a4adaeff"
     },
     "sha256": "661B55F8E412F74944D25B84C1E5BB03F988F19FC2471A4A69BB8F15AF9B31A9"
+  },
+  {
+    "item": "iron_greaves",
+    "texture": "assets/primitive_survival/textures/item/iron_greaves.png",
+    "source": "art/source/iron_greaves.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/iron_greaves",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#62696bff",
+      "1": "#7a8385ff",
+      "2": "#919a9cff",
+      "3": "#9ea7a7ff",
+      "4": "#b2babcff",
+      "5": "#cad1cdff",
+      "6": "#e0e3dbff",
+      "7": "#f7f6e9ff"
+    },
+    "sha256": "AFD98BC7B3A164F92E4F98C44FEEDDA1DCD609577CD783823C8ECAA7E2930134"
   },
   {
     "item": "iron_hammer",
@@ -4228,6 +4316,50 @@
       "7": "#a59c8aff"
     },
     "sha256": "BD410B65DA1F4B6EF3F5ED393EACCE983D3049A2E68FA1278C035E93FE4C8EB2"
+  },
+  {
+    "item": "meteoric_iron_greaves",
+    "texture": "assets/primitive_survival/textures/item/meteoric_iron_greaves.png",
+    "source": "art/source/meteoric_iron_greaves.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/meteoric_iron_greaves",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#17191aff",
+      "1": "#252627ff",
+      "2": "#343536ff",
+      "3": "#494744ff",
+      "4": "#615c54ff",
+      "5": "#82786aff",
+      "6": "#a59c8aff",
+      "7": "#c6c1b2ff"
+    },
+    "sha256": "95946DF65CBB1C28E341602F6AD13F5D9F545F0FDA5F09A1A7D7EAA3622A6EF1"
+  },
+  {
+    "item": "meteoric_iron_greaves_etched",
+    "texture": "assets/primitive_survival/textures/item/meteoric_iron_greaves_etched.png",
+    "source": "art/source/meteoric_iron_greaves_etched.png",
+    "pixel_source": "scripts/pixel_art/greaves.py",
+    "pixel_grid": "art/pixels/catalog.json#item/meteoric_iron_greaves_etched",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#30383cff",
+      "1": "#455055ff",
+      "2": "#606e73ff",
+      "3": "#7d8a8cff",
+      "4": "#a1aca9ff",
+      "5": "#c4cdc5ff",
+      "6": "#e1e6d6ff",
+      "7": "#f1f2dfff"
+    },
+    "sha256": "FA80B9C96A227EB2F4BD73013258B2E56D54DEBFD6D26F16459F709C844DA753"
   },
   {
     "item": "meteoric_iron_helmet",

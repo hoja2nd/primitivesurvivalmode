@@ -272,6 +272,22 @@
     "sha256": "F887E37501CA8021F6D80711B1D08B68FAD6E932FA19F80A133F36BDCE002E3C"
   },
   {
+    "id": "brass_greaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "B7718E0A4612CB79BB79E1208CE69F09699F523EA5721D8F5AA02210AE7EAA66"
+  },
+  {
     "id": "brass_helmet",
     "category": "item",
     "width": 32,
@@ -430,6 +446,22 @@
     ],
     "seamless_edges": false,
     "sha256": "6F692FAA34EFA5A2728843EE652B037CC498E4FFCC5B0283EADD6B46E1915C30"
+  },
+  {
+    "id": "bronze_greaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "0127EDAB656B96416488583D34EA6445D5ED9B2B71A16C587E7459402F27856D"
   },
   {
     "id": "bronze_helmet",
@@ -1936,6 +1968,22 @@
     "sha256": "5F53B4B4A5B50520AECBAD590F325FDAB7818BE57C1C8BE1B7618BE79098816B"
   },
   {
+    "id": "gold_greaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "BBAB2CEE8D9969CB4BA32581BDE8C1D3DEE9C313304DCA1BAEAFD1E362BC953C"
+  },
+  {
     "id": "gold_helmet",
     "category": "item",
     "width": 32,
@@ -2382,6 +2430,22 @@
     ],
     "seamless_edges": false,
     "sha256": "661B55F8E412F74944D25B84C1E5BB03F988F19FC2471A4A69BB8F15AF9B31A9"
+  },
+  {
+    "id": "iron_greaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "AFD98BC7B3A164F92E4F98C44FEEDDA1DCD609577CD783823C8ECAA7E2930134"
   },
   {
     "id": "iron_hammer",
@@ -3006,6 +3070,38 @@
     ],
     "seamless_edges": false,
     "sha256": "BD410B65DA1F4B6EF3F5ED393EACCE983D3049A2E68FA1278C035E93FE4C8EB2"
+  },
+  {
+    "id": "meteoric_iron_greaves",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "95946DF65CBB1C28E341602F6AD13F5D9F545F0FDA5F09A1A7D7EAA3622A6EF1"
+  },
+  {
+    "id": "meteoric_iron_greaves_etched",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "FA80B9C96A227EB2F4BD73013258B2E56D54DEBFD6D26F16459F709C844DA753"
   },
   {
     "id": "meteoric_iron_helmet",

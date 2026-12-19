@@ -254,6 +254,7 @@ public final class RecipeCatalog {
     /** Read only server-owned grid materials; preserve the item ID and store native wear components. */
     public static net.minecraft.world.item.ItemStack output(JsonObject data, net.minecraft.world.Container grid) {
         if(dev.primitivesurvival.records.ClayTablets.firing(data))return dev.primitivesurvival.records.ClayTablets.output(data,grid);
+        if(dev.primitivesurvival.equipment.BraceletGems.operation(data))return dev.primitivesurvival.equipment.BraceletGems.output(data,grid);
         if(dev.primitivesurvival.equipment.HelmetHorns.operation(data))return dev.primitivesurvival.equipment.HelmetHorns.output(data,grid);
         if(dev.primitivesurvival.equipment.TrophyFurs.operation(data))return dev.primitivesurvival.equipment.TrophyFurs.output(data,grid);
         int tackle = dev.primitivesurvival.equipment.FishingTackle.part(data);

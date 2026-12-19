@@ -4,6 +4,11 @@
       {
         "texture": "primitive_survival:meteoric_iron_etched"
       }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "primitive_survival:meteoric_iron_greaves_etched"
+      }
     ]
   }
 }

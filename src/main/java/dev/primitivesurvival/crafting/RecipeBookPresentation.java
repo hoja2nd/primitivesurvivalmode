@@ -73,7 +73,7 @@ public final class RecipeBookPresentation {
         if(cooking(row))return "cooking";
         if(dev.primitivesurvival.combat.Sharpening.operation(row))return "combat";
         String item=row.getAsJsonObject("result").get("item").getAsString().split(":",2)[1];
-        if(item.matches(".*(spear|javelin|longsword|bow|arrow|helmet|chestplate|leggings|boots|shield)$")||
+        if(item.matches(".*(spear|javelin|longsword|bow|arrow|helmet|chestplate|greaves|leggings|boots|shield)$")||
             Set.of("atlatl","bola","poison_bowl","scent_masking","stimulant_liquor","restorative_liquor","ultimate_potion","bronze_knife","meteoric_iron_knife").contains(item))return "combat";
         if(item.endsWith("_planks")||item.endsWith("_door")||row.get("category").getAsString().equals("building"))return "building";
         if(item.matches(".*(axe|pickaxe|hammer|knife|shovel)$")||Set.of("whetstone","sand_separator","unfired_sand_separator","lead").contains(item))return "tools";

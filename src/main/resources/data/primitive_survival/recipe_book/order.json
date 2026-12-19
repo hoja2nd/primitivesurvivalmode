@@ -125,7 +125,9 @@
         "primitive_survival:sharpening/minecraft/iron_axe",
         "primitive_survival:sharpening/minecraft/iron_spear",
         "primitive_survival:sharpening/primitive_survival/bronze_axe",
-        "primitive_survival:sharpening/primitive_survival/bronze_spear"
+        "primitive_survival:sharpening/primitive_survival/bronze_spear",
+        "primitive_survival:meteoric_iron/greaves",
+        "primitive_survival:meteoric_iron/etch_greaves"
       ]
     },
     {
@@ -474,6 +476,17 @@
         "primitive_survival:iron_chestplate",
         "primitive_survival:gold_chestplate",
         "primitive_survival:meteoric_iron/chestplate"
+      ],
+      "cycle_recipe": true
+    },
+    {
+      "label": "primitive.recipe.greaves",
+      "recipes": [
+        "primitive_survival:bronze_greaves",
+        "primitive_survival:brass_greaves",
+        "primitive_survival:iron_greaves",
+        "primitive_survival:gold_greaves",
+        "primitive_survival:meteoric_iron/greaves"
       ],
       "cycle_recipe": true
     },

@@ -13,6 +13,10 @@ public final class ModComponents {
     public static final DataComponentType<dev.primitivesurvival.records.TabletState> TABLET_STATE=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,Identifier.parse("primitive_survival:tablet_state"),DataComponentType.<dev.primitivesurvival.records.TabletState>builder().persistent(dev.primitivesurvival.records.TabletState.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(dev.primitivesurvival.records.TabletState.CODEC)).build());
     public static final DataComponentType<String> TABLET_LESSON=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
         Identifier.parse("primitive_survival:tablet_lesson"),DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
+    private static final Codec<java.util.List<String>> GEM_LIST = Codec.STRING.listOf(1, 4).xmap(java.util.List::copyOf, java.util.List::copyOf);
+    public static final DataComponentType<java.util.List<String>> BRACELET_GEMS = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Identifier.parse("primitive_survival:bracelet_gems"), DataComponentType.<java.util.List<String>>builder()
+            .persistent(GEM_LIST).networkSynchronized(ByteBufCodecs.fromCodec(GEM_LIST)).build());
     public static final DataComponentType<String> HELMET_HORNS=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,Identifier.parse("primitive_survival:helmet_horns"),DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
     public static final DataComponentType<String> HELMET_HIDE=Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,Identifier.parse("primitive_survival:helmet_hide"),DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
     public static final DataComponentType<Integer> FISHING_TACKLE = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,

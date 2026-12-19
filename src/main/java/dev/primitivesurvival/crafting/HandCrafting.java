@@ -239,6 +239,7 @@ public final class HandCrafting {
         var recipe = RecipeCatalog.resolve(id, data, true);
         recipe=RecipeLayout.forGrid(data,recipe,player.inventoryMenu.getCraftSlots());
         if(recipe==null)return "wrong_layout";
+        if(dev.primitivesurvival.equipment.BraceletGems.operation(data))return dev.primitivesurvival.equipment.BraceletGems.craft(player,recipe,quickMove);
         if(dev.primitivesurvival.equipment.HelmetHorns.operation(data))return dev.primitivesurvival.equipment.HelmetHorns.craft(player,data,quickMove);
         if(dev.primitivesurvival.equipment.TrophyFurs.operation(data))return dev.primitivesurvival.equipment.TrophyFurs.craft(player,data,quickMove);
         if(dev.primitivesurvival.combat.Sharpening.operation(data))return dev.primitivesurvival.combat.Sharpening.craft(player,quickMove);

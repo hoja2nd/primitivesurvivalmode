@@ -185,6 +185,12 @@
       "denominator": 1
     }
   },
+  "primitive_survival:brass_greaves": {
+    "primitive_survival:brass_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
   "primitive_survival:brass_helmet": {
     "primitive_survival:brass_nugget": {
       "numerator": 45,
@@ -230,6 +236,12 @@
   "primitive_survival:bronze_fishing_hook": {
     "primitive_survival:bronze_nugget": {
       "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:bronze_greaves": {
+    "primitive_survival:bronze_nugget": {
+      "numerator": 9,
       "denominator": 1
     }
   },
@@ -359,6 +371,12 @@
       "denominator": 1
     }
   },
+  "primitive_survival:gold_greaves": {
+    "minecraft:gold_nugget": {
+      "numerator": 9,
+      "denominator": 1
+    }
+  },
   "primitive_survival:gold_longsword": {
     "minecraft:gold_nugget": {
       "numerator": 27,
@@ -392,6 +410,12 @@
   "primitive_survival:iron_fishing_hook": {
     "minecraft:iron_nugget": {
       "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:iron_greaves": {
+    "minecraft:iron_nugget": {
+      "numerator": 9,
       "denominator": 1
     }
   },
@@ -512,6 +536,12 @@
   "primitive_survival:meteoric_iron_chunk": {
     "primitive_survival:meteoric_iron_chunk": {
       "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "primitive_survival:meteoric_iron_greaves": {
+    "primitive_survival:meteoric_iron_chunk": {
+      "numerator": 4,
       "denominator": 1
     }
   },

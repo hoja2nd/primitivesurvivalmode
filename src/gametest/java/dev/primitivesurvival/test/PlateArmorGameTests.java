@@ -2,6 +2,7 @@ package dev.primitivesurvival.test;
 
 import dev.primitivesurvival.*;
 import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.equipment.BraceletGems;
 import dev.primitivesurvival.equipment.PlateArmor;
 import dev.primitivesurvival.metallurgy.*;
 import java.util.*;
@@ -39,8 +40,8 @@ public final class PlateArmorGameTests {
         var p=player(h);
         var cards=RecipeCatalog.bookEntries().map(Map.Entry::getKey).toList();
         var metals=List.of("bronze","brass","iron","gold","copper","tin","lead","zinc");
-        for(String kind:List.of("helmet","chestplate","plates","nuggets")){
-            boolean armor=kind.equals("helmet")||kind.equals("chestplate");
+        for(String kind:List.of("helmet","chestplate","greaves","plates","nuggets")){
+            boolean armor=kind.equals("helmet")||kind.equals("chestplate")||kind.equals("greaves");
             String main=P+"bronze_"+kind;
             var ids=new ArrayList<String>();
             for(String metal:metals.subList(0,armor?4:8))ids.add(P+metal+"_"+kind);
@@ -55,7 +56,7 @@ public final class PlateArmorGameTests {
             check(h,RecipeCatalog.bookChoice(main,"",P+"rope",v->true).equals(main),"Reject cross-group choice");
         }
         RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);
-        for(String kind:List.of("helmet","chestplate","plates","nuggets")){
+        for(String kind:List.of("helmet","chestplate","greaves","plates","nuggets")){
             String main=P+"bronze_"+kind;
             var ids=RecipeCatalog.bookVariants(main);
             var row=RecipeCatalog.bookRow(main,ids.get(1),v->RecipeKnowledge.permits(p,v));
@@ -172,5 +173,91 @@ public final class PlateArmorGameTests {
         be.burn=1000;be.setItem(4,new ItemStack(Items.IRON_INGOT));tick(h,be,200);check(h,be.getItem(9).is(item(P+"iron_plate"))&&be.getItem(9).getCount()==4,"Loose ingot defaults to plates with an owned iron hammer");
         be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.COPPER_INGOT));be.setItem(5,new ItemStack(Minerals.TIN_NUGGET));tick(h,be,240);check(h,be.getItem(9).is(Minerals.BRONZE_INGOT),"Iron hammer never lets plate fallback steal an alloy input");
         be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.GOLD_INGOT));be.setItem(5,new ItemStack(Minerals.COIN_MOLD));tick(h,be,240);check(h,be.getItem(9).is(Minerals.GOLD_COIN)&&be.getItem(9).getCount()==9&&be.getItem(5).getCount()==1,"Gold with a reusable mold still makes nine coins even while iron hammer is owned");h.succeed();
+    }
+    @GameTest public void gemOrderCapacityAndConsumption(GameTestHelper h){
+        var p=player(h);
+        var menu=p.inventoryMenu;
+        var grid=menu.getCraftSlots();
+        var bracelet=new ItemStack(ModItems.GOLD_BRACELET);
+        bracelet.set(DataComponents.CUSTOM_NAME,Component.literal("Band"));
+        grid.setItem(1,new ItemStack(Items.DIAMOND));
+        grid.setItem(4,bracelet);
+        grid.setItem(7,new ItemStack(Items.EMERALD,2));
+        RecipeKnowledge.discover(p);
+        HandCrafting.refresh(p);
+        var three=List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald");
+        check(h,BraceletGems.stones(menu.getResultSlot().getItem()).equals(three),"Preview preserves order and duplicates");
+        String id=P+"bracelet_gems";
+        check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1") && grid.isEmpty(),"Spent exact counts");
+        var partial=menu.getCarried();
+        check(h,BraceletGems.stones(partial).equals(three)&&partial.getHoverName().getString().equals("Band"),"Keep prior components");
+        menu.setCarried(ItemStack.EMPTY);
+        grid.setItem(0,partial);
+        grid.setItem(1,new ItemStack(Items.DIAMOND,2));
+        HandCrafting.refresh(p);
+        check(h,menu.getResultSlot().getItem().isEmpty()&&!HandCrafting.craft(p,id,1,Map.of(),false).startsWith("crafted")
+            &&grid.getItem(1).getCount()==2&&BraceletGems.stones(grid.getItem(0)).equals(three),"No overfill or loss");
+        grid.setItem(1,new ItemStack(Items.DIAMOND));
+        HandCrafting.refresh(p);
+        check(h,HandCrafting.craft(p,id,1,Map.of(),false).equals("crafted:1"),"Fourth stone");
+        var full=menu.getCarried();
+        var lines=new ArrayList<Component>();
+        BraceletGems.tooltip(BraceletGems.stones(full),lines);
+        check(h,BraceletGems.stones(full).equals(List.of("minecraft:diamond","minecraft:emerald","minecraft:emerald","minecraft:diamond"))
+            && lines.size()==2 && lines.stream().allMatch(line->line.getString().endsWith(" x2")),"Group duplicates in first-seen order");
+        menu.setCarried(ItemStack.EMPTY);
+        grid.setItem(0,full);
+        grid.setItem(2,new ItemStack(Items.AMETHYST_SHARD));
+        HandCrafting.refresh(p);
+        check(h,menu.getResultSlot().getItem().isEmpty(),"Full band cannot be reset");
+        h.succeed();
+    }
+
+    @GameTest public void forgeAndEquipGreaves(GameTestHelper h){
+        var p=player(h);
+        var small=facility(h,Facilities.SMALL);
+        check(h,!small.supports(RecipeCatalog.all().get(P+"bronze_greaves")),"Large hearth only");
+        var be=facility(h,Facilities.LARGE);
+        p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));
+        p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+        be.bind(p);
+        for(String metal:List.of("bronze","brass","iron","gold","meteoric_iron")){
+            boolean meteor=metal.equals("meteoric_iron");
+            String key=P+metal+"_greaves";
+            be.clearContent();be.progress=0;be.burn=2000;be.selected=meteor?P+"meteoric_iron/greaves":key;
+            if(meteor){
+                check(h,!RecipeKnowledge.permits(p,be.selected),"Learn meteoric working first");
+                RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);
+            }
+            p.getInventory().clearContent();
+            for(int slot:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
+            check(h,be.plan()!=null && be.plan().crafted()==0,"No output without iron hammer "+metal);
+            p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+            check(h,be.plan()!=null && be.plan().crafted()==1,"Forge "+metal);
+            tick(h,be,be.duration());
+            var result=be.getItem(9).copy();
+            check(h,result.is(item(key))&&be.materials().stream().allMatch(i->be.getItem(i).isEmpty())
+                &&p.getInventory().getItem(0).getDamageValue()==1,"Four inputs and hammer wear "+metal);
+            if(meteor){
+                result=MeteoricFinish.finish(result);
+                check(h,MeteoricFinish.etched(result)&&result.is(item(key)),"Etched greaves");
+            }
+            p.setItemSlot(EquipmentSlot.LEGS,result);
+            p.doTick();
+            double armor=p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+            double expected=switch(metal){case "gold"->.5;case "brass"->2;case "meteoric_iron"->4;default->3;};
+            check(h,armor==expected,"Equipped "+metal+" armor "+armor);
+            check(h,net.minecraft.world.entity.monster.piglin.PiglinAi.isWearingSafeArmor(p)==metal.equals("gold"),"Only gold pacifies");
+            if(metal.equals("gold")){
+                var wolf=net.minecraft.world.entity.EntityTypes.WOLF.create(h.getLevel(),net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                wolf.setPos(p.position().add(0,0,2));
+                p.setInvulnerableTime(0);
+                float before=p.getHealth();
+                p.hurtServer(h.getLevel(),p.damageSources().mobAttack(wolf),10);
+                float dealt=before-p.getHealth();
+                check(h,dealt>9.95F&&dealt<10,"Gold uses the fractional armor point in damage "+dealt);
+            }
+        }
+        h.succeed();
     }
 }

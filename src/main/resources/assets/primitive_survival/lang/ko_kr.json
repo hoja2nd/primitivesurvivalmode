@@ -397,10 +397,13 @@
   "primitive.scent_masking.prey": "도망치는 동물에게는 웅크린 동안만 적용",
   "item.minecraft.quartz": "석영",
   "item.primitive_survival.copper_plate": "구리 판",
+  "item.primitive_survival.bronze_greaves": "청동 각반",
   "item.primitive_survival.bronze_plate": "청동 판",
   "item.primitive_survival.brass_plate": "황동 판",
   "item.primitive_survival.brass_nugget": "황동 조각",
   "item.primitive_survival.iron_plate": "철 판",
+  "primitive.recipe.bracelet_gems": "금 팔찌 보석 장식",
+  "primitive.bracelet.gem": "%s 장식",
   "item.primitive_survival.gold_bracelet": "금 팔찌",
   "item.primitive_survival.gold_plate": "금 판",
   "item.primitive_survival.tin_plate": "주석 판",
@@ -832,5 +835,11 @@
   "primitive.recipe.metal_plate": "금속 판",
   "primitive.recipe.metal_nugget": "금속 조각",
   "primitive.recipe.log_trough": "통나무 급수통",
-  "primitive.function.metal_axe": "금속 도끼"
+  "primitive.function.metal_axe": "금속 도끼",
+  "item.primitive_survival.brass_greaves": "황동 각반",
+  "item.primitive_survival.iron_greaves": "철 각반",
+  "item.primitive_survival.gold_greaves": "금 각반",
+  "item.primitive_survival.meteoric_iron_greaves": "운철 각반",
+  "item.primitive_survival.meteoric_iron_greaves_etched": "무늬 처리 운철 각반",
+  "primitive.recipe.greaves": "각반"
 }

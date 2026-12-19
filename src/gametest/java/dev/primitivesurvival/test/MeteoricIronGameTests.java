@@ -46,11 +46,11 @@ public final class MeteoricIronGameTests {
         check(h,p.getInventory().getItem(0).getDamageValue()==1&&p.getInventory().getItem(1).getDamageValue()==1,"Both live iron tools wear only on successful completion");
         be=fire(h,p,Facilities.SMALL);be.selected=P+"refine";be.setItem(4,new ItemStack(item("")));ticks(h,be,410);check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Small hearth cannot refine meteorites even with both tools");h.succeed();
     }
-    @GameTest public void onlyThreeEquipmentRecipesCraftAndAllMeteoricNamesUseEpicRarity(GameTestHelper h){
-        check(h,MeteoricIron.ITEMS.size()==7,"Original meteoric equipment and two new blade parts registered");for(var it:MeteoricIron.ITEMS.values())check(h,new ItemStack(it).getRarity()==Rarity.EPIC,"Every meteoric item uses enchanted-golden-apple name rarity");
+    @GameTest public void armorRecipesCraftAndAllMeteoricNamesUseEpicRarity(GameTestHelper h){
+        check(h,MeteoricIron.ITEMS.size()==8,"Meteoric items include greaves and both blade parts");for(var it:MeteoricIron.ITEMS.values())check(h,new ItemStack(it).getRarity()==Rarity.EPIC,"Every meteoric item uses enchanted-golden-apple name rarity");
         var repair=new ItemStack(item("knife")).get(DataComponents.REPAIRABLE);check(h,repair.isValidRepairItem(new ItemStack(item("chunk")))&&!repair.isValidRepairItem(new ItemStack(Items.IRON_INGOT)),"Meteoric knife overrides the native iron tool's ordinary repair material");
         var p=player(h);p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
-        for(String kind:List.of("helmet","chestplate")){
+        for(String kind:List.of("helmet","chestplate","greaves")){
             var be=fire(h,p,Facilities.LARGE);be.selected=P+kind;var row=RecipeCatalog.all().get(be.selected);var recipe=RecipeCatalog.resolve(be.selected,row,true);
             for(var cell:RecipeLayout.cells(row,0,recipe.materials()))be.setItem(cell.slot(),new ItemStack(RecipeCatalog.item(row.getAsJsonArray("materials").get(cell.ingredient()).getAsJsonObject().get("item").getAsString()),cell.count()));
             ticks(h,be,row.get("duration").getAsInt());check(h,be.getItem(9).is(item(kind))&&!MeteoricFinish.etched(be.getItem(9)),"Native hearth creates one rough, unetched "+kind);

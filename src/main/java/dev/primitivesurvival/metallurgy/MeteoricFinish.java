@@ -15,7 +15,7 @@ import net.minecraft.world.item.equipment.*;
 
 /** Component-preserving finishing transaction; only successful output delivery spends acid or stone wear. */
 public final class MeteoricFinish {
-    public static boolean gear(ItemStack s){return s.is(dev.primitivesurvival.combat.MetalWeapons.ITEMS.get("meteoric_iron_longsword"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_knife"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_helmet"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_chestplate"));}
+    public static boolean gear(ItemStack s){return s.is(dev.primitivesurvival.combat.MetalWeapons.ITEMS.get("meteoric_iron_longsword"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_knife"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_helmet"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_chestplate"))||s.is(MeteoricIron.ITEMS.get("meteoric_iron_greaves"));}
     public static boolean etched(ItemStack s){return s.getOrDefault(ModComponents.METEORIC_ETCHED,false);}
     public static boolean operation(JsonObject row){return row.has("operation")&&row.get("operation").getAsString().equals("meteor_etch");}
     public static boolean validMaterial(JsonObject row,ItemStack stack){

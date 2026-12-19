@@ -1,4 +1,4 @@
-# 거래 가치 기준표 — 0.31.10
+# 거래 가치 기준표 — 0.31.11
 
 금화1개=가치1. 아래는 개당 기본값이며 부족민·창백한 부족민·떠돌이 상인이 함께 사용한다. 게임 화면에는 물품별 가격을 표시하지 않는다. 일반 부족민과 창백한 부족민의 가격은 귀속 어금니 수에 비례해 정가에 가까워지며 128개부터 매입·판매 모두 100%다.
 
@@ -117,7 +117,7 @@
 
 ## 전체 명시 항목
 
-아이템/태그 261항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
+아이템/태그 266항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
 
 | 물품/범위 | 개당 기본값 | 아이템/태그 ID |
 |---|---:|---|
@@ -245,6 +245,7 @@
 | 뼈 낚시바늘 | 0.1 | `primitive_survival:bone_fishing_hook` |
 | 중간 나뭇가지 | 0.005 | `primitive_survival:branch` |
 | 황동 흉갑 | 6 | `primitive_survival:brass_chestplate` |
+| 황동 각반 | 3 | `primitive_survival:brass_greaves` |
 | 황동 투구 | 3.75 | `primitive_survival:brass_helmet` |
 | 황동 주괴 | 3 | `primitive_survival:brass_ingot` |
 | 황동 조각 | 0.333333 | `primitive_survival:brass_nugget` |
@@ -253,6 +254,7 @@
 | 청동 도끼 머리 | 12 | `primitive_survival:bronze_axe_head` |
 | 청동 흉갑 | 8 | `primitive_survival:bronze_chestplate` |
 | 청동 낚시바늘 | 0.444444 | `primitive_survival:bronze_fishing_hook` |
+| 청동 각반 | 4 | `primitive_survival:bronze_greaves` |
 | 청동 투구 | 5 | `primitive_survival:bronze_helmet` |
 | 청동 주괴 | 4 | `primitive_survival:bronze_ingot` |
 | 투창 (청동 창) | 4 | `primitive_survival:bronze_javelin` |
@@ -284,6 +286,7 @@
 | 금 도끼 | 27 | `primitive_survival:gold_axe` |
 | 금 팔찌 | 8 | `primitive_survival:gold_bracelet` |
 | 금화 | 1 | `primitive_survival:gold_coin` |
+| 금 각반 | 9 | `primitive_survival:gold_greaves` |
 | 금 장검 | 27 | `primitive_survival:gold_longsword` |
 | 금 판 | 2.25 | `primitive_survival:gold_plate` |
 | 금 창 | 9 | `primitive_survival:gold_spear` |
@@ -294,6 +297,7 @@
 | 철 도끼 머리 | 12 | `primitive_survival:iron_axe_head` |
 | 괴련철 | 1 | `primitive_survival:iron_bloom` |
 | 철 낚시바늘 | 0.444444 | `primitive_survival:iron_fishing_hook` |
+| 철 각반 | 4 | `primitive_survival:iron_greaves` |
 | 철망치 | 8 | `primitive_survival:iron_hammer` |
 | 철 망치 머리 | 8 | `primitive_survival:iron_hammer_head` |
 | 투창 (철 창) | 4 | `primitive_survival:iron_javelin` |
@@ -319,6 +323,7 @@
 | 운철 | 1600 | `primitive_survival:meteoric_iron` |
 | 운철 흉갑 | 800 | `primitive_survival:meteoric_iron_chestplate` |
 | 운철 덩어리 | 100 | `primitive_survival:meteoric_iron_chunk` |
+| 운철 각반 | 400 | `primitive_survival:meteoric_iron_greaves` |
 | 운철 투구 | 500 | `primitive_survival:meteoric_iron_helmet` |
 | 운철 단검 | 100 | `primitive_survival:meteoric_iron_knife` |
 | 운철 단검 날 | 100 | `primitive_survival:meteoric_iron_knife_blade` |

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "primitive_survival:gold_bracelet"
+    "primitive_survival:gold_bracelet",
+    "primitive_survival:gold_greaves"
   ]
 }

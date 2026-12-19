@@ -5,6 +5,8 @@ foreach($candidate in @($env:PRIMITIVE_PYTHON,(Join-Path $env:USERPROFILE '.cach
     if(-not $candidate){continue}
     $python=Get-Command $candidate -ErrorAction SilentlyContinue
     if(-not $python){continue}
+    & $python.Source -X utf8 "$PSScriptRoot/pixel_art/greaves.py" --check
+    if($LASTEXITCODE -ne 0){throw 'Greaves equipment pixels differ from the authored grid.'}
     & $python.Source -X utf8 "$PSScriptRoot/pixel_art/gold_bracelet.py" --check
     if($LASTEXITCODE -ne 0){throw 'Bracelet slot or equipment pixels differ from the authored grid.'}
     & $python.Source -X utf8 "$PSScriptRoot/Build-MolarArt2812.py" --check

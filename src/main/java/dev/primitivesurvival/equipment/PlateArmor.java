@@ -8,6 +8,7 @@ import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.TagKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.*;
 
@@ -36,10 +37,34 @@ public final class PlateArmor {
                     row.get("enchantability").getAsInt(),SoundEvents.ARMOR_EQUIP_IRON,row.get("toughness").getAsFloat(),row.get("knockback_resistance").getAsFloat(),
                     TagKey.create(Registries.ITEM,Identifier.parse("primitive_survival:repairs_"+metal+"_armor")),
                     ResourceKey.create(EquipmentAssets.ROOT_ID,Identifier.parse("primitive_survival:"+metal)));
+                add(metal+"_greaves",greaves(metal,material,row));
                 add(metal+"_helmet",new Item.Properties().humanoidArmor(material,ArmorType.HELMET));
                 add(metal+"_chestplate",new Item.Properties().humanoidArmor(material,ArmorType.CHESTPLATE));
             }
+            var nativeStats=data.getAsJsonObject("native_upper_armor_defense");
+            add("iron_greaves",greaves("iron",ArmorMaterials.IRON,nativeStats.getAsJsonObject("iron")));
+            add("gold_greaves",greaves("gold",ArmorMaterials.GOLD,nativeStats.getAsJsonObject("gold")));
         }catch(java.io.IOException e){throw new IllegalStateException("Cannot load plate armor material data",e);}
+    }
+    public static boolean isGreaves(ItemStack stack) {
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("primitive_survival") && id.getPath().endsWith("_greaves");
+    }
+
+    public static Item.Properties greaves(String metal, ArmorMaterial base, JsonObject stats) {
+        int helmet=stats.get(stats.has("helmet_defense")?"helmet_defense":"helmet").getAsInt();
+        var material=new ArmorMaterial(base.durability(),Map.of(ArmorType.LEGGINGS,Math.max(1,helmet-1)),
+            base.enchantmentValue(),base.equipSound(),stats.get("toughness").getAsFloat(),
+            stats.get("knockback_resistance").getAsFloat(),base.repairIngredient(),
+            ResourceKey.create(EquipmentAssets.ROOT_ID,Identifier.parse("primitive_survival:"+metal+"_greaves")));
+        var properties=new Item.Properties().humanoidArmor(material,ArmorType.LEGGINGS);
+        if (helmet==1) {
+            var attrs=material.createAttributes(ArmorType.LEGGINGS);
+            var armor=attrs.modifiers().stream().filter(e->e.attribute().equals(Attributes.ARMOR)).findFirst().orElseThrow();
+            properties.attributes(attrs.withModifierAdded(Attributes.ARMOR,
+                new AttributeModifier(armor.modifier().id(),.5,AttributeModifier.Operation.ADD_VALUE),armor.slot()));
+        }
+        return properties;
     }
     private PlateArmor(){}
 }

@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid_leggings": [
+      {
+        "texture": "primitive_survival:iron_greaves"
+      }
+    ]
+  }
+}

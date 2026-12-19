@@ -1,0 +1,34 @@
+{
+  "station": "hand",
+  "category": "technology",
+  "operation": "bracelet_gems",
+  "recipe_label": "primitive.recipe.bracelet_gems",
+  "shapeless": true,
+  "materials": [
+    {
+      "item": "primitive_survival:gold_bracelet",
+      "count": 1
+    },
+    {
+      "items": [
+        "primitive_survival:rough_ruby",
+        "primitive_survival:rough_sapphire",
+        "primitive_survival:rough_garnet",
+        "primitive_survival:rough_opal",
+        "minecraft:diamond",
+        "minecraft:emerald",
+        "minecraft:lapis_lazuli",
+        "minecraft:quartz",
+        "minecraft:amethyst_shard"
+      ],
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "primitive_survival:gold_bracelet",
+    "count": 1
+  }
+}

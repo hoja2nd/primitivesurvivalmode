@@ -397,10 +397,13 @@
   "primitive.scent_masking.prey": "Fleeing animals: only while crouching",
   "item.minecraft.quartz": "Quartz",
   "item.primitive_survival.copper_plate": "Copper Plate",
+  "item.primitive_survival.bronze_greaves": "Bronze Greaves",
   "item.primitive_survival.bronze_plate": "Bronze Plate",
   "item.primitive_survival.brass_plate": "Brass Plate",
   "item.primitive_survival.brass_nugget": "Brass Nugget",
   "item.primitive_survival.iron_plate": "Iron Plate",
+  "primitive.recipe.bracelet_gems": "Set Bracelet Gems",
+  "primitive.bracelet.gem": "%s setting",
   "item.primitive_survival.gold_bracelet": "Gold Bracelet",
   "item.primitive_survival.gold_plate": "Gold Plate",
   "item.primitive_survival.tin_plate": "Tin Plate",
@@ -832,5 +835,11 @@
   "primitive.recipe.metal_plate": "Metal Plate",
   "primitive.recipe.metal_nugget": "Metal Nugget",
   "primitive.recipe.log_trough": "Log Trough",
-  "primitive.function.metal_axe": "Metal Axe"
+  "primitive.function.metal_axe": "Metal Axe",
+  "item.primitive_survival.brass_greaves": "Brass Greaves",
+  "item.primitive_survival.iron_greaves": "Iron Greaves",
+  "item.primitive_survival.gold_greaves": "Gold Greaves",
+  "item.primitive_survival.meteoric_iron_greaves": "Meteoric Iron Greaves",
+  "item.primitive_survival.meteoric_iron_greaves_etched": "Etched Meteoric Iron Greaves",
+  "primitive.recipe.greaves": "Greaves"
 }

@@ -17,6 +17,7 @@ public abstract class HelmetHornLayerMixin {
     @Inject(method="submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FF)V",at=@At("RETURN"))
     private void primitive$horns(PoseStack pose,SubmitNodeCollector collector,int light,HumanoidRenderState state,float yaw,float pitch,CallbackInfo ci){
         var armor=getArmorModel(state,EquipmentSlot.HEAD);
+        dev.primitivesurvival.client.BraceletGemLayer.submit(pose,collector,light,state);
         HelmetHornModels.submit(pose,collector,light,state,armor);
         TrophyFurModels.submit(pose,collector,light,state,armor);
     }

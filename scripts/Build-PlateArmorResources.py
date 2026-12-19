@@ -66,7 +66,7 @@ def main():
             lang['item.minecraft.'+('golden' if m=='gold' else m)+'_chestplate']=(METALS[m]+' 흉갑') if locale=='ko_kr' else m.title()+' Cuirass'
         for role in ['iron_axe','iron_hammer']:lang['primitive.function.'+role]=('철 도끼' if role=='iron_axe' else '철 망치') if locale=='ko_kr' else role.replace('_',' ').title()
         write(path,lang)
-    path=DATA/'creative/order.json';catalog=json.loads(path.read_text(encoding='utf-8'));catalog['groups']['metal_plates_and_armor']=['primitive_survival:'+n for n in custom]+['minecraft:'+m+'_'+k for m in ['iron','golden'] for k in ['helmet','chestplate']]+['primitive_survival:gold_bracelet'];write(path,catalog)
+    path=DATA/'creative/order.json';catalog=json.loads(path.read_text(encoding='utf-8'));catalog['groups']['metal_plates_and_armor']=['primitive_survival:'+n for n in custom]+['minecraft:'+m+'_'+k for m in ['iron','golden'] for k in ['helmet','chestplate']]+['primitive_survival:gold_bracelet','primitive_survival:bronze_greaves','primitive_survival:brass_greaves','primitive_survival:iron_greaves','primitive_survival:gold_greaves'];write(path,catalog)
     path=DATA/'recipe_book/order.json';book=json.loads(path.read_text(encoding='utf-8'));group=next(g for g in book['groups'] if g['name']=='metalworking_and_iron_equipment');group['recipes']+= [r for r in order if r not in group['recipes']];write(path,book)
-    print('Plate armor resources: 9 ingot fractures, 9 plate forgings, 8 helmet/chest recipes; no leggings/boots')
+    print('Plate armor resources: 9 ingot fractures, 9 plate forgings, 8 helmet/chest recipes; greaves and bracelet in equipment group')
 if __name__=='__main__':main()

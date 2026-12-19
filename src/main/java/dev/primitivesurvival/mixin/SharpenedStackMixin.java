@@ -29,13 +29,15 @@ public abstract class SharpenedStackMixin {
         var stack = (ItemStack) (Object) this;
         if (stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).hideTooltip()) return;
         boolean bread = stack.has(dev.primitivesurvival.ModComponents.BREAD);
+        var stones = dev.primitivesurvival.equipment.BraceletGems.stones(stack);
         var horns = HelmetHorns.kind(stack);
         var hide = dev.primitivesurvival.equipment.TrophyFurs.hide(stack);
         int tackle = FishingTackle.on(stack);
         int edge = Sharpening.remaining(stack);
-        if (!bread && horns.isEmpty() && hide.isEmpty() && tackle == 0 && edge == 0) return;
+        if (!bread && stones.isEmpty() && horns.isEmpty() && hide.isEmpty() && tackle == 0 && edge == 0) return;
         var lines = new ArrayList<>(ci.getReturnValue());
         if (bread) dev.primitivesurvival.food.Bread.tooltip(stack, lines::add);
+        if (!stones.isEmpty()) dev.primitivesurvival.equipment.BraceletGems.tooltip(stones,lines);
         if (!horns.isEmpty()) lines.add(Component.translatable("primitive.helmet_horns." + horns).withColor(0xC8B58A));
         if (!hide.isEmpty()) lines.add(Component.translatable("primitive.helmet_hide." + hide).withColor(0xC8B58A));
         if (FishingTackle.has(tackle, FishingTackle.FLOAT)) lines.add(Component.translatable("item.primitive_survival.fishing_float").withColor(0xC8B58A));
