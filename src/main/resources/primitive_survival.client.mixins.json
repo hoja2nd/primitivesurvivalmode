@@ -43,6 +43,7 @@
     "PanningArmMixin",
     "SharpenedBarMixin",
     "MeteoricArmorGlintMixin",
+    "MeteoricItemGlintMixin",
     "MeteoricGlintDrawMixin",
     "MeteoricIrisGlintMixin",
     "QuartzIrisMaterialMixin",

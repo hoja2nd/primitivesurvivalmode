@@ -346,7 +346,30 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     c.waitTicks(1);
                 }
                 c.takeScreenshot("bracelet-pixels-"+count);
-                if(count==4){c.waitTicks(8);c.takeScreenshot("bracelet-glint");}
+                if(count==4){
+                    c.waitTicks(8);
+                    c.takeScreenshot("bracelet-glint");
+                    c.runOnClient(mc->{
+                        var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                        var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
+                        band.set(ModComponents.BRACELET_GEMS,List.of(P+"rough_ruby",P+"rough_garnet",P+"rough_ruby",P+"rough_garnet"));
+                        model.setItemSlot(EquipmentSlot.FEET,band);
+                    });
+                    c.waitTicks(6);
+                    c.takeScreenshot("bracelet-ruby-garnet");
+                    c.waitTicks(8);
+                    c.takeScreenshot("bracelet-ruby-garnet-glint");
+                    c.runOnClient(mc->{
+                        var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                        var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
+                        band.set(ModComponents.BRACELET_GEMS,Collections.nCopies(4,"minecraft:quartz"));
+                        model.setItemSlot(EquipmentSlot.FEET,band);
+                    });
+                    c.waitTicks(6);
+                    c.takeScreenshot("bracelet-quartz");
+                    c.waitTicks(8);
+                    c.takeScreenshot("bracelet-quartz-glint");
+                }
             }
             c.runOnClient(mc->{
                 mc.level.removeEntity(900322,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);

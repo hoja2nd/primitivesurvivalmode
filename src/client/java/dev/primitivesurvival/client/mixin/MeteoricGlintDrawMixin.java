@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Scope the optional Iris binding override to the actual submitted etched armor draw, never other entities. */
+/** Scope the optional Iris binding override to etched gear and bracelet stones. */
 @Mixin(PreparedRenderType.class)
 public abstract class MeteoricGlintDrawMixin {
     @WrapMethod(method="draw")

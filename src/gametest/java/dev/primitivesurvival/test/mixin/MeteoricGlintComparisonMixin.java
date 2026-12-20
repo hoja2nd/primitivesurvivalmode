@@ -11,6 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Test-only before/after selection: never packaged in the production mod. */
 @Mixin(MeteoricArmorGlint.class)
 public abstract class MeteoricGlintComparisonMixin {
+    @Inject(method="enhancedName",at=@At("RETURN"))
+    private static void primitive$softItem(String name,CallbackInfoReturnable<Boolean> ci){
+        if(ci.getReturnValue() && name.startsWith("primitive_meteoric_item_"))MeteoricGlintClientTest.itemDraws++;
+    }
     @Inject(method="fused",at=@At("HEAD"),cancellable=true)
     private static void primitive$nativeComparison(Identifier texture,CallbackInfoReturnable<RenderType> ci){
         if(MeteoricGlintClientTest.nativeComparison){MeteoricGlintClientTest.nativeCalls++;ci.setReturnValue(RenderTypes.armorCutoutNoCullGlint(texture));}else MeteoricGlintClientTest.enhancedCalls++;

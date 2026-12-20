@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.util.ARGB;
 
 /** Fill one face at a time in wearer-relative order. Each stone uses one quad on the moving wrist. */
 public final class BraceletGemLayer {
@@ -42,7 +43,7 @@ public final class BraceletGemLayer {
         return switch (id) {
             case "primitive_survival:rough_ruby" -> 0xffff365a;
             case "primitive_survival:rough_sapphire" -> 0xff4072ff;
-            case "primitive_survival:rough_garnet" -> 0xffad183d;
+            case "primitive_survival:rough_garnet" -> 0xff7e0e2a;
             case "primitive_survival:rough_opal" -> 0xffa5ffef;
             case "minecraft:diamond" -> 0xff4dedff;
             case "minecraft:emerald" -> 0xff35ee74;
@@ -65,14 +66,24 @@ public final class BraceletGemLayer {
         // Render only the occupied quads with the same moving foil as etched armor.
         var layer=MeteoricArmorGlint.fused(INLAY);
         for(int i=0;i<gems.size();i++){
-            int color=tint(gems.get(i));
+            String stone=gems.get(i);
+            int color=tint(stone);
             if(color==0)continue;
             int face=i/4, column=i%4;
+            int shade=column;
+            if(stone.equals("minecraft:quartz")){
+                // Quartz keeps its warm tint but narrows the shadow range from 255/152/204/234 to 255/204/219/234.
+                if(column==1)shade=2;
+                if(column==2){
+                    shade=0;
+                    color=ARGB.scaleRGB(color,219f/255f);
+                }
+            }
             pose.pushPose();
             pose.rotateDegrees(Axis.YP,YAW[face]);
             // Four adjacent pixels in the center row, just above the metal surface.
             pose.translate((column-1.5f)/16f,0,-2.035f/16f);
-            collector.submitModelPart(STONES[column],pose,layer,light,OverlayTexture.NO_OVERLAY,
+            collector.submitModelPart(STONES[shade],pose,layer,light,OverlayTexture.NO_OVERLAY,
                 null,color,state.outlineColor);
             pose.popPose();
         }

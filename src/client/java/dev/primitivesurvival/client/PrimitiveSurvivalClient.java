@@ -36,6 +36,8 @@ public final class PrimitiveSurvivalClient implements ClientModInitializer {
     }
 
     @Override public void onInitializeClient() {
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(client->
+            client.getTextureManager().registerAndLoad(MeteoricArmorGlint.SOFT_GLINT,new MeteoricArmorGlint.SoftGlintTexture()));
         TabletScreens.initialize();
         PaintingClient.initialize();
         PaintPalettePresentation.initialize();
