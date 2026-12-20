@@ -9,13 +9,14 @@ import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Scope the optional Iris binding override to etched gear and bracelet stones. */
+/** Scope the optional Iris binding override to etched gear and gems. */
 @Mixin(PreparedRenderType.class)
 public abstract class MeteoricGlintDrawMixin {
     @WrapMethod(method="draw")
     private void primitive$foilScope(StagedVertexBuffer.ExecuteInfo info,RenderPass pass,RenderPipeline pipeline,Operation<Void> original){
-        if(!MeteoricArmorGlint.enhancedName(((PreparedRenderType)(Object)this).name())){original.call(info,pass,pipeline);return;}
-        boolean previous=MeteoricArmorGlint.drawing();MeteoricArmorGlint.drawing(true);
+        var sampler=MeteoricArmorGlint.samplerFor(((PreparedRenderType)(Object)this).name());
+        if(sampler==null){original.call(info,pass,pipeline);return;}
+        var previous=MeteoricArmorGlint.drawing();MeteoricArmorGlint.drawing(sampler);
         try{original.call(info,pass,pipeline);}finally{MeteoricArmorGlint.drawing(previous);}
     }
 }

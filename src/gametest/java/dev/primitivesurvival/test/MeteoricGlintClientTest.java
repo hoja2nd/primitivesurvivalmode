@@ -29,13 +29,17 @@ import net.minecraft.world.level.block.Blocks;
 /** Actual armor shader/trim passes, before/after imagery, edge bar alignment, reload and disk reopen. */
 public final class MeteoricGlintClientTest implements FabricClientGameTest {
     public static volatile boolean nativeComparison;
-    public static volatile int nativeCalls,enhancedCalls,trimCalls,itemDraws;
+    public static volatile int nativeCalls,enhancedCalls,trimCalls,itemDraws,gemDraws,inlayDraws;
     private static void check(boolean yes,String why){if(!yes)throw new AssertionError(why);}
     private static Object call(Object target,String method,Object...args){try{for(var m:(target instanceof Class<?> c?c:target.getClass()).getMethods())if(m.getName().equals(method)&&m.getParameterCount()==args.length)return m.invoke(target instanceof Class<?>?null:target,args);throw new NoSuchMethodException(method);}catch(ReflectiveOperationException e){throw new AssertionError(e);}}
     private static Object iris(){try{return call(Class.forName("net.irisshaders.iris.api.v0.IrisApi"),"getInstance");}catch(ClassNotFoundException e){throw new AssertionError(e);}}
     private static boolean hasIris(){try{Class.forName("net.irisshaders.iris.api.v0.IrisApi");return true;}catch(ClassNotFoundException e){return false;}}
     private static void verifySoftFoil(net.minecraft.client.Minecraft mc){
-        var texture=mc.getTextureManager().getTexture(MeteoricArmorGlint.SOFT_GLINT);
+        verifyFoil(mc,MeteoricArmorGlint.SOFT_GLINT,.65);
+        verifyFoil(mc,MeteoricArmorGlint.GEM_GLINT,.45);
+    }
+    private static void verifyFoil(net.minecraft.client.Minecraft mc,Identifier id,double scale){
+        var texture=mc.getTextureManager().getTexture(id);
         check(texture instanceof MeteoricArmorGlint.SoftGlintTexture,"Dedicated reloadable sampler");
         try(var base=net.minecraft.client.renderer.texture.TextureContents.load(mc.getResourceManager(),
                 net.minecraft.client.renderer.feature.ItemFeatureRenderer.ENCHANTED_GLINT_ITEM);
@@ -48,14 +52,14 @@ public final class MeteoricGlintClientTest implements FabricClientGameTest {
                 check((a[i]>>>24)==(b[i]>>>24),"Glint alpha preserved");
                 for(int bit=0;bit<=16;bit+=8){
                     int source=(a[i]>>>bit)&255, reduced=(b[i]>>>bit)&255;
-                    check(Math.abs(source*.65-reduced)<=1,"Scaled glint channel");
+                    check(Math.abs(source*scale-reduced)<=1,"Scaled glint channel");
                     full+=source*source;
                     dim+=reduced*reduced;
                 }
             }
             double ratio=dim/(double)full;
-            check(ratio>.4 && ratio<.44,"Soft foil contribution "+ratio);
-            PrimitiveSurvival.LOGGER.info("SOFT325_OK pixels={} squaredRgbRatio={}",a.length,ratio);
+            check(Math.abs(ratio-scale*scale)<.01,"Soft foil contribution "+ratio);
+            PrimitiveSurvival.LOGGER.info("SOFT326_OK sampler={} pixels={} squaredRgbRatio={}",id,a.length,ratio);
         }catch(java.io.IOException e){throw new AssertionError(e);}
     }
     private static void armor(ServerPlayer p,boolean foil,boolean trim){
@@ -80,6 +84,18 @@ public final class MeteoricGlintClientTest implements FabricClientGameTest {
                 for(int i=0;i<4;i++){var sharp=Sharpening.finish(new ItemStack(MetalWeapons.ITEMS.get("iron_longsword")));if(i>0)sharp.hurtAndBreak(i==1?13:i==2?24:25,p.level(),p,ignored->{});p.getInventory().setItem(i,sharp);}var stone=new ItemStack(Minerals.WHETSTONE);stone.set(ModComponents.POLISH_WEAR,1024);p.getInventory().setItem(4,stone);
                 p.getInventory().setItem(5,MeteoricFinish.finish(new ItemStack(MetalWeapons.ITEMS.get("meteoric_iron_longsword"))));
                 p.getInventory().setItem(6,MeteoricFinish.finish(new ItemStack(MeteoricIron.ITEMS.get("meteoric_iron_knife"))));
+                p.getInventory().setItem(7,new ItemStack(Items.DIAMOND));
+                p.getInventory().setItem(8,new ItemStack(Minerals.ROUGH_RUBY));
+                var gems=List.of(Items.DIAMOND,Items.EMERALD,Items.AMETHYST_SHARD,Items.QUARTZ,
+                    Minerals.ROUGH_OPAL,Minerals.ROUGH_RUBY,Minerals.ROUGH_SAPPHIRE,Minerals.ROUGH_GARNET,Items.LAPIS_LAZULI);
+                for(int i=0;i<gems.size();i++){
+                    var gem=new ItemStack(gems.get(i));
+                    check(gem.hasFoil()==(i<7),"Existing gem foil flags");
+                    p.getInventory().setItem(i+9,gem);
+                }
+                var bracelet=new ItemStack(ModItems.GOLD_BRACELET);
+                bracelet.set(ModComponents.BRACELET_GEMS,Collections.nCopies(16,"minecraft:diamond"));
+                p.setItemSlot(EquipmentSlot.FEET,bracelet);
                 p.inventoryMenu.broadcastChanges();
             });c.runOnClient(mc->{mc.options.fov().set(35);mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);});c.getInput().lookAt(0,0);c.waitTicks(24);
             c.runOnClient(mc->{verifySoftFoil(mc);var stack=mc.player.getItemBySlot(EquipmentSlot.CHEST);check(MeteoricArmorGlint.applies(stack.get(DataComponents.EQUIPPABLE).assetId().orElseThrow(),stack),"Etched native synchronized equipment selects soft foil");var type=MeteoricArmorGlint.fused(Identifier.parse("primitive_survival:textures/entity/equipment/humanoid/meteoric_iron_etched.png"));check(type.pipeline()==RenderPipelines.ARMOR_CUTOUT_NO_CULL_GLINT,"The exact native fused armor shader preserves alpha and Iris support");});
@@ -93,6 +109,12 @@ public final class MeteoricGlintClientTest implements FabricClientGameTest {
                 c.waitTicks(15);
                 c.runOnClient(mc->check(MeteoricFinish.etched(mc.player.getMainHandItem()),"Etched sword in hand"));
                 c.takeScreenshot("etched-held-shader-"+shader);
+                for(int slot:new int[]{7,8}){
+                    c.runOnClient(mc->mc.player.getInventory().setSelectedSlot(slot));
+                    c.waitTicks(12);
+                    c.takeScreenshot((slot==7?"diamond":"ruby")+"-held-shader-"+shader);
+                }
+                c.runOnClient(mc->mc.player.getInventory().setSelectedSlot(5));
                 c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
                 c.getInput().lookAt(0,11);
                 c.waitTicks(8);
@@ -106,10 +128,12 @@ public final class MeteoricGlintClientTest implements FabricClientGameTest {
                 c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));c.waitTicks(6);c.takeScreenshot("back-enhanced-shader-"+shader);c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
                 server.accept(p->armor(p,true,true));c.waitTicks(10);c.takeScreenshot("native-trim-enhanced-glint-shader-"+shader);server.accept(p->armor(p,true,false));
             }
-            c.runOnClient(mc->{check(nativeCalls>10&&enhancedCalls>10&&trimCalls>0,"Actual worn native, enhanced fused and trimmed glint passes all executed");check(!MeteoricArmorGlint.drawing(),"The draw-local Iris binding never leaks into later equipment");nativeComparison=false;});
+            c.runOnClient(mc->{check(nativeCalls>10&&enhancedCalls>10&&trimCalls>0,"Actual worn native, enhanced fused and trimmed glint passes all executed");check(MeteoricArmorGlint.drawing()==null,"The draw-local Iris binding never leaks into later equipment");nativeComparison=false;});
             barSnapshot(c,"edge-right-full-partial-last-expired");server.accept(p->{for(int i=0;i<3;i++){var stack=p.getInventory().getItem(i);stack.hurtAndBreak(1,p.level(),p,ignored->{});}p.inventoryMenu.broadcastChanges();});c.waitTicks(5);barSnapshot(c,"edge-right-after-one-native-wear");
             var future=new java.util.concurrent.atomic.AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->future.set(mc.reloadResourcePacks()));c.waitFor(mc->future.get().isDone()&&mc.gui.overlay()==null);c.waitTicks(10);c.takeScreenshot("etched-worn-glint-after-resource-reload");
-            c.runOnClient(mc->{verifySoftFoil(mc);check(itemDraws>0,"Soft etched weapon draw");});
+            c.runOnClient(mc->{verifySoftFoil(mc);check(itemDraws>0,"Soft etched weapon draw");
+                check(gemDraws>0 && inlayDraws>0,"Both item and wrist gem draws");
+                PrimitiveSurvival.LOGGER.info("GEM326_OK items={} wrist={}",gemDraws,inlayDraws);});
             server.accept(p->{for(var slot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS))check(MeteoricFinish.etched(p.getItemBySlot(slot))&&p.getItemBySlot(slot).hasFoil()&&p.getItemBySlot(slot).getDamageValue()==7,"Rendering preserves both native gear states and exact damage");});save=world.getWorldSave();
         }
         try(var world=save.open()){c.waitTicks(12);world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();check(MeteoricFinish.etched(p.getItemBySlot(EquipmentSlot.CHEST))&&p.getItemBySlot(EquipmentSlot.CHEST).hasFoil()&&p.getItemBySlot(EquipmentSlot.CHEST).getDamageValue()==7,"Actual player.dat retains processed foil armor and damage");check(Sharpening.remaining(p.getInventory().getItem(0))==24&&Sharpening.remaining(p.getInventory().getItem(2))==0,"Disk reopen retains blue edge wear/expiry");});c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));c.waitTicks(8);c.takeScreenshot("etched-worn-glint-after-disk-reopen");}

@@ -359,16 +359,18 @@ public final class Book318ClientTest implements FabricClientGameTest {
                     c.takeScreenshot("bracelet-ruby-garnet");
                     c.waitTicks(8);
                     c.takeScreenshot("bracelet-ruby-garnet-glint");
-                    c.runOnClient(mc->{
-                        var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
-                        var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
-                        band.set(ModComponents.BRACELET_GEMS,Collections.nCopies(4,"minecraft:quartz"));
-                        model.setItemSlot(EquipmentSlot.FEET,band);
-                    });
-                    c.waitTicks(6);
-                    c.takeScreenshot("bracelet-quartz");
-                    c.waitTicks(8);
-                    c.takeScreenshot("bracelet-quartz-glint");
+                    for(String gem:List.of("quartz","diamond")){
+                        c.runOnClient(mc->{
+                            var model=(net.minecraft.client.player.RemotePlayer)mc.level.getEntity(900322);
+                            var band=mc.player.getItemBySlot(EquipmentSlot.FEET).copy();
+                            band.set(ModComponents.BRACELET_GEMS,Collections.nCopies(4,"minecraft:"+gem));
+                            model.setItemSlot(EquipmentSlot.FEET,band);
+                        });
+                        c.waitTicks(6);
+                        c.takeScreenshot("bracelet-"+gem);
+                        c.waitTicks(8);
+                        c.takeScreenshot("bracelet-"+gem+"-glint");
+                    }
                 }
             }
             c.runOnClient(mc->{

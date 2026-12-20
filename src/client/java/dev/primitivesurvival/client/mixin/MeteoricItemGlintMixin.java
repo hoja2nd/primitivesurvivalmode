@@ -11,13 +11,27 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(MaterialInfo.class)
 abstract class MeteoricItemGlintMixin {
     @ModifyReturnValue(method="of",at=@At("RETURN"))
-    private static MaterialInfo primitive$etchedItem(MaterialInfo material){
+    private static MaterialInfo primitive$softFoil(MaterialInfo material){
         var sprite=material.sprite();
         var id=sprite.contents().name();
-        if(!sprite.atlasLocation().equals(TextureAtlas.LOCATION_ITEMS) || !id.getNamespace().equals("primitive_survival")
-                || !id.getPath().startsWith("item/meteoric_iron_") || !id.getPath().endsWith("_etched"))return material;
+        if(!sprite.atlasLocation().equals(TextureAtlas.LOCATION_ITEMS))return material;
+        boolean gem=switch(id.getNamespace()){
+            case "minecraft" -> switch(id.getPath()){
+                case "item/diamond","item/emerald","item/amethyst_shard","item/quartz" -> true;
+                default -> false;
+            };
+            case "primitive_survival" -> switch(id.getPath()){
+                case "item/rough_opal","item/opal","item/rough_ruby","item/ruby","item/rough_sapphire","item/sapphire" -> true;
+                default -> false;
+            };
+            default -> false;
+        };
+        boolean etched=id.getNamespace().equals("primitive_survival")
+            && id.getPath().startsWith("item/meteoric_iron_") && id.getPath().endsWith("_etched");
+        if(!gem && !etched)return material;
+        boolean translucent=material.layer().translucent();
         return new MaterialInfo(sprite,material.layer(),material.itemRenderType(),
-            MeteoricArmorGlint.item(material.layer().translucent()),material.itemGlintSpecialRenderType(),
+            gem?MeteoricArmorGlint.gem(translucent):MeteoricArmorGlint.item(translucent),material.itemGlintSpecialRenderType(),
             material.tintIndex(),material.shadeDirectionOverride(),material.lightEmission());
     }
 }
