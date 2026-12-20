@@ -39,13 +39,16 @@ public final class BraceletGemLayer {
             root.getChild("pixel2"),root.getChild("pixel3")};
     }
 
-    private static int tint(String id) {
+    // Keep the common inlay shading, with a white highlight and cooler shadows.
+    private static final int[] DIAMOND_TINTS = {0xffffffff, 0xffe5f5ff, 0xffeff9ff, 0xfff7fcff};
+
+    private static int tint(String id, int column) {
         return switch (id) {
             case "primitive_survival:rough_ruby" -> 0xffff365a;
             case "primitive_survival:rough_sapphire" -> 0xff4072ff;
             case "primitive_survival:rough_garnet" -> 0xff7e0e2a;
             case "primitive_survival:rough_opal" -> 0xffa5ffef;
-            case "minecraft:diamond" -> 0xffffffff;
+            case "minecraft:diamond" -> DIAMOND_TINTS[column];
             case "minecraft:emerald" -> 0xff35ee74;
             case "minecraft:lapis_lazuli" -> 0xff304bb5;
             case "minecraft:amethyst_shard" -> 0xffca8bff;
@@ -67,11 +70,10 @@ public final class BraceletGemLayer {
         var layer=MeteoricArmorGlint.fused(INLAY);
         for(int i=0;i<gems.size();i++){
             String stone=gems.get(i);
-            int color=tint(stone);
-            if(color==0)continue;
             int face=i/4, column=i%4;
-            // The first inlay texel is pure white. Diamonds never use the darker column shades.
-            int shade=stone.equals("minecraft:diamond") ? 0 : column;
+            int color=tint(stone,column);
+            if(color==0)continue;
+            int shade=column;
             if(stone.equals("minecraft:quartz")){
                 // Quartz keeps its warm tint but narrows the shadow range from 255/152/204/234 to 255/204/219/234.
                 if(column==1)shade=2;
