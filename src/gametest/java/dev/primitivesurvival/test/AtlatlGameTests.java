@@ -32,13 +32,13 @@ public final class AtlatlGameTests {
         return h.getLevel().getEntitiesOfClass(JavelinEntity.class,p.getBoundingBox().inflate(2)).stream()
             .filter(e->Objects.equals(e.getPickupItemStackOrigin().get(ModComponents.JAVELIN_TOKEN),launcher.get(ModComponents.JAVELIN_TOKEN))).findFirst().orElseThrow();
     }
-    @GameTest public void atlatlNeedsKnifeAndFiveRecipesConsumeThreeFeathers(GameTestHelper h){
+    @GameTest public void atlatlNeedsKnifeAndSevenRecipesConsumeThreeFeathers(GameTestHelper h){
         var p=player(h);p.getInventory().setItem(0,new ItemStack(ModItems.THICK_BRANCH));
         HandCrafting.select(p,"primitive_survival:atlatl");check(h,!HandCrafting.craft(p,"primitive_survival:atlatl",1,Map.of()).startsWith("crafted"),"Carving requires a knife");
         p.getInventory().setItem(1,new ItemStack(ModItems.IRON_KNIFE));HandCrafting.select(p,"primitive_survival:atlatl");
         check(h,HandCrafting.craft(p,"primitive_survival:atlatl",1,Map.of()).equals("crafted:1"),"Knife and one thick branch make one atlatl");
         check(h,p.getInventory().getItem(1).getDamageValue()==1,"Knife wears once");
-        check(h,Javelins.ITEMS.keySet().equals(Set.of("wooden","fire_hardened","stone","obsidian","iron","bronze")),"Only the five requested spear types are supported");
+        check(h,Javelins.ITEMS.keySet().equals(Set.of("wooden","fire_hardened","stone","obsidian","iron","netherite","bronze")),"All seven spear types are supported");
         for(var entry:Javelins.ITEMS.entrySet()){
             var q=player(h);var bag=MaterialPouch.get(q);var spear=new ItemStack(entry.getValue().spear());spear.setDamageValue(2);
             spear.set(DataComponents.CUSTOM_NAME,Component.literal("My spear"));spear.set(ModComponents.RESIN_COATED,true);
@@ -131,7 +131,7 @@ public final class AtlatlGameTests {
     @GameTest(maxTicks=160) public void allFullyChargedJavelinsDealFourTimesDamageAtLowAndHighVelocity(GameTestHelper h){
         var p=player(h);var currentCow=new AtomicReference<LivingEntity>();var currentProjectile=new AtomicReference<JavelinEntity>();
         var currentLauncher=new AtomicReference<ItemStack>();var sequence=h.startSequence();
-        String[] kinds={"wooden","fire_hardened","stone","obsidian","iron","bronze"};float[] expected={12,16,20,32,28,24};
+        String[] kinds={"wooden","fire_hardened","stone","obsidian","iron","netherite","bronze"};float[] expected={12,16,20,32,28,24,24};
         for(int index=0;index<kinds.length;index++)for(float speed:new float[]{.4F,3F}){
             String kind=kinds[index];float damage=expected[index];
             sequence.thenExecute(()->{
@@ -178,7 +178,7 @@ public final class AtlatlGameTests {
         check(h,!launcher.getItem().releaseUsing(launcher,h.getLevel(),p,71980)&&!Javelins.payload(launcher).isEmpty(),"Near-broken spears follow native trident refusal without disappearing or duplicating");h.succeed();
     }
     @GameTest public void javelinTooltipUsesExactFourTimesMaximumDamage(GameTestHelper h){
-        float[] values={12,16,20,32,28,24};int i=0;
+        float[] values={12,16,20,32,28,24,24};int i=0;
         for(var item:Javelins.ITEMS.values()){
             var launcher=new ItemStack(item);float damage=JavelinItem.impactDamage(launcher);
             check(h,damage==values[i++]&&damage==CombatRules.damage(Javelins.payload(launcher))*4,"Displayed ranged damage matches the same payload formula as actual impact");

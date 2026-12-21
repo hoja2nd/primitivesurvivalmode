@@ -4631,6 +4631,27 @@
     "sha256": "21C1A86725BBE04D94B81E34632CDE77FF166511F2DA45A5CE0264D930C5B0CC"
   },
   {
+    "item": "netherite_casting_tablet",
+    "texture": "assets/primitive_survival/textures/item/netherite_casting_tablet.png",
+    "source": "art/source/netherite_casting_tablet.png",
+    "pixel_source": "scripts/pixel_art/records_2838.py",
+    "pixel_grid": "art/pixels/catalog.json#item/netherite_casting_tablet",
+    "method": "direct-pixel-realistic-v2",
+    "width": 32,
+    "height": 32,
+    "palette": {
+      ".": "#00000000",
+      "0": "#49301bff",
+      "1": "#805122ff",
+      "2": "#94602bff",
+      "3": "#c48a36ff",
+      "4": "#dfa94aff",
+      "5": "#f9d377ff",
+      "6": "#ffdf85ff"
+    },
+    "sha256": "2D1E0AF9A758AFD1B599EC83B6B0D64ABA8D792673239387691102D7496F2AEE"
+  },
+  {
     "item": "netherite_ingot",
     "texture": "assets/primitive_survival/textures/item/netherite_ingot.png",
     "source": "art/source/netherite_ingot.png",

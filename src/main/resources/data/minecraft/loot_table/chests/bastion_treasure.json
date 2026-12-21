@@ -50,6 +50,13 @@
           "weight": 2
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item", "name": "primitive_survival:netherite_casting_tablet"},
+        {"type": "minecraft:empty", "weight": 9}
+      ]
     }
   ]
 }

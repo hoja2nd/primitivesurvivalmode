@@ -25,6 +25,7 @@ public final class Javelins {
         spears.put("wooden",Items.WOODEN_SPEAR);spears.put("fire_hardened",ModItems.FIRE_HARDENED_SPEAR);
         spears.put("stone",ModItems.STONE_SPEAR);spears.put("obsidian",ModItems.OBSIDIAN_SPEAR);
         spears.put("iron",Items.IRON_SPEAR);
+        spears.put("netherite",Items.NETHERITE_SPEAR);
         spears.put("bronze",MetalWeapons.ITEMS.get("bronze_spear"));
         spears.forEach((name,spear)->{
             var id=Identifier.parse(PrimitiveSurvival.MOD_ID+":"+name+"_javelin");

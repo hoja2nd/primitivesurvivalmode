@@ -33,6 +33,10 @@ public final class MetalWeapons {
         }
         // Piglin loot only. Use bronze handling, one less damage and gold durability.
         float reach=data.get("longsword_reach").getAsFloat();
+        add("netherite_longsword",new Item.Properties().sword(ToolMaterial.NETHERITE,2,-2.4F)
+            .attributes(CombatRules.attributes(data.getAsJsonObject("materials").getAsJsonObject("iron").get("damage").getAsFloat()
+                +ToolMaterial.NETHERITE.attackDamageBonus()-ToolMaterial.IRON.attackDamageBonus(),data.get("longsword_speed").getAsFloat()))
+            .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new AttackRange(0,reach,0,reach+2,0,1)));
         add("gold_longsword",new Item.Properties().sword(ToolMaterial.GOLD,2,-2.4F)
             .attributes(CombatRules.attributes(6,data.get("longsword_speed").getAsFloat()))
             .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new AttackRange(0,reach,0,reach+2,0,1)));

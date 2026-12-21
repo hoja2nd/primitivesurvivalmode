@@ -14,18 +14,27 @@ import net.minecraft.world.level.Level;
 
 public final class ClayTablets {
     public static final int MAX_PAGES=2,GLYPH_COLUMNS=18,GLYPH_ROWS=14,GLYPHS_PER_PAGE=GLYPH_COLUMNS*GLYPH_ROWS;
-    public static Item ITEM;
+    public static Item ITEM, GOLD;
     /** Client clock only; no 20-tick-per-second full-book NBT updates are needed for the gauge. */
     public static volatile long clientTime;
-    public static void initialize(){var id=Identifier.parse("primitive_survival:clay_tablet");ITEM=Registry.register(BuiltInRegistries.ITEM,id,new ClayTabletItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id)).stacksTo(1).component(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).component(ModComponents.TABLET_STATE,TabletState.EMPTY)));}
-    public static boolean is(ItemStack stack){return !stack.isEmpty()&&stack.getItem()==ITEM;}
+    public static void initialize(){var id=Identifier.parse("primitive_survival:clay_tablet");ITEM=Registry.register(BuiltInRegistries.ITEM,id,new ClayTabletItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id)).stacksTo(1).component(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).component(ModComponents.TABLET_STATE,TabletState.EMPTY)));
+        var lesson=dev.primitivesurvival.crafting.RecipeLessons.NETHERITE;
+        var gold=Identifier.parse("primitive_survival:netherite_casting_tablet");
+        GOLD=Registry.register(BuiltInRegistries.ITEM,gold,new ClayTabletItem(new Item.Properties()
+            .setId(ResourceKey.create(Registries.ITEM,gold)).stacksTo(1)
+            .component(DataComponents.WRITABLE_BOOK_CONTENT,new WritableBookContent(java.util.List.of(
+                net.minecraft.server.network.Filterable.passThrough(lesson.inscription))))
+            .component(ModComponents.TABLET_STATE,new TabletState(-1,2400,true,true))
+            .component(ModComponents.TABLET_LESSON,lesson.id)));
+    }
+    public static boolean is(ItemStack stack){return !stack.isEmpty()&&(stack.getItem()==ITEM||stack.getItem()==GOLD);}
     public static TabletState state(ItemStack stack){return stack.getOrDefault(ModComponents.TABLET_STATE,TabletState.EMPTY);}
     public static boolean written(ItemStack stack){return stack.getOrDefault(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).getPages(false).anyMatch(text->!text.isBlank());}
     public static int elapsed(ItemStack stack,long now){var s=state(stack);return s.started()<0?0:(int)Math.min(s.dryingTicks(),Math.max(0,now-s.started()));}
     public static boolean locked(ItemStack stack,Level level){return locked(stack,PotBrews.now(level));}
     public static boolean locked(ItemStack stack,long now){var s=state(stack);return is(stack)&&(s.fired()||s.started()>=0&&elapsed(stack,now)>=s.dryingTicks());}
     public static void refresh(ItemStack stack,Level level){
-        if(!is(stack))return;var s=state(stack);
+        if(!is(stack)||stack.is(GOLD))return;var s=state(stack);
         if(s.started()<0&&written(stack)&&!s.fired()){s=new TabletState(PotBrews.now(level),s.dryingTicks(),false,s.glyphs());stack.set(ModComponents.TABLET_STATE,s);}
         String model="clay_tablet"+(s.fired()?"_fired":"")+(written(stack)?"_written":"");var id=Identifier.parse("primitive_survival:"+model);if(!id.equals(stack.get(DataComponents.ITEM_MODEL)))stack.set(DataComponents.ITEM_MODEL,id);
     }

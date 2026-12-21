@@ -359,11 +359,12 @@ public final class DimensionClientTest implements FabricClientGameTest {
         for(String type:List.of("bridge","hoglin_stable","other","treasure")) {
             var table=w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
                 Identifier.parse("minecraft:chests/bastion_"+type)));
-            int extra=0,scraps=0,debris=0;
+            int extra=0,scraps=0,debris=0,tablets=0;
             for(long seed=1;seed<=1024;seed++){
                 var drops=table.getRandomItems(params,seed*12377);
                 int count=0;
                 for(var stack:drops) {
+                    if(stack.is(dev.primitivesurvival.records.ClayTablets.GOLD)){tablets++;continue;}
                     count+=stack.getCount();
                     if(stack.is(Items.NETHERITE_SCRAP))scraps+=stack.getCount();
                     if(stack.is(Items.ANCIENT_DEBRIS))debris+=stack.getCount();
@@ -371,6 +372,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 check(count==4 || count==5,"Four original items and optional bonus");
                 if(count==5)extra++;
             }
+            check(Math.abs(tablets-102)<45,"Independent casting tablets "+type+" "+tablets);
             check(scraps>0 && debris>0 && Math.abs(extra-(type.equals("treasure")?512:128))<80,"Bastion bonus "+type+" "+extra);
             PrimitiveSurvival.LOGGER.info("CITADEL_LOOT_OK table={} bonus={} scraps={} debris={}",type,extra,scraps,debris);
         }

@@ -25,7 +25,15 @@ public final class TabletScreens {
     public static void initialize(){ClientTickEvents.END_CLIENT_TICK.register(client->{if(client.level!=null)ClayTablets.clientTime=client.level.getGameTime();});}
     public static void open(Player player,ItemStack stack,InteractionHand hand){Minecraft.getInstance().gui.setScreen(ClayTablets.locked(stack,player.level())||stack.getOrDefault(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).pages().size()>ClayTablets.MAX_PAGES?new Reader(stack):new Editor(player,stack,hand));}
     private static void background(GuiGraphicsExtractor graphics,int width,int height,ItemStack stack){
-        graphics.fill(0,0,width,height,0x99000000);var texture=Identifier.parse("primitive_survival:textures/item/clay_tablet"+(ClayTablets.state(stack).fired()?"_fired":"")+".png");
+        graphics.fill(0,0,width,height,0x99000000);if(stack.is(ClayTablets.GOLD)){
+            int x=width/2;
+            graphics.fill(x-88,10,x+88,186,0xFF49301B);
+            graphics.fill(x-85,13,x+85,183,0xFF976227);
+            graphics.fill(x-85,13,x+83,180,0xFFFFDF85);
+            graphics.fill(x-81,17,x+81,178,0xFFDEA94A);
+            return;
+        }
+        var texture=Identifier.parse("primitive_survival:textures/item/clay_tablet"+(ClayTablets.state(stack).fired()?"_fired":"")+".png");
         graphics.blit(RenderPipelines.GUI_TEXTURED,texture,(width-192)/2-16,-8,0,0,224,216,32,32,32,32);
         int left=(width-192)/2;graphics.fill(left+20,29,left+172,164,ClayTablets.state(stack).fired()?0xFFBC7C50:0xFFB0A48D);
     }
@@ -90,7 +98,21 @@ public final class TabletScreens {
         @Override public boolean isPauseScreen(){return false;}
         @Override public void extractBackground(GuiGraphicsExtractor graphics,int x,int y,float a){background(graphics,width,height,stack);}
         @Override public void extractRenderState(GuiGraphicsExtractor graphics,int x,int y,float a){
-            super.extractRenderState(graphics,x,y,a);status(graphics,width,stack);int left=width/2-72;
+            super.extractRenderState(graphics,x,y,a);
+            if(stack.is(ClayTablets.GOLD)){
+                var title=stack.getHoverName().copy().withColor(0x49301B).withoutShadow();
+                graphics.textRenderer().accept((width-font.width(title))/2,23,title);
+                var face=new FontDescription.Resource(Identifier.parse("primitive_survival:piglin"));
+                String symbols=pages.getFirst();
+                for(int i=0;i<symbols.length();i++){
+                    if(symbols.charAt(i)==' ')continue;
+                    var glyph=Component.literal(symbols.substring(i,i+1)).withStyle(s->s.withFont(face).withColor(0x513519).withoutShadow());
+                    graphics.textRenderer().accept(width/2-72+(i%ClayTablets.GLYPH_COLUMNS)*16+(16-font.width(glyph))/2,
+                        38+(i/ClayTablets.GLYPH_COLUMNS)*18,glyph);
+                }
+                return;
+            }
+            status(graphics,width,stack);int left=width/2-72;
             graphics.textRenderer().accept(net.minecraft.client.gui.TextAlignment.RIGHT,width/2+60,18,Component.translatable("book.pageIndicator",page+1,pages.size()).withColor(0x302D29).withoutShadow());
             if(ClayTablets.state(stack).glyphs()){
                 String symbols=pages.get(page);for(int i=0;i<symbols.length();i++){if(symbols.charAt(i)==' ')continue;var glyph=Component.literal(symbols.substring(i,i+1)).withStyle(s->s.withFont(new FontDescription.Resource(Identifier.parse("minecraft:alt"))).withColor(0x302D29).withoutShadow());graphics.textRenderer().accept(left+(i%ClayTablets.GLYPH_COLUMNS)*8+(8-font.width(glyph))/2,35+(i/ClayTablets.GLYPH_COLUMNS)*9,glyph);}

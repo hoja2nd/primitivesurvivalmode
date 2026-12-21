@@ -21,7 +21,7 @@ public final class Hive2822GameTests {
     private static void check(GameTestHelper h,boolean v,String why){h.assertTrue(v,Component.literal(why));}
     private static List<ItemStack> knives(){return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(s->ToolFunctions.of(s).contains("knife")).toList();}
     @GameTest public void onlyFunctionalKnivesDropOneWholeNativeHiveIncludingBeesAndHoney(GameTestHelper h){
-        var w=h.getLevel();var p=Molar2812GameTests.player(h);var at=h.absolutePos(new BlockPos(3,3,3));check(h,knives().size()==5,"All five existing dagger materials share the function tag");
+        var w=h.getLevel();var p=Molar2812GameTests.player(h);var at=h.absolutePos(new BlockPos(3,3,3));check(h,knives().size()==6,"All six existing dagger materials share the function tag");
         var tools=new ArrayList<ItemStack>(knives());tools.addAll(List.of(ItemStack.EMPTY,new ItemStack(Items.SHEARS),new ItemStack(Items.IRON_AXE),new ItemStack(Items.IRON_PICKAXE),new ItemStack(Items.STICK)));
         var silk=new ItemStack(Items.DIAMOND_AXE);silk.enchant(w.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH),1);tools.add(silk);
         for(var block:List.of(Blocks.BEE_NEST,Blocks.BEEHIVE))for(int honey:new int[]{0,5}){

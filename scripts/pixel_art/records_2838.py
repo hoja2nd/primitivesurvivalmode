@@ -19,6 +19,20 @@ def tablet(fired=False,written=False):
     p.pixel_source='scripts/pixel_art/records_2838.py'
     return p
 
+def gold_tablet():
+    from PIL import ImageDraw
+    p=Pixel("Gold casting tablet with short incised strokes. The reader uses the separate piglin bitmap.")
+    pen=ImageDraw.Draw(p.im)
+    for x,y,w,h,r,c in [(4,2,23,28,3,'49301b'),(5,3,21,26,2,'94602b'),(5,3,21,24,2,'f9d377'),
+                        (6,4,19,22,1,'c48a36'),(7,5,17,20,1,'dfa94a')]:
+        pen.rounded_rectangle((x,y,x+w-1,y+h-1),r,fill='#'+c)
+    for y,marks in [(8,[(9,13),(16,21)]),(12,[(9,16),(19,21)]),(16,[(9,12),(15,20)]),(20,[(9,17)])]:
+        for x,e in marks:
+            pen.line((x,y+1,e,y+1),'#ffdf85')
+            pen.line((x,y,e,y),'#805122')
+    p.pixel_source='scripts/pixel_art/records_2838.py'
+    return p
+
 def item_designs():
     return {name:tablet(fired,written) for name,fired,written in [('clay_tablet',False,False),('clay_tablet_written',False,True),('clay_tablet_fired',True,False),('clay_tablet_fired_written',True,True)]}
 

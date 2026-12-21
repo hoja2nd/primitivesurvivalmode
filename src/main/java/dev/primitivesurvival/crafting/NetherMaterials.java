@@ -20,10 +20,11 @@ final class NetherMaterials {
         "primitive_survival:coca_leaves", "primitive_survival:ginseng", "primitive_survival:willow_bark",
         "minecraft:shelf_mushroom", "minecraft:nether_wart");
 
-    static boolean tracked(String id) { return INPUTS.contains(id) || HERBS.contains(id); }
+    private static boolean restricted(String id) { return INPUTS.contains(id) || id.startsWith("primitive_survival:netherite_") || id.startsWith("minecraft:netherite_"); }
+    static boolean tracked(String id) { return restricted(id) || HERBS.contains(id); }
 
     private static boolean visible(String id, Set<String> found) {
-        return !INPUTS.contains(id) || found.contains(id);
+        return !restricted(id) || found.contains(id);
     }
 
     private static boolean available(JsonArray materials, Set<String> found) {

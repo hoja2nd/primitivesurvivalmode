@@ -442,7 +442,7 @@ public final class ShovelsAndHorns2880GameTests {
                 count++;
             }
         }
-        check(h, count == 21, "19 hand or facility layouts and the two native charcoal book entries expose both inputs");
+        check(h, count == 26, "24 hand or facility layouts and the two native charcoal book entries expose both inputs");
 
         var recipeKey = ResourceKey.create(Registries.RECIPE, Identifier.parse(P+"medium_branch_charcoal"));
         var smelting = (AbstractCookingRecipe)h.getLevel().getServer().getRecipeManager().byKey(recipeKey).orElseThrow().value();

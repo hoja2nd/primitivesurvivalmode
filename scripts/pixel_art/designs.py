@@ -66,6 +66,8 @@ def designs():
     result['item'].update(flasks())
     from pixel_art.greaves import greaves
     result["item"].update(greaves())
+    from pixel_art.records_2838 import gold_tablet
+    result["item"]["netherite_casting_tablet"] = gold_tablet()
     from pixel_art.gold_bracelet import bracelet
     result["item"]["gold_bracelet"] = bracelet()
     from pixel_art.fire_bottle import bottles

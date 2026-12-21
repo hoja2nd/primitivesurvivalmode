@@ -80,7 +80,7 @@ public final class Recipe283GameTests {
     }
 
     @GameTest public void oneJavelinCardSelectsEveryRealPayloadWithoutChangingItsState(GameTestHelper h){
-        check(h,RecipeCatalog.bookEntries().filter(e->e.getKey().endsWith("_javelin")).count()==1,"Six javelins have one book card");
+        check(h,RecipeCatalog.bookEntries().filter(e->e.getKey().endsWith("_javelin")).count()==1,"Seven javelins have one book card");
         for(var entry:Javelins.ITEMS.entrySet()){
             var p=player(h);var spear=new ItemStack(entry.getValue().spear());spear.setDamageValue(2);spear.set(DataComponents.CUSTOM_NAME,Component.literal("Saved spear "+entry.getKey()));spear.set(ModComponents.RESIN_COATED,true);var expected=spear.copy();
             for(var stack:List.of(new ItemStack(ModItems.ATLATL),new ItemStack(ModItems.ROPE),new ItemStack(ModItems.RESIN),new ItemStack(Items.FEATHER,3),spear))p.getInventory().add(stack);
@@ -89,11 +89,11 @@ public final class Recipe283GameTests {
         }h.succeed();
     }
     @GameTest public void alternativeIconsCoverEveryMaterialWhileDoorRecipesStaySeparate(GameTestHelper h){
-        var javelin=RecipeCatalog.bookRow(P+"wooden_javelin",P+"iron_javelin");check(h,javelin.get("recipe_label").getAsString().equals("primitive.recipe.javelin")&&javelin.getAsJsonArray("book_requirements").size()==6,"The network row keeps all variants and a common label");
+        var javelin=RecipeCatalog.bookRow(P+"wooden_javelin",P+"iron_javelin");check(h,javelin.get("recipe_label").getAsString().equals("primitive.recipe.javelin")&&javelin.getAsJsonArray("book_requirements").size()==7,"The network row keeps all variants and a common label");
         for(var pair:Map.of(P+"wooden_javelin",2,P+"bola",6,P+"glass_batch",3,P+"bow_drill",1).entrySet()){
             var row=RecipeCatalog.bookRow(pair.getKey(),pair.getKey());var seen=new HashSet<String>();var choices=RecipeBookPresentation.ingredientChoices(row,pair.getValue());for(int tick=0;tick<choices.size()*20;tick++)seen.add(RecipeBookPresentation.ingredientItem(row,pair.getValue(),tick));check(h,seen.equals(Set.copyOf(choices)),"Every accepted material appears in a full visual cycle");
         }
-        check(h,RecipeBookPresentation.ingredientChoices(javelin,2).size()==6&&RecipeBookPresentation.ingredientChoices(RecipeCatalog.bookRow(P+"glass_batch",P+"glass_batch"),3).size()==4,"All six spears and the full four-item Native sand tag appear");
+        check(h,RecipeBookPresentation.ingredientChoices(javelin,2).size()==7&&RecipeBookPresentation.ingredientChoices(RecipeCatalog.bookRow(P+"glass_batch",P+"glass_batch"),3).size()==4,"All seven spears and the full four-item Native sand tag appear");
         check(h,RecipeCatalog.bookEntries().filter(e->e.getKey().endsWith("_planks")).count()==1&&RecipeCatalog.bookVariants(P+"oak_planks").size()==16,"Sixteen single-log plank alternatives share one card");
         int doors=0;for(var entry:RecipeCatalog.all().entrySet())if(entry.getKey().endsWith("_door")){doors++;check(h,RecipeCatalog.bookGroup(entry.getKey()).equals(entry.getKey())&&RecipeCatalog.bookEntries().anyMatch(e->e.getKey().equals(entry.getKey())),"Repeated same-wood door recipes remain independent");}check(h,doors==11,"Eleven wood doors remain visible");
         check(h, RecipeCatalog.all().keySet().stream().noneMatch(id -> id.contains("pale_oak")),
@@ -127,7 +127,7 @@ public final class Recipe283GameTests {
         var p=player(h);var row=RecipeCatalog.all().get(P+"oak_door");var recipe=RecipeCatalog.resolve(P+"oak_door",row,true);for(var cell:RecipeLayout.cells(row,0,recipe.materials()))p.inventoryMenu.getCraftSlots().setItem(cell.slot(),new ItemStack(Items.OAK_PLANKS,cell.count()));var slot=RecipeLayout.cells(row,0,recipe.materials()).getFirst().slot();p.inventoryMenu.getCraftSlots().setItem(slot,new ItemStack(Items.BIRCH_PLANKS));check(h,RecipeLayout.forGrid(row,recipe,p.inventoryMenu.getCraftSlots())==null,"Mixed oak/birch cannot satisfy the oak door");h.succeed();
     }
     @GameTest public void oneSharpeningCardSupportsEveryWeaponAndKeepsOriginalBonusesAndWear(GameTestHelper h){
-        String root=P+"sharpening/primitive_survival/iron_knife";var variants=RecipeCatalog.bookVariants(root);check(h,variants.size()==10&&RecipeCatalog.bookEntries().filter(e->Sharpening.operation(e.getValue())).count()==1,"All ten supported weapons share one sharpening card");var choices=new HashSet<String>();var row=RecipeCatalog.bookRow(root,root);for(int tick=0;tick<200;tick+=20)choices.add(RecipeBookPresentation.resultItem(row,tick));
+        String root=P+"sharpening/primitive_survival/iron_knife";var variants=RecipeCatalog.bookVariants(root);check(h,variants.size()==14&&RecipeCatalog.bookEntries().filter(e->Sharpening.operation(e.getValue())).count()==1,"All fourteen supported weapons share one sharpening card");var choices=new HashSet<String>();var row=RecipeCatalog.bookRow(root,root);for(int tick=0;tick<variants.size()*20;tick+=20)choices.add(RecipeBookPresentation.resultItem(row,tick));
         for(String id:variants){var p=player(h);if(RecipeLessons.required(id)==RecipeLessons.METEORIC_IRON)RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);var data=RecipeCatalog.all().get(id);var weapon=new ItemStack(RecipeCatalog.item(data.getAsJsonObject("result").get("item").getAsString()));check(h,choices.contains(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(weapon.getItem()).toString()),"Every eligible weapon appears in the icon cycle");weapon.setDamageValue(7);weapon.set(DataComponents.CUSTOM_NAME,Component.literal("Kept weapon"));var expectedItem=weapon.getItem();double base=CombatRules.damage(weapon);p.getInventory().add(weapon);p.getInventory().add(new ItemStack(dev.primitivesurvival.metallurgy.Minerals.WHETSTONE));check(h,HandCrafting.select(p,root).isEmpty()&&HandCrafting.craft(p,HandCrafting.selected(p),1,Map.of(),false).equals("crafted:1"),"Common card chooses the actual unsharpened weapon");var result=p.inventoryMenu.getCarried();check(h,result.is(expectedItem)&&result.getDamageValue()==7&&result.getHoverName().getString().equals("Kept weapon")&&Sharpening.remaining(result)>0&&CombatRules.damage(result)==base+1,"Sharpening preserves weapon/wear/name and adds its original one damage");}
         h.succeed();
     }

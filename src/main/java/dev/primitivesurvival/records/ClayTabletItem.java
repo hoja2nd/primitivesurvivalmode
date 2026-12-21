@@ -24,7 +24,7 @@ public final class ClayTabletItem extends WritableBookItem {
     @Override public int getBarColor(ItemStack stack){return 0xB0A48D;}
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,TooltipDisplay display,Consumer<Component> out,TooltipFlag flag){
         var s=ClayTablets.state(stack);long now=ClayTablets.clientTime;
-        if(s.fired())out.accept(Component.translatable("primitive.tablet.fired"));else if(ClayTablets.locked(stack,now))out.accept(Component.translatable("primitive.tablet.dry"));else if(s.started()<0)out.accept(Component.translatable("primitive.tablet.wet"));else out.accept(Component.translatable("primitive.tablet.drying",Math.round(100F*ClayTablets.elapsed(stack,now)/s.dryingTicks()),Math.max(0,(s.dryingTicks()-ClayTablets.elapsed(stack,now)+19)/20)));
+        if(stack.is(ClayTablets.GOLD))out.accept(Component.translatable("primitive.tablet.gold"));else if(s.fired())out.accept(Component.translatable("primitive.tablet.fired"));else if(ClayTablets.locked(stack,now))out.accept(Component.translatable("primitive.tablet.dry"));else if(s.started()<0)out.accept(Component.translatable("primitive.tablet.wet"));else out.accept(Component.translatable("primitive.tablet.drying",Math.round(100F*ClayTablets.elapsed(stack,now)/s.dryingTicks()),Math.max(0,(s.dryingTicks()-ClayTablets.elapsed(stack,now)+19)/20)));
         if(ClayTablets.written(stack))out.accept(Component.translatable("primitive.tablet.read"));
     }
 }

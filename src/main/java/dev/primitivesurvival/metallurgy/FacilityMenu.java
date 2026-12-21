@@ -34,7 +34,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
                 @Override public boolean mayPlace(ItemStack s) {
                     if(!isActive())return false;
                     if(Embers.is(s)) { for(int j=10;j<(large()?20:15);j++)if(Embers.is(contents.getItem(j)))return false;return true; }
-                    return dev.primitivesurvival.furnace.PrimitiveFurnaces.acceptsFuel(inventory.player.level(),s);
+                    return FacilityBlockEntity.acceptsFuel(inventory.player.level(),large(),s);
                 }
                 @Override public boolean mayPickup(Player p) { return isActive() && !(lit() && Embers.is(getItem())); }
             });
@@ -82,7 +82,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
         var slot=slots.get(index); var stack=slot.getItem(); var before=stack.copy();
         if(stack.isEmpty() || !slot.isActive() || !slot.mayPickup(p)) return ItemStack.EMPTY;
         if(index<FacilityBlockEntity.SIZE) { if(!moveToVisibleInventory(stack)) return ItemStack.EMPTY; }
-        else if(dev.primitivesurvival.furnace.PrimitiveFurnaces.acceptsFuel(p.level(),stack)) {
+        else if(FacilityBlockEntity.acceptsFuel(p.level(),large(),stack)) {
             if(!moveItemStackTo(stack,10,large()?20:15,false)) return ItemStack.EMPTY;
         } else if(dev.primitivesurvival.crafting.ToolFunctions.of(stack).contains("bellows") && large()) {
             if(!moveItemStackTo(stack,20,21,false))return ItemStack.EMPTY;

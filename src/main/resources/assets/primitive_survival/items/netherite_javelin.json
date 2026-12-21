@@ -1,0 +1,21 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "minecraft:charged_projectiles",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/iron_javelin",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 10060695
+        }
+      ]
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "primitive_survival:item/javelin_empty"
+    }
+  }
+}

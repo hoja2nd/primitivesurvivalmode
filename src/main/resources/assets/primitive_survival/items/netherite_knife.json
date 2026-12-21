@@ -1,0 +1,12 @@
+{
+  "model": {
+    "model": "primitive_survival:item/iron_knife",
+    "type": "minecraft:model",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 10060695
+      }
+    ]
+  }
+}

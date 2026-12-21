@@ -150,6 +150,7 @@ public final class InventoryRecipeBook {
     }
     private String details(JsonObject row) {
         String text=name(row);
+        if(row.has("blaze_fuel"))text+="\n"+Component.translatable("primitive.casting.fuel").getString();
         if(row.has("tools_available")&&!row.get("tools_available").getAsBoolean()){
             var tools=new ArrayList<String>();
             if(row.has("missing_tools"))for(var option:row.getAsJsonArray("missing_tools"))tools.add(String.join(" + ",option.getAsJsonArray().asList().stream().map(e->Component.translatable("primitive.function."+e.getAsString()).getString()).toList()));

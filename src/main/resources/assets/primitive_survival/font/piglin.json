@@ -1,0 +1,16 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "primitive_survival:font/piglin.png",
+      "height": 16,
+      "ascent": 8,
+      "chars": [
+        "ABCDEFGH",
+        "IJKLMNOP",
+        "QRSTUVWX",
+        "YZ\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    }
+  ]
+}

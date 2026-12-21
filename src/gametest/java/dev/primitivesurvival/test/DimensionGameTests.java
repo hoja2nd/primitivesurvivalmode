@@ -740,12 +740,16 @@ public final class DimensionGameTests {
             p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.GOLDEN_HELMET));
             check(h,npc.tradeAllowed(p),"Neutral gold wearer");
             var stock=npc.stock();
-            int n=0;
+            int n=0, tablets=0;
             for (int i=0;i<18;i++) if(!stock.getItem(i).isEmpty()) {
+                if(RecipeLessons.onTablet(stock.getItem(i))==RecipeLessons.NETHERITE){
+                    tablets+=stock.getItem(i).getCount();
+                    continue;
+                }
                 n++;
                 check(h,PiglinMarket.candidates().contains(stock.getItem(i).getItem()),"Exclusive goods");
             }
-            check(h,n>=5 && n<=9,"Individual stock bounds");
+            check(h,n>=5 && n<=9 && tablets<=1,"Individual stock bounds plus optional casting tablet");
             var menu=new TradeMenu(1,p.getInventory(),npc);
             p.containerMenu=menu;
             var sale=stock.getItem(0).copy();

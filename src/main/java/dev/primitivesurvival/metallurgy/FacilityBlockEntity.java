@@ -30,6 +30,8 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public int batch, burn, totalBurn, progress;
     private int pendingAsh;
     private boolean burningAsh;
+    // The consumed unit owns the heat until expiry, even if the fuel grid changes.
+    private boolean blazeHeat;
     public DistillerBlockEntity distiller(){return large()&&level!=null&&level.getBlockEntity(worldPosition.above()) instanceof DistillerBlockEntity be?be:null;}
     private boolean distillation(com.google.gson.JsonObject row){return row!=null&&row.has("distillation");}
     public boolean apparatusReady(com.google.gson.JsonObject row){
@@ -136,6 +138,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         super.saveAdditional(out); ContainerHelper.saveAllItems(out,items);
         out.putInt("InventoryVersion",2); out.putString("Recipe",selected); out.putInt("Batch",batch); out.putInt("Burn",burn); out.putInt("TotalBurn",totalBurn); out.putInt("Progress",progress);
         out.putInt("PendingAsh",pendingAsh);out.putBoolean("BurningAsh",burningAsh);
+        out.putBoolean("BlazeHeat",blazeHeat);
         out.putFloat("Experience",experience);out.store("UsedRecipes",com.mojang.serialization.Codec.STRING.listOf(),List.copyOf(usedRecipes));
         if(crafter!=null)out.putString("Crafter",crafter.toString());
     }
@@ -145,10 +148,16 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         selected=in.getStringOr("Recipe",""); batch=Math.max(0,Math.min(64,in.getIntOr("Batch",0)));
         burn=Math.max(0,in.getIntOr("Burn",0)); totalBurn=Math.max(0,in.getIntOr("TotalBurn",0)); progress=Math.max(0,in.getIntOr("Progress",0));
         pendingAsh=Math.max(0,in.getIntOr("PendingAsh",0));burningAsh=in.getBooleanOr("BurningAsh",false);
+        blazeHeat=burn>0 && in.getBooleanOr("BlazeHeat",false);
         experience=Math.max(0,in.getFloatOr("Experience",0));usedRecipes.clear();usedRecipes.addAll(in.read("UsedRecipes",com.mojang.serialization.Codec.STRING.listOf()).orElse(List.of()));
         try{crafter=UUID.fromString(in.getStringOr("Crafter",""));}catch(IllegalArgumentException ignored){crafter=null;}
     }
-    public boolean fuel(ItemStack stack) { return !Embers.is(stack) && PrimitiveFurnaces.acceptsFuel(getLevel(),stack); }
+    public static boolean acceptsFuel(Level level, boolean large, ItemStack stack) {
+        if (stack.is(Items.BLAZE_POWDER))
+            return large && level!=null && !dev.primitivesurvival.difficulty.EraContent.denied(level,stack);
+        return PrimitiveFurnaces.acceptsFuel(level,stack);
+    }
+    public boolean fuel(ItemStack stack) { return !Embers.is(stack) && acceptsFuel(getLevel(),large(),stack); }
     @Override public boolean canPlaceItem(int slot,ItemStack stack) {
         if(materials().contains(slot)) return !Embers.is(stack);
         if(slot>=10 && slot<fuelEnd()) return Embers.is(stack) ? emberSlot()<0 : fuel(stack);
@@ -241,6 +250,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         for(int i=0;i<SIZE;i++) if(i!=emberIndex) Embers.tick(be.getItem(i),world);
         boolean wasLit=be.burn>0; if(wasLit) be.burn--;
         if(wasLit&&be.burn==0&&be.burningAsh){be.pendingAsh++;be.burningAsh=false;}
+        if(be.burn==0) be.blazeHeat=false;
         be.collectAsh(world);
         var ember=emberIndex<0?ItemStack.EMPTY:be.getItem(emberIndex);
         if(wasLit) Embers.maintain(ember); else Embers.tick(ember,world);
@@ -256,7 +266,9 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         if(be.burn == 0 && Embers.is(ember)) {
             for(int i=10;i<be.fuelEnd();i++) {
                 var fuel=be.getItem(i);if(PrimitiveFurnaces.netherMaterial(fuel)||!be.fuel(fuel))continue;
-                var component=fuel.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
+                be.blazeHeat=fuel.is(Items.BLAZE_POWDER);
+                var source=be.blazeHeat ? Items.CHARCOAL.getDefaultInstance() : fuel;
+                var component=source.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
                 be.totalBurn=be.burn=Math.max(1,component.burnTime().get(be.getLootContext(world),0));
                 // Liquids retain their native container; solid fuels leave one shared ash residue.
                 be.burningAsh=!fuel.is(Items.LAVA_BUCKET);
@@ -268,7 +280,9 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         boolean lit=be.burn>0;
         if(lit) Embers.maintain(ember); else if(wasLit) Embers.resume(ember,world);
         boolean potBrewing=dev.primitivesurvival.brewing.PotBrews.hearth(be,world,lit);
-        if(!potBrewing&&(lit||be.fireStarting()) && plan != null && plan.crafted() == 1) {
+        boolean casting=dev.primitivesurvival.crafting.RecipeLessons.required(be.selected)
+            ==dev.primitivesurvival.crafting.RecipeLessons.NETHERITE;
+        if(!potBrewing && (!casting || be.large() && be.blazeHeat) && (lit||be.fireStarting()) && plan != null && plan.crafted() == 1) {
             if((be.progress+=be.large() && ToolFunctions.of(be.getItem(BELLOWS)).contains("bellows")?2:1) >= be.duration()) {
                 var recipe=RecipeCatalog.resolve(be.selected,RecipeCatalog.forLevel(level).get(be.selected),true);
                 var before=be.snapshot(recipe); var next=plan.inventory();

@@ -1,0 +1,19 @@
+{
+  "category": "technology",
+  "station": "large_hearth",
+  "materials": [
+    {
+      "item": "minecraft:ancient_debris",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {}
+  ],
+  "result": {
+    "item": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "duration": 200,
+  "blaze_fuel": true
+}

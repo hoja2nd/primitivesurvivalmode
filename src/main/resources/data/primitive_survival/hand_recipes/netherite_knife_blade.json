@@ -1,0 +1,31 @@
+{
+  "duration": 200,
+  "result": {
+    "item": "primitive_survival:netherite_knife_blade",
+    "count": 1
+  },
+  "materials": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "hammer": 2
+    }
+  ],
+  "category": "technology",
+  "station": "large_hearth",
+  "allow_translation": true,
+  "completion_sound": "minecraft:block.anvil.use",
+  "layouts": [
+    [
+      {
+        "slot": 4,
+        "count": 1,
+        "ingredient": 0
+      }
+    ]
+  ]
+}

@@ -53,6 +53,16 @@ public final class ModItems {
     public static final Item OBSIDIAN_AXE = add("obsidian_axe",new Item.Properties().axe(ToolMaterial.STONE,8,.8F*1.15F-4).component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)).durability(34));
     public static final Item OBSIDIAN_SPEAR = add("obsidian_spear",spear(true));
     public static final Item PRIMITIVE_SHIELD = shield();
+    public static final Item NETHERITE_HAMMER = add("netherite_hammer",new Item.Properties().pickaxe(ToolMaterial.NETHERITE,3,-2.6F)
+        .component(net.minecraft.core.component.DataComponents.WEAPON,new net.minecraft.world.item.component.Weapon(1))
+        .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)));
+    public static final Item NETHERITE_KNIFE = add("netherite_knife",new Item.Properties().sword(ToolMaterial.NETHERITE,CombatRules.IRON_KNIFE_BASE_DAMAGE,-1.2F)
+        .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)));
+    public static final Item NETHERITE_FISHING_HOOK = add("netherite_fishing_hook",new Item.Properties().durability(128));
+    static {
+        for(String part : new String[]{"pickaxe_head","axe_head","shovel_head","knife_blade","spear_head","hammer_head"})
+            add("netherite_"+part,new Item.Properties());
+    }
     public static final Item IRON_HAMMER = add("iron_hammer", new Item.Properties().pickaxe(MiningRules.ironMaterial(),3,-2.6F).attributes(CombatRules.attributes(6,1.4F)).component(net.minecraft.core.component.DataComponents.WEAPON,new net.minecraft.world.item.component.Weapon(1)).component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)).durability(MiningRules.ironDurability()));
     public static final Item ATLATL = add("atlatl",new Item.Properties().stacksTo(1));
     public static final Item IRON_PICKAXE_HEAD=add("iron_pickaxe_head",new Item.Properties());

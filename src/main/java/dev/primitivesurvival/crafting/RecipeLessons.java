@@ -14,6 +14,17 @@ import net.minecraft.world.item.ItemStack;
 
 /** Each inscription teaches a group of recipes to anyone who reads it. */
 public enum RecipeLessons {
+    // Bitmap slots only. These groups do not encode alphabetic text.
+    NETHERITE("netherite_casting", 30, """
+        QBVZ  JRM
+        FUD   PD
+        K  Y  GAH
+        XLMV  PA
+
+        CCCC NNNN
+        K  Y  GAH
+        EW    ST
+        """),
     NETHER_FLASK("nether_flask", 30, """
         nether flask
         potent sulfur
@@ -47,7 +58,7 @@ public enum RecipeLessons {
 
     public final String id;
     public final int price;
-    private final String inscription;
+    public final String inscription;
 
     RecipeLessons(String id, int price, String inscription) {
         this.id = id;
@@ -56,12 +67,14 @@ public enum RecipeLessons {
     }
 
     public boolean soldBy(TribeNpc seller) {
+        if (this == NETHERITE) return false;
         if (this == NETHER_FLASK) return !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(seller.level()) && seller.pale() && !seller.barbarian()
             && Math.floorMod(seller.getUUID().hashCode(),20) == 0;
         return !seller.barbarian() && seller.pale() == (this == METEORIC_IRON);
     }
 
     public ItemStack tablet() {
+        if (this == NETHERITE) return new ItemStack(ClayTablets.GOLD);
         var tablet = ClayTablets.glyphRecord(List.of(inscription));
         tablet.set(ModComponents.TABLET_LESSON, id);
         tablet.set(DataComponents.ITEM_NAME, Component.translatable("primitive.trade.lesson." + id));
@@ -79,7 +92,7 @@ public enum RecipeLessons {
 
     public static void read(ServerPlayer player, ItemStack tablet) {
         var lesson = onTablet(tablet);
-        if (lesson==NETHER_FLASK && dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
+        if ((lesson==NETHER_FLASK || lesson==NETHERITE) && dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
         if (lesson == null || !player.isAlive() || player.isSpectator() || RecipeKnowledge.hasLesson(player, lesson)) return;
         RecipeKnowledge.learn(player, lesson);
         HandCrafting.refresh(player);
@@ -89,6 +102,7 @@ public enum RecipeLessons {
 
     public static RecipeLessons required(String recipe) {
         return switch (recipe) {
+            case "primitive_survival:netherite_scrap", "primitive_survival:netherite_ingot" -> NETHERITE;
             case "primitive_survival:nether_flask" -> NETHER_FLASK;
             case "primitive_survival:archery/horn_bow" -> HORN_BOW;
             case "primitive_survival:bronze_lantern",

@@ -107,18 +107,25 @@
       "name": "tool_parts",
       "recipes": [
         "primitive_survival:iron_knife_blade",
+        "primitive_survival:netherite_knife_blade",
         "primitive_survival:iron_spear_head",
+        "primitive_survival:netherite_spear_head",
         "primitive_survival:iron_hammer_head",
+        "primitive_survival:netherite_hammer_head",
         "primitive_survival:bronze_shovel_head",
         "primitive_survival:iron_shovel_head",
+        "primitive_survival:netherite_shovel_head",
         "primitive_survival:iron_pickaxe_head",
+        "primitive_survival:netherite_pickaxe_head",
         "primitive_survival:iron_axe_head",
+        "primitive_survival:netherite_axe_head",
         "primitive_survival:meteoric_iron/knife",
         "primitive_survival:meteoric_iron_knife_blade",
         "primitive_survival:meteoric_iron_longsword_blade",
         "primitive_survival:bronze_spear_head",
         "primitive_survival:bronze_axe_head",
         "primitive_survival:weapons/iron_longsword",
+        "primitive_survival:weapons/netherite_longsword",
         "primitive_survival:weapons/bronze_longsword",
         "primitive_survival:weapons/bronze_knife"
       ]
@@ -154,6 +161,8 @@
         "primitive_survival:tin_plates",
         "primitive_survival:lead_plates",
         "primitive_survival:zinc_plates",
+        "primitive_survival:netherite_scrap",
+        "primitive_survival:netherite_ingot",
         "primitive_survival:netherite_plates",
         "primitive_survival:gold_bracelet"
       ]

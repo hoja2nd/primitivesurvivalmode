@@ -86,7 +86,7 @@ public final class RecipeCatalog {
 
     /** Display order only: keep manual recipe matching and server crafting priorities unchanged. */
     public static java.util.stream.Stream<Map.Entry<String, JsonObject>> bookEntries() {
-        return recipes.entrySet().stream().filter(entry -> !entry.getKey().contains("netherite")&&!entry.getValue().toString().contains("netherite")&&(!entry.getValue().has("book_hidden") ||
+        return recipes.entrySet().stream().filter(entry -> (!entry.getValue().has("book_hidden") ||
             !entry.getValue().get("book_hidden").getAsBoolean())).sorted(Comparator
             .<Map.Entry<String, JsonObject>>comparingInt(entry -> {
                 var row=entry.getValue();if(RecipeBookPresentation.cooking(row))return 3;
@@ -193,6 +193,7 @@ public final class RecipeCatalog {
                     && !dev.primitivesurvival.world.VanillaReplacements.retiredOre(i.value())
                     && !dev.primitivesurvival.world.VanillaReplacements.removed(i.value())).toList();
             if(inputs.isEmpty()) continue;
+            if(inputs.stream().anyMatch(i->i.value()==net.minecraft.world.item.Items.ANCIENT_DEBRIS))continue;
             var output = cooking.assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(inputs.getFirst().value().getDefaultInstance()));
             if(output.isEmpty() || output.is(net.minecraft.world.item.Items.REDSTONE)
                     || EraTechnology.deviceOutput(output.getItem())) continue;
@@ -233,7 +234,11 @@ public final class RecipeCatalog {
         Item result = item(data.getAsJsonObject("result").get("item").getAsString());
         if (BuiltInRegistries.ITEM.getKey(result).toString().equals("minecraft:crafting_table")) throw new IllegalArgumentException("Crafting tables are disabled");
         var resolved=resolve(id, data, false);
-        if(data.has("shapeless")&&data.get("shapeless").getAsBoolean()&&!resolved.station().equals("hand")&&!(resolved.station().equals("large_hearth")&&!RecipeCatalysts.indices(data).isEmpty()))throw new IllegalArgumentException("Free placement requires hand crafting or a reusable large-hearth catalyst: "+id);
+        if(data.has("shapeless") && data.get("shapeless").getAsBoolean() && !resolved.station().equals("hand")){
+            boolean freeHearth=resolved.station().equals("large_hearth") &&
+                (!RecipeCatalysts.indices(data).isEmpty() || id.equals("primitive_survival:netherite_ingot"));
+            if(!freeHearth)throw new IllegalArgumentException("Unsupported free placement at this station: "+id);
+        }
         if(data.has("operation")&&data.get("operation").getAsString().equals("resin_coat"))throw new IllegalArgumentException("Resin coating is retired");
         RecipeCatalysts.validate(data);
         RecipeLayout.separateMaterials(data,resolved.materials());

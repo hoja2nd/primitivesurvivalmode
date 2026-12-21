@@ -16,12 +16,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class SurvivalRules {
     public static boolean canBreak(Player player, BlockState block) {
         if(player.hasInfiniteMaterials())return true;
+        if(block.is(Blocks.ANCIENT_DEBRIS))return !dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level())
+            && (player.getMainHandItem().is(Items.NETHERITE_PICKAXE)||player.getMainHandItem().is(ModItems.NETHERITE_HAMMER));
         if(block.is(dev.primitivesurvival.fire.Lanterns.BLOCK))return true;
         if(player.getMainHandItem().is(ModItems.STONE_HAMMER)&&MiningRules.stoneBlocked(block))return false;
         if(block.is(BlockTags.LOGS))return ToolFunctions.of(player.getMainHandItem()).contains("axe");
         if(block.is(BlockTags.MINEABLE_WITH_PICKAXE)){
             var held=player.getMainHandItem();
-            return held.is(net.minecraft.world.item.Items.IRON_PICKAXE)||(held.is(ModItems.STONE_HAMMER)||held.is(ModItems.IRON_HAMMER))&&held.isCorrectToolForDrops(block);
+            return held.is(Items.IRON_PICKAXE)||held.is(Items.NETHERITE_PICKAXE)||held.is(ModItems.NETHERITE_HAMMER)||(held.is(ModItems.STONE_HAMMER)||held.is(ModItems.IRON_HAMMER))&&held.isCorrectToolForDrops(block);
         }
         return true;
     }

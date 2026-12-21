@@ -24,8 +24,8 @@ public final class RecipeCleanupGameTests {
         var ids=List.of(P+"fired_pot",P+"hearth/minecraft/charcoal",P+"smelt_cassiterite",P+"copper_ingot",P+"iron_knife_blade",P+"bronze_helmet",P+"bronze_chestplate",P+"bronze_plates",P+"glass_bottles",P+"gold_coin");
         int previous=-1;for(String id:ids){int at=book.indexOf(id);check(h,at>previous,"Hearth progression retains every stage: "+id);previous=at;}
         for(var e:RecipeCatalog.all().entrySet()) {
-            boolean duplicate=e.getKey().contains("netherite")||e.getValue().toString().contains("netherite")||e.getValue().has("book_hidden")&&e.getValue().get("book_hidden").getAsBoolean();
-            check(h,book.contains(e.getKey())!=duplicate,"Only explicitly hidden duplicate/Netherite book cards disappear; manual recipes remain: "+e.getKey());
+            boolean duplicate=e.getValue().has("book_hidden")&&e.getValue().get("book_hidden").getAsBoolean();
+            check(h,book.contains(e.getKey())!=duplicate,"Only explicitly hidden duplicate book cards disappear; manual recipes remain: "+e.getKey());
         }
         var small=new FacilityBlockEntity(BlockPos.ZERO,Facilities.BLOCKS[Facilities.SMALL].defaultBlockState());
         check(h,!small.supports(RecipeCatalog.all().get(P+"bronze_helmet"))&&small.supports(RecipeCatalog.all().get(P+"fired_pot")),"Sorting cannot bypass large hearth restrictions");

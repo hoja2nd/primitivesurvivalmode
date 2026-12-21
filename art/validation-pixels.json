@@ -3280,6 +3280,22 @@
     "sha256": "21C1A86725BBE04D94B81E34632CDE77FF166511F2DA45A5CE0264D930C5B0CC"
   },
   {
+    "id": "netherite_casting_tablet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      2,
+      27,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "2D1E0AF9A758AFD1B599EC83B6B0D64ABA8D792673239387691102D7496F2AEE"
+  },
+  {
     "id": "netherite_ingot",
     "category": "item",
     "width": 32,

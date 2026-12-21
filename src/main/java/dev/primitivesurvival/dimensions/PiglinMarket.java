@@ -68,6 +68,7 @@ public final class PiglinMarket {
 
     public static List<Item> candidates() {return List.copyOf(goods);}
     public static double price(ItemStack item) {
+        if (item.is(dev.primitivesurvival.records.ClayTablets.GOLD)) return dev.primitivesurvival.crafting.RecipeLessons.NETHERITE.price;
         if (item.is(Items.OBSIDIAN)) return prices.get(Geology.ROCKS.get("obsidian").asItem());
         if (item.is(Items.NETHER_WART)) return CampMarket.baseValue(item);
         if (dev.primitivesurvival.metallurgy.Minerals.RETIRED_GEMS.containsKey(item.getItem()))
@@ -155,6 +156,9 @@ public final class PiglinMarket {
                 int limit = prices.get(item)>=9 ? 1 : quantity;
                 stock.setItem(i,new ItemStack(item,random.nextInt(1,limit+1)));
             }
+            // Roll after ordinary stock so old UUIDs keep both rare draws and all quantities.
+            if (pig.isAdult() && random.nextInt(20)==0)
+                stock.setItem(count,dev.primitivesurvival.crafting.RecipeLessons.NETHERITE.tablet());
         }
         public void save(ValueOutput out) {
             write(out,"PrimitivePiglinStock",menu==null?stock:menu.ownedStock());

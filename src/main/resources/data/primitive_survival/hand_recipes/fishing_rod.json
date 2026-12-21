@@ -14,7 +14,8 @@
       "items": [
         "primitive_survival:bone_fishing_hook",
         "primitive_survival:bronze_fishing_hook",
-        "primitive_survival:iron_fishing_hook"
+        "primitive_survival:iron_fishing_hook",
+        "primitive_survival:netherite_fishing_hook"
       ],
       "count": 1
     }
@@ -48,6 +49,7 @@
   "durability_by_material": {
     "primitive_survival:bone_fishing_hook": 32,
     "primitive_survival:bronze_fishing_hook": 64,
-    "primitive_survival:iron_fishing_hook": 96
+    "primitive_survival:iron_fishing_hook": 96,
+    "primitive_survival:netherite_fishing_hook": 128
   }
 }

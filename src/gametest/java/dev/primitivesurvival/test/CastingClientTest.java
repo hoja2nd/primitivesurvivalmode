@@ -1,0 +1,126 @@
+package dev.primitivesurvival.test;
+
+import dev.primitivesurvival.combat.MetalWeapons;
+import dev.primitivesurvival.crafting.*;
+import dev.primitivesurvival.client.*;
+import dev.primitivesurvival.metallurgy.Facilities;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.Direction;
+import java.util.concurrent.atomic.*;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.EntityHitResult;
+
+/** Stop the brain except for its real attack behavior, so the two sides can be sampled independently. */
+public final class CastingClientTest implements FabricClientGameTest {
+    private static void check(boolean ok,String msg){if(!ok)throw new AssertionError(msg);}
+    @Override public void runTest(ClientGameTestContext c){
+        var reload=new AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->{mc.options.languageCode="ko_kr";mc.getLanguageManager().setSelected("ko_kr");reload.set(mc.reloadResourcePacks());});c.waitFor(mc->reload.get().isDone()&&mc.gui.overlay()==null);
+        TestWorldSave save;
+        var target=new AtomicReference<Piglin>();
+        var approaching=new AtomicReference<ServerPlayer>();
+        var lastMiss=new AtomicReference<Double>();
+        var firstHit=new AtomicReference<Double>();
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((victim,source,base,amount,blocked)->{
+            if(victim==target.get() && source.getEntity() instanceof ServerPlayer player)
+                System.out.println("CAST player server damage distance="+player.distanceTo(victim)+" amount="+amount);
+        });
+        ServerTickEvents.END_SERVER_TICK.register(s->{
+            var p=approaching.get();
+            if(p==null||s!=p.level().getServer())return;
+            var pig=target.get();
+            double d=p.distanceTo(pig);
+            float hp=p.getHealth();
+            if(NetheriteGameTests.strike(pig,p)){
+                check(p.getHealth()<hp,"Native attack must damage immediately");
+                firstHit.set(d);approaching.set(null);
+                System.out.println("CAST walking pig last miss="+lastMiss.get()+" first damage="+d);
+            }else lastMiss.set(d);
+        });
+        try(var world=c.worldBuilder().adjustSettings(ui->{ui.setName("Casting and reach");ui.setAllowCommands(true);}).create()){
+            save=world.getWorldSave();
+            world.getConnection().waitForChunksRender();
+            Consumer<Consumer<ServerPlayer>> server=a->world.getServer().runOnServer(s->a.accept(world.getConnection().getServerPlayer()));
+            server.accept(p->{
+                p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();
+                for(int x=-4;x<=4;x++)for(int z=-4;z<=12;z++)p.level().setBlock(new BlockPos(x,300,z),Blocks.STONE.defaultBlockState(),2);
+                p.teleportTo(.5,301,.5);
+                p.setItemInHand(InteractionHand.MAIN_HAND,RecipeLessons.NETHERITE.tablet());p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(16);c.getInput().lookAt(0,0);c.waitTicks(4);c.getInput().pressMouse(3);
+            c.waitFor(mc->mc.gui.screen()!=null);
+            c.waitTicks(6);c.takeScreenshot("casting-piglin-tablet");
+            c.runOnClient(mc->mc.gui.setScreen(null));
+            server.accept(p->{
+                check(RecipeKnowledge.hasLesson(p,RecipeLessons.NETHERITE),"Gold lesson learned");
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
+                p.inventoryMenu.broadcastChanges();
+                var pig=EntityTypes.PIGLIN.create(p.level(),EntitySpawnReason.COMMAND);
+                pig.setNoAi(true);pig.setBaby(false);pig.setPos(.5,301,4.81);pig.setYRot(180);
+                pig.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
+                p.level().addFreshEntity(pig);target.set(pig);
+            });
+            c.waitTicks(28);
+            for(double d:new double[]{4.31,4.29}){
+                server.accept(p->target.get().setPos(.5,301,.5+d));
+                c.waitTicks(14);
+                c.runOnClient(mc->check((mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Piglin)==(d<4.30),"Actual crosshair at "+d+" "+mc.hitResult));
+                c.getInput().pressMouse(1);c.waitTicks(6);
+                server.accept(p->{var pig=target.get();System.out.println("CAST stationary player d="+d+" hp="+pig.getHealth());
+                    check((pig.getHealth()<pig.getMaxHealth())==(d<4.30),"Actual player attack "+d);});
+            }
+            server.accept(p->{var pig=target.get();pig.setHealth(pig.getMaxHealth());pig.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                pig.setPos(.5,301,6.5);});
+            c.waitTicks(30);c.getInput().lookAt(0,0);c.waitTicks(4);
+            c.getInput().holdKey(o->o.keyUp);
+            c.waitFor(mc->mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Piglin);
+            c.runOnClient(mc->System.out.println("CAST walking player first crosshair="+mc.player.distanceTo(((EntityHitResult)mc.hitResult).getEntity())));
+            c.waitTicks(1);
+            c.getInput().pressMouse(1);c.waitTicks(1);c.getInput().releaseKey(o->o.keyUp);c.waitTicks(6);
+            server.accept(p->{var pig=target.get();check(pig.getHealth()<pig.getMaxHealth(),"Walking player actually hit "+p.position()+" vs "+pig.position()+" hp="+pig.getHealth());
+                pig.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);pig.setPos(.5,301,6.5);p.teleportTo(.5,301,.5);});
+            c.waitTicks(22);c.getInput().lookAt(0,0);c.waitTicks(4);
+            server.accept(approaching::set);
+            c.getInput().holdKey(o->o.keyUp);
+            world.getServer().waitFor(s->firstHit.get()!=null);
+            c.getInput().releaseKey(o->o.keyUp);
+            check(lastMiss.get()>4.59 && firstHit.get()<=4.61 && firstHit.get()>4.30,"Walking boundary");
+            server.accept(p->target.get().discard());
+        }finally{approaching.set(null);target.set(null);}
+        try(var world=save.open()){
+            world.getConnection().waitForChunksRender();
+            world.getServer().runOnServer(s->{
+                var p=world.getConnection().getServerPlayer();
+                check(RecipeKnowledge.hasLesson(p,RecipeLessons.NETHERITE),"Lesson survived world reload");
+                var pos=p.blockPosition().east();
+                p.level().setBlock(pos,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState(),3);
+                p.level().getBlockState(pos).useWithoutItem(p.level(),p,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
+            });
+            c.waitFor(mc->mc.gui.screen() instanceof FacilityScreen screen && InventoryRecipeBook.get(screen).hasCatalog());
+            c.runOnClient(mc->{
+                try{
+                    var field=InventoryRecipeBook.class.getDeclaredField("recipes");
+                    field.setAccessible(true);
+                    var rows=(com.google.gson.JsonArray)field.get(InventoryRecipeBook.get((FacilityScreen)mc.gui.screen()));
+                    long count=rows.asList().stream().map(com.google.gson.JsonElement::getAsJsonObject)
+                        .filter(row->row.has("blaze_fuel") && row.get("id").getAsString().matches("primitive_survival:netherite_(scrap|ingot)")).count();
+                    check(count==2,"Both fuel-marked casting rows reach client after reload, got "+count);
+                    System.out.println("CAST reloaded lesson, both cards received");
+                }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+            });
+            c.runOnClient(mc->mc.player.closeContainer());
+        }
+    }
+}

@@ -25,7 +25,7 @@ public final class RecipeKnowledge {
     }
 
     public static void learn(ServerPlayer player, RecipeLessons lesson) {
-        if(lesson==RecipeLessons.NETHER_FLASK&&dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
+        if((lesson==RecipeLessons.NETHER_FLASK||lesson==RecipeLessons.NETHERITE)&&dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(player.level()))return;
         var learned = new HashSet<>(player.getAttachedOrElse(LESSONS, Set.of()));
         if (learned.add(lesson.id)) player.setAttached(LESSONS, Set.copyOf(learned));
     }
@@ -47,7 +47,8 @@ public final class RecipeKnowledge {
 
     /** Discovery affects the book, not pre-existing manual recipes or the shared registry. */
     public static boolean bookVisible(ServerPlayer player, String id) {
-        return permits(player, id) && NetherMaterials.discovered(RecipeCatalog.forLevel(player.level()).get(id), found(player));
+        return permits(player, id) && (RecipeLessons.required(id)==RecipeLessons.NETHERITE ||
+            NetherMaterials.discovered(RecipeCatalog.forLevel(player.level()).get(id), found(player)));
     }
 
     // A player may find warped stems before crimson stems, the first variant of the trough card.

@@ -93,7 +93,7 @@ for kind,(spear,ko,en) in KINDS.items():
         'materials':patch['materials'],'result':{'item':f'primitive_survival:{kind}_javelin','count':1},'layouts':patch['layouts']})
 for language in ['ko_kr','en_us']:
     path=ASSETS/'primitive_survival/lang'/f'{language}.json';data=json.loads(path.read_text(encoding='utf-8'))
-    for kind in ['copper','golden','diamond','netherite']:data.pop(f'item.primitive_survival.{kind}_javelin',None)
+    for kind in ['copper','golden','diamond']:data.pop(f'item.primitive_survival.{kind}_javelin',None)
     data['item.primitive_survival.atlatl']='아틀라틀' if language=='ko_kr' else 'Atlatl'
     data['entity.primitive_survival.javelin']='투창' if language=='ko_kr' else 'Javelin'
     for kind,(spear,ko,en) in KINDS.items():data[f'item.primitive_survival.{kind}_javelin']=f'투창 ({ko})' if language=='ko_kr' else f'Javelin ({en})'
