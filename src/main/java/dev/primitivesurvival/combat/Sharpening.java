@@ -20,7 +20,9 @@ public final class Sharpening {
     private static final TagKey<Item> ELIGIBLE=TagKey.create(Registries.ITEM,Identifier.parse("primitive_survival:sharpenable"));
     private static final Identifier BONUS=Identifier.parse("primitive_survival:sharpened_edge");
     public static final int BLUE=0xFF3B9EFF;
-    public static boolean eligible(ItemStack s){return !s.isEmpty()&&s.is(ELIGIBLE)&&s.isDamageableItem()&&s.getDamageValue()<s.getMaxDamage();}
+    public static boolean eligible(ItemStack s){return !s.isEmpty()&&s.is(ELIGIBLE)
+        &&!net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().startsWith("netherite_")
+        &&s.isDamageableItem()&&s.getDamageValue()<s.getMaxDamage();}
     public static int remaining(ItemStack s){return s.getOrDefault(ModComponents.SHARPENED_EDGE,0);}
     public static int capacity(ItemStack s){return Math.max(1,Math.min(s.getMaxDamage()-s.getDamageValue(),(int)Math.ceil(s.getMaxDamage()*MetalWeapons.data().get("edge_fraction").getAsDouble())));}
     public static boolean canSharpen(ItemStack s){return eligible(s)&&remaining(s)<capacity(s);}

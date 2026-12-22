@@ -25,17 +25,17 @@ import net.minecraft.world.level.block.Blocks;
 public final class PrimitiveRulesGameTests {
     private static void check(GameTestHelper h,boolean yes,String why){h.assertTrue(yes,Component.literal(why));}
     private static ServerPlayer player(GameTestHelper h){var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());p.doTick();p.setInvulnerableTime(0);return p;}
-    @GameTest public void newDedicatedDefaultsAndExplicitVanillaDifficultiesRemainDistinct(GameTestHelper h){
-        check(h,PrimitiveDifficulty.RULE.defaultValue()&&new DedicatedServerProperties(new Properties()).difficulty.get()==Difficulty.NORMAL,"Fresh dedicated properties default to Ancient on Normal");
-        for(var choice:Choice.values()){
+    @GameTest public void newDedicatedWorldsAllowOnlyAncientAndPrimitive(GameTestHelper h){
+        for(String name:new String[]{"ancient","primitive","PRIMITIVE","peaceful","easy","normal","hard","0","1","2","3","invalid",null}){
             var props=new Properties();
-            String name=choice.name().toLowerCase(java.util.Locale.ROOT);
-            props.setProperty("difficulty",name);
-            var settings=new DedicatedServerProperties(props);
-            check(h,settings.difficulty.get()==choice.base&&((PrimitiveDifficulty.InitialChoice)settings).primitive$initial()==choice
-                &&name.equals(props.getProperty("difficulty")),"Dedicated founding profile "+name);
+            if(name!=null)props.setProperty("difficulty",name);
+            var expected="primitive".equalsIgnoreCase(name)?Choice.PRIMITIVE:Choice.ANCIENT;
+            for(int pass=0;pass<2;pass++){
+                var settings=new DedicatedServerProperties(props);
+                check(h,settings.difficulty.get()==Difficulty.NORMAL&&((PrimitiveDifficulty.InitialChoice)settings).primitive$initial()==expected
+                    &&expected.name().equalsIgnoreCase(props.getProperty("difficulty")),"Dedicated founding profile "+name);
+            }
         }
-        var explicit=new Properties();explicit.setProperty("difficulty","hard");check(h,new DedicatedServerProperties(explicit).difficulty.get()==Difficulty.HARD,"Explicit existing dedicated difficulty is preserved");
         check(h,Choice.of(Difficulty.NORMAL,true)==Choice.ANCIENT&&Choice.of(Difficulty.NORMAL,false)==Choice.NORMAL,"Primitive and ordinary Normal are separate saved choices");h.succeed();
     }
     @GameTest public void primitiveUsesNormalHungerAndStarvationWithoutPeacefulRegeneration(GameTestHelper h){

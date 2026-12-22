@@ -28,12 +28,12 @@ public final class MetalWeaponsGameTests {
         for(String metal:List.of("bronze","iron","meteoric_iron")){var result=new ItemStack(item(metal+"_longsword"));var row=RecipeCatalog.all().get("primitive_survival:weapons/"+metal+"_longsword");check(h,row.get("station").getAsString().equals(metal.equals("meteoric_iron")?"hand":"large_hearth"),"Complete iron/bronze swords require the hearth; meteoric sword assembles from its blade");check(h,result.is(ItemTags.SWORDS)&&CombatRules.damage(result)==(metal.equals("bronze")?7:metal.equals("meteoric_iron")?9:8),"Requested meteoric damage and Native sword tags");check(h,result.get(DataComponents.ATTACK_RANGE).maxReach()>new ItemStack(ModItems.IRON_KNIFE).get(DataComponents.ATTACK_RANGE).maxReach(),"Longsword retains longer reach");if(metal.equals("meteoric_iron"))check(h,result.getRarity()==Rarity.EPIC,"Meteoric rarity retained");}h.succeed();
     }
     @GameTest public void onlyMetalBladedWeaponsCanBeSharpened(GameTestHelper h){
-        for(var metal:List.of("copper","golden","diamond"))for(var type:List.of("axe","spear")) {
+        for(var metal:List.of("copper","golden","diamond","netherite"))for(var type:List.of("axe","spear")) {
             String id="minecraft:"+metal+"_"+type;
             check(h,!Sharpening.eligible(new ItemStack(RecipeCatalog.item(id)))&&!RecipeCatalog.all().containsKey("primitive_survival:sharpening/"+id.replace(':','/')),"Unsupported native tool is absent from sharpening and cannot be sharpened: "+id);
         }
         for(var it:List.of(ModItems.STONE_KNIFE,ModItems.OBSIDIAN_KNIFE,ModItems.STONE_AXE,ModItems.OBSIDIAN_AXE,ModItems.STONE_SPEAR,ModItems.OBSIDIAN_SPEAR,Items.WOODEN_SPEAR,ModItems.IRON_HAMMER,Items.IRON_PICKAXE))check(h,!Sharpening.eligible(new ItemStack(it)),"Stone/obsidian/wood and nonblade tools never qualify");
-        for(var it:List.of(ModItems.NETHERITE_KNIFE,Items.NETHERITE_AXE,Items.NETHERITE_SPEAR,item("netherite_longsword"),ModItems.IRON_KNIFE,Items.IRON_AXE,Items.IRON_SPEAR,item("bronze_knife"),item("bronze_longsword"),item("iron_longsword"),item("meteoric_iron_longsword"),MeteoricIron.ITEMS.get("meteoric_iron_knife")))check(h,Sharpening.eligible(new ItemStack(it)),"Metal daggers/swords/axes/spears qualify");h.succeed();
+        for(var it:List.of(ModItems.IRON_KNIFE,Items.IRON_AXE,Items.IRON_SPEAR,item("bronze_knife"),item("bronze_longsword"),item("iron_longsword"),item("meteoric_iron_longsword"),MeteoricIron.ITEMS.get("meteoric_iron_knife")))check(h,Sharpening.eligible(new ItemStack(it)),"Metal daggers/swords/axes/spears qualify");h.succeed();
     }
     @GameTest public void scatteredNativeTransactionPreservesComponentsAndDoesNotStack(GameTestHelper h){
         var p=player(h);var grid=p.inventoryMenu.getCraftSlots();var raw=new ItemStack(ModItems.IRON_KNIFE);raw.setDamageValue(7);raw.set(DataComponents.CUSTOM_NAME,Component.literal("my old dagger"));var original=raw.copy();

@@ -20,6 +20,9 @@ import net.minecraft.world.level.gamerules.*;
 public final class PrimitiveDifficulty {
     public enum Choice {
         ANCIENT(Difficulty.NORMAL), PRIMITIVE(Difficulty.NORMAL), PEACEFUL(Difficulty.PEACEFUL), EASY(Difficulty.EASY), NORMAL(Difficulty.NORMAL), HARD(Difficulty.HARD);
+        // Keep every saved name and network ordinal, but expose only these on creation.
+        public static final java.util.List<Choice> NEW_WORLD = java.util.List.of(ANCIENT, PRIMITIVE);
+        public static Choice founding(Choice choice){return choice.custom()?choice:ANCIENT;}
         public final Difficulty base;
         Choice(Difficulty base){this.base=base;}
         public boolean custom(){return this==ANCIENT||this==PRIMITIVE;}
@@ -47,7 +50,10 @@ public final class PrimitiveDifficulty {
     public static final GameRule<Boolean> RULE=GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MOBS)
         .buildAndRegister(Identifier.parse("primitive_survival:primitive_difficulty"));
 
-    public static void lock(WorldData data,Choice selected){
+    public static void lockNew(WorldData data,Choice selected){
+        ((WorldProfile)data).primitive$initialize(Profile.initial(Choice.founding(selected)));
+    }
+    public static void importLegacy(WorldData data,Choice selected){
         var world=(WorldProfile)data;
         if(world.primitive$profile()!=null)return;
         var base=data.isHardcore()?Difficulty.HARD:data.getDifficulty();

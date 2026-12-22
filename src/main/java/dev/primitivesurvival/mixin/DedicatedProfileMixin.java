@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class DedicatedProfileMixin {
     @ModifyExpressionValue(method="createNewWorldData",at=@At(value="NEW",target="net/minecraft/world/level/storage/PrimaryLevelData"))
     private static PrimaryLevelData primitive$select(PrimaryLevelData data,DedicatedServerSettings settings){
-        PrimitiveDifficulty.lock(data,((PrimitiveDifficulty.InitialChoice)settings.getProperties()).primitive$initial());
+        PrimitiveDifficulty.lockNew(data,((PrimitiveDifficulty.InitialChoice)settings.getProperties()).primitive$initial());
         return data;
     }
 }

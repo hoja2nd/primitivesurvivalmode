@@ -42,7 +42,7 @@ public final class ShapelessHandGameTests {
                 check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Unrelated extra cell rejects "+entry.getKey());
             }
         }
-        check(h,recipes==200,"Free-position recipes include casting, tool assembly and sharpening");
+        check(h,recipes==196,"Free-position recipes include casting, tool assembly and sharpening");
         PrimitiveSurvival.LOGGER.info("PRIMITIVE_SHAPELESS_CATALOG recipes={} scatteredPlacements={} extrasRejected={}",recipes,placements,placements);h.succeed();
     }
     @GameTest public void hematiteGrindingAcceptsEveryHammerAndConsumesOneUse(GameTestHelper h) {

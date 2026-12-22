@@ -254,26 +254,6 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     }
     /** Combat follows the opponent, while food hunts retain their shorter camp leash. */
     public boolean canPursue(LivingEntity target){double range=target!=null&&target.getUUID().equals(huntVictim)?TribeData.get().chase():TribeData.get().combatChase();return valid(target)&&distanceToSqr(target)<=range*range;}
-    static double meleeReach(ItemStack weapon) {
-        var range = weapon.get(net.minecraft.core.component.DataComponents.ATTACK_RANGE);
-        return range == null ? 3 : range.maxReach() + range.hitboxMargin();
-    }
-    static double meleeMinimum(ItemStack weapon) {
-        var range = weapon.get(net.minecraft.core.component.DataComponents.ATTACK_RANGE);
-        return range == null ? 0 : range.minReach();
-    }
-    @Override public boolean isWithinMeleeAttackRange(LivingEntity target){
-        if(!barbarian()){
-            double maximum=meleeReach(getMainHandItem());
-            double minimum=meleeMinimum(getMainHandItem());
-            var eye=getEyePosition();var box=target.getBoundingBox();
-            if(target.getVehicle()!=null)box=box.setMinY(Math.max(target.getVehicle().getPassengerRidingPosition(target).y,box.minY));
-            var closest=new Vec3(Math.clamp(eye.x,box.minX,box.maxX),Math.clamp(eye.y,box.minY,box.maxY),Math.clamp(eye.z,box.minZ,box.maxZ));
-            double distance=eye.distanceToSqr(closest);return distance<=maximum*maximum&&distance>=minimum*minimum;
-        }
-        var a=getBoundingBox();var b=target.getBoundingBox();double dx=Math.max(0,Math.max(a.minX-b.maxX,b.minX-a.maxX)),dz=Math.max(0,Math.max(a.minZ-b.maxZ,b.minZ-a.maxZ));
-        return super.isWithinMeleeAttackRange(target)&&a.minY<b.maxY&&a.maxY>b.minY&&dx*dx+dz*dz<=1.25*1.25;
-    }
     public void targetedBy(LivingEntity attacker){if(hired()){if(valid(attacker))mercenary.threatened(attacker);return;}if(!legacy()&&isAlive()&&valid(attacker)){ensure();CampLife.alert(this,attacker);}}
     @Override public boolean canAttack(LivingEntity target){return valid(target)&&target.canBeSeenAsEnemy();}
     @Override protected void customServerAiStep(ServerLevel world){

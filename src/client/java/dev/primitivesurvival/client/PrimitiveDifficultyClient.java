@@ -27,15 +27,16 @@ public final class PrimitiveDifficultyClient {
     public static boolean cycle(CycleButton<?> button,int step){
         var binding=BUTTONS.get(button);if(binding==null)return false;
         if(!button.active)return true;
-        var choice=Choice.values()[Math.floorMod(binding.read.get().ordinal()+step,Choice.values().length)];
+        var choices=Choice.NEW_WORLD;
+        var choice=choices.get(Math.floorMod(choices.indexOf(binding.read.get())+step,choices.size()));
         binding.write.accept(choice);refresh(button);return true;
     }
     @SuppressWarnings("unchecked") private static void refresh(CycleButton<?> button){var b=BUTTONS.get(button);if(b!=null)((CycleButton<Difficulty>)button).setValue(b.read.get().base);}
     public static Choice initial(WorldCreationUiState ui){
-        var selected=INITIAL.getOrDefault(ui,Choice.ANCIENT);
-        return ui.getDifficulty()==selected.base ? selected : Choice.of(ui.getDifficulty(),false);
+        return INITIAL.getOrDefault(ui,Choice.ANCIENT);
     }
     public static void select(WorldCreationUiState ui,Choice choice){
+        choice=Choice.founding(choice);
         INITIAL.put(ui,choice);
         ui.getGameRules().set(PrimitiveDifficulty.RULE,choice.custom(),null);
         ui.setDifficulty(choice.base);

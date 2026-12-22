@@ -458,6 +458,12 @@ public final class DimensionGameTests {
         var w=h.getLevel();
         var p=Molar2812GameTests.player(h);
         var start=h.absolutePos(new BlockPos(2,216,2));
+        // The six pads extend 22 blocks east of the origin, outside the test structure.
+        // Keep each pad ticking regardless of where the batch lands on the chunk grid.
+        var tickets=new ArrayList<net.minecraft.world.level.ChunkPos>();
+        for(int x=(start.getX()-4)>>4;x<=((start.getX()+22)>>4);x++)
+            for(int z=(start.getZ()-4)>>4;z<=((start.getZ()+13)>>4);z++)
+                if(w.setChunkForced(x,z,true))tickets.add(new net.minecraft.world.level.ChunkPos(x,z));
         var types=List.of("pale_tribesman","tribesman","neanderthal","tribesman","tribesman","neanderthal");
         var jobs=List.of("merchant","resident","warrior","guard","hunter","warrior");
         var actors=new ArrayList<TribeNpc>();
@@ -493,13 +499,17 @@ public final class DimensionGameTests {
             }
         });
         h.runAfterDelay(25,()->{
-            for(int i=0;i<actors.size();i++){
-                var n=actors.get(i);
-                check(h,n.isAlive() && !new EscapeCampfireGoal(n).canUse()
-                    && !n.getBoundingBox().intersects(new AABB(cells.get(i))),"Escape "+types.get(i)+" "+jobs.get(i)+" "+n.position()+" from "+cells.get(i));
-                n.discard();
+            try{
+                for(int i=0;i<actors.size();i++){
+                    var n=actors.get(i);
+                    check(h,n.isAlive() && !new EscapeCampfireGoal(n).canUse()
+                        && !n.getBoundingBox().intersects(new AABB(cells.get(i))),"Escape "+types.get(i)+" "+jobs.get(i)+" "+n.position()+" from "+cells.get(i)+" age="+n.tickCount);
+                }
+            }finally{
+                actors.forEach(TribeNpc::discard);
+                p.discard();
+                for(var chunk:tickets)w.setChunkForced(chunk.x(),chunk.z(),false);
             }
-            p.discard();
             h.succeed();
         });
     }

@@ -174,8 +174,8 @@ def main():
     longs=[P+m+'_longsword' for m in ['bronze','iron','meteoric_iron']]
     sharp=[P+'bronze_knife',P+'iron_knife',P+'meteoric_iron_knife',*longs]
     sharp += ['minecraft:iron_axe','minecraft:iron_spear',P+'bronze_axe',P+'bronze_spear']
-    sharp=[v for item in sharp for v in ([item,item.replace(':iron_',':netherite_')] if ':iron_' in item else [item])]
-    retired=['minecraft:'+m+suffix for m in ['copper','golden','diamond'] for suffix in ['_axe','_spear']]
+    retired=['minecraft:'+m+suffix for m in ['copper','golden','diamond','netherite'] for suffix in ['_axe','_spear']]
+    retired += [P+'netherite_knife',P+'netherite_longsword']
     for item in retired:
         path=D/('hand_recipes/sharpening/'+item.replace(':','/')+'.json')
         if check:assert not path.exists(),path

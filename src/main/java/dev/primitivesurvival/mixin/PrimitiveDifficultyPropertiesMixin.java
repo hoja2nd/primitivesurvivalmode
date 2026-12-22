@@ -18,13 +18,12 @@ public abstract class PrimitiveDifficultyPropertiesMixin implements InitialChoic
     @ModifyExpressionValue(method="<init>",at=@At(value="FIELD",target="Lnet/minecraft/world/Difficulty;EASY:Lnet/minecraft/world/Difficulty;"))
     private Difficulty primitive$default(Difficulty original, Properties settings){
         String value=settings.getProperty("difficulty","ancient");
-        if(value.equalsIgnoreCase("primitive"))primitive$choice=Choice.PRIMITIVE;
-        if(value.equalsIgnoreCase("ancient"))primitive$choice=Choice.ANCIENT;
+        primitive$choice=value.trim().equalsIgnoreCase("primitive")?Choice.PRIMITIVE:Choice.ANCIENT;
+        settings.setProperty("difficulty","normal");
         return Difficulty.NORMAL;
     }
     @Inject(method="<init>",at=@At("TAIL"))
     private void primitive$keepName(Properties settings,CallbackInfo ci){
-        if(primitive$choice==null)primitive$choice=Choice.of(((DedicatedServerProperties)(Object)this).difficulty.get(),false);
-        else settings.setProperty("difficulty",primitive$choice.name().toLowerCase(java.util.Locale.ROOT));
+        settings.setProperty("difficulty",primitive$choice.name().toLowerCase(java.util.Locale.ROOT));
     }
 }

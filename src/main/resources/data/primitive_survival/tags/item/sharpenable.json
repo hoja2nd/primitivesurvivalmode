@@ -3,16 +3,12 @@
   "values": [
     "primitive_survival:bronze_knife",
     "primitive_survival:iron_knife",
-    "primitive_survival:netherite_knife",
     "primitive_survival:meteoric_iron_knife",
     "primitive_survival:bronze_longsword",
     "primitive_survival:iron_longsword",
-    "primitive_survival:netherite_longsword",
     "primitive_survival:meteoric_iron_longsword",
     "minecraft:iron_axe",
-    "minecraft:netherite_axe",
     "minecraft:iron_spear",
-    "minecraft:netherite_spear",
     "primitive_survival:bronze_axe",
     "primitive_survival:bronze_spear"
   ]

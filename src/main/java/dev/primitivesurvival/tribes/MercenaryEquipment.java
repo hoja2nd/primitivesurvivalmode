@@ -1,5 +1,6 @@
 package dev.primitivesurvival.tribes;
 
+import dev.primitivesurvival.combat.HumanoidReach;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
@@ -70,7 +71,7 @@ final class MercenaryEquipment {
         double speed = modifiers.compute(Attributes.ATTACK_SPEED, npc.getAttributeBaseValue(Attributes.ATTACK_SPEED), EquipmentSlot.MAINHAND);
         if (damage <= base || speed <= 0) return 0;
         int interval = Math.max(1, Mth.ceil((float) (20 / speed)));
-        return reachScore(damage * 20 / interval, TribeNpc.meleeMinimum(stack), TribeNpc.meleeReach(stack), distance);
+        return reachScore(damage * 20 / interval, HumanoidReach.minimum(stack), HumanoidReach.maximum(stack), distance);
     }
 
     private static double reachScore(double dps, double minimum, double reach, double distance) {

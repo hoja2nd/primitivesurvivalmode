@@ -12,6 +12,6 @@ public abstract class PrimitiveDifficultyServerMixin {
     private void primitive$import(CallbackInfo ci){
         var server=(MinecraftServer)(Object)this;
         var data=server.getWorldData();
-        PrimitiveDifficulty.lock(data,PrimitiveDifficulty.Choice.of(data.getDifficulty(),server.getGameRules().get(PrimitiveDifficulty.RULE)));
+        PrimitiveDifficulty.importLegacy(data,PrimitiveDifficulty.Choice.of(data.getDifficulty(),server.getGameRules().get(PrimitiveDifficulty.RULE)));
     }
 }

@@ -2,6 +2,8 @@ package dev.primitivesurvival.test;
 
 import dev.primitivesurvival.*;
 import dev.primitivesurvival.combat.MetalWeapons;
+import dev.primitivesurvival.combat.Sharpening;
+import dev.primitivesurvival.tribes.Tribes;
 import dev.primitivesurvival.crafting.*;
 import dev.primitivesurvival.dimensions.PiglinMarket;
 import dev.primitivesurvival.metallurgy.*;
@@ -185,6 +187,77 @@ public final class NetheriteGameTests {
         brain.setMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,new NearestVisibleLivingEntities(world,pig,List.of(p)));
         return MeleeAttack.<Piglin>create(20).tryStart(world,pig,world.getGameTime());
     }
+    @GameTest public void netheriteCannotUseWhetstones(GameTestHelper h){
+        checkWhetstone(player(h));
+        h.succeed();
+    }
+
+    static void checkWhetstone(ServerPlayer p){
+        var grid=p.inventoryMenu.getCraftSlots();
+        var root="primitive_survival:sharpening/primitive_survival/iron_knife";
+        var variants=RecipeCatalog.bookVariants(root);
+        check(variants.size()==10&&variants.stream().noneMatch(id->id.contains("netherite")),"No Netherite on the sharpening card");
+        for(String item:List.of("primitive_survival:netherite_knife","primitive_survival:netherite_longsword",
+                "minecraft:netherite_axe","minecraft:netherite_spear")){
+            var id="primitive_survival:sharpening/"+item.replace(':','/');
+            var weapon=new ItemStack(RecipeCatalog.item(item));
+            weapon.setDamageValue(7);
+            var stone=new ItemStack(Minerals.WHETSTONE);
+            stone.set(ModComponents.POLISH_WEAR,2);
+            check(!RecipeCatalog.all().containsKey(id)&&!HandCrafting.select(p,id).isEmpty(),"Retired recipe "+id);
+            grid.setItem(2,weapon.copy());
+            grid.setItem(6,stone.copy());
+            HandCrafting.refresh(p);
+            check(!Sharpening.canSharpen(weapon)&&Sharpening.finish(weapon).isEmpty()
+                &&p.inventoryMenu.getResultSlot().getItem().isEmpty(),"No preview "+item);
+            for(boolean quick:new boolean[]{true,false}){
+                check(!Sharpening.craft(p,quick).startsWith("crafted")&&!HandCrafting.craft(p,id,1,Map.of(),quick).startsWith("crafted")
+                    &&ItemStack.matches(grid.getItem(2),weapon)&&ItemStack.matches(grid.getItem(6),stone)
+                    &&p.inventoryMenu.getCarried().isEmpty(),"Rejected without wear "+item);
+            }
+            grid.clearContent();
+        }
+        HandCrafting.refresh(p);
+    }
+
+    @GameTest public void humanoidWeaponsMatchSurvivalRays(GameTestHelper h){
+        var p=player(h);
+        var world=h.getLevel();
+        var at=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,180,2)));
+        var dummy=EntityTypes.PIGLIN.create(world,EntitySpawnReason.COMMAND);
+        dummy.setBaby(false);
+        dummy.setNoAi(true);
+        dummy.setPos(at);
+        world.addFreshEntity(dummy);
+        // The same 0.6-wide target is used for every player ray, including wide attackers.
+        var mobs=List.<Mob>of(dummy,EntityTypes.PIGLIN_BRUTE.create(world,EntitySpawnReason.COMMAND),
+            EntityTypes.WANDERING_TRADER.create(world,EntitySpawnReason.COMMAND),
+            Tribes.TYPES.get("tribesman").create(world,EntitySpawnReason.COMMAND),
+            Tribes.TYPES.get("pale_tribesman").create(world,EntitySpawnReason.COMMAND),
+            Tribes.TYPES.get("neanderthal").create(world,EntitySpawnReason.COMMAND));
+        for(var weapon:List.of(Items.STICK,ModItems.IRON_KNIFE,MetalWeapons.goldAxe(),MetalWeapons.goldSword(),Items.IRON_SPEAR)){
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(weapon));
+            var range=p.getAttackRangeWith(p.getMainHandItem());
+            for(var mob:mobs){
+                mob.setPos(at);
+                mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(weapon));
+                for(double angle:new double[]{0,Math.PI/4,Math.PI/2,-Math.PI/4}){
+                    double dx=Math.cos(angle),dz=Math.sin(angle);
+                    double limit=range.maxReach()+.30/Math.max(Math.abs(dx),Math.abs(dz));
+                    for(double delta:new double[]{-.01,.01,1.5}){
+                        p.setPos(at.add(dx*(limit+delta),0,dz*(limit+delta)));
+                        p.setXRot(0);p.setYRot((float)Math.toDegrees(Math.atan2(dx,-dz)));p.setYHeadRot(p.getYRot());
+                        boolean ray=range.getClosesetHit(p,1,e->e==dummy) instanceof EntityHitResult;
+                        check(ray==(delta<0)&&mob.isWithinMeleeAttackRange(p)==ray,
+                            "Ray mismatch "+mob.getType()+" "+weapon+" angle="+angle+" delta="+delta+" ray="+ray);
+                    }
+                }
+            }
+        }
+        dummy.discard();
+        h.succeed();
+    }
+
     @GameTest public void flatGoldLongswordBoundaries(GameTestHelper h){
         var p=player(h);
         p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
@@ -199,20 +272,23 @@ public final class NetheriteGameTests {
         var range=p.getMainHandItem().get(DataComponents.ATTACK_RANGE);
         var brute=EntityTypes.PIGLIN_BRUTE.create(w,EntitySpawnReason.COMMAND);
         brute.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldAxe()));
-        brute.setPos(at.add(0,0,4.09));check(brute.isWithinMeleeAttackRange(p),"Brute axe inside");
-        brute.setPos(at.add(0,0,4.11));check(!brute.isWithinMeleeAttackRange(p),"Brute axe outside");
+        brute.setPos(at.add(0,0,3.79));check(brute.isWithinMeleeAttackRange(p),"Brute axe inside");
+        brute.setPos(at.add(0,0,3.81));check(!brute.isWithinMeleeAttackRange(p),"Brute axe outside");
         System.out.println("CAST brute width="+brute.getBbWidth()+" follow="+brute.getAttributeValue(Attributes.FOLLOW_RANGE));
         System.out.println("CAST pig width="+pig.getBbWidth()+" follow="+pig.getAttributeValue(Attributes.FOLLOW_RANGE)+" player="+p.getBbWidth());
-        for(int cm:new int[]{461,459,431,429}){
+        for(int cm:new int[]{461,459,431,430,429}){
             pig.setPos(at.add(0,0,cm/100.0));
             boolean hit=range.getClosesetHit(p,1,e->e==pig) instanceof EntityHitResult;
             boolean reaches=pig.isWithinMeleeAttackRange(p);
             System.out.println("CAST range "+cm+" player="+hit+" pig="+reaches);
-            check(hit==(cm<=429)&&reaches==(cm<=459),"Gold reach at "+cm);
+            check(hit==(cm<=430)&&reaches==hit,"Gold reach at "+cm);
         }
-        pig.setPos(at.add(0,0,4.61));
+        pig.setPos(at.add(0,0,4.31));
         check(!strike(pig,p),"Outside attack");
-        pig.setPos(at.add(0,0,4.59));float hp=p.getHealth();
+        float before=pig.getHealth();
+        p.connection.handleAttack(new net.minecraft.network.protocol.game.ServerboundAttackPacket(pig.getId()));
+        check(pig.getHealth()==before,"Packet tolerance cannot deal melee damage at 4.31");
+        pig.setPos(at.add(0,0,4.29));float hp=p.getHealth();
         boolean attacked=strike(pig,p);
         check(attacked&&p.getHealth()<hp,"Native same tick damage "+attacked+" "+hp+" -> "+p.getHealth()+" sight="+pig.hasLineOfSight(p));
         check(!strike(pig,p),"Cooldown");

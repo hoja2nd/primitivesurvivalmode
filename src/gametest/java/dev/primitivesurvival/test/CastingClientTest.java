@@ -65,10 +65,12 @@ public final class CastingClientTest implements FabricClientGameTest {
             c.runOnClient(mc->mc.gui.setScreen(null));
             server.accept(p->{
                 check(RecipeKnowledge.hasLesson(p,RecipeLessons.NETHERITE),"Gold lesson learned");
+                NetheriteGameTests.checkWhetstone(p);
+                System.out.println("CAST Netherite book and manual whetstone rejection OK");
                 p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
                 p.inventoryMenu.broadcastChanges();
                 var pig=EntityTypes.PIGLIN.create(p.level(),EntitySpawnReason.COMMAND);
-                pig.setNoAi(true);pig.setBaby(false);pig.setPos(.5,301,4.81);pig.setYRot(180);
+                pig.setNoAi(true);pig.setBaby(false);pig.setImmuneToZombification(true);pig.setPos(.5,301,4.81);pig.setYRot(180);
                 pig.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
                 p.level().addFreshEntity(pig);target.set(pig);
             });
@@ -80,6 +82,24 @@ public final class CastingClientTest implements FabricClientGameTest {
                 c.getInput().pressMouse(1);c.waitTicks(6);
                 server.accept(p->{var pig=target.get();System.out.println("CAST stationary player d="+d+" hp="+pig.getHealth());
                     check((pig.getHealth()<pig.getMaxHealth())==(d<4.30),"Actual player attack "+d);});
+            }
+            c.getInput().lookAt(-45,0);
+            for(double d:new double[]{4.44,4.41}){
+                server.accept(p->{
+                    var pig=target.get();
+                    pig.setHealth(pig.getMaxHealth());
+                    pig.setDeltaMovement(Vec3.ZERO);
+                    pig.setPos(.5+d/Math.sqrt(2),301,.5+d/Math.sqrt(2));
+                    check(pig.isWithinMeleeAttackRange(p)==(d<4.42),"Diagonal piglin reach "+d);
+                });
+                c.waitTicks(18);
+                c.runOnClient(mc->check((mc.hitResult instanceof EntityHitResult hit&&hit.getEntity() instanceof Piglin)==(d<4.42),"Diagonal aim "+d));
+                c.getInput().pressMouse(1);c.waitTicks(6);
+                server.accept(p->{
+                    var pig=target.get();
+                    System.out.println("CAST diagonal d="+d+" hp="+pig.getHealth());
+                    check((pig.getHealth()<pig.getMaxHealth())==(d<4.42),"Diagonal player attack "+d);
+                });
             }
             server.accept(p->{var pig=target.get();pig.setHealth(pig.getMaxHealth());pig.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                 pig.setPos(.5,301,6.5);});
@@ -96,7 +116,7 @@ public final class CastingClientTest implements FabricClientGameTest {
             c.getInput().holdKey(o->o.keyUp);
             world.getServer().waitFor(s->firstHit.get()!=null);
             c.getInput().releaseKey(o->o.keyUp);
-            check(lastMiss.get()>4.59 && firstHit.get()<=4.61 && firstHit.get()>4.30,"Walking boundary");
+            check(lastMiss.get()>4.30 && firstHit.get()<=4.301 && firstHit.get()>4.0,"Walking boundary");
             server.accept(p->target.get().discard());
         }finally{approaching.set(null);target.set(null);}
         try(var world=save.open()){

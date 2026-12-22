@@ -175,16 +175,16 @@ public final class PrimitiveDifficultyClientTest implements FabricClientGameTest
         try(var world=c.worldBuilder().adjustSettings(ui->{
             check(PrimitiveDifficultyClient.initial(ui)==Choice.ANCIENT,"New native world UI defaults to Ancient");
             var button=PrimitiveDifficultyClient.buttons(net.minecraft.client.Minecraft.getInstance().gui.screen()).getFirst();
-            for(var expected:List.of(Choice.ANCIENT,Choice.PRIMITIVE,Choice.PEACEFUL,Choice.EASY,Choice.NORMAL,Choice.HARD,Choice.ANCIENT)){
+            for(var expected:List.of(Choice.ANCIENT,Choice.PRIMITIVE,Choice.ANCIENT)){
                 check(PrimitiveDifficultyClient.initial(ui)==expected&&button.getMessage().getString().contains(expected.label().getString()),"Choice "+expected+" "+button.getMessage());
                 check(!expected.info().getString().contains(".difficulty.")&&tooltip(button).equals(expected.info().getString()),"Tooltip "+expected+" got "+tooltip(button));
-                PrimitiveDifficultyClient.cycle(button,1);
+                PrimitiveDifficultyClient.cycle(button,expected==Choice.PRIMITIVE?-1:1);
             }
             ui.setWorldType(ui.getNormalPresetList().getFirst());ui.setSeed("42");ui.setGenerateStructures(true);
             ui.setName("Primitive difficulty and native armadillo");ui.setDifficulty(Difficulty.NORMAL);ui.setAllowCommands(true);
         }).create()){
             world.getConnection().waitForChunksRender();c.setScreen(()->null);
-            world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();p.setGameMode(GameType.SURVIVAL);check(PrimitiveDifficulty.choice(s)==Choice.PRIMITIVE,"Fresh world's default is active Primitive");});
+            world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();p.setGameMode(GameType.SURVIVAL);check(PrimitiveDifficulty.choice(s)==Choice.PRIMITIVE,"Explicit Primitive selection is active");});
             c.waitFor(mc->PrimitiveDifficultyClient.current()==Choice.PRIMITIVE);options(c);c.takeScreenshot("world-options-default-primitive");
             world.getServer().runOnServer(s->primitiveWorld(world.getConnection().getServerPlayer()));
             c.runOnClient(mc->{
@@ -222,6 +222,27 @@ public final class PrimitiveDifficultyClientTest implements FabricClientGameTest
         try(var world=save.open()){
             c.waitTicks(8);world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();check(PrimitiveDifficulty.choice(s)==Choice.PRIMITIVE&&p.level().getDifficulty()==Difficulty.NORMAL,"Disk reopen retains distinct Primitive choice with native Normal backend");var a=(Armadillo)p.level().getEntity(armadilloId.get());check(a!=null&&AnimalBrain.get(a)==null&&AnimalBrain.runNativeBrain(a),"Saved armadillo still uses native AI");});options(c);c.takeScreenshot("primitive-and-native-armadillo-after-disk-reopen");
             c.runOnClient(mc->check(PrimitiveDifficultyClient.buttons(mc.gui.screen()).stream().allMatch(w->!w.active),"Native locked difficulty disables the extended profile widget"));c.takeScreenshot("native-difficulty-lock-retained");
+        }
+        for(var choice:List.of(Choice.PEACEFUL,Choice.EASY,Choice.HARD,Choice.NORMAL)){
+            var file=save.getSaveDirectory().resolve("level.dat");
+            try{
+                var root=NbtIo.readCompressed(file,NbtAccounter.unlimitedHeap());
+                var data=root.getCompoundOrEmpty("Data");
+                var profile=data.getCompoundOrEmpty("primitive_survival:profile");
+                profile.putString("era","ANCIENT");
+                profile.putString("difficulty",choice.name());
+                data.getCompoundOrEmpty("difficulty_settings").putString("difficulty",choice.base.getSerializedName());
+                NbtIo.writeCompressed(root,file);
+            }catch(java.io.IOException ex){throw new AssertionError(ex);}
+            try(var old=save.open()){
+                old.getServer().runOnServer(s->{
+                    check(PrimitiveDifficulty.choice(s)==choice&&s.overworld().getDifficulty()==choice.base
+                        &&s.getWorldData().isDifficultyLocked(),"Saved vanilla profile "+choice);
+                    s.getGameRules().set(PrimitiveDifficulty.RULE,false,s);
+                });
+                c.waitFor(mc->PrimitiveDifficultyClient.current()==choice);
+                PrimitiveSurvival.LOGGER.info("SAVED_PROFILE_OK choice={}",choice);
+            }
         }
         legacy(save,Choice.NORMAL);
         legacy(save,Choice.ANCIENT);

@@ -147,6 +147,8 @@
     "CampfireIgnitionMixin",
     "CaveVineLightMixin",
     "CampLivestockRideMixin",
+    "HumanoidReachMixin",
+    "HumanoidAttackPacketMixin",
     "MountedTargetMeleeMixin",
     "MountImpactMixin",
     "LivestockPenCollisionMixin",
