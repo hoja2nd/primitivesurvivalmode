@@ -9,6 +9,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** Survival reach starts at the eyes. Only the target contributes its hitbox. */
 public final class HumanoidReach {
+    private static final double BARBARIAN_REACH_PENALTY = 0.30;
+
     private HumanoidReach() {}
 
     public static boolean applies(Entity entity) {
@@ -34,6 +36,9 @@ public final class HumanoidReach {
         }
         double distance = box.distanceToSqr(attacker.getEyePosition());
         double min = minimum(weapon), max = maximum(weapon);
+        if (attacker instanceof TribeNpc npc && npc.barbarian()) {
+            max = Math.max(0, max - BARBARIAN_REACH_PENALTY);
+        }
         return distance >= min * min && distance <= max * max;
     }
 }

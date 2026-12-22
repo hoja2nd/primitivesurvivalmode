@@ -1,5 +1,9 @@
 package dev.primitivesurvival.test;
 
+import dev.primitivesurvival.ModItems;
+import dev.primitivesurvival.tribes.Tribes;
+import dev.primitivesurvival.tribes.TribalMeleeGoal;
+import net.minecraft.world.item.Item;
 import dev.primitivesurvival.combat.MetalWeapons;
 import dev.primitivesurvival.crafting.*;
 import dev.primitivesurvival.client.*;
@@ -26,6 +30,33 @@ import net.minecraft.world.phys.EntityHitResult;
 /** Stop the brain except for its real attack behavior, so the two sides can be sampled independently. */
 public final class CastingClientTest implements FabricClientGameTest {
     private static void check(boolean ok,String msg){if(!ok)throw new AssertionError(msg);}
+    private static void checkBarbarianReach(ServerPlayer player, Item weapon, double limit){
+        var level=player.level();
+        var at=player.position();
+        var npc=Tribes.TYPES.get("neanderthal").create(level,EntitySpawnReason.COMMAND);
+        npc.configure(java.util.UUID.randomUUID(),"neanderthal",player.blockPosition(),false);
+        npc.setNoAi(true);
+        npc.setPos(at.add(0,0,limit+.01));
+        npc.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(weapon));
+        level.addFreshEntity(npc);
+        npc.setTarget(player);
+        var goal=new TribalMeleeGoal(npc);
+        player.setHealth(player.getMaxHealth());
+        float before=player.getHealth();
+        goal.start();
+        goal.tick();
+        check(!npc.isWithinMeleeAttackRange(player)&&player.getHealth()==before,"Outside "+weapon);
+        npc.setPos(at.add(0,0,limit-.01));
+        check(npc.isWithinMeleeAttackRange(player),"Inside reach "+weapon+" at "+player.distanceTo(npc));
+        goal.tick();
+        check(player.getHealth()<before,"Inside damage "+weapon+" sight="+npc.hasLineOfSight(player)+" at "+player.distanceTo(npc));
+        System.out.println("BARBARIAN "+weapon+" miss="+(limit+.01)+" hit="+(limit-.01)+" damage="+(before-player.getHealth()));
+        goal.stop();
+        npc.discard();
+        player.setDeltaMovement(Vec3.ZERO);
+        player.setHealth(before);
+    }
+
     @Override public void runTest(ClientGameTestContext c){
         var reload=new AtomicReference<java.util.concurrent.CompletableFuture<Void>>();c.runOnClient(mc->{mc.options.languageCode="ko_kr";mc.getLanguageManager().setSelected("ko_kr");reload.set(mc.reloadResourcePacks());});c.waitFor(mc->reload.get().isDone()&&mc.gui.overlay()==null);
         TestWorldSave save;
@@ -118,6 +149,10 @@ public final class CastingClientTest implements FabricClientGameTest {
             c.getInput().releaseKey(o->o.keyUp);
             check(lastMiss.get()>4.30 && firstHit.get()<=4.301 && firstHit.get()>4.0,"Walking boundary");
             server.accept(p->target.get().discard());
+            c.waitTicks(24);
+            server.accept(p->checkBarbarianReach(p,ModItems.STONE_AXE,3.5));
+            c.waitTicks(30);
+            server.accept(p->checkBarbarianReach(p,ModItems.STONE_SPEAR,4.5));
         }finally{approaching.set(null);target.set(null);}
         try(var world=save.open()){
             world.getConnection().waitForChunksRender();

@@ -220,7 +220,7 @@ public final class NetheriteGameTests {
         HandCrafting.refresh(p);
     }
 
-    @GameTest public void humanoidWeaponsMatchSurvivalRays(GameTestHelper h){
+    @GameTest public void humanoidWeaponsRespectSurvivalReachAndBarbarianOffset(GameTestHelper h){
         var p=player(h);
         var world=h.getLevel();
         var at=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,180,2)));
@@ -244,11 +244,12 @@ public final class NetheriteGameTests {
                 for(double angle:new double[]{0,Math.PI/4,Math.PI/2,-Math.PI/4}){
                     double dx=Math.cos(angle),dz=Math.sin(angle);
                     double limit=range.maxReach()+.30/Math.max(Math.abs(dx),Math.abs(dz));
-                    for(double delta:new double[]{-.01,.01,1.5}){
+                    double penalty=mob instanceof dev.primitivesurvival.tribes.TribeNpc npc && npc.barbarian()?.30:0;
+                    for(double delta:new double[]{-.31,-.29,-.01,.01,1.5}){
                         p.setPos(at.add(dx*(limit+delta),0,dz*(limit+delta)));
                         p.setXRot(0);p.setYRot((float)Math.toDegrees(Math.atan2(dx,-dz)));p.setYHeadRot(p.getYRot());
                         boolean ray=range.getClosesetHit(p,1,e->e==dummy) instanceof EntityHitResult;
-                        check(ray==(delta<0)&&mob.isWithinMeleeAttackRange(p)==ray,
+                        check(ray==(delta<0)&&mob.isWithinMeleeAttackRange(p)==(delta < -penalty),
                             "Ray mismatch "+mob.getType()+" "+weapon+" angle="+angle+" delta="+delta+" ray="+ray);
                     }
                 }
