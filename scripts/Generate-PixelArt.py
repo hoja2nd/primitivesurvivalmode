@@ -163,7 +163,7 @@ def sheet(category,names,path,columns=8,factor=3,repeated=False):
             for ty in range(3):
                 for tx in range(3):out.paste(big,(left+tx*big.width,top+ty*big.height),big)
         else:out.paste(big,(left,top),big)
-        label=name.replace('_',' ')
+        label='netherite greaves' if name=='netherite_leggings' else name.replace('_',' ')
         if len(label)>22:
             cut=label.rfind(' ',0,22);label=label[:cut]+'\n'+label[cut+1:]
         d.multiline_text((x+cw//2,y+span+17),label,font=font,fill='#e8e5d6',anchor='ma',align='center',spacing=2)

@@ -206,17 +206,27 @@ public final class CastingClientTest implements FabricClientGameTest {
             c.getInput().lookAt(0,0);
             c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
             c.waitTicks(8);
-            c.takeScreenshot("netherite-equipped-321");
+            c.takeScreenshot("netherite-equipped");
             c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
             c.waitTicks(8);
-            c.takeScreenshot("netherite-inventory-321");
+            c.runOnClient(mc->{
+                String name=new ItemStack(Items.NETHERITE_LEGGINGS).getHoverName().getString();
+                check(name.equals("네더라이트 각반"),"Netherite greaves label: "+name);
+            });
+            c.takeScreenshot("netherite-inventory");
             c.runOnClient(mc->mc.player.closeContainer());
             equip.accept(p->{
                 p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.ITEMS.get("netherite_longsword")));
                 p.inventoryMenu.broadcastChanges();
             });
             c.waitTicks(47);
-            c.takeScreenshot("netherite-front-violet");
+            c.takeScreenshot("netherite-front");
+            equip.accept(p->{
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.NETHERITE_LEGGINGS));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(10);
+            c.takeScreenshot("netherite-greaves-label");
             equip.accept(p->{
                 p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_helmet")));
                 p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_chestplate")));
@@ -225,7 +235,7 @@ public final class CastingClientTest implements FabricClientGameTest {
                 p.inventoryMenu.broadcastChanges();
             });
             c.waitTicks(47);
-            c.takeScreenshot("meteor-front-violet");
+            c.takeScreenshot("meteor-front");
             equip.accept(p->{
                 p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(RecipeCatalog.item("primitive_survival:iron_longsword")));
                 p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
@@ -234,7 +244,7 @@ public final class CastingClientTest implements FabricClientGameTest {
                 p.inventoryMenu.broadcastChanges();
             });
             c.waitTicks(47);
-            c.takeScreenshot("iron-matched-greaves-321");
+            c.takeScreenshot("iron-matched-greaves");
             c.runOnClient(mc->mc.options.setCameraType(CameraType.FIRST_PERSON));
         }
     }

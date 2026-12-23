@@ -19,7 +19,7 @@ PALETTES={
 'zinc':['#52656d','#657d85','#79939a','#89a4aa','#9fbac0','#b9cfd1','#d7e4e1','#f1f4eb'],
 'bronze':['#644120','#81562a','#936332','#a16f38','#b78746','#cba562','#e4c78a','#f6e4b4'],
 'brass':['#71602b','#8c7734','#a18b3f','#b39f4e','#c8b765','#d9cd8a','#ece3ad','#fff5d1'],
-'netherite':['#262327','#352e33','#43383f','#51434b','#67545d','#806a74','#9b818b','#b99ca5']}
+'netherite':['#111111','#271c1d','#31292a','#3c3232','#3b393b','#4d494d','#5a575a','#737173']}
 
 def metal(kind,nugget=False):
     if not nugget:return ingot(kind)
