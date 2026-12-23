@@ -1,6 +1,3 @@
 {
-  "parent": "primitive_survival:item/native_axe_grip",
-  "textures": {
-    "layer0": "minecraft:item/netherite_axe"
-  }
+  "parent": "primitive_survival:item/netherite_axe"
 }

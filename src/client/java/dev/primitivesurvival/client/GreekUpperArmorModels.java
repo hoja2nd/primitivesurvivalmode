@@ -21,7 +21,8 @@ public final class GreekUpperArmorModels {
         var equipped=item.get(DataComponents.EQUIPPABLE);
         if(equipped==null||equipped.slot()!=slot||equipped.assetId().isEmpty())return false;
         var id=equipped.assetId().orElseThrow().identifier();
-        return id.getNamespace().equals("primitive_survival")&&ASSETS.contains(id.getPath());
+        return id.equals(Identifier.withDefaultNamespace("netherite"))
+            || id.getNamespace().equals("primitive_survival")&&ASSETS.contains(id.getPath());
     }
     public static HumanoidModel<HumanoidRenderState> create(EquipmentSlot slot){
         var mesh=new MeshDefinition();var root=mesh.getRoot();

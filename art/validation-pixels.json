@@ -637,7 +637,7 @@
       32
     ],
     "seamless_edges": false,
-    "sha256": "52F059772F65A9D723E0D88B69119517867BF3F648479C950EC5F9A12A81FA34"
+    "sha256": "5FA96BFED1C8F3A9AD1610C7FBDB0DC00B0F8AC90E1472919119F34A74145895"
   },
   {
     "id": "cassiterite",
@@ -2445,7 +2445,7 @@
       30
     ],
     "seamless_edges": false,
-    "sha256": "AFD98BC7B3A164F92E4F98C44FEEDDA1DCD609577CD783823C8ECAA7E2930134"
+    "sha256": "AAD7507568AE562A15C547BE7AB2CAA428C3B476D30A8388462B8D16F6943950"
   },
   {
     "id": "iron_hammer",
@@ -2541,7 +2541,7 @@
       30
     ],
     "seamless_edges": false,
-    "sha256": "12E0C718F47412A762CD4F044DDB489BF34F98C9A96ED30E9F932789CCE71FD7"
+    "sha256": "959096FD10937A78F1056C887EB2C2B246DEBF6476E58E64B41B05A5E8A5C09A"
   },
   {
     "id": "iron_knife_blade",
@@ -2733,7 +2733,7 @@
       32
     ],
     "seamless_edges": false,
-    "sha256": "47A704B3DAF7AB1E9B4C0C4E791473F2F6EC02B829552A0A48104F54547C197D"
+    "sha256": "C2E3D93104E9188E2637A461353CF9069674D5478AB79260922FE3ED76441D31"
   },
   {
     "id": "kindling",
@@ -3028,7 +3028,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 12,
+    "colors": 10,
     "semiTransparent": 0,
     "occupiedBounds": [
       5,
@@ -3037,7 +3037,7 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "166B9EAE004A19E03FE76C27C616BC177E781110D6C7BD9AF930C9C14BB24221"
+    "sha256": "BDA6790C4C1BA0713C68E46CE6A31A58636BF770C2641F5BE52083CBE0F10A83"
   },
   {
     "id": "meteoric_iron_chestplate_etched",
@@ -3085,7 +3085,7 @@
       30
     ],
     "seamless_edges": false,
-    "sha256": "95946DF65CBB1C28E341602F6AD13F5D9F545F0FDA5F09A1A7D7EAA3622A6EF1"
+    "sha256": "39769F68B886408D251A7A1FB03584E4BFC57B48061E9E5213805C5F5B572958"
   },
   {
     "id": "meteoric_iron_greaves_etched",
@@ -3108,7 +3108,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 12,
+    "colors": 10,
     "semiTransparent": 0,
     "occupiedBounds": [
       3,
@@ -3117,7 +3117,7 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "F33884D512059EB843B86D6950616282BC8D20E130247E70F5208D33C98AB052"
+    "sha256": "F7F448AE71E7F1ED8737081E346B1FB79303FD3B5F65D9E2FCD420F42AC206CE"
   },
   {
     "id": "meteoric_iron_helmet_etched",
@@ -3140,7 +3140,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 13,
+    "colors": 12,
     "semiTransparent": 0,
     "occupiedBounds": [
       5,
@@ -3149,14 +3149,14 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "69690640BDCB8C119ED9CD75788AD06B590EC732AD099A13D6E2F70D8ACA421E"
+    "sha256": "2F55E49177C0CB1FD2D1D00BA4EC91CE15E1521A08420F365206ED74F3B05FEE"
   },
   {
     "id": "meteoric_iron_knife_blade",
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 8,
+    "colors": 7,
     "semiTransparent": 0,
     "occupiedBounds": [
       6,
@@ -3165,7 +3165,7 @@
       31
     ],
     "seamless_edges": false,
-    "sha256": "EC329402F61977826C5B1990F6CB88C93EF23B3DBC11ACD4142A7715E7AE4F45"
+    "sha256": "72843226F55F5A5FA755FDA2B750E815D2C97681C2683E0E400271C73A53237C"
   },
   {
     "id": "meteoric_iron_knife_etched",
@@ -3188,7 +3188,7 @@
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 13,
+    "colors": 12,
     "semiTransparent": 0,
     "occupiedBounds": [
       4,
@@ -3197,14 +3197,14 @@
       32
     ],
     "seamless_edges": false,
-    "sha256": "E78E41EA661AFEA00737BF85EBCF54EE48447E98EED1C72533446D957F7FC206"
+    "sha256": "53DE974B6BEC69FFDCCBCE372A3E6E183D9C6676CF489066FCA9F43FE8968B68"
   },
   {
     "id": "meteoric_iron_longsword_blade",
     "category": "item",
     "width": 32,
     "height": 32,
-    "colors": 7,
+    "colors": 6,
     "semiTransparent": 0,
     "occupiedBounds": [
       4,
@@ -3213,7 +3213,7 @@
       32
     ],
     "seamless_edges": false,
-    "sha256": "231E64F2565B52C196BB2F6A6B11321F3B656BB0EAEF35A26F886A9951F22DE8"
+    "sha256": "B400610F50DF792C3FC9CD86933D9F6E7D983A5495E58F98590997E7917D5B37"
   },
   {
     "id": "meteoric_iron_longsword_etched",
@@ -3280,6 +3280,38 @@
     "sha256": "21C1A86725BBE04D94B81E34632CDE77FF166511F2DA45A5CE0264D930C5B0CC"
   },
   {
+    "id": "netherite_axe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      3,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "80BE9C43813C4289BBECDA154C5E5ED5EE516D7F8EC31F57B889AD409D2C9183"
+  },
+  {
+    "id": "netherite_axe_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      28,
+      28
+    ],
+    "seamless_edges": false,
+    "sha256": "75D14FC00378FE81401C6D16D2BF34298AEC99C73F1AEF92DB044AF992A46787"
+  },
+  {
     "id": "netherite_casting_tablet",
     "category": "item",
     "width": 32,
@@ -3294,6 +3326,86 @@
     ],
     "seamless_edges": false,
     "sha256": "2D1E0AF9A758AFD1B599EC83B6B0D64ABA8D792673239387691102D7496F2AEE"
+  },
+  {
+    "id": "netherite_chestplate",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      3,
+      27,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "A72B553CCD0186B9DAAE246A0692F95AA07EE29408FB544FA35AC07956C15D14"
+  },
+  {
+    "id": "netherite_dart",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 17,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      4,
+      1,
+      31,
+      27
+    ],
+    "seamless_edges": false,
+    "sha256": "CA6F3370C8929EE1AD039F00D471123DE8A464E69320671A4A23EC37EB8C2DF9"
+  },
+  {
+    "id": "netherite_hammer",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 12,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "F6725CDC615DFBDD74780853BF3A24DC00047635BA707AE4DCE1E6794751B3B7"
+  },
+  {
+    "id": "netherite_hammer_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      8,
+      7,
+      28,
+      24
+    ],
+    "seamless_edges": false,
+    "sha256": "E4D4E7BE2D628BDF4B44A182CC5A05E83720435E86C7DA6D7CC64CCB03355E98"
+  },
+  {
+    "id": "netherite_helmet",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 10,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "8E893AB4D8F239967DF6F646C3D6435F1BAB0FB7F72EEB7A90989CB4BEC1CBDF"
   },
   {
     "id": "netherite_ingot",
@@ -3312,6 +3424,86 @@
     "sha256": "A54F6D0E6F0055EAAF1261357C0052DA81D952225BF9918015234CB997CB2C8C"
   },
   {
+    "id": "netherite_javelin",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 18,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      1,
+      31,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "3B1F076378B34C1162AE1C14C3AA0C3033E27141AD0F156F0752A79A6F25AE6C"
+  },
+  {
+    "id": "netherite_knife",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 15,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      1,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "8A630C65328DC2785BD6415D056F98749304B69F1A7ACE265FF2E1AB34585E13"
+  },
+  {
+    "id": "netherite_knife_blade",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      6,
+      1,
+      30,
+      29
+    ],
+    "seamless_edges": false,
+    "sha256": "43C8AE794525CFE5586E2CE23FF18CDACEC1CA6AF2031F6F650AD35BA0B8A000"
+  },
+  {
+    "id": "netherite_leggings",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 9,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      2,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "48BCAFE12DB567B6C4C5E06F5AA4F0DA61D3326EBBFF58979F841D3B3216338C"
+  },
+  {
+    "id": "netherite_longsword",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      0,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "2D6D55ABF6EA5BD11F0F1803EE13FC2455D7FF61DD92D0434535FB6AB606D912"
+  },
+  {
     "id": "netherite_nugget",
     "category": "item",
     "width": 32,
@@ -3328,6 +3520,38 @@
     "sha256": "B668AC4119BEAA73ECC416E532670B0CAC514F87C835BE832B886E9017A17688"
   },
   {
+    "id": "netherite_pickaxe",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      2,
+      0,
+      30,
+      30
+    ],
+    "seamless_edges": false,
+    "sha256": "5BA16BDCE4798AD2DD4D5C7FBB885FE10903CF7B1DB078A3D82ACBEDFB2CC36C"
+  },
+  {
+    "id": "netherite_pickaxe_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      5,
+      4,
+      30,
+      21
+    ],
+    "seamless_edges": false,
+    "sha256": "DF0473B05EBDC1A08723F039E6AB5236A7FEE9E18F66A9F03397F14D740ECE28"
+  },
+  {
     "id": "netherite_plate",
     "category": "item",
     "width": 32,
@@ -3342,6 +3566,70 @@
     ],
     "seamless_edges": false,
     "sha256": "40191443FBAB2BBC903F9A62E8131695117F4861E91C61D68399DBDD3DEB38D9"
+  },
+  {
+    "id": "netherite_shovel",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 13,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      30,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "E1FF9466402A087580E18BCD1AE27438CDE0BFE1E68400EE82C132787F0A9900"
+  },
+  {
+    "id": "netherite_shovel_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 8,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      2,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "3D7581D182D4E9C15D4DD800372C5BA6D31BBFE248C50FEC97C763D4B55A3AC1"
+  },
+  {
+    "id": "netherite_spear",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 14,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      1,
+      1,
+      31,
+      31
+    ],
+    "seamless_edges": false,
+    "sha256": "F75D245C7B55A724116921F16103A8DB9DDAF82A06CFB93F442B353ECDEFCBE9"
+  },
+  {
+    "id": "netherite_spear_head",
+    "category": "item",
+    "width": 32,
+    "height": 32,
+    "colors": 6,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      3,
+      3,
+      32,
+      32
+    ],
+    "seamless_edges": false,
+    "sha256": "A9A0045A1D4103B3E728A47A027B46DB3B1AFAFDE5B4675A8C5D5FCA754C575E"
   },
   {
     "id": "neutral_spirit",

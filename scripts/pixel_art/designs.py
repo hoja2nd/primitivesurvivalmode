@@ -78,5 +78,7 @@ def designs():
     horn.note = 'Original 16px horn silhouette and shading positions with the mouflon palette.'
     horn.pixel_source = 'scripts/pixel_art/mouflon_horn.py'
     result['item']['mouflon_horn'] = horn
+    from pixel_art.netherite import item_designs as netherite_items
+    result['item'].update(netherite_items(result['item']))
     refine_faces(result['block'])
     return result

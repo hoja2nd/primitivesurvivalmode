@@ -6,10 +6,11 @@ from PIL import Image
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pixel_art.realistic_items import Pixel
-from pixel_art.distillation_revision import PALETTES
+from pixel_art.greek_armor import ARMOR_PALETTES
 
-METALS = {k: PALETTES[k] for k in ("bronze", "brass", "iron", "gold")}
-METALS["meteoric_iron"] = ["#17191a","#252627","#343536","#494744","#615c54","#82786a","#a59c8a","#c6c1b2"]
+METALS = {k: ARMOR_PALETTES[k] for k in ("bronze", "brass", "iron", "gold")}
+from pixel_art.meteor_palette import FINISH, METAL
+METALS["meteoric_iron"] = METAL
 METALS["meteoric_iron_etched"] = ["#30383c","#455055","#606e73","#7d8a8c","#a1aca9","#c4cdc5","#e1e6d6","#f1f2df"]
 ICON = """
 ....00000....
@@ -107,7 +108,9 @@ if __name__ == "__main__":
         for y,row in enumerate(TIES,18):
             for x,tone in enumerate(row,10):
                 if tone != ".":
-                    tex.putpixel((x,y), (*bytes.fromhex(LEATHER[tone][1:]),255))
+                    strap=LEATHER[tone]
+                    if metal=="meteoric_iron":strap=FINISH[strap]
+                    tex.putpixel((x,y), (*bytes.fromhex(strap[1:]),255))
         path = root / (name(metal)+".png")
         if "--check" in sys.argv:
             with Image.open(path) as old:

@@ -30,6 +30,26 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 
 public final class NetheriteGameTests {
+    @GameTest
+    public void goldTabletsKeepTheirOwnContinuousGlyphs(GameTestHelper h) {
+        var pages=new HashSet<String>();
+        for(int i=0;i<64;i++){
+            var tablet=i%2==0 ? RecipeLessons.NETHERITE.tablet() : new ItemStack(ClayTablets.GOLD);
+            ClayTablets.refresh(tablet,h.getLevel());
+            String page=tablet.get(DataComponents.WRITABLE_BOOK_CONTENT).getPages(false).findFirst().orElseThrow();
+            check(page.matches("[A-Z]{72}") && ClayTablets.goldPage(page).equals(page),"Full Piglin page");
+            for(int j=1;j<page.length();j++){
+                check(page.charAt(j)!=page.charAt(j-1),"Repeated adjacent symbol");
+                if(j>=9)check(page.charAt(j)!=page.charAt(j-9),"Repeated symbol above");
+            }
+            var copy=tablet.copy();
+            ClayTablets.refresh(tablet,h.getLevel());
+            check(ItemStack.matches(copy,tablet),"Stable on inventory ticks");
+            pages.add(page);
+        }
+        check(pages.size()>1 && ClayTablets.goldPage("CCCC NNNN").matches("[A-Z]{72}"),"Random and legacy pages");
+        h.succeed();
+    }
     private static final String SCRAP="primitive_survival:netherite_scrap", INGOT="primitive_survival:netherite_ingot";
     private static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}
     private static ServerPlayer player(GameTestHelper h){var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));return p;}
@@ -187,6 +207,21 @@ public final class NetheriteGameTests {
         brain.setMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,new NearestVisibleLivingEntities(world,pig,List.of(p)));
         return MeleeAttack.<Piglin>create(20).tryStart(world,pig,world.getGameTime());
     }
+    @GameTest public void retiredNetheriteHookRefundsOneNugget(GameTestHelper h){
+        var hook=ModItems.RETIRED_NETHERITE_HOOK;
+        var rod=RecipeCatalog.all().get("primitive_survival:fishing_rod");
+        check(!RecipeCatalog.all().containsKey("primitive_survival:netherite_fishing_hook")
+            && !rod.toString().contains("netherite") && rod.getAsJsonObject("durability_by_material").size()==3,"Only three hooks");
+        check(CreativeCatalog.entries().stream().noneMatch(stack->stack.is(hook)),"Retired hook hidden");
+        var refund=dev.primitivesurvival.world.VanillaReplacements.convert(new ItemStack(hook));
+        check(refund.is(dev.primitivesurvival.equipment.PlateArmor.ITEMS.get("netherite_nugget"))&&refund.getCount()==1&&!refund.isDamageableItem(),"Old hook refund");
+        var oldRod=new ItemStack(Items.FISHING_ROD);
+        oldRod.set(DataComponents.MAX_DAMAGE,128);
+        oldRod.setDamageValue(47);
+        check(ItemStack.matches(dev.primitivesurvival.world.VanillaReplacements.convert(oldRod.copy()),oldRod),"Completed rod kept");
+        h.succeed();
+    }
+
     @GameTest public void netheriteCannotUseWhetstones(GameTestHelper h){
         checkWhetstone(player(h));
         h.succeed();

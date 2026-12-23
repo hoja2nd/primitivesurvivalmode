@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "primitive_survival:item/netherite_hammer"
+  },
+  "parent": "minecraft:item/handheld"
+}

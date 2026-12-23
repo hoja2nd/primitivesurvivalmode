@@ -5,13 +5,7 @@
     "component": "minecraft:charged_projectiles",
     "on_true": {
       "type": "minecraft:model",
-      "model": "primitive_survival:item/iron_javelin",
-      "tints": [
-        {
-          "type": "minecraft:constant",
-          "value": 10060695
-        }
-      ]
+      "model": "primitive_survival:item/netherite_javelin"
     },
     "on_false": {
       "type": "minecraft:model",

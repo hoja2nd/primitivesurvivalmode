@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "primitive_survival:item/netherite_pickaxe"
+  }
+}

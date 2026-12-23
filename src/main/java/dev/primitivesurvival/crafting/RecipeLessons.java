@@ -14,17 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Each inscription teaches a group of recipes to anyone who reads it. */
 public enum RecipeLessons {
-    // Bitmap slots only. These groups do not encode alphabetic text.
-    NETHERITE("netherite_casting", 30, """
-        QBVZ  JRM
-        FUD   PD
-        K  Y  GAH
-        XLMV  PA
-
-        CCCC NNNN
-        K  Y  GAH
-        EW    ST
-        """),
+    NETHERITE("netherite_casting", 30, ""),
     NETHER_FLASK("nether_flask", 30, """
         nether flask
         potent sulfur
@@ -74,7 +64,7 @@ public enum RecipeLessons {
     }
 
     public ItemStack tablet() {
-        if (this == NETHERITE) return new ItemStack(ClayTablets.GOLD);
+        if (this == NETHERITE) return ClayTablets.goldTablet();
         var tablet = ClayTablets.glyphRecord(List.of(inscription));
         tablet.set(ModComponents.TABLET_LESSON, id);
         tablet.set(DataComponents.ITEM_NAME, Component.translatable("primitive.trade.lesson." + id));

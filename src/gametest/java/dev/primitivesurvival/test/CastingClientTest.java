@@ -4,6 +4,9 @@ import dev.primitivesurvival.ModItems;
 import dev.primitivesurvival.tribes.Tribes;
 import dev.primitivesurvival.tribes.TribalMeleeGoal;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import dev.primitivesurvival.combat.MetalWeapons;
 import dev.primitivesurvival.crafting.*;
 import dev.primitivesurvival.client.*;
@@ -176,6 +179,63 @@ public final class CastingClientTest implements FabricClientGameTest {
                 }catch(ReflectiveOperationException e){throw new AssertionError(e);}
             });
             c.runOnClient(mc->mc.player.closeContainer());
+            c.waitTicks(5);
+            Consumer<Consumer<ServerPlayer>> equip=action->world.getServer().runOnServer(s->action.accept(world.getConnection().getServerPlayer()));
+            equip.accept(p->{
+                p.teleportTo(.5,301,.5);
+                p.getInventory().clearContent();
+                p.getInventory().setSelectedSlot(0);
+                var items=java.util.List.of(Items.NETHERITE_SPEAR,Items.NETHERITE_PICKAXE,Items.NETHERITE_SHOVEL,
+                    Items.NETHERITE_AXE,ModItems.NETHERITE_HAMMER,ModItems.NETHERITE_KNIFE,
+                    MetalWeapons.ITEMS.get("netherite_longsword"),ModItems.IRON_KNIFE,Items.NETHERITE_INGOT);
+                for(int i=0;i<items.size();i++)p.getInventory().setItem(i,new ItemStack(items.get(i)));
+                int slot=9;
+                for(String id:java.util.List.of("netherite_axe_head","netherite_pickaxe_head","netherite_hammer_head",
+                        "netherite_shovel_head","netherite_knife_blade","iron_spear_head","netherite_spear_head","bronze_spear_head",
+                        "netherite_plate","iron_greaves")){
+                    p.getInventory().setItem(slot++,new ItemStack(RecipeCatalog.item("primitive_survival:"+id)));
+                }
+                for(var piece:java.util.List.of(Items.NETHERITE_HELMET,Items.NETHERITE_CHESTPLATE,Items.NETHERITE_LEGGINGS,Items.NETHERITE_BOOTS))
+                    p.getInventory().setItem(slot++,new ItemStack(piece));
+                p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.NETHERITE_HELMET));
+                p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.NETHERITE_CHESTPLATE));
+                p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(Items.NETHERITE_LEGGINGS));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(12);
+            c.getInput().lookAt(0,0);
+            c.runOnClient(mc->mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            c.waitTicks(8);
+            c.takeScreenshot("netherite-equipped-321");
+            c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+            c.waitTicks(8);
+            c.takeScreenshot("netherite-inventory-321");
+            c.runOnClient(mc->mc.player.closeContainer());
+            equip.accept(p->{
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.ITEMS.get("netherite_longsword")));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(47);
+            c.takeScreenshot("netherite-front-violet");
+            equip.accept(p->{
+                p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_helmet")));
+                p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_chestplate")));
+                p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_greaves")));
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(RecipeCatalog.item("primitive_survival:meteoric_iron_longsword")));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(47);
+            c.takeScreenshot("meteor-front-violet");
+            equip.accept(p->{
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(RecipeCatalog.item("primitive_survival:iron_longsword")));
+                p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+                p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+                p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(RecipeCatalog.item("primitive_survival:iron_greaves")));
+                p.inventoryMenu.broadcastChanges();
+            });
+            c.waitTicks(47);
+            c.takeScreenshot("iron-matched-greaves-321");
+            c.runOnClient(mc->mc.options.setCameraType(CameraType.FIRST_PERSON));
         }
     }
 }

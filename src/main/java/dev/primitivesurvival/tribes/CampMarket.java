@@ -143,7 +143,6 @@ public final class CampMarket {
             case 32 -> ModItems.BONE_FISHING_HOOK;
             case 64 -> ModItems.BRONZE_FISHING_HOOK;
             case 96 -> ModItems.IRON_FISHING_HOOK;
-            case 128 -> ModItems.NETHERITE_FISHING_HOOK;
             default -> null;
         };
         double value = hook == null ? listedValue(rod, prices)

@@ -33,6 +33,7 @@ public final class VanillaReplacements {
     private static void block(Block from,Block to){BLOCKS.put(from,to);if(from.asItem()!=Items.AIR)ITEMS.put(from.asItem(),to.asItem());}
     public static void initialize(){
         ITEMS.putAll(dev.primitivesurvival.metallurgy.Minerals.RETIRED_GEMS);
+        ITEMS.put(ModItems.RETIRED_NETHERITE_HOOK,dev.primitivesurvival.equipment.PlateArmor.ITEMS.get("netherite_nugget"));
         net.fabricmc.fabric.api.biome.v1.BiomeModifications.create(net.minecraft.resources.Identifier.parse("primitive_survival:no_glow_squid"))
             .add(net.fabricmc.fabric.api.biome.v1.ModificationPhase.REMOVALS,net.fabricmc.fabric.api.biome.v1.BiomeSelectors.all(),
                 context->context.getMobSpawnSettings().removeSpawnsOfEntityType(net.minecraft.world.entity.EntityTypes.GLOW_SQUID));

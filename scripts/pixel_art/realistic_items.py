@@ -105,7 +105,9 @@ def knife(material='iron',part=False):
         p.line([(28,4),(26,8),(23,13),(19,18)],STEEL[2])
         p.grain([[(26,8),(25,10)],[(21,16),(20,17)]],STEEL[3])
         if not part:
-            p.line([(12,17),(16,21)],OXIDE[0],2);p.line([(13,17),(16,20)],OXIDE[3]);p.dot(6,26,OXIDE[4])
+            # A flush ferrule, ending inside the outline of the blade heel.
+            p.poly([(11,18),(13,16),(17,18),(15,20),(13,20)],OXIDE[0])
+            p.line([(12,17),(14,19)],OXIDE[3]);p.dot(15,19,OXIDE[2]);p.dot(6,26,OXIDE[4])
         steel_policy(p,'knife')
     else:
         p.poly([(25,4),(27,3),(27,6),(23,13),(19,18),(18,17),(22,12)],c[4])

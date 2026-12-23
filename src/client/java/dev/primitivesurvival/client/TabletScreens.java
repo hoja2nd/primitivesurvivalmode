@@ -73,7 +73,9 @@ public final class TabletScreens {
         private final ItemStack stack;private final List<String> pages;private int page;
         private PageButton back,forward;
         Reader(ItemStack stack){super(Component.translatable("item.primitive_survival.clay_tablet"));this.stack=stack.copy();var saved=stack.getOrDefault(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).getPages(Minecraft.getInstance().isTextFilteringEnabled()).toList();
-            if (RecipeLessons.onTablet(stack) != null) {
+            if(stack.is(ClayTablets.GOLD)){
+                pages=List.of(ClayTablets.goldPage(saved.isEmpty()?"":saved.getFirst()));
+            }else if (RecipeLessons.onTablet(stack) != null) {
                 pages = saved.isEmpty() ? List.of("") : saved.stream().map(Reader::inscriptionGrid).toList();
             }else if(ClayTablets.state(stack).glyphs()){
                 // Old three-page archive records fit on two full tablets without losing any symbol.
@@ -100,15 +102,12 @@ public final class TabletScreens {
         @Override public void extractRenderState(GuiGraphicsExtractor graphics,int x,int y,float a){
             super.extractRenderState(graphics,x,y,a);
             if(stack.is(ClayTablets.GOLD)){
-                var title=stack.getHoverName().copy().withColor(0x49301B).withoutShadow();
-                graphics.textRenderer().accept((width-font.width(title))/2,23,title);
                 var face=new FontDescription.Resource(Identifier.parse("primitive_survival:piglin"));
                 String symbols=pages.getFirst();
                 for(int i=0;i<symbols.length();i++){
-                    if(symbols.charAt(i)==' ')continue;
                     var glyph=Component.literal(symbols.substring(i,i+1)).withStyle(s->s.withFont(face).withColor(0x513519).withoutShadow());
-                    graphics.textRenderer().accept(width/2-72+(i%ClayTablets.GLYPH_COLUMNS)*16+(16-font.width(glyph))/2,
-                        38+(i/ClayTablets.GLYPH_COLUMNS)*18,glyph);
+                    graphics.textRenderer().accept(width/2-ClayTablets.GOLD_COLUMNS*8+(i%ClayTablets.GOLD_COLUMNS)*16+(16-font.width(glyph))/2,
+                        28+(i/ClayTablets.GOLD_COLUMNS)*18,glyph);
                 }
                 return;
             }

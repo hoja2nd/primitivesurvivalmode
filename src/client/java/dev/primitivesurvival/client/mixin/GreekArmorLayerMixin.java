@@ -18,7 +18,8 @@ public abstract class GreekArmorLayerMixin {
     @Inject(method="getArmorModel",at=@At("RETURN"),cancellable=true)
     private void primitive$userShell(HumanoidRenderState state,EquipmentSlot slot,CallbackInfoReturnable<HumanoidModel<?>> ci){
         if(state.isBaby)return;
-        if(slot==EquipmentSlot.LEGS && dev.primitivesurvival.equipment.PlateArmor.isGreaves(state.legsEquipment)) {
+        if(slot==EquipmentSlot.LEGS && (dev.primitivesurvival.equipment.PlateArmor.isGreaves(state.legsEquipment)
+                || state.legsEquipment.is(net.minecraft.world.item.Items.NETHERITE_LEGGINGS))) {
             if(primitive$greaves==null)primitive$greaves=GreekUpperArmorModels.create(slot);
             ci.setReturnValue(primitive$greaves);
             return;

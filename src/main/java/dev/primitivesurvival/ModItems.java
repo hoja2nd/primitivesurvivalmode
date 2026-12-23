@@ -58,7 +58,8 @@ public final class ModItems {
         .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)));
     public static final Item NETHERITE_KNIFE = add("netherite_knife",new Item.Properties().sword(ToolMaterial.NETHERITE,CombatRules.IRON_KNIFE_BASE_DAMAGE,-1.2F)
         .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,new net.minecraft.world.item.component.AttackRange(0,3.5F,0,5.5F,0,1)));
-    public static final Item NETHERITE_FISHING_HOOK = add("netherite_fishing_hook",new Item.Properties().durability(128));
+    // Decode pre-0.31.21 saves only. VanillaReplacements refunds the original nugget.
+    public static final Item RETIRED_NETHERITE_HOOK = add("netherite_fishing_hook",new Item.Properties().durability(128));
     static {
         for(String part : new String[]{"pickaxe_head","axe_head","shovel_head","knife_blade","spear_head","hammer_head"})
             add("netherite_"+part,new Item.Properties());

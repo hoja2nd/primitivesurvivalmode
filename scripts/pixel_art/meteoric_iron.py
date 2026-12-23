@@ -12,7 +12,7 @@ def pixel(image,note):
 def item_designs():
     source=art();result={'meteoric_iron_chunk':pixel(source.chunk(),'Angular iron-nickel fragment; dark fusion crust, shallow regmaglypt pits and a small fixed rust patch. No crystalline pattern before finishing.')}
     for etched in [False,True]:
-        suffix='_etched' if etched else '';note='Parallel intersecting Widmanstatten lamellae on polished meteoric iron.' if etched else 'Rough dark weathered metal; sparse rust; knife has only its cutting edge ground.'
+        suffix='_etched' if etched else '';note='Parallel intersecting Widmanstatten lamellae on polished meteoric iron.' if etched else 'Cool dark metal without rust spots; knife has only its cutting edge ground.'
         result['meteoric_iron_knife'+suffix]=pixel(source.knife(etched),note)
         for kind,chest in [('helmet',False),('chestplate',True)]:result['meteoric_iron_'+kind+suffix]=pixel(source.equipment(chest,etched),note+' Preserve the user-approved Greek helmet/cuirass silhouette.')
     return result

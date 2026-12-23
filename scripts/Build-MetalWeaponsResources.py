@@ -61,7 +61,7 @@ def weapon(metal,dagger=False,etched=False):
     # Every contour is authored at final32px. The meteorite blade is a narrow, gently curved katana.
     outline=([(11,21),(16,16),(21,10),(26,3),(30,0),(29,5),(25,12),(19,19),(13,23)] if meteor else
              [(11,21),(12,18),(28,2),(31,0),(29,4),(14,22)])
-    dark=['#17191a','#252627','#343536','#494744','#615c54']
+    from pixel_art.meteor_palette import METAL as dark, unetched
     polish=['#30383c','#455055','#606e73','#7d8a8c','#a1aca9','#c4cdc5','#e1e6d6','#f1f2df']
     c=polish if meteor and etched else dark if meteor else PALETTES[metal]
     mask=Image.new('1',(32,32));ImageDraw.Draw(mask).polygon(outline,fill=1)
@@ -88,7 +88,7 @@ def weapon(metal,dagger=False,etched=False):
     edge_layer=Image.new('RGBA',(32,32));ed=ImageDraw.Draw(edge_layer)
     ed.line(edge,fill=polish[6] if meteor else c[5]);ed.line([(x-1,y) for x,y in edge],fill=polish[7] if meteor else c[6])
     if metal=='iron':ed.line([(12,20),(20,12),(29,2)],fill=c[3]);ed.line([(13,20),(21,12),(29,3)],fill=c[4])
-    if meteor and not etched:ed.line([(14,18),(20,11),(25,5)],fill=dark[0]);ed.point((19,14),fill='#503626')
+    if meteor and not etched:ed.line([(14,18),(20,11),(25,5)],fill=dark[0])
     for y in range(32):
         for x in range(32):
             px=edge_layer.getpixel((x,y))
@@ -99,6 +99,7 @@ def weapon(metal,dagger=False,etched=False):
         d.polygon([(10,23),(13,25),(7,31),(4,30),(4,28)],fill='#352a20');d.line([(10,25),(6,29)],fill='#846748',width=2)
         for x,y in [(9,26),(7,28)]:d.line([(x-1,y-1),(x+1,y+1)],fill='#b6a17a')
         d.line([(4,29),(6,31)],fill='#302a23');d.point((5,29),fill='#c6b58e')
+        if not etched:unetched(im)
     else:
         # The guard tapers into a continuous grip with a single diagonal highlight.
         d.line([(11,18),(27,2),(31,0)],fill=c[1])

@@ -18,7 +18,8 @@ def recolor(source,head_only=False):
    if im.getpixel((x,y)) in colors:p.im.putpixel((x,y),colors[im.getpixel((x,y))])
  p.pixel_source='scripts/pixel_art/weapons_283.py';return p
 def blade(source,long=False):
- original=Image.open(R/(source+'.png')).convert('RGBA');p=Pixel('Original meteoric blade pixels unchanged; only the wood grip and fittings become a simple forged tang at final integer coordinates.')
+ from pixel_art.meteor_palette import COLD
+ original=Image.open(R/(source+'.png')).convert('RGBA');p=Pixel('Original meteoric blade shape with a cool unetched finish; only the wood grip and fittings become a simple forged tang at final integer coordinates.')
  # Forge a continuous shoulder beneath the preserved blade pixels, then overlay the tang.
  p.poly([(10,22),(13,25),(16,22),(13,20)] if long else [(12,20),(15,23),(18,20),(16,18)],'#17191a')
  p.line([(12,23),(14,21)] if long else [(14,21),(16,19)],'#343536',2)
@@ -27,7 +28,7 @@ def blade(source,long=False):
  for y in range(32):
   for x in range(32):
    c=original.getpixel((x,y))
-   if c[3] and c not in grip:p.dot(x,y,c)
+   if c[3] and c not in grip:p.dot(x,y,COLD.get(c,c))
  p.pixel_source='scripts/pixel_art/weapons_283.py';return p
 def item_designs():
  return {'bronze_axe':recolor('iron_axe'),'bronze_axe_head':recolor('iron_axe_head'),'bronze_spear_head':recolor('iron_spear_head'),**{n:recolor(n.replace('bronze','iron'),True) for n in ['bronze_spear','bronze_dart','bronze_javelin']},'meteoric_iron_knife_blade':blade('meteoric_iron_knife'),'meteoric_iron_longsword_blade':blade('meteoric_iron_longsword',True)}

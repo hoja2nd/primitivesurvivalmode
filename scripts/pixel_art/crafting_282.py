@@ -7,6 +7,7 @@ def spear_head():
  p.poly([(29,6),(28,11),(24,17),(20,20),(18,18),(22,11),(27,6)],OXIDE[2])
  p.poly([(27,8),(24,14),(21,18),(20,17),(23,11)],OXIDE[3])
  p.line([(30,6),(28,13),(22,21)],STEEL[0],2);p.line([(30,6),(28,12),(25,17),(22,20)],STEEL[2]);p.dot(31,3,STEEL[1])
+ p.dot(17,17,OXIDE[2])  # close the socket on the center of the mirrored seam
  # The ground bevel continues through the terminal cap, rather than ending in dark oxide.
  for x,y in [(x,y) for y in range(3,6) for x in range(29,32)]:p.dot(x,y,STEEL[2])
  source=p.im.copy();p.im.paste((0,0,0,0),(0,0,32,32))
