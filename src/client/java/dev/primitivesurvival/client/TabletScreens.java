@@ -22,15 +22,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.WritableBookContent;
 
 public final class TabletScreens {
+    private static final Identifier GOLD_TEXTURE=Identifier.parse("primitive_survival:textures/item/netherite_casting_tablet.png");
+    private static final int GOLD_SCALE=7, GOLD_TOP=5;
     public static void initialize(){ClientTickEvents.END_CLIENT_TICK.register(client->{if(client.level!=null)ClayTablets.clientTime=client.level.getGameTime();});}
     public static void open(Player player,ItemStack stack,InteractionHand hand){Minecraft.getInstance().gui.setScreen(ClayTablets.locked(stack,player.level())||stack.getOrDefault(DataComponents.WRITABLE_BOOK_CONTENT,WritableBookContent.EMPTY).pages().size()>ClayTablets.MAX_PAGES?new Reader(stack):new Editor(player,stack,hand));}
     private static void background(GuiGraphicsExtractor graphics,int width,int height,ItemStack stack){
         graphics.fill(0,0,width,height,0x99000000);if(stack.is(ClayTablets.GOLD)){
-            int x=width/2;
-            graphics.fill(x-88,10,x+88,186,0xFF49301B);
-            graphics.fill(x-85,13,x+85,183,0xFF976227);
-            graphics.fill(x-85,13,x+83,180,0xFFFFDF85);
-            graphics.fill(x-81,17,x+81,178,0xFFDEA94A);
+            // Use the icon's full opaque bounds, including its rounded corners and lower bevel.
+            int x=(width-23*GOLD_SCALE)/2;
+            graphics.blit(RenderPipelines.GUI_TEXTURED,GOLD_TEXTURE,x,GOLD_TOP,4,2,
+                23*GOLD_SCALE,28*GOLD_SCALE,23,28,32,32);
+            // Cover only the icon's shorthand strokes with the gold writing surface.
+            graphics.fill(x+5*GOLD_SCALE,GOLD_TOP+6*GOLD_SCALE,
+                x+18*GOLD_SCALE,GOLD_TOP+20*GOLD_SCALE,0xFFDFA94A);
             return;
         }
         var texture=Identifier.parse("primitive_survival:textures/item/clay_tablet"+(ClayTablets.state(stack).fired()?"_fired":"")+".png");
@@ -104,11 +108,17 @@ public final class TabletScreens {
             if(stack.is(ClayTablets.GOLD)){
                 var face=new FontDescription.Resource(Identifier.parse("primitive_survival:piglin"));
                 String symbols=pages.getFirst();
+                // Center the original 9 by 8 inscription in the recessed 17 by 20 texel field.
+                var pose=graphics.pose();
+                pose.pushMatrix();
+                pose.translate(width/2f,GOLD_TOP+13*GOLD_SCALE);
+                pose.scale(0.75f);
                 for(int i=0;i<symbols.length();i++){
                     var glyph=Component.literal(symbols.substring(i,i+1)).withStyle(s->s.withFont(face).withColor(0x513519).withoutShadow());
-                    graphics.textRenderer().accept(width/2-ClayTablets.GOLD_COLUMNS*8+(i%ClayTablets.GOLD_COLUMNS)*16+(16-font.width(glyph))/2,
-                        28+(i/ClayTablets.GOLD_COLUMNS)*18,glyph);
+                    graphics.textRenderer().accept(-ClayTablets.GOLD_COLUMNS*8+(i%ClayTablets.GOLD_COLUMNS)*16+(16-font.width(glyph))/2,
+                        -80+(i/ClayTablets.GOLD_COLUMNS)*21,glyph);
                 }
+                pose.popMatrix();
                 return;
             }
             status(graphics,width,stack);int left=width/2-72;
