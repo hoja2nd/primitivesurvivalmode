@@ -219,6 +219,7 @@ tasks.named('processGametestResources') {
         if(project.hasProperty('beta1Test')) {
             def metadata=new File(destinationDir,'fabric.mod.json')
             def data=new groovy.json.JsonSlurper().parse(metadata)
+            if(project.findProperty('beta1Server')=='metal324') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Metal324GameTests']
             if(project.findProperty('beta1Server')=='casting') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.NetheriteGameTests']
             if(project.findProperty('beta1Server')=='dimensions') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.DimensionGameTests','dev.primitivesurvival.tribes.FireEscapeGameTests']
             if(project.findProperty('beta1Server')=='water2853') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.WaterVillage2853GameTests']

@@ -131,7 +131,7 @@ public final class AtlatlGameTests {
     @GameTest(maxTicks=160) public void allFullyChargedJavelinsDealFourTimesDamageAtLowAndHighVelocity(GameTestHelper h){
         var p=player(h);var currentCow=new AtomicReference<LivingEntity>();var currentProjectile=new AtomicReference<JavelinEntity>();
         var currentLauncher=new AtomicReference<ItemStack>();var sequence=h.startSequence();
-        String[] kinds={"wooden","fire_hardened","stone","obsidian","iron","netherite","bronze"};float[] expected={12,16,20,32,28,24,24};
+        String[] kinds={"wooden","fire_hardened","stone","obsidian","iron","netherite","bronze"};float[] expected={12,16,20,32,28,32,24};
         for(int index=0;index<kinds.length;index++)for(float speed:new float[]{.4F,3F}){
             String kind=kinds[index];float damage=expected[index];
             sequence.thenExecute(()->{
@@ -178,7 +178,7 @@ public final class AtlatlGameTests {
         check(h,!launcher.getItem().releaseUsing(launcher,h.getLevel(),p,71980)&&!Javelins.payload(launcher).isEmpty(),"Near-broken spears follow native trident refusal without disappearing or duplicating");h.succeed();
     }
     @GameTest public void javelinTooltipUsesExactFourTimesMaximumDamage(GameTestHelper h){
-        float[] values={12,16,20,32,28,24,24};int i=0;
+        float[] values={12,16,20,32,28,32,24};int i=0;
         for(var item:Javelins.ITEMS.values()){
             var launcher=new ItemStack(item);float damage=JavelinItem.impactDamage(launcher);
             check(h,damage==values[i++]&&damage==CombatRules.damage(Javelins.payload(launcher))*4,"Displayed ranged damage matches the same payload formula as actual impact");

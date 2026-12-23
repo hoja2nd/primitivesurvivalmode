@@ -84,9 +84,9 @@ public final class RoamingTraders {
             if(!npc.hasAttached(LOOK))npc.setAttached(LOOK,AppearanceCatalog.random(r));
             if(!npc.hasAttached(CULTURE))npc.setAttached(CULTURE,List.of("woodland","river","steppe","arid").get(r.nextInt(4)));
             stock.setItem(0,new ItemStack(Minerals.GOLD_COIN,12+r.nextInt(53)));int slot=1;
-            for(var offer:TribeData.culture(culture()).offers()){if(slot>=11)break;if(RARE.contains(offer.item())||offer.item().equals("minecraft:wheat")||offer.item().equals("minecraft:carrot"))continue;var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(offer.item()));stock.setItem(slot++,new ItemStack(item,Math.min(item.getDefaultMaxStackSize(),Math.max(1,offer.count()*(1+r.nextInt(2))))));}
-            var rare=new ArrayList<>(RARE);Collections.shuffle(rare,r);int count=2+r.nextInt(3);for(int i=0;i<count;i++)stock.setItem(slot++,new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(rare.get(i)))));
-            var weapons=List.of(ModItems.IRON_KNIFE,MetalWeapons.ITEMS.get("bronze_knife"),MetalWeapons.ITEMS.get("bronze_longsword"),MetalWeapons.ITEMS.get("iron_longsword"),Items.IRON_AXE,Items.IRON_SPEAR);
+            for(var offer:TribeData.culture(culture()).offers()){if(slot>=11)break;if(!TribeLoadouts.allowedAtSpawn(offer.item())||RARE.contains(offer.item())||offer.item().equals("minecraft:wheat")||offer.item().equals("minecraft:carrot"))continue;var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(offer.item()));stock.setItem(slot++,new ItemStack(item,Math.min(item.getDefaultMaxStackSize(),Math.max(1,offer.count()*(1+r.nextInt(2))))));}
+            var rare=new ArrayList<>(RARE);rare.removeIf(id->!TribeLoadouts.allowedAtSpawn(id));Collections.shuffle(rare,r);int count=2+r.nextInt(3);for(int i=0;i<count;i++)stock.setItem(slot++,new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(rare.get(i)))));
+            var weapons=TribeLoadouts.startingWeapons();
             if(!npc.getMainHandItem().isEmpty())dev.primitivesurvival.storage.MaterialPouch.insert(stock,npc.getMainHandItem().copy());
             npc.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(weapons.get(r.nextInt(weapons.size()))));
             potion=new ItemStack(BrewingItems.ULTIMATE);potion.set(ModComponents.HERBAL_DOSE,BrewingData.dose(BrewingData.ultimateHerbs(dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(npc.level()))));

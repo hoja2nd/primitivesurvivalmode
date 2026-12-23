@@ -40,7 +40,6 @@ public final class CombatRules {
         if(id.getNamespace().equals("primitive_survival")&&Set.of("meteoric_iron_knife","meteoric_iron_longsword","meteoric_iron_helmet","meteoric_iron_chestplate").contains(id.getPath())){
             boolean knife=id.getPath().endsWith("_knife"),sword=id.getPath().endsWith("_longsword");
             var armorDefaults=stack.getItem().components().get(DataComponents.ATTRIBUTE_MODIFIERS);
-            if((knife||sword)&&stack.getOrDefault(DataComponents.MAX_DAMAGE,0)==400&&stack.getItem().components().getOrDefault(DataComponents.MAX_DAMAGE,0)==375)stack.set(DataComponents.MAX_DAMAGE,375);
             for(var entry:attrs.modifiers()){
                 var modifier=entry.modifier();if(modifier.operation()!=AttributeModifier.Operation.ADD_VALUE)continue;
                 if((knife||sword)&&entry.attribute().equals(Attributes.ATTACK_DAMAGE)&&modifier.id().equals(Item.BASE_ATTACK_DAMAGE_ID)&&(modifier.amount()==4||sword&&modifier.amount()==7))
@@ -51,7 +50,7 @@ public final class CombatRules {
             stack.set(DataComponents.ATTRIBUTE_MODIFIERS,attrs);return;
         }
         boolean sword=id.toString().equals("primitive_survival:iron_longsword")||id.toString().equals("primitive_survival:meteoric_iron_longsword");
-        boolean spear=id.getPath().endsWith("_spear")&&(id.getNamespace().equals("minecraft")||id.getNamespace().equals("primitive_survival"));
+        boolean spear=!id.getPath().equals("netherite_spear")&&id.getPath().endsWith("_spear")&&(id.getNamespace().equals("minecraft")||id.getNamespace().equals("primitive_survival"));
         if(!sword&&!spear)return;
         var defaults=stack.getItem().components().get(DataComponents.ATTRIBUTE_MODIFIERS);
         if(defaults==null)return;

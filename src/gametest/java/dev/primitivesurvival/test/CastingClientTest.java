@@ -156,12 +156,26 @@ public final class CastingClientTest implements FabricClientGameTest {
             server.accept(p->checkBarbarianReach(p,ModItems.STONE_AXE,3.5));
             c.waitTicks(30);
             server.accept(p->checkBarbarianReach(p,ModItems.STONE_SPEAR,4.5));
+            server.accept(p->{
+                var hammer=new ItemStack(ModItems.NETHERITE_HAMMER);
+                hammer.setDamageValue(6543);
+                p.getInventory().setItem(29,hammer);
+                var loaded=new ItemStack(dev.primitivesurvival.combat.Javelins.ITEMS.get("netherite"));
+                var spear=new ItemStack(Items.NETHERITE_SPEAR);
+                spear.setDamageValue(421);
+                dev.primitivesurvival.combat.Javelins.load(loaded,spear);
+                p.getInventory().setItem(30,loaded);
+            });
         }finally{approaching.set(null);target.set(null);}
         try(var world=save.open()){
             world.getConnection().waitForChunksRender();
             world.getServer().runOnServer(s->{
                 var p=world.getConnection().getServerPlayer();
                 check(RecipeKnowledge.hasLesson(p,RecipeLessons.NETHERITE),"Lesson survived world reload");
+                var hammer=p.getInventory().getItem(29);
+                var spear=dev.primitivesurvival.combat.Javelins.payload(p.getInventory().getItem(30));
+                check(hammer.getMaxDamage()==7500 && hammer.getDamageValue()==6543,"Hammer after disk reload");
+                check(spear.getMaxDamage()==750 && spear.getDamageValue()==421,"Javelin after disk reload");
                 var pos=p.blockPosition().east();
                 p.level().setBlock(pos,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState(),3);
                 p.level().getBlockState(pos).useWithoutItem(p.level(),p,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
@@ -246,6 +260,53 @@ public final class CastingClientTest implements FabricClientGameTest {
             c.waitTicks(47);
             c.takeScreenshot("iron-matched-greaves");
             c.runOnClient(mc->mc.options.setCameraType(CameraType.FIRST_PERSON));
+            equip.accept(p->{
+                p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.NETHERITE_HELMET));
+                p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.NETHERITE_CHESTPLATE));
+                p.setItemSlot(EquipmentSlot.LEGS,ItemStack.EMPTY);
+                p.inventoryMenu.broadcastChanges();
+                var w=p.level().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+                for(int x=2;x<=14;x++)for(int z=3;z<20;z++)
+                    w.setBlock(new BlockPos(x,147,z),((x+z)%3==0?Blocks.SHROOMLIGHT:Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState(),3);
+                p.teleportTo(w,8.5,148,8.5,java.util.Set.of(),0,8,true);
+            });
+            c.waitFor(mc->mc.level!=null && mc.level.dimension()==net.minecraft.world.level.Level.NETHER && mc.gui.overlay()==null,900);
+            world.getConnection().waitForChunksRender();
+            equip.accept(p->{
+                var w=p.level();
+                for(int i=0;i<4;i++){
+                    var mob=(i%2==0?EntityTypes.PIGLIN:EntityTypes.PIGLIN_BRUTE).create(w,EntitySpawnReason.COMMAND);
+                    mob.setPos(5.8+i*1.8,148,13.5);
+                    mob.setImmuneToZombification(true);
+                    mob.setBaby(false);
+                    mob.setNoAi(true);
+                    mob.setPersistenceRequired();
+                    mob.setYRot(180);mob.setYBodyRot(180);mob.setYHeadRot(180);
+                    mob.setItemSlot(EquipmentSlot.LEGS,new ItemStack(i<2?
+                        RecipeCatalog.item("primitive_survival:gold_greaves"):Items.NETHERITE_LEGGINGS));
+                    check(w.addFreshEntity(mob),"Spawn "+mob.getType());
+                }
+            });
+            c.getInput().lookAt(0,8);
+            c.waitTicks(14);
+            c.runOnClient(mc->Metal324GameTests.verifyEquipment());
+            c.runOnClient(mc->check(mc.player.getArmorValue()==20,"Full first armor row"));
+            c.runOnClient(mc->{
+                var pigs=mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.piglin.AbstractPiglin.class,mc.player.getBoundingBox().inflate(9));
+                check(pigs.size()==4,"Four visible subjects: "+pigs);
+            });
+            c.takeScreenshot("armor-20");
+            for(int amount:new int[]{21,24}){
+                equip.accept(p->{
+                    p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(amount==21?
+                        RecipeCatalog.item("primitive_survival:gold_greaves"):Items.NETHERITE_LEGGINGS));
+                    p.inventoryMenu.broadcastChanges();
+                });
+                c.waitTicks(12);
+                c.runOnClient(mc->check(mc.player.getArmorValue()==amount,"Overflow armor "+amount));
+                c.takeScreenshot("armor-"+amount);
+            }
         }
     }
 }

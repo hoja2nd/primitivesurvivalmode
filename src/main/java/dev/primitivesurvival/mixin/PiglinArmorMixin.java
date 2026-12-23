@@ -24,7 +24,7 @@ public abstract class PiglinArmorMixin {
 
     @Inject(method="finalizeSpawn",at=@At("RETURN"))
     private void primitive$kit(CallbackInfoReturnable<SpawnGroupData> cir) {
-        PiglinArchery.equip((Piglin)(Object)this);
+        dev.primitivesurvival.dimensions.PiglinEquipment.finishSpawn((Piglin)(Object)this);
     }
 
     @Inject(method="addAdditionalSaveData",at=@At("TAIL"))

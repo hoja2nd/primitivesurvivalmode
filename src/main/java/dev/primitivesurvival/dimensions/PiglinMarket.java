@@ -35,6 +35,7 @@ public final class PiglinMarket {
         try (var reader = new java.io.InputStreamReader(Objects.requireNonNull(PiglinMarket.class
                 .getResourceAsStream("/data/primitive_survival/settlements/piglins.json")),java.nio.charset.StandardCharsets.UTF_8)) {
             var config = JsonParser.parseReader(reader).getAsJsonObject();
+            PiglinEquipment.configure(config.getAsJsonObject("spawn_equipment"));
             rareChance=config.get("netherite_chance").getAsDouble();
             if (!(rareChance>=0 && rareChance<=1)) throw new IllegalArgumentException("Invalid netherite probability");
             min=config.get("min_types").getAsInt();
@@ -139,6 +140,7 @@ public final class PiglinMarket {
         public UUID trader;
         public TradeMenu menu;
         public boolean transferred;
+        boolean equipmentRolled;
         public Inventory(AbstractPiglin pig) {
             if (pig.level().isClientSide() || dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(pig.level())) return;
             var random = new Random(pig.getUUID().getLeastSignificantBits() ^ pig.getUUID().getMostSignificantBits());
@@ -169,6 +171,8 @@ public final class PiglinMarket {
             out.store(name,ItemStack.OPTIONAL_CODEC.listOf(),java.util.stream.IntStream.range(0,bag.getContainerSize()).mapToObj(bag::getItem).toList());
         }
         public void load(ValueInput in) {
+            // Every loaded piglin, including pre-update saves, already had its spawn.
+            equipmentRolled=true;
             read(in,"PrimitivePiglinStock",stock);
             read(in,"PrimitivePiglinSavings",savings);
             transferred=in.getBooleanOr("PrimitivePiglinTransferred",false);

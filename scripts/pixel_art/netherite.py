@@ -11,7 +11,7 @@ from pixel_art.greek_armor import atlas, ARMOR_PALETTES
 # Minecraft 26.3 uses different Netherite shades on armor icons and worn plate.
 # Keep the iron coordinates and apply the corresponding dark-to-light ramps.
 ARMOR_ICON = ['#171111','#241f20','#352d2d','#373537','#473e3f','#4d494d','#5d565d','#766a76']
-WORN_UPPER = ['#111111','#241f20','#322727','#3f303b','#49393f','#51444e','#5d565d','#766a76']
+WORN_UPPER = ARMOR_ICON
 WORN_LEGS = ARMOR_ICON
 # Weapons and tool heads share the armor metal. Leave grips, bindings and launcher unchanged.
 TOOL = [ARMOR_ICON[i] for i in (0,1,2,3,4,5,5,6,7)]

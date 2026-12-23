@@ -87,7 +87,8 @@ public final class PlateArmorGameTests {
         }h.succeed();
     }
     @GameTest public void goldBraceletRequiresEightNuggetsAndAnIronHammer(GameTestHelper h) {
-        for (int station : new int[]{Facilities.SMALL, Facilities.LARGE}) {
+        for (int station : new int[]{Facilities.SMALL, Facilities.LARGE}) for(var hammer:List.of(ModItems.IRON_HAMMER,ModItems.NETHERITE_HAMMER)){
+            h.getLevel().removeBlock(h.absolutePos(new BlockPos(1,2,1)),false);
             var p = player(h);
             var be = facility(h,station);
             p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));
@@ -97,7 +98,10 @@ public final class PlateArmorGameTests {
             p.getInventory().setItem(0,new ItemStack(ModItems.STONE_HAMMER));
             p.getInventory().setItem(1,new ItemStack(Items.GOLD_NUGGET,8));
             check(h,!FacilityCrafting.select(p,menu,id).isEmpty(),"Stone hammer rejected");
-            p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+            var tool=new ItemStack(hammer);
+            int start=hammer==ModItems.NETHERITE_HAMMER?7498:0;
+            tool.setDamageValue(start);
+            p.getInventory().setItem(0,tool);
             check(h,FacilityCrafting.select(p,menu,id).isEmpty(),"Book loads bracelet in either hearth");
             for (int i=0;i<9;i++) {
                 int count = be.large() ? (i==4?0:1) : (i==4?8:0);
@@ -113,7 +117,7 @@ public final class PlateArmorGameTests {
             be.burn=500;
             tick(h,be,200);
             check(h,be.getItem(9).is(ModItems.GOLD_BRACELET) && be.materials().stream().allMatch(i->be.getItem(i).isEmpty())
-                && p.getInventory().getItem(0).getDamageValue()==1,"One bracelet, eight nuggets and one wear");
+                && p.getInventory().getItem(0).getDamageValue()==start+1,"One bracelet, eight nuggets and one wear");
         }
         h.succeed();
     }

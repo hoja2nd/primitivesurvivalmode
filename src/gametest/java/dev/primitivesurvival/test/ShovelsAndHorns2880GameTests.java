@@ -541,7 +541,7 @@ public final class ShovelsAndHorns2880GameTests {
             check(h, bronze.isCorrectToolForDrops(state) && bronze.getDestroySpeed(state)==iron.getDestroySpeed(state)
                 && state.getDestroyProgress(p,h.getLevel(),pos)==progress, "Bronze and iron give identical survival digging progress");
         }
-        check(h, bronze.getMaxDamage()==200 && iron.getMaxDamage()==250
+        check(h, bronze.getMaxDamage()==400 && iron.getMaxDamage()==500
             && Objects.equals(bronze.get(DataComponents.ATTRIBUTE_MODIFIERS),iron.get(DataComponents.ATTRIBUTE_MODIFIERS))
             && Objects.equals(bronze.get(DataComponents.ATTACK_RANGE),iron.get(DataComponents.ATTACK_RANGE)),
             "Metal shovels match in digging and combat while their durability differs");

@@ -10,6 +10,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "dev.primitivesurvival.test.NetheriteGameTests",
+      "dev.primitivesurvival.test.Metal324GameTests",
       "dev.primitivesurvival.test.DimensionGameTests",
       "dev.primitivesurvival.tribes.FireEscapeGameTests",
       "dev.primitivesurvival.test.TrophyFursGameTests",

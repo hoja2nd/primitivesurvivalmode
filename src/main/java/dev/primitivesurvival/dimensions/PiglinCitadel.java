@@ -241,8 +241,8 @@ public final class PiglinCitadel extends StructurePiece {
         Mob mob=(brute ? EntityTypes.PIGLIN_BRUTE : EntityTypes.PIGLIN).create(level.getLevel(),EntitySpawnReason.STRUCTURE);
         if(mob==null) return;
         mob.setPos(Vec3.atBottomCenterOf(pos));
-        mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),EntitySpawnReason.STRUCTURE,null);
         mob.setBaby(false);
+        mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),EntitySpawnReason.STRUCTURE,null);
         if(!brute && mob.getMainHandItem().isEmpty())
             mob.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new net.minecraft.world.item.ItemStack(dev.primitivesurvival.combat.MetalWeapons.goldSword()));
         mob.setHomeTo(pos,8);

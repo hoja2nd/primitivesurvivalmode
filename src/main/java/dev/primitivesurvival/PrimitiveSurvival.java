@@ -34,6 +34,7 @@ public final class PrimitiveSurvival implements ModInitializer {
         dev.primitivesurvival.equipment.FiberBed.initialize();
         CombatRules.initialize();
         MiningRules.initialize();
+        dev.primitivesurvival.equipment.MetalBalance.initialize();
         TestingRules.initialize();
         dev.primitivesurvival.difficulty.PrimitiveDifficulty.initialize();
         Embers.initialize();

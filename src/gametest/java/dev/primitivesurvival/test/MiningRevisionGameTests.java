@@ -154,8 +154,8 @@ public final class MiningRevisionGameTests {
             check(h, player.gameMode.destroyBlock(pos) && restored.isEmpty() && !player.getMainHandItem().is(item),
                 "Mining uses the last point of durability and breaks the tool: " + item);
         }
-        check(h, new ItemStack(Items.IRON_AXE).getMaxDamage() == 250
-            && new ItemStack(Items.IRON_SHOVEL).getMaxDamage() == 250, "Other iron tools keep their native maximums");
+        check(h, new ItemStack(Items.IRON_AXE).getMaxDamage() == 750
+            && new ItemStack(Items.IRON_SHOVEL).getMaxDamage() == 500, "Iron axe and shovel use their distinct material baselines");
         h.succeed();
     }
     @GameTest public void lapisMiningYieldsOneMineralAtEveryFortuneLevel(GameTestHelper h) {

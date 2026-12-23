@@ -704,7 +704,7 @@ public final class DimensionGameTests {
         for(String kind:List.of("axe","longsword","spear")) {
             var item=new ItemStack(MetalWeapons.ITEMS.get("gold_"+kind));
             var bronze=new ItemStack(MetalWeapons.ITEMS.get("bronze_"+kind));
-            check(h,dev.primitivesurvival.CombatRules.damage(item)==dev.primitivesurvival.CombatRules.damage(bronze)-1 && item.getMaxDamage()==32,"Loot stats "+kind);
+            check(h,dev.primitivesurvival.CombatRules.damage(item)==dev.primitivesurvival.CombatRules.damage(bronze)-1 && item.getMaxDamage()==Map.of("axe",96,"longsword",64,"spear",32).get(kind),"Loot stats "+kind);
         }
         var archer=EntityTypes.PIGLIN.create(w,EntitySpawnReason.COMMAND);
         archer.setPos(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,3,2))));
@@ -837,10 +837,12 @@ public final class DimensionGameTests {
             pig.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),reason,null);
             if(reason==EntitySpawnReason.NATURAL && pig.isAdult()) {
                 var hand=pig.getMainHandItem();
-                check(h,hand.is(MetalWeapons.goldSpear()) || hand.is(MetalWeapons.goldSword()) ||
+                check(h,hand.is(MetalWeapons.goldSpear()) || hand.is(MetalWeapons.goldSword()) || hand.is(MetalWeapons.ITEMS.get("netherite_longsword")) ||
                     (hand.is(Items.CROSSBOW) && pig.getInventory().countItem(Archery.ARROW)>=6),"Natural adult loadout");
             }
-            check(h,pig.getItemBySlot(EquipmentSlot.LEGS).isEmpty() && pig.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
+            var legs=pig.getItemBySlot(EquipmentSlot.LEGS);
+            check(h,(legs.isEmpty() || pig.isAdult() && (legs.is(Items.NETHERITE_LEGGINGS) ||
+                legs.is(dev.primitivesurvival.equipment.PlateArmor.ITEMS.get("gold_greaves")))) && pig.getItemBySlot(EquipmentSlot.FEET).isEmpty(),
                 "No gold leggings or boots at spawn");
             check(h,pig.getItemBySlot(EquipmentSlot.HEAD).isEmpty(),"No helmet at spawn");
             if(pig.getItemBySlot(EquipmentSlot.CHEST).is(Items.GOLDEN_CHESTPLATE)) upper++;

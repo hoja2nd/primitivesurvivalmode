@@ -94,6 +94,7 @@ public final class CampMarket {
         }
         if (restock && npc.hunter()) stock.setItem(slot++, new ItemStack(Archery.ARROW, 6 + r.nextInt(11)));
         for(var o:TribeData.culture(npc.culture()).offers()){
+            if(!TribeLoadouts.allowedAtSpawn(o.item()))continue;
             if(slot>=STOCK_LIMIT)break;
             var item=BuiltInRegistries.ITEM.getValue(Identifier.parse(o.item()));
             int count=Math.max(1,Math.min(item.getDefaultMaxStackSize(),o.count()*(1+r.nextInt(3))));

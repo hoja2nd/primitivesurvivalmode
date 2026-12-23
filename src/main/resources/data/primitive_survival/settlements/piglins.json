@@ -3,6 +3,12 @@
   "max_types": 9,
   "max_count": 5,
   "netherite_chance": 0.05,
+  "spawn_equipment": {
+    "gold_greaves": 0.10,
+    "netherite_longsword": 0.005,
+    "netherite_chestplate": 0.005,
+    "netherite_greaves": 0.005
+  },
   "goods": {
     "primitive_survival:obsidian": 2,
     "minecraft:fire_charge": 1,

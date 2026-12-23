@@ -32,7 +32,8 @@ def recipe(name,metal,station,count,result,tools,**extra):
     write(DATA/f'hand_recipes/{name}.json',{'category':'technology','station':station,'materials':[{'item':iid(metal,'plate' if station=='large_hearth' else 'ingot'),'count':count}],'tools':[tools],'result':{'item':result,'count':9 if result.endswith('nugget') else 4 if result.endswith('_plate') else 1},**extra})
 def main():
     write(DATA/'equipment/plate_materials.json',{'metals':{m:dict(ingot=iid(m,'ingot'),nugget=iid(m,'nugget'),**({'new_nugget':True} if m in ['brass','netherite'] else {}),**({'fire_resistant':True} if m=='netherite' else {})) for m in METALS},'armor':{'bronze':{'durability_factor':14,'helmet_defense':4,'chest_defense':10,'enchantability':9,'toughness':2,'knockback_resistance':.025},'brass':{'durability_factor':11,'helmet_defense':3,'chest_defense':9,'enchantability':9,'toughness':1,'knockback_resistance':.025}},'native_upper_armor_defense':{'iron':{'helmet':4,'chestplate':14,'toughness':3,'knockback_resistance':.05},'gold':{'helmet':1,'chestplate':3,'toughness':0,'knockback_resistance':0}}})
-    for role,item in [('iron_axe','minecraft:iron_axe'),('iron_hammer','primitive_survival:iron_hammer')]:write(DATA/f'tags/item/tools/{role}.json',{'replace':False,'values':[item]})
+    for role,tools in [('iron_axe',['minecraft:iron_axe']),('iron_hammer',['primitive_survival:iron_hammer','primitive_survival:netherite_hammer'])]:
+        write(DATA/f'tags/item/tools/{role}.json',{'replace':False,'values':tools})
     custom=[];order=[]
     for m in METALS:
         recipe(m+'_nuggets',m,'hand',1,iid(m,'nugget'),{'iron_axe':1,'hammer':1},shapeless=True);order.append('primitive_survival:'+m+'_nuggets')

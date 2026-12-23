@@ -128,8 +128,9 @@ public final class DimensionStructures {
                 : EntityTypes.PIGLIN.create(level.getLevel(),EntitySpawnReason.STRUCTURE);
             if (resident==null) return;
             resident.setPos(Vec3.atBottomCenterOf(at));
+            if(!end)resident.setBaby(false);
             resident.finalizeSpawn(level,level.getCurrentDifficultyAt(at),EntitySpawnReason.STRUCTURE,null);
-            if (!end) {resident.setBaby(false); resident.setHomeTo(at.immutable(),8);}
+            if (!end) resident.setHomeTo(at.immutable(),8);
             if (!end && resident.getMainHandItem().isEmpty())
                 resident.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(dev.primitivesurvival.combat.MetalWeapons.goldSword()));
             resident.setPersistenceRequired();
