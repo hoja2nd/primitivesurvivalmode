@@ -238,7 +238,7 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     }
     private CampLedger ledger(){return CampLedger.get((ServerLevel)level());}
     private void ensure(){ensure(true);}
-    private void ensure(boolean equipment){if(!configured){configure(UUID.randomUUID(),barbarian()?"neanderthal":"woodland",blockPosition(),getRandom().nextInt(3)==0);anchored=false;}if(!registered){registered=ledger().register(this);if(!registered){discard();return;}}if(equipment)prepareEquipment();if(isRemoved())return;if(level() instanceof ServerLevel world&&world.getChunkSource().getChunkNow(getHomePosition().getX()>>4,getHomePosition().getZ()>>4)!=null&&world.getBlockEntity(getHomePosition()) instanceof CampStandard.Marker marker){ledger().generated(campId(),world,getHomePosition(),culture(),marker.sites);CampLife.loaded(world,marker);}}
+    private void ensure(boolean equipment){if(!configured){configure(UUID.randomUUID(),barbarian()?"neanderthal":"woodland",blockPosition(),getRandom().nextInt(3)==0);anchored=false;}if(!registered){registered=ledger().register(this);if(!registered){discard();return;}}if(equipment)prepareEquipment();if(isRemoved())return;if(level() instanceof ServerLevel world&&ledger().inDimension(campId(),world)&&world.getChunkSource().getChunkNow(getHomePosition().getX()>>4,getHomePosition().getZ()>>4)!=null&&world.getBlockEntity(getHomePosition()) instanceof CampStandard.Marker marker&&campId().equals(marker.id)){ledger().generated(campId(),world,getHomePosition(),culture(),marker.sites);CampLife.loaded(world,marker);}}
     public boolean hostile(Player player){return !hired()&&(barbarian()||ledger().hostile(campId(),player.getUUID()));}
     public boolean tradeAllowed(Player p){if(hired()||drinkingMedicine())return false;if(level().isClientSide())return !barbarian();ensure();var c=ledger().get(campId());return isAlive()&&!isRemoved()&&!barbarian()&&c!=null&&!c.destroyed()&&!hostile(p);}
     private boolean valid(LivingEntity target){
@@ -266,7 +266,7 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
         if(!job.equals("legacy")){CampLife.update(this,world);super.customServerAiStep(world);return;}
         var target=getTarget();if(target!=null&&!canPursue(target)){setTarget(null);getNavigation().stop();getMoveControl().setWait();}
         if(now>=nextScan){nextScan=now+r.scan();
-            if(anchored&&world.hasChunkAt(getHomePosition())&&!world.getBlockState(getHomePosition()).is(CampStandard.BLOCK))ledger().destroy(campId());
+            if(anchored&&ledger().inDimension(campId(),world)&&world.hasChunkAt(getHomePosition())&&!world.getBlockState(getHomePosition()).is(CampStandard.BLOCK))ledger().destroy(campId());
             if(getTarget()==null){var nearby=world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(r.detect()),e->valid(e)&&distanceToSqr(e)<=r.detect()*r.detect()&&(e instanceof Player p&&hostile(p)||barbarian()&&e instanceof TribeNpc n&&!n.barbarian()));setTarget(nearby.stream().filter(e->getSensing().hasLineOfSight(e)).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null));}
             if(getTarget()==null){var p=world.getNearestPlayer(this,25);if(p!=null)getLookControl().setLookAt(p);}
         }

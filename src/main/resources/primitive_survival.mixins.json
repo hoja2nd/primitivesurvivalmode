@@ -10,6 +10,7 @@
     "BruteAxeMixin",
     "NeutralBlazeMixin",
     "PiglinArmorMixin",
+    "PiglinMeleeMixin",
     "GhastCallsMixin",
     "CitadelStartMixin",
     "CitadelLavaMixin",

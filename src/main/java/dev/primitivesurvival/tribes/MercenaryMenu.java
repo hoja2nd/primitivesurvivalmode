@@ -78,7 +78,12 @@ public final class MercenaryMenu extends AbstractContainerMenu {
         if(id==0){String result=Mercenaries.hire(s,npc);status=switch(result){case "hired"->1;case "funds"->2;case "full"->3;default->4;};broadcastChanges();return status==1;}
         if(!p.getUUID().equals(npc.employer()))return false;
         if(id==1||id==2){npc.commandMode(id-1);status=5;broadcastChanges();return true;}
-        if(id==3){Mercenaries.dismiss(npc);s.closeContainer();return true;}return false;
+        if(id==3){
+            if(!Mercenaries.dismiss(npc)){status=6;broadcastChanges();return false;}
+            s.closeContainer();
+            return true;
+        }
+        return false;
     }
     @Override public void clicked(int slot, int button, ContainerInput input, Player p) {
         if (state()!=1 || !stillValid(p)) return;

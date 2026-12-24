@@ -31,7 +31,7 @@ public final class MercenaryScreen extends AbstractContainerScreen<MercenaryMenu
         if(menu.state()==1){
             g.text(font,Component.translatable("primitive.mercenary.inventory"),MercenaryMenu.MERCENARY_X,8,0xff403a30,false);
         }
-        if(menu.status()>0)g.text(font,Component.translatable("primitive.mercenary.status."+menu.status()),10,menu.state()==1?67:76,menu.status()==2||menu.status()==3||menu.status()==4?0xff803030:0xff305030,false);
+        if(menu.status()>0)g.text(font,Component.translatable("primitive.mercenary.status."+menu.status()),10,menu.state()==1?67:76,menu.status()==2||menu.status()==3||menu.status()==4||menu.status()==6?0xff803030:0xff305030,false);
     }
     @Override public void extractBackground(GuiGraphicsExtractor g,int x,int y,float delta){
         InventoryRecipeBook.panel(g,leftPos,topPos,imageWidth,imageHeight);

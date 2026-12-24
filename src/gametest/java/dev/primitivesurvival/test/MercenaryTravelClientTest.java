@@ -55,6 +55,7 @@ public final class MercenaryTravelClientTest implements FabricClientGameTest {
                 var roster=MercenaryRoster.get(owner.level());
                 for(int i=0;i<3;i++){
                     var npc=Mercenary288Cases.npc(owner.level(),false,7.5+i,220,10.5);
+                    CampLedger.get(owner.level()).register(npc);
                     npc.employ(owner.getUUID(),i%2);
                     npc.mercenaryInventory().setItem(11,new ItemStack(Items.BRICK,i+3));
                     npc.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
@@ -95,6 +96,13 @@ public final class MercenaryTravelClientTest implements FabricClientGameTest {
             c.getInput().lookAt(135,9);
             c.waitTicks(16);
             c.takeScreenshot("mercenaries-end");
+            world.getServer().runOnServer(s->{
+                var owner=world.getConnection().getServerPlayer();
+                var npc=(TribeNpc)owner.level().getEntity(ids.getFirst());
+                MercenaryMenu.open(owner,npc);
+            });
+            MercenaryPortalClientTest.reject(c,"end");
+            world.getServer().runOnServer(s->verify(world.getConnection().getServerPlayer(),ids));
             world.getServer().runOnServer(s->travel(world.getConnection().getServerPlayer(),s.overworld()));
             c.waitFor(mc->mc.level!=null&&mc.level.dimension()==Level.OVERWORLD&&mc.gui.overlay()==null,900);
             world.getServer().waitFor(s->together(world.getConnection().getServerPlayer(),ids),240);

@@ -47,7 +47,7 @@ public final class CampStandard {
             if(level instanceof ServerLevel w&&id!=null){
                 // setRemoved also runs during chunk unload. Never request that unloading chunk again.
                 var loaded=w.getChunkSource().getChunkNow(worldPosition.getX()>>4,worldPosition.getZ()>>4);
-                if(loaded!=null&&!loaded.getBlockState(worldPosition).is(BLOCK))CampLedger.get(w).destroy(id);
+                if(loaded!=null&&!loaded.getBlockState(worldPosition).is(BLOCK)&&CampLedger.get(w).inDimension(id,w))CampLedger.get(w).destroy(id);
             }super.setRemoved();
         }
     }

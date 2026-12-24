@@ -1,4 +1,5 @@
 package dev.primitivesurvival.tribes;
+import dev.primitivesurvival.combat.WeaponMeleeGoal;
 
 import com.mojang.serialization.Codec;
 import dev.primitivesurvival.*;
@@ -30,7 +31,7 @@ public final class RoamingTraders {
     public static void initialize(){
         TraderCompanions.initialize();
         var s=TribeData.get().neanderthal();
-        FabricDefaultAttributeRegistry.register(EntityTypes.WANDERING_TRADER,Mob.createMobAttributes().add(Attributes.MAX_HEALTH,s.health()).add(Attributes.ATTACK_DAMAGE,s.damage()).add(Attributes.MOVEMENT_SPEED,TribeData.get().human().speed()).add(Attributes.KNOCKBACK_RESISTANCE,s.resistance()).add(Attributes.FOLLOW_RANGE,TribeData.get().chase()));
+        FabricDefaultAttributeRegistry.register(EntityTypes.WANDERING_TRADER,Mob.createMobAttributes().add(Attributes.MAX_HEALTH,s.health()).add(Attributes.ATTACK_DAMAGE,s.damage()).add(Attributes.ATTACK_SPEED,4).add(Attributes.MOVEMENT_SPEED,TribeData.get().human().speed()).add(Attributes.KNOCKBACK_RESISTANCE,s.resistance()).add(Attributes.FOLLOW_RANGE,TribeData.get().chase()));
         ServerEntityEvents.ENTITY_LOAD.register((e,w)->{if(e instanceof RoamingTraderAccess trader){trader.roaming().prepare();TraderCompanions.resume((WanderingTrader)e);}});
     }
     public static void goals(WanderingTrader trader,GoalSelector goals,GoalSelector targets){
@@ -45,7 +46,7 @@ public final class RoamingTraders {
             @Override public void tick(){trader.getNavigation().stop();}
             @Override public void stop(){trader.stopUsingItem();var off=trader.getOffhandItem();if(off.is(BrewingItems.ULTIMATE)){state().potion=off;}else if(!off.isEmpty()){var moving=off.copy();dev.primitivesurvival.storage.MaterialPouch.insert(state().stock(),moving);if(!moving.isEmpty()&&trader.level() instanceof ServerLevel w)trader.spawnAtLocation(w,moving);}trader.setItemSlot(EquipmentSlot.OFFHAND,ItemStack.EMPTY);}
         });
-        goals.addGoal(1,new MeleeAttackGoal(trader,1.4,true){
+        goals.addGoal(1,new WeaponMeleeGoal(trader,1.4){
             @Override public boolean canContinueToUse(){var target=trader.getTarget();return target!=null&&target.isAlive()&&trader.distanceToSqr(target)<=TribeData.get().chase()*TribeData.get().chase()&&!(target instanceof Player p&&(p.isSpectator()||p.hasInfiniteMaterials()));}
         });
         targets.addGoal(1,new net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal(trader));

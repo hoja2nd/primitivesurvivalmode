@@ -64,7 +64,14 @@ public final class Mercenaries {
         int remaining=cost;for(var c:purses(p)){for(int i=0;i<c.getContainerSize()&&remaining>0;i++){var stack=c.getItem(i);if(stack.is(Minerals.GOLD_COIN)){int n=Math.min(remaining,stack.getCount());stack.shrink(n);remaining-=n;}}c.setChanged();}
         npc.employ(p.getUUID(),0);roster.remember(npc,p.level());npc.mercenary.rememberOwner(p);return "hired";
     }
-    public static void dismiss(TribeNpc npc){if(npc.level() instanceof ServerLevel w)MercenaryRoster.get(w).release(npc.getUUID());npc.employ(null,0);npc.beginCombatReturn();}
+    public static boolean dismiss(TribeNpc npc){
+        if (!(npc.level() instanceof ServerLevel world) || !npc.hired()
+            || !CampLedger.get(world).inDimension(npc.campId(),world)) return false;
+        MercenaryRoster.get(world).release(npc.getUUID());
+        npc.employ(null,0);
+        npc.beginCombatReturn();
+        return true;
+    }
     public static Goal follow(TribeNpc npc){return new Goal(){long next;{setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
         @Override public boolean canUse(){return npc.hired()&&npc.getTarget()==null;}
         @Override public boolean canContinueToUse(){return canUse();}

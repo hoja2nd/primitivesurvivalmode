@@ -64,6 +64,7 @@
       "dev.primitivesurvival.test.Weapons289GameTests",
       "dev.primitivesurvival.test.Mercenary288GameTests",
       "dev.primitivesurvival.tribes.MercenaryTravelGameTests",
+      "dev.primitivesurvival.test.MeleeCadenceGameTests",
       "dev.primitivesurvival.test.Crowding287GameTests",
       "dev.primitivesurvival.test.Equipment287GameTests",
       "dev.primitivesurvival.test.Crafting286GameTests",

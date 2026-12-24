@@ -22,7 +22,7 @@ public final class CampLife {
     private static final class Rosters {long tick=Long.MIN_VALUE;final Map<UUID,List<TribeNpc>> camps=new HashMap<>();}
     public static void invalidateRoster(ServerLevel world,UUID id){var r=ROSTERS.get(world);if(r!=null)r.camps.remove(id);}
     public static void initialize(){CampLampCare.initialize();CampWaterCare.initialize();NpcNightRest.initialize();PenExitQueue.initialize();ServerTickEvents.END_LEVEL_TICK.register(CampLife::tick);ServerLifecycleEvents.SERVER_STOPPED.register(s->{LOADED.clear();ROSTERS.clear();});}
-    public static void loaded(ServerLevel w,CampStandard.Marker m){if(m.id!=null&&m.sites.version()>0)LOADED.computeIfAbsent(w,k->new LinkedHashMap<>()).putIfAbsent(m.id,m);}
+    public static void loaded(ServerLevel w,CampStandard.Marker m){if(m.id!=null&&CampLedger.get(w).inDimension(m.id,w)&&m.sites.version()>0)LOADED.computeIfAbsent(w,k->new LinkedHashMap<>()).putIfAbsent(m.id,m);}
     public static void unloaded(ServerLevel w,CampStandard.Marker m){var camps=LOADED.get(w);if(camps!=null&&m.id!=null)camps.remove(m.id,m);}
     public static boolean active(ServerLevel w,UUID id){var map=LOADED.get(w);var c=CampLedger.get(w).get(id);return map!=null&&map.containsKey(id)&&c!=null&&!c.destroyed()&&w.hasNearbyAlivePlayer(c.home().getX(),c.home().getY(),c.home().getZ(),TribeData.get().sleep());}
     public static List<Container> stores(ServerLevel w,CampLedger.Camp camp){
@@ -30,7 +30,7 @@ public final class CampLife {
         for(var p:camp.sites().places().getOrDefault("stock",List.of()))if(w.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null&&w.getBlockEntity(p) instanceof Container c)result.add(c);
         return result;
     }
-    public static List<TribeNpc> residents(ServerLevel w,UUID id){var c=CampLedger.get(w).get(id);if(c==null)return List.of();var r=ROSTERS.computeIfAbsent(w,k->new Rosters());if(r.tick!=w.getGameTime()){r.tick=w.getGameTime();r.camps.clear();}return r.camps.computeIfAbsent(id,k->w.getEntitiesOfClass(TribeNpc.class,new AABB(c.home()).inflate(96),n->n.isAlive()&&!n.hired()&&n.campId().equals(id)).stream().limit(16).toList()).stream().filter(n->n.isAlive()&&!n.hired()).toList();}
+    public static List<TribeNpc> residents(ServerLevel w,UUID id){var c=CampLedger.get(w).get(id);if(c==null||!CampLedger.get(w).inDimension(id,w))return List.of();var r=ROSTERS.computeIfAbsent(w,k->new Rosters());if(r.tick!=w.getGameTime()){r.tick=w.getGameTime();r.camps.clear();}return r.camps.computeIfAbsent(id,k->w.getEntitiesOfClass(TribeNpc.class,new AABB(c.home()).inflate(96),n->n.isAlive()&&!n.hired()&&n.campId().equals(id)).stream().limit(16).toList()).stream().filter(n->n.isAlive()&&!n.hired()).toList();}
     /** Compatibility bridge: tribes no longer feed livestock. */
     public static boolean feed(TribeNpc npc,Animal animal){return false;}
     public static int deposit(TribeNpc npc){
@@ -72,7 +72,7 @@ public final class CampLife {
     }
     public static void update(TribeNpc npc,ServerLevel world){
         if(npc.getVehicle() instanceof Animal)npc.stopRiding();
-        var camp=CampLedger.get(world).get(npc.campId());if(camp==null)return;long now=world.getGameTime();
+        var camp=CampLedger.get(world).get(npc.campId());if(camp==null||!CampLedger.get(world).inDimension(npc.campId(),world))return;long now=world.getGameTime();
         var exit=((PenNavigation)npc.getNavigation()).exit();if(exit!=null){npc.destination=exit;npc.behavior="leave_pen";return;}if(npc.behavior.equals("leave_pen")){npc.destination=null;npc.behavior="idle";npc.nextWork=0;}
         if(npc.getTarget()==null&&CampProperty.warningTarget(npc)!=null){npc.behavior="warn";return;}
         var target=npc.getTarget();if(target!=null)npc.returningFromCombat=false;double leash=camp.sites().radius()+32;

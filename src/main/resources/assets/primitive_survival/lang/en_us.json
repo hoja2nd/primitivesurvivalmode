@@ -657,6 +657,7 @@
   "primitive.mercenary.status.3": "You can hire at most three mercenaries.",
   "primitive.mercenary.status.4": "Cannot hire right now.",
   "primitive.mercenary.status.5": "Order updated.",
+  "primitive.mercenary.status.6": "Dismiss in the home tribe’s dimension.",
   "primitive.molar.name": "Barbarian's Molar",
   "primitive.molar.reputation": "Tribesperson reputation +%s",
   "primitive.molar.extract": "Extract: uses 1 hammer durability",

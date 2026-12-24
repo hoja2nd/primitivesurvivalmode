@@ -1,5 +1,9 @@
 package dev.primitivesurvival.dimensions;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+
 import com.google.gson.*;
 import dev.primitivesurvival.tribes.*;
 import dev.primitivesurvival.carcass.Carcasses;
@@ -32,6 +36,8 @@ public final class PiglinMarket {
     private static double rareChance;
 
     public static void initialize() {
+        FabricDefaultAttributeRegistry.register(EntityTypes.PIGLIN,Piglin.createAttributes().add(Attributes.ATTACK_SPEED,4));
+        FabricDefaultAttributeRegistry.register(EntityTypes.PIGLIN_BRUTE,PiglinBrute.createAttributes().add(Attributes.ATTACK_SPEED,4));
         try (var reader = new java.io.InputStreamReader(Objects.requireNonNull(PiglinMarket.class
                 .getResourceAsStream("/data/primitive_survival/settlements/piglins.json")),java.nio.charset.StandardCharsets.UTF_8)) {
             var config = JsonParser.parseReader(reader).getAsJsonObject();

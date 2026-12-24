@@ -33,6 +33,11 @@ public final class CampLedger extends SavedData {
         return ids.stream().map(camps::get).filter(c->c!=null&&!c.destroyed&&c.sites.version()>0).toList();
     }
     public static CampLedger get(ServerLevel world){return world.getServer().overworld().getDataStorage().computeIfAbsent(TYPE);}
+    /** Camp IDs are global. Coordinates are valid only in the dimension that owns them. */
+    public boolean inDimension(UUID id,ServerLevel level){
+        var camp=get(id);
+        return camp!=null && camp.dimension().equals(level.dimension().identifier().toString());
+    }
     public Camp get(UUID id){return camps.get(id.toString());}
     Camp livingMemberCamp(ServerLevel level, UUID member) {
         var dimension = level.dimension().identifier().toString();
@@ -51,7 +56,7 @@ public final class CampLedger extends SavedData {
     }
     private void put(UUID id,Camp c,boolean destroyed,Map<String,Boolean> members,List<String> hostiles,Map<String,Integer> sales){camps.put(id.toString(),new Camp(c.dimension,c.home,c.culture,destroyed,Map.copyOf(members),List.copyOf(hostiles),Map.copyOf(sales),c.sites,c.warnings));setDirty();}
     public void sites(UUID id,CampSites sites){var c=get(id);if(c==null)return;var next=new Camp(c.dimension,c.home,c.culture,c.destroyed,c.members,c.hostiles,c.sales,sites,c.warnings);camps.put(id.toString(),next);if(c.sites.version()==0||c.sites.radius()!=sites.radius())indexTerritory(id.toString(),next);setDirty();}
-    public void generated(UUID id,ServerLevel world,BlockPos home,String culture,CampSites sites){ensure(id,world,home,culture);if(sites.version()>0&&get(id).sites.version()==0)sites(id,sites);}
+    public void generated(UUID id,ServerLevel world,BlockPos home,String culture,CampSites sites){ensure(id,world,home,culture);if(inDimension(id,world)&&sites.version()>0&&get(id).sites.version()==0)sites(id,sites);}
     public void animal(UUID id,UUID animal,boolean alive){var c=get(id);if(c!=null)sites(id,c.sites.withAnimal(animal,alive));}
     public UUID propertyOwner(ServerLevel world,BlockPos at){
         var cells=territoryCells.get(world.dimension().identifier().toString());if(cells==null)return null;
