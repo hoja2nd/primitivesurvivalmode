@@ -69,6 +69,8 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     @Override protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level){return new PenNavigation(this,level);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(CULTURE,"woodland");b.define(APPEARANCE,encode(AppearanceProfile.DEFAULT));b.define(RANGED,false);b.define(CROWD_PASS_WITH,-1);b.define(EMPLOYER,"");b.define(COMMAND,0);}
     public UUID employer(){String v=entityData.get(EMPLOYER);return v.isEmpty()?null:UUID.fromString(v);}
+    // Hired followers cross with their employer, never on their own while standing in a portal.
+    @Override public boolean canUsePortal(boolean ignorePassenger){return !hired() && super.canUsePortal(ignorePassenger);}
     public boolean hired(){return !entityData.get(EMPLOYER).isEmpty();}
     public int commandMode(){return entityData.get(COMMAND);}
     public void commandMode(int mode){entityData.set(COMMAND,mode==1?1:0);mercenary.reset();setTarget(null);}

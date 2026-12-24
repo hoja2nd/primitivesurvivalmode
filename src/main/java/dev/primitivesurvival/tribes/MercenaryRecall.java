@@ -8,6 +8,10 @@ import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -73,41 +77,92 @@ final class MercenaryRecall {
         var searches = SEARCHES.computeIfAbsent(server, key -> new HashMap<>());
         var missing = new HashSet<UUID>();
         for (var owner : server.getPlayerList().getPlayers()) {
-            if (!owner.isAlive() || owner.isSpectator() || owner.isSleeping()) continue;
+            if (owner.isRemoved() || !owner.isAlive() || owner.isSpectator() || owner.isSleeping()) continue;
             var level = owner.level();
             for (var uuid : roster.mercenaries(owner.getUUID())) {
-                var entity = level.getEntity(uuid);
-                if (entity instanceof TribeNpc npc) {
+                if (level.getEntity(uuid) instanceof TribeNpc npc) {
                     recall(npc, owner, roster);
                     continue;
                 }
+                // A loaded entity is authoritative even if the last chunk in the roster is stale.
                 var location = roster.location(uuid);
-                if (location != null && !location.dimension().equals(level.dimension().identifier())) continue;
-
-                missing.add(uuid);
+                ServerLevel sourceLevel = null;
+                Source source = null;
+                TribeNpc found = null;
+                for (var candidate : server.getAllLevels()) {
+                    if (candidate != level && candidate.getEntity(uuid) instanceof TribeNpc npc) {
+                        found = npc;
+                        break;
+                    }
+                    if (location != null && location.dimension().equals(candidate.dimension().identifier())) {
+                        sourceLevel = candidate;
+                        source = new Source(location.chunk(), 0);
+                    }
+                }
+                if (found != null) {
+                    recall(found, owner, roster);
+                    continue;
+                }
                 var search = searches.get(uuid);
-                if (search == null || search.level != level) {
-                    // Old rosters only knew the UUID and owner. Check the original camp if the NPC is unloaded.
-                    var source = location == null ? legacySource(level, uuid) : new Source(location.chunk(), 0);
-                    searches.put(uuid, new Search(level, source, now));
+                if (location == null && search == null) {
+                    // UUID-only rosters predate dimension tracking. Look up the camp only once.
+                    for (var candidate : server.getAllLevels()) {
+                        var camp = CampLedger.get(candidate).livingMemberCamp(candidate, uuid);
+                        if (camp == null) continue;
+                        sourceLevel = candidate;
+                        source = new Source(ChunkPos.containing(camp.home()), 1);
+                        break;
+                    }
+                }
+                if (location != null && sourceLevel == null) continue;
+                missing.add(uuid);
+                if (search == null || location != null && (search.level != sourceLevel || !source.equals(search.source))) {
+                    searches.put(uuid, new Search(sourceLevel, source, now));
                 } else search.check(now);
             }
         }
         searches.keySet().retainAll(missing);
     }
 
-    private static Source legacySource(ServerLevel level, UUID npc) {
-        var camp = CampLedger.get(level).livingMemberCamp(level, npc);
-        return camp == null ? null : new Source(ChunkPos.containing(camp.home()), 1);
+    static void recall(TribeNpc npc, ServerPlayer owner, MercenaryRoster roster) {
+        if (owner.isRemoved() || !owner.isAlive() || owner.isSpectator() || owner.isSleeping()
+            || !npc.isAlive() || !owner.getUUID().equals(npc.employer())) return;
+        var world = owner.level();
+        boolean crossing = npc.level() != world;
+        if (!crossing && npc.distanceToSqr(owner) <= DISTANCE * DISTANCE) {
+            roster.remember(npc, world);
+            return;
+        }
+        Vec3 position = landing(npc, owner, true);
+        // Small portal ledges and the End platform may only have visible free space.
+        if (crossing && position == null) position = landing(npc, owner, false);
+        if (position == null) return;
+        if (crossing) {
+            if (npc.isVehicle()) return;
+            var arrived = npc.teleport(new TeleportTransition(world, position, Vec3.ZERO,
+                owner.getYRot(), 0, TeleportTransition.DO_NOTHING));
+            if (!(arrived instanceof TribeNpc moved)) return;
+            npc = moved;
+            npc.setPortalCooldown();
+            npc.mercenary.rememberOwner(owner);
+        } else {
+            npc.teleportTo(position.x, position.y, position.z);
+        }
+        npc.getNavigation().stop();
+        npc.getMoveControl().setWait();
+        npc.setDeltaMovement(Vec3.ZERO);
+        npc.resetFallDistance();
+        npc.setTarget(null);
+        roster.remember(npc, world);
     }
 
-    private static void recall(TribeNpc npc, ServerPlayer owner, MercenaryRoster roster) {
-        if (!npc.isAlive() || !owner.getUUID().equals(npc.employer())) return;
-        if (npc.distanceToSqr(owner) > DISTANCE * DISTANCE) teleportNear(npc, owner);
-        roster.remember(npc, owner.level());
+    private static boolean unsafe(BlockState state) {
+        return !state.getFluidState().isEmpty() || state.is(BlockTags.PORTALS) || EscapeCampfireGoal.hot(state)
+            || state.is(Blocks.MAGMA_BLOCK) || state.is(Blocks.CACTUS) || state.is(Blocks.POWDER_SNOW)
+            || state.is(Blocks.SWEET_BERRY_BUSH) || state.is(Blocks.WITHER_ROSE);
     }
 
-    private static void teleportNear(TribeNpc npc, ServerPlayer owner) {
+    private static Vec3 landing(TribeNpc npc, ServerPlayer owner, boolean hidden) {
         var world = owner.level();
         var forward = owner.getLookAngle();
         var camera = owner.getEyePosition();
@@ -123,28 +178,25 @@ final class MercenaryRecall {
         }
 
         var origin = owner.blockPosition();
-        for (int radius = 2; radius <= 6; radius++) {
+        for (int radius = hidden ? 2 : 1; radius <= 6; radius++) {
             for (int dy : HEIGHTS) {
                 for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
                     var at = origin.offset(dx, dy, dz);
                     var position = Vec3.atBottomCenterOf(at);
                     var bounds = npc.getBoundingBox().move(position.subtract(npc.position()));
-                    if (!behindCamera(bounds.inflate(0.25), camera, forward)
-                        || !world.hasChunkAt(at) || !world.getWorldBorder().isWithinBounds(bounds)
-                        || !world.getBlockState(at.below()).isFaceSturdy(world, at.below(), Direction.UP)
-                        || !world.getFluidState(at).isEmpty() || !world.getFluidState(at.above()).isEmpty()
-                        || !world.noCollision(npc, bounds)) continue;
-                    npc.getNavigation().stop();
-                    npc.getMoveControl().setWait();
-                    npc.setDeltaMovement(Vec3.ZERO);
-                    npc.resetFallDistance();
-                    npc.teleportTo(position.x, position.y, position.z);
-                    npc.setTarget(null);
-                    return;
+                    if (hidden && !behindCamera(bounds.inflate(0.25), camera, forward)) continue;
+                    if (!world.hasChunkAt(at) || !world.getWorldBorder().isWithinBounds(bounds)) continue;
+                    var floor = world.getBlockState(at.below());
+                    if (unsafe(floor) || !floor.isFaceSturdy(world, at.below(), Direction.UP)
+                        || unsafe(world.getBlockState(at)) || unsafe(world.getBlockState(at.above()))
+                        || !world.noCollision(npc, bounds)
+                        || !world.getEntitiesOfClass(LivingEntity.class, bounds, LivingEntity::isAlive).isEmpty()) continue;
+                    return position;
                 }
             }
         }
+        return null;
     }
 
     private static boolean behindCamera(AABB bounds, Vec3 camera, Vec3 forward) {
