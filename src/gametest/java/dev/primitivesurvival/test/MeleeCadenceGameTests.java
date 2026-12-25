@@ -24,7 +24,9 @@ public final class MeleeCadenceGameTests {
 
     private static final class Trial {
         final Mob mob;
-        final LivingEntity target;
+        final MeleeWindowGameTests.Probe target;
+        long knifeStart;
+        float knifeHealth;
         final String name;
         final WeaponMeleeGoal goal;
         final List<Long> hits=new ArrayList<>();
@@ -47,12 +49,8 @@ public final class MeleeCadenceGameTests {
             if(name.equals("mercenary"))((TribeNpc)mob).employ(UUID.randomUUID(),1);
             mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
             mob.tick();
-            target=EntityTypes.IRON_GOLEM.create(level,EntitySpawnReason.COMMAND);
-            ((Mob)target).setNoAi(true);
-            target.setNoGravity(true);
+            target=new MeleeWindowGameTests.Probe(level);
             target.setPos(position.add(0,0,1.6));
-            target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);
-            target.setHealth(500);
             level.addFreshEntity(target);
             if(mob instanceof AbstractPiglin)goal=null;
             else {
@@ -65,11 +63,15 @@ public final class MeleeCadenceGameTests {
 
         @SuppressWarnings({"unchecked","rawtypes"})
         void tick(){
-            if(hits.size()>EXPECTED.length)return;
+            if(knifeStart==0&&hits.size()>EXPECTED.length)return;
             var level=(ServerLevel)mob.level();
-            if(mob.isRemoved()||target.isRemoved())throw new AssertionError("Missing combatant "+name+" "+mob.getRemovalReason()+" "+target.getRemovalReason());
             long now=level.getGameTime();
-            if(!hits.isEmpty()&&now-hits.getLast()==3){
+            if(knifeStart!=0&&now>=knifeStart+100)return;
+            if(mob.isRemoved()||target.isRemoved())throw new AssertionError("Missing combatant "+name+" "+mob.getRemovalReason()+" "+target.getRemovalReason());
+            if(knifeStart!=0){
+                target.time=(int)(now-knifeStart);
+                if(target.time<0)return;
+            }else if(!hits.isEmpty()&&now-hits.getLast()==3){
                 switch(hits.size()){
                     case 3 -> mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_AXE));
                     case 5 -> mob.getAttribute(Attributes.ATTACK_SPEED).addTransientModifier(
@@ -94,21 +96,38 @@ public final class MeleeCadenceGameTests {
                 brain.setActiveActivityIfPossible(Activity.FIGHT);
                 brain.tick(level,mob);
             }
-            if(target.getHealth()<before){
+            if(knifeStart==0&&target.getHealth()<before){
                 hits.add(now);
                 System.out.println("CADENCE_HIT "+name+" "+now+" "+mob.getMainHandItem()+" speed="+mob.getAttributeValue(Attributes.ATTACK_SPEED)+" damage="+(before-target.getHealth()));
             }
         }
-        void verify(){
+        void startKnife(){
             var gaps=new ArrayList<Long>();
             for(int i=1;i<hits.size();i++)gaps.add(hits.get(i)-hits.get(i-1));
             System.out.println("CADENCE_RESULT "+name+" "+gaps);
-            mob.discard();target.discard();
             if(!gaps.equals(Arrays.stream(EXPECTED).mapToObj(i->(long)i).toList()))throw new AssertionError(name+" hits "+hits+" gaps "+gaps);
+            if(mob instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader){
+                Trader2815GameTests.state(trader).stock().clearContent();
+                trader.getInventory().clearContent();
+            }
+            mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(dev.primitivesurvival.ModItems.IRON_KNIFE));
+            knifeStart=mob.level().getGameTime()+5;
+            knifeHealth=target.getHealth();
+            target.attempts.clear();
+            target.hits.clear();
+        }
+
+        void reportKnife(){
+            System.out.println("KNIFE_RESULT "+name+" "+mob.getMainHandItem()+" speed="+mob.getAttributeValue(Attributes.ATTACK_SPEED)+" attempts="+target.attempts+" hits="+target.hits+" total="+(knifeHealth-target.getHealth()));
+        }
+        void verifyKnife(){
+            if(!mob.getMainHandItem().is(dev.primitivesurvival.ModItems.IRON_KNIFE))throw new AssertionError(name+" changed weapon");
+            if(!target.attempts.equals(List.of(0,8,16,24,32,40,48,56,64,72,80,88,96))
+                ||!target.hits.equals(List.of(0,16,32,48,64,80,96)))throw new AssertionError(name+" knife cadence");
         }
     }
 
-    @GameTest(maxTicks=165) public void successiveDamageTicks(GameTestHelper h){
+    @GameTest(maxTicks=280) public void successiveDamageTicks(GameTestHelper h){
         var trials=new ArrayList<Trial>();
         var level=h.getLevel();
         var center=h.absolutePos(new BlockPos(1,182,1));
@@ -121,9 +140,13 @@ public final class MeleeCadenceGameTests {
                 trials.add(new Trial(nether,name,new Vec3(104.5,165+trials.size()*5,104.5)));
             else trials.add(new Trial(level,name,origin.add(0,trials.size()*5,0)));
         h.onEachTick(()->trials.forEach(Trial::tick));
-        h.runAtTickTime(145,()->{
-            try{trials.forEach(Trial::verify);}
-            finally{if(ticket)nether.setChunkForced(6,6,false);}
+        h.runAtTickTime(145,()->trials.forEach(Trial::startKnife));
+        h.runAtTickTime(252,()->{
+            try{trials.forEach(Trial::reportKnife);trials.forEach(Trial::verifyKnife);}
+            finally{
+                for(var t:trials){t.mob.discard();t.target.discard();}
+                if(ticket)nether.setChunkForced(6,6,false);
+            }
             h.succeed();
         });
     }

@@ -60,20 +60,21 @@ public final class Mercenaries {
         if(npc.hired()||!npc.tradeAllowed(p)||!p.isAlive()||p.isSpectator()||!p.isWithinEntityInteractionRange(npc,4))return "unavailable";
         var roster=MercenaryRoster.get(p.level());if(roster.count(p.getUUID())>=3)return "full";
         int cost=price(npc).total();if(coins(p)<cost)return "funds";
-        if(!roster.claim(npc.getUUID(),p.getUUID()))return "full";
+        if(MercenaryRoster.ambiguous(npc)||!roster.claim(npc.getUUID(),p.getUUID()))return "full";
         int remaining=cost;for(var c:purses(p)){for(int i=0;i<c.getContainerSize()&&remaining>0;i++){var stack=c.getItem(i);if(stack.is(Minerals.GOLD_COIN)){int n=Math.min(remaining,stack.getCount());stack.shrink(n);remaining-=n;}}c.setChanged();}
         npc.employ(p.getUUID(),0);roster.remember(npc,p.level());npc.mercenary.rememberOwner(p);return "hired";
     }
     public static boolean dismiss(TribeNpc npc){
         if (!(npc.level() instanceof ServerLevel world) || !npc.hired()
             || !CampLedger.get(world).inDimension(npc.campId(),world)) return false;
-        MercenaryRoster.get(world).release(npc.getUUID());
+        if(MercenaryRoster.ambiguous(npc))return false;
+        MercenaryRoster.get(world).release(npc.getUUID(),npc.employer());
         npc.employ(null,0);
         npc.beginCombatReturn();
         return true;
     }
     public static Goal follow(TribeNpc npc){return new Goal(){long next;{setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
-        @Override public boolean canUse(){return npc.hired()&&npc.getTarget()==null;}
+        @Override public boolean canUse(){return npc.hired()&&!npc.mercenary.pending&&npc.getTarget()==null;}
         @Override public boolean canContinueToUse(){return canUse();}
         @Override public void tick(){var p=owner(npc);if(p==null||!p.isAlive()||p.isSpectator()||p.level()!=npc.level()||npc.trading()){npc.getNavigation().stop();return;}npc.getLookControl().setLookAt(p,30,30);if(npc.distanceToSqr(p)<9){npc.getNavigation().stop();return;}long now=npc.level().getGameTime();if(now<next)return;next=now+10;
             npc.getNavigation().moveTo(p,1.4);
@@ -83,15 +84,27 @@ public final class Mercenaries {
     public static boolean friendly(TribeNpc n,LivingEntity other){return other.getUUID().equals(n.employer())||other instanceof TribeNpc t&&t.hired()&&Objects.equals(t.employer(),n.employer())||other instanceof OwnableEntity pet&&pet.getOwnerReference()!=null&&pet.getOwnerReference().getUUID().equals(n.employer());}
     public static final class Controller {
         private final TribeNpc npc;private UUID authorized,offensive;private int ownerHit=-1,ownerHurt=-1,selfHurt=-1;private long nextScan,nextEquipment;private UUID seenOwner;
+        private boolean pending;
+        private long nextClaim;
         public Controller(TribeNpc npc){this.npc=npc;}
-        public void reset(){authorized=offensive=seenOwner=null;ownerHit=ownerHurt=selfHurt=-1;nextScan=nextEquipment=0;}
+        public void reset(){pending=false;nextClaim=0;authorized=offensive=seenOwner=null;ownerHit=ownerHurt=selfHurt=-1;nextScan=nextEquipment=0;}
         public void rememberOwner(ServerPlayer p){seenOwner=p.getUUID();ownerHit=p.getLastHurtMobTimestamp();ownerHurt=p.getLastHurtByMobTimestamp();selfHurt=npc.getLastHurtByMobTimestamp();}
-        public boolean permits(LivingEntity target){return target!=null&&!friendly(npc,target)&&(target.getUUID().equals(offensive)||npc.commandMode()==1&&target.getUUID().equals(authorized));}
-        public void threatened(LivingEntity attacker){if(npc.commandMode()==1&&!friendly(npc,attacker)){authorized=attacker.getUUID();npc.setTarget(attacker);}}
+        public boolean permits(LivingEntity target){return !pending&&target!=null&&!friendly(npc,target)&&(target.getUUID().equals(offensive)||npc.commandMode()==1&&target.getUUID().equals(authorized));}
+        public void threatened(LivingEntity attacker){if(!pending&&npc.commandMode()==1&&!friendly(npc,attacker)){authorized=attacker.getUUID();npc.setTarget(attacker);}}
         public void update(ServerLevel w){
-            npc.destination=null;npc.huntVictim=npc.raidTarget=null;npc.returningFromCombat=npc.retreating=false;npc.behavior="follow";
+            if(pending&&w.getGameTime()<nextClaim)return;
             var roster=MercenaryRoster.get(w);
-            if(!roster.claim(npc.getUUID(),npc.employer())){dismiss(npc);return;}
+            // A failed reconciliation is not a player's request to terminate the contract.
+            if(MercenaryRoster.ambiguous(npc)||!roster.claim(npc.getUUID(),npc.employer())){
+                pending=true;
+                nextClaim=w.getGameTime()+20;
+                npc.setTarget(null);
+                npc.getNavigation().stop();
+                npc.behavior="waiting";
+                return;
+            }
+            pending=false;
+            npc.destination=null;npc.huntVictim=npc.raidTarget=null;npc.returningFromCombat=npc.retreating=false;npc.behavior="follow";
             roster.remember(npc,w);
             var p=owner(npc);if(p==null||!p.isAlive()||p.isSpectator()||p.level()!=w){npc.setTarget(null);return;}
             long now = w.getGameTime();

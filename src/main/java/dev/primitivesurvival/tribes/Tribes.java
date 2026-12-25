@@ -43,7 +43,7 @@ public final class Tribes {
             CampLife.invalidateRoster(world,npc.campId());
             if (!npc.hired()) return;
             var roster = MercenaryRoster.get(world);
-            if (entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy()) roster.release(npc.getUUID());
+            if (entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy()) roster.release(npc);
             else if (npc.isAlive()) roster.remember(npc,world);
         });
         // Old camps always occupied the center of one chunk. This also retires intact camps

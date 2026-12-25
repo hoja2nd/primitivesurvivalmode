@@ -50,6 +50,8 @@ public final class CampLedger extends SavedData {
         camps.put(id.toString(),new Camp(world.dimension().identifier().toString(),home.immutable(),culture,false,Map.of(),List.of(),Map.of(),CampSites.EMPTY));setDirty();
     }
     public boolean register(TribeNpc npc){
+        // A travelling hire carries home coordinates but no authoritative home dimension.
+        if(npc.hired() && get(npc.campId())==null)return false;
         ensure(npc.campId(),(ServerLevel)npc.level(),npc.getHomePosition(),npc.culture());var c=get(npc.campId());String key=npc.getUUID().toString();
         if(Boolean.FALSE.equals(c.members.get(key)))return false;
         if(!c.members.containsKey(key)){var m=new HashMap<>(c.members);m.put(key,true);put(npc.campId(),c,c.destroyed,m,c.hostiles,c.sales);}return true;

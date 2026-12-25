@@ -67,12 +67,28 @@ public final class MercenaryRoster extends SavedData {
     }
 
     Location location(UUID npc) {
-        return members.get(npc).location().orElse(null);
+        var member = members.get(npc);
+        return member == null ? null : member.location().orElse(null);
+    }
+
+    // UUIDs are unique within a level, but damaged saves can contain copies in separate levels.
+    static boolean ambiguous(TribeNpc npc) {
+        for (var world : ((ServerLevel)npc.level()).getServer().getAllLevels()) {
+            var entity = world.getEntity(npc.getUUID());
+            if (entity != null && entity != npc && !entity.isRemoved()) return true;
+        }
+        return false;
+    }
+
+    boolean active(UUID npc, UUID owner) {
+        var ids = mercenaries(owner);
+        // Preserve even an overfull saved roster. A stable order keeps the same three active after reload.
+        return ids.contains(npc) && (ids.size() <= 3 || ids.stream().sorted().limit(3).anyMatch(npc::equals));
     }
 
     public boolean claim(UUID npc, UUID owner) {
         var current = members.get(npc);
-        if (current != null) return current.owner().equals(owner);
+        if (current != null) return current.owner().equals(owner) && active(npc, owner);
         if (count(owner) >= 3) return false;
         members.put(npc, new Member(owner, Optional.empty()));
         index(npc, owner);
@@ -87,13 +103,19 @@ public final class MercenaryRoster extends SavedData {
         var dimension = level.dimension().identifier();
         var previous = current.location().orElse(null);
         if (previous != null && previous.dimension().equals(dimension) && previous.chunk().equals(chunk)) return;
+        if (ambiguous(npc)) return;
         members.put(npc.getUUID(), new Member(current.owner(), Optional.of(new Location(dimension, chunk))));
         setDirty();
     }
 
-    public void release(UUID npc) {
-        var member = members.remove(npc);
-        if (member == null) return;
+    void release(TribeNpc npc) {
+        if (npc.hired() && !ambiguous(npc)) release(npc.getUUID(), npc.employer());
+    }
+
+    void release(UUID npc, UUID expectedOwner) {
+        var member = members.get(npc);
+        if (member == null || !member.owner().equals(expectedOwner)) return;
+        members.remove(npc);
         var hired = byOwner.get(member.owner());
         hired.remove(npc);
         if (hired.isEmpty()) byOwner.remove(member.owner());

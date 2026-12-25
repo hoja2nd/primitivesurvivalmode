@@ -126,7 +126,8 @@ final class MercenaryRecall {
 
     static void recall(TribeNpc npc, ServerPlayer owner, MercenaryRoster roster) {
         if (owner.isRemoved() || !owner.isAlive() || owner.isSpectator() || owner.isSleeping()
-            || !npc.isAlive() || !owner.getUUID().equals(npc.employer())) return;
+            || !npc.isAlive() || !owner.getUUID().equals(npc.employer())
+            || !roster.active(npc.getUUID(),owner.getUUID()) || MercenaryRoster.ambiguous(npc)) return;
         var world = owner.level();
         boolean crossing = npc.level() != world;
         if (!crossing && npc.distanceToSqr(owner) <= DISTANCE * DISTANCE) {

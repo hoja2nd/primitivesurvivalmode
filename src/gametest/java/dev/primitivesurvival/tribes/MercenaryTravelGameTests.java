@@ -62,7 +62,7 @@ public final class MercenaryTravelGameTests {
                     &&roster.count(owner)==2&&!npc.hired(),"Release only at home and resume return");
             }finally{
                 foreign.setBlockAndUpdate(at,old);
-                roster.release(id);roster.release(second);roster.release(third);
+                roster.release(id,owner);roster.release(second,owner);roster.release(third,owner);
                 if(npc!=null)npc.discard();
             }
         }
@@ -109,7 +109,7 @@ public final class MercenaryTravelGameTests {
         } finally {
             if(dest.getEntity(id) instanceof TribeNpc current)current.discard();
             if(!npc.isRemoved())npc.discard();
-            roster.release(id);
+            roster.release(id,owner.getUUID());
             owner.discard();
             dest.removeBlock(safe,false);
             dest.removeBlock(hot.above(),false);

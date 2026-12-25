@@ -90,7 +90,7 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     public boolean ranged(){return !barbarian()&&entityData.get(RANGED);}
     public void archer(boolean value){entityData.set(RANGED,value&&!barbarian());}
     /** Called before native tracking as well as AI; NoAI summons obey the same spawn invariant. */
-    private void configureIfNeeded(){if(!configured){configure(UUID.randomUUID(),barbarian()?"neanderthal":"woodland",blockPosition(),getRandom().nextInt(3)==0);anchored=false;}}
+    private void configureIfNeeded(){if(!configured&&!hired()){configure(UUID.randomUUID(),barbarian()?"neanderthal":"woodland",blockPosition(),getRandom().nextInt(3)==0);anchored=false;}}
     public void prepareEquipment(){if(level().isClientSide())return;configureIfNeeded();var saved=ledger().get(campId());if(saved!=null&&Boolean.FALSE.equals(saved.members().get(getUUID().toString()))){discard();return;}refreshStats();if(!loadoutReady){loadoutReady=true;TribeLoadouts.apply(this);}TribeLoadouts.enforce(this);}
     public ItemStack ammunition(){
         if(hired())for(var stack:mercenaryInventory.getItems())if(stack.getItem() instanceof ArrowItem)return stack;
@@ -238,7 +238,20 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
     }
     private CampLedger ledger(){return CampLedger.get((ServerLevel)level());}
     private void ensure(){ensure(true);}
-    private void ensure(boolean equipment){if(!configured){configure(UUID.randomUUID(),barbarian()?"neanderthal":"woodland",blockPosition(),getRandom().nextInt(3)==0);anchored=false;}if(!registered){registered=ledger().register(this);if(!registered){discard();return;}}if(equipment)prepareEquipment();if(isRemoved())return;if(level() instanceof ServerLevel world&&ledger().inDimension(campId(),world)&&world.getChunkSource().getChunkNow(getHomePosition().getX()>>4,getHomePosition().getZ()>>4)!=null&&world.getBlockEntity(getHomePosition()) instanceof CampStandard.Marker marker&&campId().equals(marker.id)){ledger().generated(campId(),world,getHomePosition(),culture(),marker.sites);CampLife.loaded(world,marker);}}
+    private void ensure(boolean equipment){
+        configureIfNeeded();
+        if(!registered){
+            registered=ledger().register(this);
+            if(!registered){
+                // Wait for the original standard or ledger to return. A recorded death is still final.
+                if(hired()&&ledger().get(campId())==null)return;
+                discard();
+                return;
+            }
+        }
+        if(equipment)prepareEquipment();
+        if(isRemoved())return;
+        if(level() instanceof ServerLevel world&&ledger().inDimension(campId(),world)&&world.getChunkSource().getChunkNow(getHomePosition().getX()>>4,getHomePosition().getZ()>>4)!=null&&world.getBlockEntity(getHomePosition()) instanceof CampStandard.Marker marker&&campId().equals(marker.id)){ledger().generated(campId(),world,getHomePosition(),culture(),marker.sites);CampLife.loaded(world,marker);}}
     public boolean hostile(Player player){return !hired()&&(barbarian()||ledger().hostile(campId(),player.getUUID()));}
     public boolean tradeAllowed(Player p){if(hired()||drinkingMedicine())return false;if(level().isClientSide())return !barbarian();ensure();var c=ledger().get(campId());return isAlive()&&!isRemoved()&&!barbarian()&&c!=null&&!c.destroyed()&&!hostile(p);}
     private boolean valid(LivingEntity target){
@@ -281,7 +294,18 @@ public final class TribeNpc extends PathfinderMob implements RangedAttackMob,Tra
             else for(var ally:world.getEntitiesOfClass(TribeNpc.class,getBoundingBox().inflate(32),n->n.isAlive()&&n.campId().equals(campId())))ally.setTarget(attacker);
         }return hurt;
     }
-    @Override public void die(DamageSource source){if(level() instanceof ServerLevel){ensure(false);for(var p:((ServerLevel)level()).getServer().getPlayerList().getPlayers())if(p.containerMenu instanceof TradeMenu menu&&menu.holds(this))p.closeContainer();MercenaryRoster.get((ServerLevel)level()).release(getUUID());ledger().died(campId(),getUUID());}super.die(source);}
+    @Override public void die(DamageSource source){
+        if(level() instanceof ServerLevel world){
+            ensure(false);
+            for(var p:world.getServer().getPlayerList().getPlayers())
+                if(p.containerMenu instanceof TradeMenu menu&&menu.holds(this))p.closeContainer();
+            if(!MercenaryRoster.ambiguous(this)){
+                if(hired())MercenaryRoster.get(world).release(getUUID(),employer());
+                ledger().died(campId(),getUUID());
+            }
+        }
+        super.die(source);
+    }
     @Override protected void dropCustomDeathLoot(ServerLevel world,DamageSource source,boolean playerKilled){
         nightLight.drain();
         dev.primitivesurvival.carcass.Carcasses.create(world,this);
