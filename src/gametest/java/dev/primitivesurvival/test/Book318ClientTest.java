@@ -80,7 +80,7 @@ public final class Book318ClientTest implements FabricClientGameTest {
             check(!rows.containsKey(P+"fire_bottle_fat") && !rows.containsKey(P+"nether_flask")
                 && bottle.getAsJsonArray("book_requirements").size()==(stage>=2?3:2), "One bottle card");
             check(rows.containsKey(P+"blaze_powder")==(stage>=1), "Blaze rod discovery");
-            check(rows.containsKey(P+"ender_eye")==(stage>=2), "Both eye materials");
+            check(!rows.containsKey(P+"ender_eye"), "No survival eye recipe");
             var brews = rows.get(P+"brewing/infuse_chili").getAsJsonArray("book_requirements");
             check(brews.toString().contains("nether_wart")==(stage>=2), "Wart infusion");
             check(rows.containsKey(P+"brewing/ultimate")==(stage==3 || stage==-1), "Ultimate has its own discovery gate "+stage);

@@ -328,6 +328,7 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Test')=='weapons289') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Weapons289ClientTest']
             if(project.findProperty('beta1Test')=='furnaceInventory') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FurnaceInventoryClientTest']
             if(project.findProperty('beta1Test')=='factory328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Hearth328ClientTest','dev.primitivesurvival.test.FurnaceInventoryClientTest']
+            if(project.findProperty('beta1Test')=='ruins329') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Ruins329ClientTest']
             if(project.findProperty('beta1Test')=='course328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SmithCourseClientTest']
             if(project.findProperty('beta1Test')=='iron328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FirstHammerClientTest']
             if(project.findProperty('beta1Test')=='portal326') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MercenaryPortalClientTest']

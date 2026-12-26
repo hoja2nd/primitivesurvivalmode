@@ -32,6 +32,7 @@ public final class RecipeKnowledge {
 
     public static boolean permits(ServerPlayer player, String id) {
         if(player!=null&&!RecipeCatalog.forLevel(player.level()).containsKey(id))return false;
+        if("primitive_survival:ender_eye".equals(id)&&(player==null||!player.isCreative()))return false;
         var required = RecipeLessons.required(id);
         return required == null || hasLesson(player, required);
     }

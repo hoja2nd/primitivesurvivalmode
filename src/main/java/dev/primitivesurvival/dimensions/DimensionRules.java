@@ -12,7 +12,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.EndPodiumFeature;
@@ -40,8 +39,9 @@ public final class DimensionRules {
             })
             .add(ModificationPhase.REMOVALS,BiomeSelectors.foundInTheNether(),context->
                 context.getMobSpawnSettings().removeSpawnsOfEntityType(SKELETON))
-            .add(ModificationPhase.REMOVALS,BiomeSelectors.foundInOverworld().or(
-                BiomeSelectors.foundInTheNether().and(BiomeSelectors.includeByKey(Biomes.WARPED_FOREST).negate())),
+            .add(ModificationPhase.REMOVALS,BiomeSelectors.foundInOverworld()
+                .or(BiomeSelectors.foundInTheNether())
+                .or(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_NETHER)),
                 context->context.getMobSpawnSettings().removeSpawnsOfEntityType(ENDERMAN));
         UseBlockCallback.EVENT.register((p,w,hand,hit)->{
             if (p.isCreative() || p.isSpectator()) return InteractionResult.PASS;
@@ -56,6 +56,7 @@ public final class DimensionRules {
         ServerLifecycleEvents.SERVER_STOPPED.register(server->{READY.clear(); ACTIVE_EXIT.clear();});
     }
 
+    // Keep loaded and summoned Nether endermen out of the forced peaceful despawn path.
     public static boolean allowed(Level level,EntityType<?> type) {
         if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level)) return false;
         return level.dimension()==Level.NETHER && NETHER_MOBS.contains(type)
@@ -67,7 +68,7 @@ public final class DimensionRules {
         if (dev.primitivesurvival.difficulty.PrimitiveDifficulty.realistic(level) && (NETHER_MOBS.contains(type)||type==ENDERMITE)) return true;
         if (DENIED.contains(type) || level.dimension()==Level.NETHER && type==SKELETON) return true;
         return (reason==EntitySpawnReason.NATURAL || reason==EntitySpawnReason.CHUNK_GENERATION)
-            && (type==ENDERMITE || type==ENDERMAN && level.dimension()==Level.OVERWORLD);
+            && (type==ENDERMITE || type==ENDERMAN && (level.dimension()==Level.OVERWORLD || level.dimension()==Level.NETHER));
     }
 
     /** New islands receive a podium once. Activate an old empty bedrock ring without rebuilding it. */

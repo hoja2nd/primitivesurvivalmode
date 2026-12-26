@@ -37,6 +37,38 @@ public final class Hearth328GameTests {
         var copy=(FacilityBlockEntity)BlockEntity.loadStatic(be.getBlockPos(),be.getBlockState(),saved,h.getLevel().registryAccess());
         copy.setLevel(h.getLevel());return copy;
     }
+    @GameTest public void tutorialMigrationOnlyRemovesUntouchedKit(GameTestHelper h){
+        var at=dev.primitivesurvival.tutorial.TutorialFinale.HEARTHS.get(2);
+        for(int scenario=0;scenario<11;scenario++){
+            var be=new FacilityBlockEntity(at,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState());
+            be.setLevel(h.getLevel());
+            be.batch=1;be.selected="primitive_survival:refine_bloom";
+            for(int i:new int[]{0,1,3})be.setItem(i,new ItemStack(ModItems.IRON_BLOOM));
+            switch(scenario){
+                case 1->be.setItem(4,new ItemStack(ModItems.IRON_BLOOM));
+                case 2->be.setItem(8,new ItemStack(Items.CLAY_BALL));
+                case 3->be.getItem(1).grow(1);
+                case 4->be.setItem(2,be.removeItemNoUpdate(1));
+                case 5->be.progress=211;
+                case 6->be.batch=2;
+                case 7->be.selected="primitive_survival:refine_iron_pieces";
+                case 8->be.setItem(OUTPUT,new ItemStack(Items.IRON_INGOT));
+                case 9->be.setItem(outputSlot(8),new ItemStack(Items.BRICK));
+                case 10->be.getItem(0).set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("my iron"));
+            }
+            var before=be.saveWithFullMetadata(h.getLevel().registryAccess());
+            var copy=reload(h,be,before);
+            for(int pass=0;pass<2;pass++){
+                dev.primitivesurvival.tutorial.TutorialHearthRepair.removeOldBlooms(copy);
+                var after=copy.saveWithFullMetadata(h.getLevel().registryAccess());
+                if(scenario==0)check(copy.isEmpty()&&copy.batch==0,"Unused kit removed");
+                else check(before.equals(after),"Preserve edited case "+scenario+" pass "+pass);
+                copy=reload(h,copy,after);
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest public void nineSimultaneousAndMixedDurations(GameTestHelper h){
         var be=hearth(h);
         for(int i=0;i<9;i++)be.setItem(i,new ItemStack(ModItems.HEMATITE));

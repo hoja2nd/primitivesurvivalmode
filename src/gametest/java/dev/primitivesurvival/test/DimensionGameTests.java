@@ -742,6 +742,7 @@ public final class DimensionGameTests {
         var p=Molar2812GameTests.player(h);
         for(var type:List.of(EntityTypes.PIGLIN,EntityTypes.PIGLIN_BRUTE)) {
             var pig=type.create(w,EntitySpawnReason.COMMAND);
+            pig.setBaby(false);
             pig.setPos(p.position().add(1,0,0));
             w.addFreshEntity(pig);
             var npc=(PiglinMarket.Partner)pig;
@@ -796,6 +797,31 @@ public final class DimensionGameTests {
         h.succeed();
     }
 
+    @GameTest public void endermenOnlySpawnNaturallyInEnd(GameTestHelper h){
+        var s=h.getLevel().getServer();
+        var nether=s.getLevel(Level.NETHER);
+        var end=s.getLevel(Level.END);
+        // GameTest's flat dimension does not advertise the complete Nether biome palette.
+        var biomes=new HashSet<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>();
+        nether.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+            .getTagOrEmpty(net.minecraft.tags.BiomeTags.IS_NETHER).forEach(biomes::add);
+        check(h,biomes.stream().anyMatch(b->b.is(net.minecraft.world.level.biome.Biomes.WARPED_FOREST)),"Include warped forest");
+        for(var biome:biomes)for(var group:MobCategory.values()){
+            var entries=biome.value().getAttributes().applyModifier(
+                net.minecraft.world.attribute.EnvironmentAttributes.NATURAL_MOB_SPAWNS,
+                net.minecraft.world.level.biome.MobSpawnSettings.EMPTY).getMobsToSpawn(group).unwrap();
+            check(h,entries.stream().noneMatch(e->e.value().type()==EntityTypes.ENDERMAN),"Enderman in "+biome);
+        }
+        for(var reason:List.of(EntitySpawnReason.NATURAL,EntitySpawnReason.CHUNK_GENERATION)){
+            check(h,EntityTypes.ENDERMAN.create(nether,reason)==null&&EntityTypes.ENDERMAN.create(s.overworld(),reason)==null,"No natural spawn "+reason);
+            check(h,EntityTypes.ENDERMAN.create(end,reason)!=null&&EntityTypes.PIGLIN.create(nether,reason)!=null,"Native species retained");
+        }
+        for(var reason:List.of(EntitySpawnReason.COMMAND,EntitySpawnReason.LOAD,EntitySpawnReason.SPAWN_ITEM_USE))
+            check(h,EntityTypes.ENDERMAN.create(nether,reason)!=null,"Retain "+reason);
+        System.out.println("ENDERMAN329 netherBiomes="+biomes.size()+" "+biomes.stream().map(b->b.unwrapKey().orElseThrow().identifier()).toList());
+        h.succeed();
+    }
+
     @GameTest public void nativeWartAndEyes(GameTestHelper h) {
         var p=Molar2812GameTests.player(h);
         var w=h.getLevel();
@@ -821,8 +847,9 @@ public final class DimensionGameTests {
         p.inventoryMenu.setCarried(ItemStack.EMPTY);
         grid.setItem(5,new ItemStack(Items.ENDER_PEARL));
         HandCrafting.refresh(p);
-        check(h,HandCrafting.craft(p,"primitive_survival:ender_eye",1,Map.of(),false).equals("crafted:1")
-            && p.inventoryMenu.getCarried().is(Items.ENDER_EYE),"Native eye");
+        check(h,!HandCrafting.craft(p,"primitive_survival:ender_eye",1,Map.of(),false).equals("crafted:1")
+            && p.inventoryMenu.getCarried().isEmpty()&&grid.getItem(5).is(Items.ENDER_PEARL)
+            &&grid.getItem(1).is(Items.BLAZE_POWDER),"No survival eye, both ingredients preserved");
         p.discard();
         h.succeed();
     }
@@ -893,6 +920,9 @@ public final class DimensionGameTests {
                 var npc=Tribes.TYPES.get(role).create(w,EntitySpawnReason.COMMAND);
                 npc.setPos(pig.position().add(1,0,0));
                 w.addFreshEntity(npc);
+                // This test compares an unarmored target with gold boots. Do not inherit random spawn gear.
+                for(var slot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET))
+                    npc.setItemSlot(slot,ItemStack.EMPTY);
                 pig.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES,
                     new net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities(w,pig,List.of(npc)));
                 check(h,PiglinMarket.unarmoredTribesperson(pig).orElse(null)==npc,"Target visible "+role);

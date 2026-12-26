@@ -110,6 +110,7 @@ public final class MercenaryTravelClientTest implements FabricClientGameTest {
                 var owner=world.getConnection().getServerPlayer();
                 verify(owner,ids);
                 for(var id:ids)((TribeNpc)owner.level().getEntity(id)).setNoAi(false);
+                owner.setGameMode(GameType.CREATIVE);
                 // Exercise real portal contact and the small obsidian arrival platform.
                 owner.setPortalCooldown(0);
                 owner.level().setBlockAndUpdate(owner.blockPosition(),Blocks.END_PORTAL.defaultBlockState());

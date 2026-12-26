@@ -43,7 +43,7 @@ import static net.minecraft.world.level.levelgen.structure.BuiltinStructures.*;
 /** Integration audit uses only a disposable Normal world, including actual portal destinations. */
 public final class DimensionClientTest implements FabricClientGameTest {
     private static void check(boolean ok,String reason){if(!ok) throw new AssertionError(reason);}
-    private static StructureStart locate(ServerLevel w,ResourceKey<Structure> id,BlockPos origin) {
+    static StructureStart locate(ServerLevel w,ResourceKey<Structure> id,BlockPos origin) {
         var holder=w.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(id);
         var found=w.getChunkSource().getGenerator().findNearestMapStructure(w,HolderSet.direct(holder),origin,100,false);
         check(found!=null,"No "+id);
@@ -67,7 +67,7 @@ public final class DimensionClientTest implements FabricClientGameTest {
                 "No torches or later technology in the stronghold: "+state);
         }
         PrimitiveSurvival.LOGGER.info("ERA_STRONGHOLD_OK pieces={} eye={} torches=0",start.getPieces().size(),target);
-        var room=start.getPieces().stream().filter(StrongholdPieces.PortalRoom.class::isInstance).findFirst().orElseThrow().getBoundingBox();
+        var room=start.getPieces().stream().filter(dev.primitivesurvival.dimensions.EndRuin.class::isInstance).findFirst().orElseThrow().getBoundingBox();
         var cells=BlockPos.betweenClosedStream(room).map(BlockPos::immutable).toList();
         check(cells.stream().noneMatch(pos->w.getBlockState(pos).is(Blocks.SPAWNER)),"No silverfish spawner");
         var frames=cells.stream().filter(pos->w.getBlockState(pos).is(Blocks.END_PORTAL_FRAME)).toList();

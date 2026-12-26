@@ -25,7 +25,7 @@ public final class DimensionStructures {
             bits->Arrays.stream(bits.toLongArray()))));
     private static final ThreadLocal<ResourceKey<Structure>> active=new ThreadLocal<>();
 
-    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register(); CitadelSite.initialize(); FortressLava.initialize();}
+    public static void initialize(){DimensionRules.initialize(); PiglinCitadel.register(); EndRuin.register(); CitadelSite.initialize(); FortressLava.initialize();}
     public static boolean allowed(ResourceKey<Structure> key,ResourceKey<Level> dimension) {
         if (!key.identifier().getNamespace().equals("minecraft")) return true;
         if (dimension==Level.OVERWORLD) return key==STRONGHOLD;

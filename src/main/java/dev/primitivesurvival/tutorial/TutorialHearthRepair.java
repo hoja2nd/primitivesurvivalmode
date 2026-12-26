@@ -15,10 +15,14 @@ public final class TutorialHearthRepair {
     // Called only on the first tick of pre-v3 block data at an authored tutorial hearth.
     public static void removeOldBlooms(FacilityBlockEntity be){
         if(!be.getBlockPos().equals(TutorialFinale.HEARTHS.get(2))||!be.selected.equals("primitive_survival:refine_bloom")
-            ||be.progress!=0||be.batch!=1||!be.getItem(FacilityBlockEntity.OUTPUT).isEmpty())return;
-        for(int slot:new int[]{0,1,3}){
+            ||!be.large()||be.progress!=0||be.batch!=1)return;
+        var bloom=new ItemStack(ModItems.IRON_BLOOM);
+        for(int slot=0;slot<9;slot++){
+            if(!be.getItem(FacilityBlockEntity.outputSlot(slot)).isEmpty())return;
             var stack=be.getItem(slot);
-            if(stack.getCount()!=1||!ItemStack.isSameItemSameComponents(stack,new ItemStack(ModItems.IRON_BLOOM)))return;
+            if(slot==0||slot==1||slot==3){
+                if(stack.getCount()!=1||!ItemStack.isSameItemSameComponents(stack,bloom))return;
+            }else if(!stack.isEmpty())return;
         }
         for(int slot:new int[]{0,1,3})be.setItem(slot,ItemStack.EMPTY);
         be.batch=0;

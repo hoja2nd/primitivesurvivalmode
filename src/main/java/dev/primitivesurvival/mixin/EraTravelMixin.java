@@ -14,7 +14,8 @@ public abstract class EraTravelMixin {
     private void primitive$travel(TeleportTransition transition,CallbackInfoReturnable<ServerPlayer> cir){
         var player=(ServerPlayer)(Object)this;
         var target=transition.newLevel().dimension();
-        if((target==Level.NETHER||target==Level.END)&&target!=player.level().dimension()
-                &&PrimitiveDifficulty.realistic(player.level())&&!player.isCreative()&&!player.isSpectator())cir.setReturnValue(null);
+        if(target==player.level().dimension()||player.isCreative()||player.isSpectator())return;
+        if(target==Level.END&&!dev.primitivesurvival.dimensions.EndAccess.commanded(player)
+                ||target==Level.NETHER&&PrimitiveDifficulty.realistic(player.level()))cir.setReturnValue(null);
     }
 }

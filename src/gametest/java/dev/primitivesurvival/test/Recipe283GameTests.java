@@ -67,8 +67,8 @@ public final class Recipe283GameTests {
         p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,ItemStack.EMPTY);
         p.inventoryMenu.setCarried(new ItemStack(Items.BLAZE_POWDER));
         RecipeKnowledge.discover(p);
-        check(h, RecipeKnowledge.bookVisible(p,P+"ender_eye") && !RecipeKnowledge.bookVisible(p,P+"blaze_powder")
-            && !RecipeKnowledge.bookVisible(other,P+"ender_eye"), "Separate acquisitions, inputs only, per player");
+        check(h, !RecipeKnowledge.bookVisible(p,P+"ender_eye") && !RecipeKnowledge.bookVisible(p,P+"blaze_powder")
+            && !RecipeKnowledge.bookVisible(other,P+"ender_eye"), "Survival eye remains hidden with both inputs");
         p.inventoryMenu.setCarried(new ItemStack(Items.STRIPPED_WARPED_STEM));
         RecipeKnowledge.discover(p);
         var door = P+"warped_door";
