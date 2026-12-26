@@ -28,7 +28,7 @@ Recipe 'kiln_medium_branches' 'charcoal_kiln' @((T 'primitive_survival:medium_br
 Recipe 'kiln_large_branches' 'charcoal_kiln' @((M 'primitive_survival:thick_branch' 1)) @(@{}) 'minecraft:charcoal' 2 200
 Recipe 'iron_sand_bloom' 'bloomery' @((M 'primitive_survival:iron_sand' 4),(M 'minecraft:charcoal' 2)) @(@{bellows=1}) 'primitive_survival:iron_bloom' 1 600
 Recipe 'hematite_bloom' 'bloomery' @((M 'primitive_survival:hematite' 4),(M 'minecraft:charcoal' 2)) @(@{bellows=1}) 'primitive_survival:iron_bloom' 1 600
-Recipe 'refine_bloom' 'forge' @((M 'primitive_survival:iron_bloom' 1)) @(@{hammer=2}) 'minecraft:iron_ingot' 2 300
+Recipe 'refine_bloom' 'large_hearth' @((M 'primitive_survival:iron_bloom' 1)) @(@{hammer=2}) 'minecraft:iron_ingot' 1 300
 Recipe 'iron_hammer' 'forge' @((M 'minecraft:iron_ingot' 2),(T 'primitive_survival:medium_branch_materials' 1),(M 'primitive_survival:rope' 1)) @(@{hammer=2}) 'primitive_survival:iron_hammer' 1 200
 Recipe 'iron_knife' 'forge' @((M 'minecraft:iron_ingot' 1),(T 'primitive_survival:medium_branch_materials' 1),(M 'primitive_survival:rope' 1)) @(@{hammer=2}) 'primitive_survival:iron_knife' 1 200
 Recipe 'forged_iron_axe' 'forge' @((M 'minecraft:iron_ingot' 3),(T 'primitive_survival:medium_branch_materials' 2)) @(@{hammer=2}) 'minecraft:iron_axe' 1 300

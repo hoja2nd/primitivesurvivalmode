@@ -48,7 +48,7 @@ public final class CoinageGameTests {
         var row=RecipeCatalog.all().get("primitive_survival:unfired_coin_mold");var recipe=RecipeCatalog.resolve("primitive_survival:unfired_coin_mold",row,true);var grid=new SimpleContainer(9);
         for(int slot:new int[]{1,3,5,7})grid.setItem(slot,new ItemStack(Items.CLAY_BALL));check(h,RecipeLayout.forGrid(row,recipe,grid)!=null,"Human slots 2/4/6/8 are the exact clay cross");grid.setItem(1,ItemStack.EMPTY);grid.setItem(0,new ItemStack(Items.CLAY_BALL));check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"Wrong four-clay pattern is rejected");
         var be=hearth(h,Facilities.SMALL,1);be.setItem(4,new ItemStack(Minerals.UNFIRED_COIN_MOLD));ticks(h,be,199);check(h,be.getItem(9).isEmpty(),"Mold must actually fire");ticks(h,be,1);check(h,be.getItem(9).is(Minerals.COIN_MOLD),"Fired reusable mold produced");
-        var large=hearth(h,Facilities.LARGE,5);large.setItem(3,new ItemStack(Items.GOLD_INGOT));large.setItem(5,new ItemStack(Minerals.UNFIRED_COIN_MOLD));ticks(h,large,250);check(h,large.getItem(9).is(Minerals.COIN_MOLD)&&large.getItem(3).is(Items.GOLD_INGOT),"Unfired mold only fires into a mold; gold is not consumed and no coins appear");h.succeed();
+        var large=hearth(h,Facilities.LARGE,5);large.setItem(3,new ItemStack(Items.GOLD_INGOT));large.setItem(5,new ItemStack(Minerals.UNFIRED_COIN_MOLD));ticks(h,large,250);check(h,large.getItem(FacilityBlockEntity.outputSlot(5)).is(Minerals.COIN_MOLD)&&large.getItem(3).is(Items.GOLD_INGOT),"Unfired mold only fires into a mold; gold is not consumed and no coins appear");h.succeed();
     }
     @GameTest public void oneMoldAutofillsMultipleBatchesAndBlockedOutputIsAtomic(GameTestHelper h){
         for(boolean fake:new boolean[]{false,true}){

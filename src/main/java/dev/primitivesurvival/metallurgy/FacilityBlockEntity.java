@@ -25,7 +25,21 @@ import net.minecraft.world.phys.Vec3;
 /** Heat and materials stay local. Forging validates and wears the nearby crafter's own tools. */
 public final class FacilityBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
     public static final int SIZE = 22, OUTPUT = 9, EMBER = 10, FUEL = 11, BELLOWS = 20, TOOL = 21;
-    private NonNullList<ItemStack> items = NonNullList.withSize(SIZE,ItemStack.EMPTY);
+    // The old 22-slot prefix is also the virtual inventory used by the crafting engine.
+    public static final int LARGE_SIZE=SIZE+8;
+    public static int outputSlot(int input){
+        if(input<0||input>=9)throw new IndexOutOfBoundsException(input);
+        return input==4?OUTPUT:SIZE+input-(input>4?1:0);
+    }
+    private NonNullList<ItemStack> items;
+    private final HearthProduction production;
+    public int cellProgress(int input){return production==null?0:production.elapsed(input);}
+    void selectBookRecipe(String id,int amount){
+        if(!selected.equals(id))progress=0;
+        if(production!=null)production.bookSelection();
+        selected=id;
+        batch=amount;
+    }
     public String selected = "";
     public int batch, burn, totalBurn, progress;
     private int pendingAsh;
@@ -90,6 +104,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     }
     public final ContainerData data = new ContainerData() {
         public int get(int i) {
+            if(i>=12)return production==null?0:production.gauge(i-12);
             var pot=dev.primitivesurvival.brewing.PotBrews.displayed(FacilityBlockEntity.this);var b=dev.primitivesurvival.brewing.PotBrews.content(pot);
             return switch(i) { case 0 -> station(); case 1 -> burn; case 2 -> progress; case 3 -> duration(); case 4 -> batch;
                 case 5 -> !large()&&!pot.isEmpty()?1:0;case 6 -> b.mash();case 7 -> level==null?b.ferment():dev.primitivesurvival.brewing.PotBrews.elapsed(pot,level);case 8 -> b.mashTotal();case 9 -> b.fermentTotal();
@@ -97,9 +112,13 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
                 case 11 -> (int)(48L*(level==null?b.vinegar():dev.primitivesurvival.brewing.PotBrews.vinegarElapsed(pot,level))/dev.primitivesurvival.brewing.PotBrews.vinegarTicks(b));default -> 0; };
         }
         public void set(int i,int v) { switch(i) { case 1 -> burn=v; case 2 -> progress=v; case 4 -> batch=v; } }
-        public int getCount() { return 12; }
+        public int getCount() { return 21; }
     };
-    public FacilityBlockEntity(BlockPos pos,BlockState state) { super(Facilities.TYPE,pos,state); }
+    public FacilityBlockEntity(BlockPos pos,BlockState state) {
+        super(Facilities.TYPE,pos,state);
+        production=large()?new HearthProduction():null;
+        items=NonNullList.withSize(large()?LARGE_SIZE:SIZE,ItemStack.EMPTY);
+    }
     public int station() { int value=((Facilities.FacilityBlock)getBlockState().getBlock()).station; return value < Facilities.SMALL ? Facilities.LARGE : value; }
     public boolean large() { return station()==Facilities.LARGE; }
     public Set<Integer> materials() { return large()?Set.of(0,1,2,3,4,5,6,7,8):Set.of(4); }
@@ -114,7 +133,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public int emberSlot() { for(int i=10;i<fuelEnd();i++) if(Embers.is(getItem(i))) return i; return -1; }
     @Override public int[] getSlotsForFace(Direction direction) {
         if(direction==Direction.DOWN) {
-            return java.util.stream.IntStream.concat(java.util.stream.IntStream.of(OUTPUT), materials().stream().sorted()
+            return java.util.stream.IntStream.concat(large()?java.util.stream.IntStream.range(0,9).map(FacilityBlockEntity::outputSlot):java.util.stream.IntStream.of(OUTPUT), materials().stream().sorted()
                 .filter(slot -> getItem(slot).is(ModItems.FIRED_BOWL)).mapToInt(Integer::intValue)).toArray();
         }
         return direction==Direction.UP?materials().stream().sorted().mapToInt(Integer::intValue).toArray():java.util.stream.IntStream.range(10,fuelEnd()).toArray();
@@ -125,7 +144,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public String stationName() { return Facilities.STATIONS[station()]; }
     public int duration() { var row = RecipeCatalog.forLevel(level).get(selected); return row != null && row.has("duration") ? Math.max(1,row.get("duration").getAsInt()) : 200; }
     @Override protected Component getDefaultName() { return Component.translatable("block.primitive_survival." + stationName()); }
-    @Override public int getContainerSize() { return SIZE; }
+    @Override public int getContainerSize() { return items.size(); }
     @Override protected NonNullList<ItemStack> getItems() { return items; }
     @Override protected void setItems(NonNullList<ItemStack> value) { items=value; }
     @Override protected AbstractContainerMenu createMenu(int id,Inventory inventory) {
@@ -136,17 +155,20 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     }
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out); ContainerHelper.saveAllItems(out,items);
-        out.putInt("InventoryVersion",2); out.putString("Recipe",selected); out.putInt("Batch",batch); out.putInt("Burn",burn); out.putInt("TotalBurn",totalBurn); out.putInt("Progress",progress);
+        out.putInt("InventoryVersion",production==null?2:3);
+        if(production!=null)production.save(out);
+        out.putString("Recipe",selected); out.putInt("Batch",batch); out.putInt("Burn",burn); out.putInt("TotalBurn",totalBurn); out.putInt("Progress",progress);
         out.putInt("PendingAsh",pendingAsh);out.putBoolean("BurningAsh",burningAsh);
         out.putBoolean("BlazeHeat",blazeHeat);
         out.putFloat("Experience",experience);out.store("UsedRecipes",com.mojang.serialization.Codec.STRING.listOf(),List.copyOf(usedRecipes));
         if(crafter!=null)out.putString("Crafter",crafter.toString());
     }
     @Override protected void loadAdditional(ValueInput in) {
-        super.loadAdditional(in); items=NonNullList.withSize(SIZE,ItemStack.EMPTY); ContainerHelper.loadAllItems(in,items);
+        super.loadAdditional(in); items=NonNullList.withSize(large()?LARGE_SIZE:SIZE,ItemStack.EMPTY); ContainerHelper.loadAllItems(in,items);
         if(in.getIntOr("InventoryVersion",0)<2) { items.set(TOOL,items.get(12));items.set(12,ItemStack.EMPTY); }
         selected=in.getStringOr("Recipe",""); batch=Math.max(0,Math.min(64,in.getIntOr("Batch",0)));
         burn=Math.max(0,in.getIntOr("Burn",0)); totalBurn=Math.max(0,in.getIntOr("TotalBurn",0)); progress=Math.max(0,in.getIntOr("Progress",0));
+        if(production!=null)production.load(in);
         pendingAsh=Math.max(0,in.getIntOr("PendingAsh",0));burningAsh=in.getBooleanOr("BurningAsh",false);
         blazeHeat=burn>0 && in.getBooleanOr("BlazeHeat",false);
         experience=Math.max(0,in.getFloatOr("Experience",0));usedRecipes.clear();usedRecipes.addAll(in.read("UsedRecipes",com.mojang.serialization.Codec.STRING.listOf()).orElse(List.of()));
@@ -219,9 +241,13 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         }
     }
     public List<CraftingEngine.Stack> snapshot(CraftingEngine.Recipe recipe) {
+        return snapshot(recipe,this,OUTPUT);
+    }
+    private List<CraftingEngine.Stack> snapshot(CraftingEngine.Recipe recipe,Container grid,int outputSlot) {
         var outputRow=RecipeCatalog.forLevel(level).get(recipe.id());
-        var output=(dev.primitivesurvival.food.BreadRecipes.bake(outputRow)||dev.primitivesurvival.food.StewRecipes.operation(outputRow,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(outputRow))?RecipeCatalog.output(outputRow,this):RecipeCatalog.item(recipe.result().item()).getDefaultInstance();
-        var stacks=new ArrayList<ItemStack>(items);
+        var output=(dev.primitivesurvival.food.BreadRecipes.bake(outputRow)||dev.primitivesurvival.food.StewRecipes.operation(outputRow,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(outputRow))?RecipeCatalog.output(outputRow,grid):RecipeCatalog.item(recipe.result().item()).getDefaultInstance();
+        var stacks=new ArrayList<ItemStack>(items.subList(0,SIZE));
+        stacks.set(OUTPUT,getItem(outputSlot));
         if(distillation(RecipeCatalog.forLevel(level).get(recipe.id())))stacks.set(OUTPUT,distiller()==null?ItemStack.EMPTY:distiller().getItem(DistillerBlockEntity.OUTPUT));
         var player=crafter();if(player!=null)for(int i=22;i<114;i++)stacks.add(ownedStack(player,i));
         return stacks.stream().map(s -> new CraftingEngine.Stack(BuiltInRegistries.ITEM.getKey(s.getItem()).toString(),s.getCount(),ToolWear.damage(s),ToolWear.maximum(s),
@@ -239,7 +265,10 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
             if(match<0)return null;
             recipe=new CraftingEngine.Recipe(recipe.id(),recipe.category(),List.of(new CraftingEngine.Ingredient(ingredient.items(),1,Set.of(match))),recipe.alternatives(),recipe.station(),recipe.result());
         } else { recipe=RecipeLayout.forGrid(layout(row),recipe,this);if(recipe==null)return null; }
-        var snapshot=snapshot(recipe);var tools=new HashSet<Integer>();for(int i=22;i<snapshot.size();i++)tools.add(i);
+        return evaluate(row,recipe,this,OUTPUT);
+    }
+    CraftingEngine.Result evaluate(JsonObject row,CraftingEngine.Recipe recipe,Container grid,int outputSlot){
+        var snapshot=snapshot(recipe,grid,outputSlot);var tools=new HashSet<Integer>();for(int i=22;i<snapshot.size();i++)tools.add(i);
         var result=new CraftingEngine().craft(snapshot,recipe,1,Map.of(),Set.of(stationName(),"hearth"),
             new CraftingEngine.Scope(materials(),tools,Set.of(OUTPUT)));
         return RecipeCatalysts.preserve(row,snapshot,result);
@@ -247,14 +276,14 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public static void tick(Level level,BlockPos pos,BlockState state,FacilityBlockEntity be) {
         if(!(level instanceof ServerLevel world)) return;
         int emberIndex=be.emberSlot();
-        for(int i=0;i<SIZE;i++) if(i!=emberIndex) Embers.tick(be.getItem(i),world);
+        for(int i=0;i<be.getContainerSize();i++) if(i!=emberIndex) Embers.tick(be.getItem(i),world);
         boolean wasLit=be.burn>0; if(wasLit) be.burn--;
         if(wasLit&&be.burn==0&&be.burningAsh){be.pendingAsh++;be.burningAsh=false;}
         if(be.burn==0) be.blazeHeat=false;
         be.collectAsh(world);
         var ember=emberIndex<0?ItemStack.EMPTY:be.getItem(emberIndex);
         if(wasLit) Embers.maintain(ember); else Embers.tick(ember,world);
-        be.manualRecipe();var plan=be.plan();
+
         boolean soul=false;
         if(Embers.is(ember) && be.burn==0 && world.dimension()==Level.NETHER) for(int i=10;i<be.fuelEnd();i++) {
             if(!PrimitiveFurnaces.netherFuel(world,be.getItem(i))) continue;
@@ -280,46 +309,58 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         boolean lit=be.burn>0;
         if(lit) Embers.maintain(ember); else if(wasLit) Embers.resume(ember,world);
         boolean potBrewing=dev.primitivesurvival.brewing.PotBrews.hearth(be,world,lit);
-        boolean casting=dev.primitivesurvival.crafting.RecipeLessons.required(be.selected)
-            ==dev.primitivesurvival.crafting.RecipeLessons.NETHERITE;
-        if(!potBrewing && (!casting || be.large() && be.blazeHeat) && (lit||be.fireStarting()) && plan != null && plan.crafted() == 1) {
-            if((be.progress+=be.large() && ToolFunctions.of(be.getItem(BELLOWS)).contains("bellows")?2:1) >= be.duration()) {
-                var recipe=RecipeCatalog.resolve(be.selected,RecipeCatalog.forLevel(level).get(be.selected),true);
-                var before=be.snapshot(recipe); var next=plan.inventory();
-                var activeRow=RecipeCatalog.forLevel(level).get(be.selected);
-                var craftedOutput=(dev.primitivesurvival.food.BreadRecipes.bake(activeRow)||dev.primitivesurvival.food.StewRecipes.operation(activeRow,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(activeRow))?RecipeCatalog.output(activeRow,be):ItemStack.EMPTY;
-                var retort=be.distillation(activeRow)?be.distiller():null;
-                for(int i : new int[]{0,1,2,3,4,5,6,7,8,OUTPUT}) {
-                    if(next.get(i).equals(before.get(i))) continue;
-                    var s=next.get(i);
-                    var old=i==OUTPUT&&retort!=null?retort.getItem(DistillerBlockEntity.OUTPUT):be.getItem(i);
-                    var replacement=s.count()==0 ? ItemStack.EMPTY : old.is(RecipeCatalog.item(s.item())) ? old.copyWithCount(s.count()) : new ItemStack(RecipeCatalog.item(s.item()),s.count());
-                    if (i != OUTPUT && replacement.isEmpty() && old.is(ModItems.SUGAR_CANE_JUICE_BOWL)) replacement = new ItemStack(ModItems.FIRED_BOWL);
-                    if(i==OUTPUT&&!replacement.isEmpty()&&!craftedOutput.isEmpty())replacement=craftedOutput.copyWithCount(s.count());
-                    if(!replacement.isEmpty()) ToolWear.set(replacement,s.damage());
-
-                    if(i==OUTPUT&&retort!=null)retort.setItem(DistillerBlockEntity.OUTPUT,replacement);else be.setItem(i,replacement);
-                }
-                if(retort!=null){if(activeRow.get("distillation").getAsString().equals("mercury"))retort.removeItem(DistillerBlockEntity.BOTTLE,1);retort.setChanged();}
-                var player=be.crafter();
-                if(player!=null)for(int i=22;i<next.size();i++)if(!next.get(i).equals(before.get(i))){
-                    var s=next.get(i);var old=be.ownedStack(player,i);int broken=ToolWear.leavesKindling(old)?Math.max(0,before.get(i).count()-s.count()):0;
-                    var replacement=s.count()==0?ItemStack.EMPTY:old.copyWithCount(s.count());
-                    if(!replacement.isEmpty()){ToolWear.set(replacement,s.damage());}
-                    if(replacement.isEmpty()&&broken>0){replacement=new ItemStack(ModItems.KINDLING,broken);broken=0;}
-                    be.ownedStack(player,i,replacement);
-                    if(broken>0){var fuel=new ItemStack(ModItems.KINDLING,broken);player.getInventory().add(fuel);if(!fuel.isEmpty())Block.popResource(world,pos,fuel);}
-                    player.getInventory().setChanged();
-                }
-                var row=RecipeCatalog.forLevel(level).get(be.selected);
-                if(row.has("completion_sound"))BuiltInRegistries.SOUND_EVENT.getOptional(net.minecraft.resources.Identifier.parse(row.get("completion_sound").getAsString())).ifPresent(sound->world.playSound(null,pos,sound,net.minecraft.sounds.SoundSource.BLOCKS,1F,1F));
-                if(row.has("native_recipe")){be.usedRecipes.add(row.get("native_recipe").getAsString());be.experience+=row.get("experience").getAsFloat();}
-                be.batch=Math.max(0,be.batch-1); be.progress=0;
-            }
-        } else be.progress=Math.max(0,be.progress-2);
+        int speed=be.large()&&ToolFunctions.of(be.getItem(BELLOWS)).contains("bellows")?2:1;
+        boolean parallel=be.large()&&be.production.process(be,world,lit&&!potBrewing,speed);
+        if(!parallel)be.sharedHeat(world,pos,lit,potBrewing,speed);
         var fireState=NetherHeat.state(state,lit,soul);
         if(state!=fireState)world.setBlockAndUpdate(pos,fireState);
         be.setChanged();
+    }
+
+    private void sharedHeat(ServerLevel world,BlockPos pos,boolean lit,boolean potBrewing,int speed){
+        if(!large())manualRecipe();
+        var plan=plan();
+        boolean casting=RecipeLessons.required(selected)==RecipeLessons.NETHERITE;
+        if(!potBrewing&&(!casting||large()&&blazeHeat)&&(lit||fireStarting())&&plan!=null&&plan.crafted()==1){
+            if((progress+=speed)>=duration()){
+                var row=RecipeCatalog.forLevel(level).get(selected);
+                finish(world,RecipeCatalog.resolve(selected,row,true),row,this,OUTPUT,plan);
+                batch=Math.max(0,batch-1);
+                progress=0;
+            }
+        }else if(!large()||!lit)progress=Math.max(0,progress-2);
+    }
+
+    boolean blazeHeat(){return blazeHeat;}
+    void finish(ServerLevel world,CraftingEngine.Recipe recipe,JsonObject row,Container grid,int outputSlot,CraftingEngine.Result plan){
+        var pos=worldPosition;
+        var before=snapshot(recipe,grid,outputSlot);
+        var next=plan.inventory();
+        var craftedOutput=(dev.primitivesurvival.food.BreadRecipes.bake(row)||dev.primitivesurvival.food.StewRecipes.operation(row,"stew_cook")||dev.primitivesurvival.records.ClayTablets.firing(row))?RecipeCatalog.output(row,grid):ItemStack.EMPTY;
+        var retort=distillation(row)?distiller():null;
+        for(int i : new int[]{0,1,2,3,4,5,6,7,8,OUTPUT}) {
+            if(next.get(i).equals(before.get(i))) continue;
+            var s=next.get(i);
+            var old=i==OUTPUT&&retort!=null?retort.getItem(DistillerBlockEntity.OUTPUT):getItem(i==OUTPUT?outputSlot:i);
+            var replacement=s.count()==0 ? ItemStack.EMPTY : old.is(RecipeCatalog.item(s.item())) ? old.copyWithCount(s.count()) : new ItemStack(RecipeCatalog.item(s.item()),s.count());
+            if (i != OUTPUT && replacement.isEmpty() && old.is(ModItems.SUGAR_CANE_JUICE_BOWL)) replacement = new ItemStack(ModItems.FIRED_BOWL);
+            if(i==OUTPUT&&!replacement.isEmpty()&&!craftedOutput.isEmpty())replacement=craftedOutput.copyWithCount(s.count());
+            if(!replacement.isEmpty()) ToolWear.set(replacement,s.damage());
+            if(i==OUTPUT&&retort!=null)retort.setItem(DistillerBlockEntity.OUTPUT,replacement);else setItem(i==OUTPUT?outputSlot:i,replacement);
+        }
+        if(retort!=null){if(row.get("distillation").getAsString().equals("mercury"))retort.removeItem(DistillerBlockEntity.BOTTLE,1);retort.setChanged();}
+        var player=crafter();
+        if(player!=null)for(int i=SIZE;i<next.size();i++)if(!next.get(i).equals(before.get(i))){
+            var s=next.get(i);var old=ownedStack(player,i);int broken=ToolWear.leavesKindling(old)?Math.max(0,before.get(i).count()-s.count()):0;
+            var replacement=s.count()==0?ItemStack.EMPTY:old.copyWithCount(s.count());
+            if(!replacement.isEmpty()){ToolWear.set(replacement,s.damage());}
+            if(replacement.isEmpty()&&broken>0){replacement=new ItemStack(ModItems.KINDLING,broken);broken=0;}
+            ownedStack(player,i,replacement);
+            if(broken>0){var fuel=new ItemStack(ModItems.KINDLING,broken);player.getInventory().add(fuel);if(!fuel.isEmpty())Block.popResource(world,pos,fuel);}
+            player.getInventory().setChanged();
+        }
+        if(row.has("completion_sound"))BuiltInRegistries.SOUND_EVENT.getOptional(net.minecraft.resources.Identifier.parse(row.get("completion_sound").getAsString())).ifPresent(sound->world.playSound(null,pos,sound,net.minecraft.sounds.SoundSource.BLOCKS,1F,1F));
+        if(row.has("native_recipe")){usedRecipes.add(row.get("native_recipe").getAsString());experience+=row.get("experience").getAsFloat();}
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
         super.preRemoveSideEffects(pos,state);

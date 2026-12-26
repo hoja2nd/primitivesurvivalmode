@@ -67,7 +67,7 @@ public final class TutorialLayout {
             var at=TutorialFinale.HEARTHS.get(i);w.setBlock(at,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState().setValue(BlockStateProperties.LIT,true).setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH),2);
             var furnace=(FacilityBlockEntity)w.getBlockEntity(at);furnace.setItem(FacilityBlockEntity.EMBER,s(ModItems.EMBER,1));Embers.maintain(furnace.getItem(FacilityBlockEntity.EMBER));furnace.setItem(FacilityBlockEntity.BELLOWS,s(ModItems.BELLOWS,1));furnace.setItem(FacilityBlockEntity.FUEL,s(Items.COAL,64));furnace.burn=furnace.totalBurn=3200000;furnace.batch=1;
             if(i==1){furnace.selected="primitive_survival:refine_iron_pieces";for(int slot=0;slot<8;slot++)furnace.setItem(slot,s(ModItems.IRON_PIECE,1));}
-            if(i==2){furnace.selected="primitive_survival:refine_bloom";for(int slot:new int[]{0,1,3})furnace.setItem(slot,s(ModItems.IRON_BLOOM,1));}
+            if(i==2){furnace.selected="primitive_survival:refine_bloom";furnace.batch=0;}
             if(i==3){furnace.selected="primitive_survival:weapons/iron_longsword";furnace.setItem(2,s(Items.IRON_INGOT,1));furnace.setItem(4,s(Items.IRON_INGOT,1));furnace.setItem(FacilityBlockEntity.TOOL,s(ModItems.IRON_HAMMER,1));}
             furnace.setChanged();
         }

@@ -12,6 +12,19 @@ import net.minecraft.world.level.storage.LevelResource;
 
 /** A backed-up, one-time correction of only the four authored hearths in existing course saves. */
 public final class TutorialHearthRepair {
+    // Called only on the first tick of pre-v3 block data at an authored tutorial hearth.
+    public static void removeOldBlooms(FacilityBlockEntity be){
+        if(!be.getBlockPos().equals(TutorialFinale.HEARTHS.get(2))||!be.selected.equals("primitive_survival:refine_bloom")
+            ||be.progress!=0||be.batch!=1||!be.getItem(FacilityBlockEntity.OUTPUT).isEmpty())return;
+        for(int slot:new int[]{0,1,3}){
+            var stack=be.getItem(slot);
+            if(stack.getCount()!=1||!ItemStack.isSameItemSameComponents(stack,new ItemStack(ModItems.IRON_BLOOM)))return;
+        }
+        for(int slot:new int[]{0,1,3})be.setItem(slot,ItemStack.EMPTY);
+        be.batch=0;
+        be.setChanged();
+    }
+
     public static boolean repair(ServerLevel world,int index){
         var at=TutorialFinale.HEARTHS.get(index);if(!world.hasChunkAt(at))return false;
         if(!(world.getBlockEntity(at) instanceof FacilityBlockEntity be)||!world.getBlockState(at).is(Facilities.BLOCKS[Facilities.LARGE]))return false;

@@ -21,7 +21,7 @@ public final class FacilityClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();var pos=new java.util.concurrent.atomic.AtomicReference<BlockPos>();
             world.getServer().runOnServer(server -> {
                 var p=world.getConnection().getServerPlayer();p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();
-                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_BLOOM,8));p.getInventory().setItem(1,new ItemStack(ModItems.GRANITE_PEBBLE));
+                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_BLOOM,2));p.getInventory().setItem(1,new ItemStack(ModItems.GRANITE_PEBBLE));
                 var at=p.blockPosition().offset(2,0,0);pos.set(at);p.level().setBlock(at,Facilities.BLOCKS[4].defaultBlockState(),3);
                 var be=(FacilityBlockEntity)p.level().getBlockEntity(at);be.setItem(10,new ItemStack(ModItems.EMBER));be.setItem(11,new ItemStack(Items.CHARCOAL,2));
                 p.level().getBlockState(at).useWithoutItem(p.level(),p,new BlockHitResult(Vec3.atCenterOf(at),Direction.UP,at,false));

@@ -11,7 +11,13 @@ import net.minecraft.world.item.*;
 public final class FacilityMenu extends FurnaceInventoryMenu {
     public final FacilityBlockEntity facility;
     private final ContainerData data;
-    public FacilityMenu(int id,Inventory inventory) { this(id,inventory,new SimpleContainer(FacilityBlockEntity.SIZE),new SimpleContainerData(12),null); }
+    // Append after both inventory pages to keep all existing menu addresses stable.
+    private final int extraResults;
+    public int resultIndex(int cell){
+        return cell==4?9:extraResults+FacilityBlockEntity.outputSlot(cell)-FacilityBlockEntity.SIZE;
+    }
+    public int cellGauge(int cell){return data.get(12+cell);}
+    public FacilityMenu(int id,Inventory inventory) { this(id,inventory,new SimpleContainer(FacilityBlockEntity.LARGE_SIZE),new SimpleContainerData(21),null); }
     public FacilityMenu(int id,Inventory inventory,FacilityBlockEntity be) { this(id,inventory,be,be.data,be); }
     private FacilityMenu(int id,Inventory inventory,Container contents,ContainerData data,FacilityBlockEntity be) {
         super(ModMenus.FACILITY,id); this.facility=be; this.data=data;
@@ -23,10 +29,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
                 @Override public boolean mayPickup(Player p) { return isActive(); }
             });
         }
-        addSlot(new Slot(contents,9,126,36) {
-            @Override public boolean mayPlace(ItemStack s) { return false; }
-            @Override public void onTake(Player player,ItemStack stack){if(be!=null&&player instanceof ServerPlayer owner)be.award(owner);super.onTake(player,stack);}
-        });
+        addResult(inventory,contents,4,be);
         for(int i=10;i<20;i++) {
             final int index=i;
             addSlot(new Slot(contents,i,26+(i-10)%5*18,82+(i-10)/5*18) {
@@ -50,6 +53,21 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
             @Override public boolean mayPickup(Player player){return isActive();}
         });
         addDataSlots(data); addFurnaceInventory(inventory,8,140); syncHeat(be);
+        extraResults=slots.size();
+        for(int i=0;i<9;i++)if(i!=4)addResult(inventory,contents,i,be);
+    }
+    private void addResult(Inventory inventory,Container contents,int cell,FacilityBlockEntity be){
+        // Small hearths have no physical extension. Their inactive cells never alias player slots.
+        var storage=cell!=4&&be!=null&&!be.large()?new SimpleContainer(FacilityBlockEntity.LARGE_SIZE):contents;
+        addSlot(new Slot(storage,FacilityBlockEntity.outputSlot(cell),125+cell%3*18,18+cell/3*18){
+            @Override public boolean isActive(){return cell==4||large();}
+            @Override public boolean mayPlace(ItemStack stack){return false;}
+            @Override public boolean mayPickup(Player player){return isActive();}
+            @Override public void onTake(Player player,ItemStack stack){
+                if(be!=null&&player instanceof ServerPlayer owner)be.award(owner);
+                super.onTake(player,stack);
+            }
+        });
     }
     public boolean large(){return station()!=Facilities.SMALL;}
     public int station() { return data.get(0); }
@@ -81,7 +99,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
         if(index<0 || index>=slots.size()) return ItemStack.EMPTY;
         var slot=slots.get(index); var stack=slot.getItem(); var before=stack.copy();
         if(stack.isEmpty() || !slot.isActive() || !slot.mayPickup(p)) return ItemStack.EMPTY;
-        if(index<FacilityBlockEntity.SIZE) { if(!moveToVisibleInventory(stack)) return ItemStack.EMPTY; }
+        if(index<FacilityBlockEntity.SIZE||index>=extraResults) { if(!moveToVisibleInventory(stack)) return ItemStack.EMPTY; }
         else if(FacilityBlockEntity.acceptsFuel(p.level(),large(),stack)) {
             if(!moveItemStackTo(stack,10,large()?20:15,false)) return ItemStack.EMPTY;
         } else if(dev.primitivesurvival.crafting.ToolFunctions.of(stack).contains("bellows") && large()) {

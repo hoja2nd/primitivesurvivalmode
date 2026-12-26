@@ -2,19 +2,19 @@
   "minecraft:acacia_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:birch_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:cherry_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:copper_ingot": {
@@ -32,13 +32,13 @@
   "minecraft:crimson_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:dark_oak_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:gold_block": {
@@ -122,61 +122,61 @@
   "minecraft:jungle_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:mangrove_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:oak_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:pale_oak_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:poplar_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:spruce_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "minecraft:warped_door": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "primitive_survival:acacia_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:bamboo_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:birch_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:brass_chestplate": {
@@ -320,7 +320,7 @@
   "primitive_survival:cherry_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:copper_plate": {
@@ -344,13 +344,13 @@
   "primitive_survival:crimson_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:dark_oak_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:gold_axe": {
@@ -404,7 +404,7 @@
   "primitive_survival:iron_bloom": {
     "minecraft:iron_nugget": {
       "numerator": 9,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "primitive_survival:iron_fishing_hook": {
@@ -464,7 +464,7 @@
   "primitive_survival:iron_piece": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 4
+      "denominator": 1
     }
   },
   "primitive_survival:iron_plate": {
@@ -488,7 +488,7 @@
   "primitive_survival:jungle_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:lead_ingot": {
@@ -512,13 +512,13 @@
   "primitive_survival:mangrove_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:metal_nail": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 16
+      "denominator": 4
     }
   },
   "primitive_survival:meteoric_iron": {
@@ -578,37 +578,37 @@
   "primitive_survival:oak_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:pale_oak_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:pine_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:poplar_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:primitive_shield": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:spruce_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:tin_ingot": {
@@ -632,19 +632,19 @@
   "primitive_survival:warped_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:willow_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:yew_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
-      "denominator": 8
+      "denominator": 2
     }
   },
   "primitive_survival:zinc_ingot": {

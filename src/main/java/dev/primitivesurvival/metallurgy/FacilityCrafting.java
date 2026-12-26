@@ -70,8 +70,7 @@ public final class FacilityCrafting {
         for(int i=0;i<36;i++) player.getInventory().setItem(i,normal.getItem(i));
         for(int i=0;i<54;i++) MaterialPouch.get(player).setItem(i,bag.getItem(i));
         player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,copies.get(112));// Cell113 is retired.
-        if(!same) be.progress=0;
-        be.selected=id; be.batch=wanted; be.setChanged(); player.getInventory().setChanged(); menu.broadcastChanges(); return "";
+        be.selectBookRecipe(id,wanted); be.setChanged(); player.getInventory().setChanged(); menu.broadcastChanges(); return "";
     }
     public static void request(ServerPlayer player,JsonObject request) {
         if(!player.isAlive() || player.isSpectator() || !(player.containerMenu instanceof FacilityMenu menu) || !menu.stillValid(player)) return;

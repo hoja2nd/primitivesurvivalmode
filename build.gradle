@@ -219,6 +219,7 @@ tasks.named('processGametestResources') {
         if(project.hasProperty('beta1Test')) {
             def metadata=new File(destinationDir,'fabric.mod.json')
             def data=new groovy.json.JsonSlurper().parse(metadata)
+            if(project.findProperty('beta1Server')=='heat328') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Hearth328GameTests','dev.primitivesurvival.test.MetallurgyGameTests','dev.primitivesurvival.test.ProgressionGameTests','dev.primitivesurvival.test.Advanced282GameTests','dev.primitivesurvival.test.MineralGameTests','dev.primitivesurvival.test.CoinageGameTests','dev.primitivesurvival.test.NetheriteGameTests']
             if(project.findProperty('beta1Server')=='cadence') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.MeleeCadenceGameTests','dev.primitivesurvival.test.MeleeWindowGameTests','dev.primitivesurvival.tribes.MercenaryRecoveryGameTests','dev.primitivesurvival.tribes.MercenaryTravelGameTests']
             if(project.findProperty('beta1Server')=='escort') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.tribes.MercenaryTravelGameTests']
             if(project.findProperty('beta1Server')=='metal324') data.entrypoints['fabric-gametest']=['dev.primitivesurvival.test.Metal324GameTests']
@@ -325,6 +326,10 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Test')=='npc2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.AttackSpeed2810ClientTest','dev.primitivesurvival.test.Conversation2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
             if(project.findProperty('beta1Test')=='gallop2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gallop2810ClientTest','dev.primitivesurvival.test.Conversation2810ClientTest','dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.AttackSpeed2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
             if(project.findProperty('beta1Test')=='weapons289') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Weapons289ClientTest']
+            if(project.findProperty('beta1Test')=='furnaceInventory') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FurnaceInventoryClientTest']
+            if(project.findProperty('beta1Test')=='factory328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Hearth328ClientTest','dev.primitivesurvival.test.FurnaceInventoryClientTest']
+            if(project.findProperty('beta1Test')=='course328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SmithCourseClientTest']
+            if(project.findProperty('beta1Test')=='iron328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FirstHammerClientTest']
             if(project.findProperty('beta1Test')=='portal326') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MercenaryPortalClientTest']
             if(project.findProperty('beta1Test')=='escort') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.MercenaryTravelClientTest']
             if(project.findProperty('beta1Test')=='mercenary288') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Mercenary288ClientTest']

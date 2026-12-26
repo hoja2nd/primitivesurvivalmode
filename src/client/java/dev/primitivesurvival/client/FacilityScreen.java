@@ -20,7 +20,22 @@ public final class FacilityScreen extends AbstractContainerScreen<FacilityMenu> 
         if(menu.brewingPot()){
             g.fill(leftPos+103,topPos+29,leftPos+151,topPos+33,0xFF888888);g.fill(leftPos+103,topPos+29,leftPos+103+menu.mashProgress(),topPos+33,0xFFD39B45);
             g.fill(leftPos+103,topPos+65,leftPos+151,topPos+69,0xFF888888);g.fill(leftPos+103,topPos+65,leftPos+103+(menu.vinegarStage()?menu.vinegarProgress():menu.fermentProgress()),topPos+69,menu.vinegarStage()?0xFFD9B26C:0xFF87A952);
-        }else{g.fill(leftPos+103,topPos+41,leftPos+127,topPos+46,0xFF888888); g.fill(leftPos+103,topPos+41,leftPos+103+menu.progress(),topPos+46,0xFFEEEEEE);}
+        }else{
+            int x=leftPos+(menu.large()?99:103),y=topPos+43;
+            boolean parallel=menu.large()&&menu.cellGauge(4)>=0;
+            int fill=parallel?18:menu.progress()*18/24;
+            g.fill(x,y-2,x+18,y+2,0xFF888888);
+            g.fill(x,y-2,x+fill,y+2,parallel?0xFF555555:0xFFEEEEEE);
+            for(int i=0;i<5;i++)g.fill(x+18+i,y-5+i,x+19+i,y+5-i,0xFF777777);
+            if(parallel)for(int i=0;i<9;i++){
+                int amount=menu.cellGauge(i);
+                if(amount<=0)continue;
+                var slot=menu.getSlot(menu.resultIndex(i));
+                int sx=leftPos+slot.x,sy=topPos+slot.y+14;
+                g.fill(sx,sy,sx+16,sy+2,0xFF44382B);
+                g.fill(sx,sy,sx+amount,sy+2,menu.soulHeat()?0xFF5BEDFF:0xFFFFC45E);
+            }
+        }
         g.text(font,menu.lit()?"●":"○",leftPos+124,topPos+86,menu.lit()?(menu.soulHeat()?0xFF30DDF5:0xFFEE8822):0xFF555555,false);
         var book=InventoryRecipeBook.get(this); if(book!=null) book.draw(g,mx,my);
     }

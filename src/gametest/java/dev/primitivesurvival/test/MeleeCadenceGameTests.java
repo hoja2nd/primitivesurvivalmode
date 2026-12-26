@@ -47,6 +47,11 @@ public final class MeleeCadenceGameTests {
             mob.setPersistenceRequired();
             if(!level.addFreshEntity(mob))throw new AssertionError("Spawn failed "+name);
             if(name.equals("mercenary"))((TribeNpc)mob).employ(UUID.randomUUID(),1);
+            // Keep the randomly stocked trader from replacing the test weapon mid-trial.
+            if(mob instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader){
+                Trader2815GameTests.state(trader).stock().clearContent();
+                trader.getInventory().clearContent();
+            }
             mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MetalWeapons.goldSword()));
             mob.tick();
             target=new MeleeWindowGameTests.Probe(level);
@@ -106,10 +111,6 @@ public final class MeleeCadenceGameTests {
             for(int i=1;i<hits.size();i++)gaps.add(hits.get(i)-hits.get(i-1));
             System.out.println("CADENCE_RESULT "+name+" "+gaps);
             if(!gaps.equals(Arrays.stream(EXPECTED).mapToObj(i->(long)i).toList()))throw new AssertionError(name+" hits "+hits+" gaps "+gaps);
-            if(mob instanceof net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader trader){
-                Trader2815GameTests.state(trader).stock().clearContent();
-                trader.getInventory().clearContent();
-            }
             mob.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(dev.primitivesurvival.ModItems.IRON_KNIFE));
             knifeStart=mob.level().getGameTime()+5;
             knifeHealth=target.getHealth();

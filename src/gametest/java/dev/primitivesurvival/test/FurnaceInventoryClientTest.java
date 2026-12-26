@@ -143,6 +143,7 @@ public final class FurnaceInventoryClientTest implements FabricClientGameTest {
             });
             context.waitFor(mc -> mc.gui.screen() instanceof MercenaryScreen && mc.player.containerMenu instanceof MercenaryMenu menu
                 && menu.state() == 0 && menu.price() > 0);
+            context.waitTicks(1); // containerTick refreshes buttons after the menu data arrives.
             actions(context, List.of("primitive.mercenary.hire"));
             context.takeScreenshot("2873-mercenary-hire-total-price");
             tab(context, "primitive.mercenary.hire");

@@ -65,7 +65,7 @@ def build():
   changed=False
   for name,row,out,mats in rows:
    count=row['result'].get('count',1)
-   # Reverse one-material metal refining, e.g. four blooms -> one iron ingot.
+   # Reverse one-material metal refining, e.g. one bloom -> one iron ingot.
    if len(mats)==1 and out in units:
     m=mats[0];key=m['item']
     if not key.startswith('#') and key not in units and metal_candidate(key):
@@ -185,7 +185,7 @@ def guide(values,units,basis):
  f'| 청동 단검 | {number(values[P+"bronze_knife"])} | 청동 주괴2 |','| 청동 랜턴 | 2.666667 | 청동 너깃6=주괴2/3 |',f'| 술 증류기 | {number(values[P+"copper_still"])} | 구리 판6 |',
  '| 철 도끼·곡괭이/각 머리 | 12 | 철 주괴3 |','| 철 망치/망치 머리 | 8 | 철 주괴2 |','| 철 단검 날 | 4 | 철 주괴1 |',
  '| 철 창·철 투창 | 4 | 철 주괴1 |',f'| 금속 못 | {number(values[P+"metal_nail"])} | 철조각1에서4개·망치1마모 |',f'| 나무 문10종 | {number(values[M+"oak_door"])} | 금속 못4 |',f'| 나무 방패 | {number(values[P+"primitive_shield"])} | 금속 못2 |',
- '| 철 블룸 | 1 | 블룸4개에서 철 주괴1 |','| 작은 철 조각 | 0.111111 | 조각9개에서 블룸1 |','',
+ f'| 괴련철 | {number(values[P+"iron_bloom"])} | 괴련철 1개에서 철 주괴 1개 |',f'| 작은 철 조각 | {number(values[P+"iron_piece"])} | 조각 9개에서 괴련철 1개 |','',
  '주석·아연·납 주괴는 구리와 같은2로 새 책정했다. 분수값은 표에서 소수6자리로 표시하지만 실제 판정은 반올림하지 않은 값으로 계산한다.','',
  '## 거래 판정','',
  '- 개체 성향 `t=floorMod(UUID.hashCode,13)/100`: 0~0.12, 같은 개체는 재접속해도 동일.',

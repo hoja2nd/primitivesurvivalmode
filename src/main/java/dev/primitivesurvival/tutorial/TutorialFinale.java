@@ -43,7 +43,7 @@ public final class TutorialFinale {
         int next=previous;String[] output={"primitive_survival:hematite","primitive_survival:iron_piece","primitive_survival:iron_bloom","minecraft:iron_ingot","primitive_survival:iron_longsword"};
         for(int i=0;i<output.length;i++){
             boolean found=has(player,output[i]);
-            if(i>0&&player.level().getBlockEntity(HEARTHS.get(i-1)) instanceof FacilityBlockEntity be){var stack=be.getItem(FacilityBlockEntity.OUTPUT);found|=!stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(output[i]);}
+            if(i>0&&player.level().getBlockEntity(HEARTHS.get(i-1)) instanceof FacilityBlockEntity be){for(int cell=0;cell<9;cell++){var stack=be.getItem(FacilityBlockEntity.outputSlot(cell));found|=!stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(output[i]);}}
             if(found)next=Math.max(next,i+2);
         }return next;
     }
@@ -68,7 +68,7 @@ public final class TutorialFinale {
     }
     public static String instruction(int room,int phase){
         if(phase==1)return "목표를 달성한 상태로\n출구 앞 발판 밟기";
-        if(room==3)return switch(phase){case 0->"돌망치로 적철석 채굴\n첫 화로에 넣어 가열";case 2->"적철석을 첫 화로에 넣기\n철 조각 1개 꺼내기";case 3->"철 조각 8개에 1개 추가\n괴련철 1개 꺼내기";case 4->"괴련철 3개에 1개 추가\n철괴 1개 꺼내기";case 5->"마지막 화로의 빈 칸 채우기\n철 장검 1개 꺼내기";default->"옆 통에서 숫돌 가져오기\n철 장검을 갈기";};
+        if(room==3)return switch(phase){case 0->"돌망치로 적철석 채굴\n첫 화로에 넣어 가열";case 2->"적철석을 첫 화로에 넣기\n철 조각 1개 꺼내기";case 3->"철 조각 8개에 1개 추가\n괴련철 1개 꺼내기";case 4->"괴련철 1개 넣기\n철괴 1개 꺼내기";case 5->"마지막 화로의 빈 칸 채우기\n철 장검 1개 꺼내기";default->"옆 통에서 숫돌 가져오기\n철 장검을 갈기";};
         if(room==4)return phase==0?"야영지의 야만인 처치\n체력은 1 아래로 내려가지 않음":"사체를 열고 망치로\n이빨을 회수한 뒤 발판 밟기";
         return phase==0?"일반 부족민과 교역해\n금화 1개 얻기":phase==2?"금화 1개로\n출구 열쇠 1개 구매":phase==3?"열쇠를 들고\n출구 철문 우클릭":"철문을 지나 나가면\n튜토리얼 완료";
     }

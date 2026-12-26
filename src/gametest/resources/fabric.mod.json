@@ -110,6 +110,7 @@
       "dev.primitivesurvival.test.SurvivalGameTests",
       "dev.primitivesurvival.test.ExpansionGameTests",
       "dev.primitivesurvival.test.InventoryRevisionGameTests",
+      "dev.primitivesurvival.test.Hearth328GameTests",
       "dev.primitivesurvival.test.MetallurgyGameTests",
       "dev.primitivesurvival.test.RevisionFeatureGameTests",
       "dev.primitivesurvival.test.MiningCombatGameTests",

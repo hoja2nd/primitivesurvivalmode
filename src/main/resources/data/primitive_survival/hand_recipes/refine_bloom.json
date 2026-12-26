@@ -7,7 +7,7 @@
   "materials": [
     {
       "item": "primitive_survival:iron_bloom",
-      "count": 4
+      "count": 1
     }
   ],
   "tools": [
@@ -20,26 +20,12 @@
   "layouts": [
     [
       {
-        "slot": 0,
-        "count": 1,
-        "ingredient": 0
-      },
-      {
-        "slot": 1,
-        "count": 1,
-        "ingredient": 0
-      },
-      {
-        "slot": 3,
-        "count": 1,
-        "ingredient": 0
-      },
-      {
         "slot": 4,
         "count": 1,
         "ingredient": 0
       }
     ]
   ],
-  "allow_translation": true
+  "allow_translation": true,
+  "auto_process": true
 }

@@ -56,7 +56,7 @@ public final class ProgressionGameTests {
         large.setItem(20,take(h,p,ModItems.BELLOWS,1));large.setItem(10,take(h,p,ModItems.EMBER,1));large.setItem(11,take(h,p,Items.CHARCOAL,16));
         for(int amount:new int[]{64,44}){large.setItem(4,take(h,p,ModItems.IRON_SAND,amount));ticks(h,large,amount*100);check(h,large.getItem(9).is(ModItems.IRON_PIECE)&&large.getItem(9).getCount()==amount,"Actual sand smelting supplies one fragment per sand");collect(h,p,large);}
         select(h,p,large,"refine_iron_pieces",12);ticks(h,large,1800);check(h,large.getItem(9).is(ModItems.IRON_BLOOM)&&large.getItem(9).getCount()==12,"Nine fragments per bloom");collect(h,p,large);
-        select(h,p,large,"refine_bloom",3);ticks(h,large,450);check(h,large.getItem(9).is(Items.IRON_INGOT)&&large.getItem(9).getCount()==3,"Four blooms in2x2 produce each ingot; twelve blooms produce three");collect(h,p,large);
+        select(h,p,large,"refine_bloom",3);ticks(h,large,450);check(h,p.getInventory().getNonEquipmentItems().stream().filter(v->v.is(ModItems.IRON_BLOOM)).mapToInt(ItemStack::getCount).sum()==9,"Nine spare blooms stay in inventory");check(h,large.getItem(9).is(Items.IRON_INGOT)&&large.getItem(9).getCount()==3,"Three blooms produce three ingots");collect(h,p,large);
         select(h,p,large,"iron_pickaxe_head",1);ticks(h,large,150);check(h,large.getItem(9).is(ModItems.IRON_PICKAXE_HEAD),"Large hearth forges a real pickaxe head from three ingots");collect(h,p,large);
         craft(h,p,"forged_iron_pickaxe",1);check(h,p.getInventory().contains(s->s.is(Items.IRON_PICKAXE)),"Actual gathering, water separation, two hearths, forged head and one medium branch reach iron pickaxe");h.succeed();
     }

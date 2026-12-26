@@ -28,6 +28,11 @@ public final class TutorialWorldGuide {
         }
         dev.primitivesurvival.tutorial.TutorialRooms.clientModern(schema==3);
         if((schema!=2&&schema!=3)||client.player==null||client.level==null)return;
+        if(client.gui.screen() instanceof FacilityScreen screen&&screen.getMenu().large()){
+            // On compact screens the toast obscures the upper row of results.
+            hide();
+            return;
+        }
         var lesson=TutorialLessons.at(client.player.getX(),client.player.getY(),client.player.getZ());
         if(lesson==null||schema==3&&lesson.index()>=dev.primitivesurvival.tutorial.TutorialFinale.COUNT||(schema==3?TutorialNature.phase(client.level,lesson)==7:lesson.completed(client.level))){hide();return;}
         int nextPhase=schema==3?TutorialNature.phase(client.level,lesson):lesson.submitted(client.level)?1:0;

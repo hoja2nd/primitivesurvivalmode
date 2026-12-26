@@ -54,7 +54,7 @@ public final class Advanced282GameTests {
             b.setItem(9,ItemStack.EMPTY);
             b.setItem(manualSlot,new ItemStack(Items.IRON_INGOT));
             ticks(h,b,200);
-            check(h,b.getItem(manualSlot).isEmpty()&&b.getItem(9).is(plate)&&b.getItem(9).getCount()==4,"A new loose ingot defaults to four plates after the spearhead batch ends");
+            check(h,b.getItem(manualSlot).isEmpty()&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).is(plate)&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).getCount()==4,"A new loose ingot defaults to four plates after the spearhead batch ends");
             check(h,ToolWear.damage(p.getInventory().getItem(0))==1,"Only the plates wear the hammer");
         }
         p.containerMenu=p.inventoryMenu;
@@ -92,20 +92,20 @@ public final class Advanced282GameTests {
 
         var furnace = hearth(h, Facilities.LARGE);
         furnace.setItem(7, p.inventoryMenu.getCarried().copy());
-        furnace.setItem(FacilityBlockEntity.OUTPUT, new ItemStack(Items.BRICK));
+        furnace.setItem(FacilityBlockEntity.outputSlot(7), new ItemStack(Items.BRICK));
         ticks(h,furnace,210);
-        check(h, furnace.getItem(7).is(ModItems.SUGAR_CANE_JUICE_BOWL) && furnace.getItem(FacilityBlockEntity.OUTPUT).is(Items.BRICK), "A blocked sugar result leaves the full bowl intact");
-        furnace.setItem(FacilityBlockEntity.OUTPUT, ItemStack.EMPTY);
+        check(h, furnace.getItem(7).is(ModItems.SUGAR_CANE_JUICE_BOWL) && furnace.getItem(FacilityBlockEntity.outputSlot(7)).is(Items.BRICK), "A blocked sugar result leaves the full bowl intact");
+        furnace.setItem(FacilityBlockEntity.outputSlot(7), ItemStack.EMPTY);
         ticks(h,furnace,199);
-        check(h, furnace.getItem(7).is(ModItems.SUGAR_CANE_JUICE_BOWL) && furnace.getItem(FacilityBlockEntity.OUTPUT).isEmpty(), "The whole boil time is required");
+        check(h, furnace.getItem(7).is(ModItems.SUGAR_CANE_JUICE_BOWL) && furnace.getItem(FacilityBlockEntity.outputSlot(7)).isEmpty(), "The whole boil time is required");
         ticks(h,furnace,1);
-        check(h, furnace.getItem(FacilityBlockEntity.OUTPUT).is(Items.SUGAR) && furnace.getItem(FacilityBlockEntity.OUTPUT).getCount()==1
+        check(h, furnace.getItem(FacilityBlockEntity.outputSlot(7)).is(Items.SUGAR) && furnace.getItem(FacilityBlockEntity.outputSlot(7)).getCount()==1
             && furnace.getItem(7).is(ModItems.FIRED_BOWL) && Arrays.stream(furnace.getSlotsForFace(Direction.DOWN)).anyMatch(i->i==7),
             "The hearth returns sugar and the emptied bowl together, and a bottom hopper can collect both");
 
         p.inventoryMenu.setCarried(ItemStack.EMPTY);
         grid.setItem(4, new ItemStack(Bread.DOUGH));
-        grid.setItem(1, furnace.removeItem(FacilityBlockEntity.OUTPUT, 1));
+        grid.setItem(1, furnace.removeItem(FacilityBlockEntity.outputSlot(7), 1));
         HandCrafting.refresh(p);
         check(h, HandCrafting.craft(p,P+"food/bread_mix",1,Map.of(),false).equals("crafted:1"), "Sugar mixes into dough through the normal bread workflow");
         var bread = Bread.baked(p.inventoryMenu.getCarried());

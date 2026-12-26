@@ -12,20 +12,19 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.*;
 public final class MetallurgyGameTests {
-    @GameTest public void fourBloomsInTranslatedSquareYieldExactlyOneIngot(GameTestHelper h){
-        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.getInventory().setItem(0,new ItemStack(ModItems.GRANITE_PEBBLE));
-        be.selected="primitive_survival:refine_bloom";be.setItem(4,new ItemStack(ModItems.IRON_BLOOM,4));heat(h,be);ticks(h,be,300);
-        check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==4,"Four blooms stacked in one cell cannot use the old one-cell recipe");
-        int crafts=0;
-        for(int origin:new int[]{0,1,3,4}){
-            be.clearContent();be.progress=0;be.selected="primitive_survival:refine_bloom";heat(h,be);
-            for(int offset:new int[]{0,1,3})be.setItem(origin+offset,new ItemStack(ModItems.IRON_BLOOM));ticks(h,be,300);
-            check(h,be.getItem(9).isEmpty(),"Three blooms never produce an ingot");be.setItem(origin+4,new ItemStack(ModItems.IRON_BLOOM));ticks(h,be,299);
-            check(h,be.getItem(9).isEmpty(),"Complete2x2 must still finish heating");ticks(h,be,1);crafts++;
-            check(h,be.getItem(9).is(Items.IRON_INGOT)&&be.getItem(9).getCount()==1,"Every translated2x2 yields exactly one ingot");
-            for(int offset:new int[]{0,1,3,4})check(h,be.getItem(origin+offset).isEmpty(),"Exactly four blooms are consumed");
+    @GameTest public void oneBloomPerIngotWithOwnedHammer(GameTestHelper h){
+        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
+        be.setItem(4,new ItemStack(ModItems.IRON_BLOOM,4));heat(h,be);ticks(h,be,300);
+        check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==4,"Missing hammer holds the stack");
+        p.getInventory().setItem(0,new ItemStack(ModItems.GRANITE_PEBBLE));
+        for(int i=1;i<=4;i++){
+            ticks(h,be,299);
+            check(h,be.getItem(9).getCount()==i-1,"Full heating time for every bloom");
+            ticks(h,be,1);
+            check(h,be.getItem(9).is(Items.IRON_INGOT)&&be.getItem(9).getCount()==i&&be.getItem(4).getCount()==4-i,"Exactly one bloom per ingot");
+            check(h,ToolWear.damage(p.getInventory().getItem(0))==i*2,"Hammer wears twice per ingot");
         }
-        check(h,ToolWear.damage(p.getInventory().getItem(0))==crafts*2,"Existing live hammer wear is unchanged");h.succeed();
+        h.succeed();
     }
     private void check(GameTestHelper h,boolean value,String message) {h.assertTrue(value,Component.literal(message));}
     private ServerPlayer player(GameTestHelper h) {return (ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);}
