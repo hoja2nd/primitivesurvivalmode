@@ -39,6 +39,7 @@ public final class HandCrafting {
                 }
                 if (request.has("open_pouch")) { MaterialPouch.open(player); return; }
                 RecipeBookNavigation.sync(player,request);
+                RecipePreview.select(player,request);
                 if (request.has("facility")) { dev.primitivesurvival.metallurgy.FacilityCrafting.request(player,request); return; }
                 if (request.has("brewing")) { dev.primitivesurvival.brewing.BrewingCrafting.request(player,request); return; }
                 if (request.has("furnace")) { dev.primitivesurvival.furnace.PrimitiveFurnaces.request(player, request); return; }

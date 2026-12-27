@@ -23,7 +23,13 @@ public final class Cigars {
             else s.set(DataComponents.ITEM_MODEL,Tobacco.id("cigar_lit_7"));
             return true;
         }
-        var old=Tobacco.fuel(s);var next=old.advance(now,extra);if(!next.equals(old))s.set(Tobacco.FUEL,next);
+        var old=Tobacco.fuel(s);
+        // Old saves can carry a different last update tick on each unused stack.
+        if(old.units()==0){
+            if(!old.equals(PipeFuel.EMPTY)||s.has(TOKEN)||!Tobacco.id("cigar").equals(s.get(DataComponents.ITEM_MODEL)))fresh(s);
+            return true;
+        }
+        var next=old.advance(now,extra);if(!next.equals(old))s.set(Tobacco.FUEL,next);
         if(old.lit()&&next.units()==0){s.set(DISCARD,now+DISCARD_TICKS);s.set(DataComponents.ITEM_MODEL,Tobacco.id("cigar_lit_7"));}
         else s.set(DataComponents.ITEM_MODEL,Tobacco.id(next.lit()?"cigar_lit_"+stage(next.units()):next.units()>0?"cigar_unlit_"+stage(next.units()):"cigar"));
         return true;

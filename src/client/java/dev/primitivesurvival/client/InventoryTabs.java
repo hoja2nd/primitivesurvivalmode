@@ -54,7 +54,7 @@ public final class InventoryTabs {
         }, screen));
         Screens.getWidgets(screen).add(new Tab(x, y + 29, Component.translatable("primitive.pouch"), new ItemStack(Items.BUNDLE), () -> pouch, () -> {
             var request = new JsonObject();
-            if(!screen.getMenu().getCarried().isEmpty()) { request.addProperty("deposit_pouch", true); request.addProperty("menu", screen.getMenu().containerId); }
+            if(depositCarried(screen)) return;
             else if(!pouch) {beginSwitch(MaterialPouchScreen.class);request.addProperty("open_pouch", true);}
             else return;
             InventoryRecipeBook.request(request);
@@ -70,7 +70,7 @@ public final class InventoryTabs {
         widgets.add(new Tab(tabX, top + 6, Component.translatable("primitive.inventory"), new ItemStack(Items.CHEST),
             () -> menu.inventoryView() == 0, () -> setFurnaceView(screen, 0), screen));
         widgets.add(new Tab(tabX, top + 35, Component.translatable("primitive.pouch"), new ItemStack(Items.BUNDLE),
-            () -> menu.inventoryView() != 0, () -> { if (menu.inventoryView() == 0) setFurnaceView(screen, 1); }, screen));
+            () -> menu.inventoryView() != 0, () -> { if (!depositCarried(screen) && menu.inventoryView() == 0) setFurnaceView(screen, 1); }, screen));
         for (int page = 1; page <= FurnaceInventoryMenu.POUCH_PAGES; page++) {
             int view = page;
             var button = Button.builder(Component.literal(Integer.toString(page)), b -> setFurnaceView(screen, view))
@@ -83,6 +83,16 @@ public final class InventoryTabs {
                 button.active = menu.inventoryView() != view;
             });
         }
+    }
+
+    private static boolean depositCarried(AbstractContainerScreen<?> screen) {
+        if (screen.getMenu().getCarried().isEmpty()) return false;
+        ((ContainerScreenAccessor) screen).primitive$skipRelease(true);
+        var request = new JsonObject();
+        request.addProperty("deposit_pouch", true);
+        request.addProperty("menu", screen.getMenu().containerId);
+        InventoryRecipeBook.request(request);
+        return true;
     }
 
     private static void setFurnaceView(AbstractContainerScreen<? extends FurnaceInventoryMenu> screen, int view) {

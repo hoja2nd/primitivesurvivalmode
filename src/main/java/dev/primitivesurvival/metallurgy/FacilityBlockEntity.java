@@ -71,6 +71,27 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     }
     private final Set<String> usedRecipes=new HashSet<>();
     private float experience;
+    private final Set<net.minecraft.server.level.ServerPlayer> viewers = Collections.newSetFromMap(new WeakHashMap<>());
+    void watch(net.minecraft.server.level.ServerPlayer player) { viewers.add(player); }
+
+    // A saved crafter can supply tools for ordinary heating. Only a live menu authorizes forging.
+    boolean hasViewer() {
+        viewers.removeIf(p -> p.isRemoved() || p.isSpectator() || p.level() != level
+            || !(p.containerMenu instanceof FacilityMenu menu) || menu.facility != this || !menu.stillValid(p));
+        if (viewers.isEmpty()) return false;
+        if (!viewers.contains(crafter())) bind(viewers.iterator().next());
+        return true;
+    }
+
+    int heatingSpeed(boolean watching) {
+        return watching && large() && ToolFunctions.of(getItem(BELLOWS)).contains("bellows") ? 2 : 1;
+    }
+
+    static boolean requiresViewer(JsonObject row) {
+        return row != null && row.has("completion_sound")
+            && row.get("completion_sound").getAsString().startsWith("minecraft:block.anvil.");
+    }
+
     private UUID crafter;
     private java.lang.ref.WeakReference<net.minecraft.server.level.ServerPlayer> activeCrafter=new java.lang.ref.WeakReference<>(null);
     public void bind(net.minecraft.server.level.ServerPlayer player){crafter=player.getUUID();activeCrafter=new java.lang.ref.WeakReference<>(player);setChanged();}
@@ -123,7 +144,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     public boolean large() { return station()==Facilities.LARGE; }
     public Set<Integer> materials() { return large()?Set.of(0,1,2,3,4,5,6,7,8):Set.of(4); }
     /** A single-cell hearth accepts the entire material stack in its only input. */
-    com.google.gson.JsonObject layout(com.google.gson.JsonObject row) {
+    public com.google.gson.JsonObject layout(com.google.gson.JsonObject row) {
         if (row == null || large() || !row.has("single_slot_hearth") || !row.get("single_slot_hearth").getAsBoolean()) return row;
         var copy = row.deepCopy();
         copy.remove("layouts");
@@ -208,6 +229,7 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         if(materials().stream().allMatch(i->getItem(i).isEmpty()))return;
         // An exact multi-cell layout takes precedence over loose-ingot processing.
         boolean multipleCells = large() && materials().stream().filter(i -> !getItem(i).isEmpty()).limit(2).count() == 2;
+        if (requiresViewer(row) && RecipeLayout.forGrid(layout(row), RecipeCatalog.resolve(selected,row,true), this) != null) return;
         boolean hasPlan = row != null && supports(row) && plan() != null;
         if (hasPlan && (!multipleCells || batch > 0 || !autoProcess(row) || !getItem(OUTPUT).isEmpty())) return;
         String fallback = hasPlan ? selected : "";
@@ -309,16 +331,18 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
         boolean lit=be.burn>0;
         if(lit) Embers.maintain(ember); else if(wasLit) Embers.resume(ember,world);
         boolean potBrewing=dev.primitivesurvival.brewing.PotBrews.hearth(be,world,lit);
-        int speed=be.large()&&ToolFunctions.of(be.getItem(BELLOWS)).contains("bellows")?2:1;
-        boolean parallel=be.large()&&be.production.process(be,world,lit&&!potBrewing,speed);
-        if(!parallel)be.sharedHeat(world,pos,lit,potBrewing,speed);
+        boolean watching=be.hasViewer();
+        int speed=be.heatingSpeed(watching);
+        boolean parallel=be.large()&&be.production.process(be,world,lit&&!potBrewing,speed,watching);
+        if(!parallel)be.sharedHeat(world,pos,lit,potBrewing,speed,watching);
         var fireState=NetherHeat.state(state,lit,soul);
         if(state!=fireState)world.setBlockAndUpdate(pos,fireState);
         be.setChanged();
     }
 
-    private void sharedHeat(ServerLevel world,BlockPos pos,boolean lit,boolean potBrewing,int speed){
+    private void sharedHeat(ServerLevel world,BlockPos pos,boolean lit,boolean potBrewing,int speed,boolean watching){
         if(!large())manualRecipe();
+        if(!watching && requiresViewer(RecipeCatalog.forLevel(level).get(selected)))return;
         var plan=plan();
         boolean casting=RecipeLessons.required(selected)==RecipeLessons.NETHERITE;
         if(!potBrewing&&(!casting||large()&&blazeHeat)&&(lit||fireStarting())&&plan!=null&&plan.crafted()==1){

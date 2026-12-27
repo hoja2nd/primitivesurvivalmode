@@ -54,7 +54,7 @@ public final class Advanced282GameTests {
             b.setItem(9,ItemStack.EMPTY);
             b.setItem(manualSlot,new ItemStack(Items.IRON_INGOT));
             ticks(h,b,200);
-            check(h,b.getItem(manualSlot).isEmpty()&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).is(plate)&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).getCount()==4,"A new loose ingot defaults to four plates after the spearhead batch ends");
+            check(h,b.getItem(manualSlot).isEmpty()&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).is(plate)&&b.getItem(FacilityBlockEntity.outputSlot(manualSlot)).getCount()==2,"A new loose ingot defaults to two plates after the spearhead batch ends");
             check(h,ToolWear.damage(p.getInventory().getItem(0))==1,"Only the plates wear the hammer");
         }
         p.containerMenu=p.inventoryMenu;

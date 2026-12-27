@@ -145,18 +145,18 @@ public final class PlateArmorGameTests {
     }
     @GameTest public void platesUseLiveIronHammerHeatAndBothHearths(GameTestHelper h){
         var p=player(h);
-        for(int station:new int[]{Facilities.SMALL,Facilities.LARGE}){var be=facility(h,station);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
+        for(int station:new int[]{Facilities.SMALL,Facilities.LARGE}){var be=facility(h,station);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);
             for(String m:METALS){be.clearContent();be.selected=P+m+"_plates";be.progress=0;be.burn=0;p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(ModItems.STONE_HAMMER));be.setItem(4,new ItemStack(item(id(m,"ingot"))));tick(h,be,210);
                 check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Cold hearth cannot forge");be.burn=1000;tick(h,be,205);check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Stone hammer cannot forge plates station="+station+" metal="+m+" result="+be.getItem(9)+" selected="+be.selected);
                 p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));be.progress=0;tick(h,be,199);check(h,be.getItem(9).isEmpty(),"No early plate result");
                 p.getInventory().setItem(0,ItemStack.EMPTY);tick(h,be,5);check(h,be.getItem(9).isEmpty()&&be.getItem(4).getCount()==1,"Removed owned tool blocks completion");
-                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));tick(h,be,200);check(h,be.getItem(9).is(item(P+m+"_plate"))&&be.getItem(9).getCount()==4&&be.getItem(4).isEmpty(),"Exactly four plates in station="+station+" metal="+m);
+                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));tick(h,be,200);check(h,be.getItem(9).is(item(P+m+"_plate"))&&be.getItem(9).getCount()==(m.equals("iron")?2:4)&&be.getItem(4).isEmpty(),"Correct yield in station="+station+" metal="+m);
                 check(h,p.getInventory().getItem(0).getDamageValue()==1,"One forging wears only the real iron hammer once");
             }
         }h.succeed();
     }
     @GameTest public void eightArmorPatternsUseLargeHearthAndKeepNativeComponents(GameTestHelper h){
-        var p=player(h);var small=facility(h,Facilities.SMALL);check(h,!small.supports(RecipeCatalog.all().get(P+"bronze_helmet")),"Small hearth rejects armor");var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);
+        var p=player(h);var small=facility(h,Facilities.SMALL);check(h,!small.supports(RecipeCatalog.all().get(P+"bronze_helmet")),"Small hearth rejects armor");var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);
         for(String m:List.of("bronze","brass","iron","gold"))for(String kind:List.of("helmet","chestplate")){
             be.clearContent();be.progress=0;be.burn=2000;be.selected=P+m+"_"+kind;p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
             var row=RecipeCatalog.all().get(be.selected);var recipe=RecipeCatalog.resolve(be.selected,row,true);be.setItem(4,new ItemStack(item(P+m+"_plate"),recipe.materials().getFirst().count()));check(h,be.plan()==null,"Stacking plates cannot replace vanilla armor layout");be.clearContent();
@@ -176,8 +176,8 @@ public final class PlateArmorGameTests {
         check(h,p.getItemBySlot(EquipmentSlot.LEGS).isEmpty()&&p.getItemBySlot(EquipmentSlot.FEET).isEmpty(),"No legs/feet armor inserted");h.succeed();
     }
     @GameTest public void automaticPlatesNeverStealFromAlloyOrReusableCoinMold(GameTestHelper h){
-        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
-        be.burn=1000;be.setItem(4,new ItemStack(Items.IRON_INGOT));tick(h,be,200);check(h,be.getItem(9).is(item(P+"iron_plate"))&&be.getItem(9).getCount()==4,"Loose ingot defaults to plates with an owned iron hammer");
+        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);p.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+        be.burn=1000;be.setItem(4,new ItemStack(Items.IRON_INGOT));tick(h,be,200);check(h,be.getItem(9).is(item(P+"iron_plate"))&&be.getItem(9).getCount()==2,"Loose ingot defaults to plates with an owned iron hammer");
         be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.COPPER_INGOT));be.setItem(5,new ItemStack(Minerals.TIN_NUGGET));tick(h,be,240);check(h,be.getItem(9).is(Minerals.BRONZE_INGOT),"Iron hammer never lets plate fallback steal an alloy input");
         be.clearContent();be.selected="";be.progress=0;be.burn=1000;be.setItem(3,new ItemStack(Items.GOLD_INGOT));be.setItem(5,new ItemStack(Minerals.COIN_MOLD));tick(h,be,240);check(h,be.getItem(9).is(Minerals.GOLD_COIN)&&be.getItem(9).getCount()==9&&be.getItem(5).getCount()==1,"Gold with a reusable mold still makes nine coins even while iron hammer is owned");h.succeed();
     }
@@ -241,7 +241,7 @@ public final class PlateArmorGameTests {
         var be=facility(h,Facilities.LARGE);
         p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));
         p.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
-        be.bind(p);
+        be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);
         for(String metal:List.of("bronze","brass","iron","gold","meteoric_iron")){
             boolean meteor=metal.equals("meteoric_iron");
             String key=P+metal+"_greaves";
@@ -251,7 +251,7 @@ public final class PlateArmorGameTests {
                 RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);
             }
             p.getInventory().clearContent();
-            for(int slot:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
+            for(int slot:metal.equals("iron")?new int[]{0,2}:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
             check(h,be.plan()==null,"Old all-metal pattern rejected "+metal);
             be.setItem(1,new ItemStack(Items.LEAD,2));
             check(h,be.plan()==null,"Each lace needs its own cell "+metal);

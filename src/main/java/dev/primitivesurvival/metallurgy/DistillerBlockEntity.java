@@ -34,7 +34,7 @@ public final class DistillerBlockEntity extends BaseContainerBlockEntity impleme
         if(level.getBlockEntity(pos.below()) instanceof FacilityBlockEntity hearth){
             var row=dev.primitivesurvival.crafting.RecipeCatalog.all().get(hearth.selected);
             if(row!=null&&row.has("distillation")&&row.get("distillation").getAsString().equals("mercury")){
-                duration=hearth.duration();progress=hearth.progress;rate=dev.primitivesurvival.crafting.ToolFunctions.of(hearth.getItem(FacilityBlockEntity.BELLOWS)).contains("bellows")?2:1;
+                duration=hearth.duration();progress=hearth.progress;rate=hearth.heatingSpeed(hearth.hasViewer());
                 running=glass&&hearth.burn>0&&progress>0;
             }
         }

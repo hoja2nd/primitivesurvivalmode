@@ -128,6 +128,7 @@ loom.runs.named('clientGameTest') {
     if(project.hasProperty('dhWaterBaseline')) vmArg '-Dprimitive.dhWaterBaseline=true'
     vmArg '-Dprimitive.muteGameAudio=true'
     if(project.hasProperty('qa2828Peer')) vmArg '-Dprimitive.qa2828.peer='+project.findProperty('qa2828Peer')
+    if(project.hasProperty('hearthPeer')) vmArg '-Dprimitive.hearthPeer='+project.findProperty('hearthPeer')
     if(project.hasProperty('recipeTabletPeer')) vmArg '-Dprimitive.recipeTabletPeer='+project.findProperty('recipeTabletPeer')
     if(project.hasProperty('stewPeer')) vmArg '-Dprimitive.stew.peer='+project.findProperty('stewPeer')
     if(project.findProperty('beta1Test')=='worldgen') vmArg '-Dprimitive.settlementAudit=true'
@@ -327,6 +328,8 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Test')=='gallop2810') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Gallop2810ClientTest','dev.primitivesurvival.test.Conversation2810ClientTest','dev.primitivesurvival.test.Gate2810ClientTest','dev.primitivesurvival.test.AttackSpeed2810ClientTest','dev.primitivesurvival.test.Lighting2810ClientTest']
             if(project.findProperty('beta1Test')=='weapons289') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Weapons289ClientTest']
             if(project.findProperty('beta1Test')=='furnaceInventory') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.FurnaceInventoryClientTest']
+            if(project.findProperty('beta1Test')=='hearthPeer') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.HearthPeerClientTest']
+            if(project.findProperty('beta1Test')=='survival330') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Survival330ClientTest']
             if(project.findProperty('beta1Test')=='factory328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Hearth328ClientTest','dev.primitivesurvival.test.FurnaceInventoryClientTest']
             if(project.findProperty('beta1Test')=='ruins329') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Ruins329ClientTest']
             if(project.findProperty('beta1Test')=='course328') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.SmithCourseClientTest']

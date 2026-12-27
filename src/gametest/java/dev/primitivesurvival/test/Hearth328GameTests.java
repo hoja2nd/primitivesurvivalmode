@@ -28,7 +28,7 @@ public final class Hearth328GameTests {
     }
     private static ServerPlayer owner(GameTestHelper h,FacilityBlockEntity be){
         var p=(ServerPlayer)h.makeMockServerPlayer(GameType.SURVIVAL);
-        p.setPos(Vec3.atCenterOf(be.getBlockPos()));be.bind(p);return p;
+        p.setPos(Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);return p;
     }
     private static void tick(GameTestHelper h,FacilityBlockEntity be,int count){
         for(int i=0;i<count;i++)FacilityBlockEntity.tick(h.getLevel(),be.getBlockPos(),be.getBlockState(),be);
@@ -91,6 +91,50 @@ public final class Hearth328GameTests {
         h.succeed();
     }
 
+    @GameTest public void forgePausesAndOnlyAnOpenMenuRunsBellows(GameTestHelper h){
+        var be=hearth(h);
+        var first=owner(h,be);
+        var second=owner(h,be);
+        first.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+        second.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
+        be.setItem(BELLOWS,new ItemStack(ModItems.BELLOWS));
+        be.setItem(0,new ItemStack(ModItems.HEMATITE));
+        be.setItem(4,new ItemStack(Items.IRON_INGOT));
+        tick(h,be,10);
+        check(be.cellProgress(0)==20&&be.cellProgress(4)==20,"Two viewers give a single bonus");
+        second.containerMenu=second.inventoryMenu;
+        tick(h,be,10);
+        check(be.cellProgress(0)==40&&be.cellProgress(4)==40,"The remaining viewer takes over");
+        first.containerMenu=first.inventoryMenu;
+        tick(h,be,30);
+        check(be.cellProgress(0)==70&&be.cellProgress(4)==40,"Nearby owner cannot forge with a closed menu");
+        var otherPos=be.getBlockPos().east();
+        h.getLevel().setBlockAndUpdate(otherPos,Facilities.BLOCKS[Facilities.SMALL].defaultBlockState());
+        var other=(FacilityBlockEntity)h.getLevel().getBlockEntity(otherPos);
+        second.containerMenu=new FacilityMenu(2,second.getInventory(),other);
+        tick(h,be,10);
+        check(be.cellProgress(0)==80&&be.cellProgress(4)==40,"Different hearth");
+        first.containerMenu=new FacilityMenu(3,first.getInventory(),be);
+        tick(h,be,79);
+        check(be.getItem(OUTPUT).isEmpty()&&be.cellProgress(4)==198,"Resume without any offline work");
+        tick(h,be,1);
+        check(be.getItem(OUTPUT).getCount()==2&&be.getItem(outputSlot(0)).is(ModItems.IRON_PIECE)
+            &&first.getInventory().getItem(0).getDamageValue()==1&&second.getInventory().getItem(0).getDamageValue()==0,"Only the operator pays");
+        be.clearContent();
+        be.setItem(BELLOWS,new ItemStack(ModItems.BELLOWS));
+        be.setItem(3,new ItemStack(Items.IRON_INGOT));
+        be.setItem(4,new ItemStack(Items.IRON_INGOT));
+        tick(h,be,15);
+        first.containerMenu=first.inventoryMenu;
+        tick(h,be,205);
+        check(be.progress==30&&be.getItem(OUTPUT).isEmpty()&&be.getItem(3).getCount()==1&&be.getItem(4).getCount()==1,
+            "A closed forge reserves the pattern");
+        first.containerMenu=new FacilityMenu(4,first.getInventory(),be);
+        tick(h,be,85);
+        check(be.getItem(OUTPUT).is(ModItems.IRON_HAMMER_HEAD),"Shared recipe resumes");
+        h.succeed();
+    }
+
     @GameTest public void sharedFuelAndBlockedLane(GameTestHelper h){
         var be=hearth(h);
         for(int i=0;i<9;i++)be.setItem(i,new ItemStack(ModItems.HEMATITE,2));
@@ -104,6 +148,7 @@ public final class Hearth328GameTests {
             check(be.cellProgress(i)==(i==6?80:0),"Independent timers "+i);
         }
         be.removeItemNoUpdate(blocked);
+        owner(h,be);
         be.setItem(BELLOWS,new ItemStack(ModItems.BELLOWS));
         tick(h,be,59);check(be.getItem(blocked).isEmpty(),"No early finish");
         tick(h,be,1);check(be.getItem(blocked).is(ModItems.IRON_PIECE),"Resumes from 80");
@@ -122,14 +167,14 @@ public final class Hearth328GameTests {
         old.putInt("InventoryVersion",2);
         for(String name:List.of("Heat2","HeatRecipe2","HeatItem2","Parallel"))old.remove(name);
         var loaded=reload(h,be,old);
-        check(loaded.progress==70&&loaded.getItem(OUTPUT).getCount()==12&&loaded.getItem(TOOL).is(ModItems.STONE_HAMMER)
+        check(loaded.progress==35&&loaded.getItem(OUTPUT).getCount()==12&&loaded.getItem(TOOL).is(ModItems.STONE_HAMMER)
             &&loaded.getItem(FUEL).getCount()==3&&loaded.burn==be.burn&&loaded.getItem(BELLOWS).is(ModItems.BELLOWS),"v2 prefix and progress");
         loaded.setItem(8,new ItemStack(Items.CLAY_BALL));
         tick(h,loaded,30);
-        check(loaded.cellProgress(2)==130&&loaded.cellProgress(8)==60,"Old timer assigned once");
+        check(loaded.cellProgress(2)==65&&loaded.cellProgress(8)==30,"Old timer assigned once");
         var copy=reload(h,loaded,loaded.saveWithFullMetadata(h.getLevel().registryAccess()));
-        tick(h,copy,35);
-        check(copy.getItem(outputSlot(2)).is(ModItems.IRON_PIECE)&&copy.cellProgress(8)==130,"New timers survive reload");
+        tick(h,copy,135);
+        check(copy.getItem(outputSlot(2)).is(ModItems.IRON_PIECE)&&copy.cellProgress(8)==165,"New timers survive reload");
         tick(h,copy,35);
         check(copy.getItem(outputSlot(8)).is(Items.BRICK)&&copy.getItem(OUTPUT).getCount()==12,"Mixed outputs");
         copy.setItem(2,new ItemStack(Items.CLAY_BALL));
@@ -137,13 +182,13 @@ public final class Hearth328GameTests {
         check(copy.cellProgress(2)==0&&copy.getItem(outputSlot(2)).is(ModItems.IRON_PIECE),"Incompatible output blocks the replacement");
         copy.removeItemNoUpdate(outputSlot(2));
         tick(h,copy,1);
-        check(copy.cellProgress(2)==2,"Changing material resets only its clock");
+        check(copy.cellProgress(2)==1,"Changing material resets only its clock");
         copy.setItem(FUEL,ItemStack.EMPTY);copy.burn=1;
         tick(h,copy,10);check(copy.burn==0&&copy.cellProgress(2)==0,"Cold hearth stops");
         copy.setItem(FUEL,new ItemStack(Items.CHARCOAL));copy.setItem(EMBER,ItemStack.EMPTY);
         tick(h,copy,10);check(copy.burn==0&&!copy.getItem(FUEL).isEmpty(),"Ignition required");
         copy.setItem(EMBER,new ItemStack(ModItems.EMBER));
-        tick(h,copy,100);check(copy.getItem(outputSlot(2)).is(Items.BRICK),"Reignited");
+        tick(h,copy,200);check(copy.getItem(outputSlot(2)).is(Items.BRICK),"Reignited");
         h.succeed();
     }
 

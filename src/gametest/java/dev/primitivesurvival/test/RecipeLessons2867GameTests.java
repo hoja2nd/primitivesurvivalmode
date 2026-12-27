@@ -140,6 +140,7 @@ public final class RecipeLessons2867GameTests {
         world.setBlock(at,Facilities.BLOCKS[Facilities.LARGE].defaultBlockState(),3);
         var hearth=(FacilityBlockEntity)world.getBlockEntity(at);
         hearth.bind(player);
+        player.containerMenu=new dev.primitivesurvival.metallurgy.FacilityMenu(1,player.getInventory(),hearth);
         player.getInventory().setItem(0,new ItemStack(ModItems.IRON_HAMMER));
         player.getInventory().setItem(1,new ItemStack(Items.IRON_AXE));
         var raw=RecipeCatalog.item("primitive_survival:meteoric_iron");
@@ -171,6 +172,7 @@ public final class RecipeLessons2867GameTests {
         player.setItemInHand(InteractionHand.OFF_HAND,purchased.copy());
         read(player,InteractionHand.OFF_HAND);
         check(h,RecipeKnowledge.known(player).contains(REFINE),"Reading the pale tablet grants furnace access");
+        player.containerMenu=new FacilityMenu(3,player.getInventory(),hearth);
         for(int i=0;i<410;i++)FacilityBlockEntity.tick(world,at,hearth.getBlockState(),hearth);
         check(h,hearth.getItem(9).is(RecipeCatalog.item("primitive_survival:meteoric_iron_chunk"))&&hearth.getItem(9).getCount()==16,
             "The same hearth and ingredients work after the trade");

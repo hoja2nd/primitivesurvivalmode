@@ -2,6 +2,7 @@ package dev.primitivesurvival.metallurgy;
 
 import dev.primitivesurvival.*;
 import dev.primitivesurvival.furnace.FurnaceInventoryMenu;
+import dev.primitivesurvival.mixin.SlotPositionAccessor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
@@ -11,6 +12,8 @@ import net.minecraft.world.item.*;
 public final class FacilityMenu extends FurnaceInventoryMenu {
     public final FacilityBlockEntity facility;
     private final ContainerData data;
+    private static final int FUEL_LEFT = 26;
+    private static final int GRID_GAP = 81;
     // Append after both inventory pages to keep all existing menu addresses stable.
     private final int extraResults;
     public int resultIndex(int cell){
@@ -23,7 +26,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
         super(ModMenus.FACILITY,id); this.facility=be; this.data=data;
         for(int i=0;i<9;i++) {
             final int index=i;
-            addSlot(new Slot(contents,i,44+i%3*18,18+i/3*18) {
+            addSlot(new Slot(contents,i,FUEL_LEFT+i%3*18,18+i/3*18) {
                 @Override public boolean isActive() { return large() || index==4; }
                 @Override public boolean mayPlace(ItemStack s) { return isActive() && !Embers.is(s); }
                 @Override public boolean mayPickup(Player p) { return isActive(); }
@@ -32,7 +35,7 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
         addResult(inventory,contents,4,be);
         for(int i=10;i<20;i++) {
             final int index=i;
-            addSlot(new Slot(contents,i,26+(i-10)%5*18,82+(i-10)/5*18) {
+            addSlot(new Slot(contents,i,FUEL_LEFT+(i-10)%5*18,82+(i-10)/5*18) {
                 @Override public boolean isActive() { return large() || index<15; }
                 @Override public boolean mayPlace(ItemStack s) {
                     if(!isActive())return false;
@@ -53,13 +56,26 @@ public final class FacilityMenu extends FurnaceInventoryMenu {
             @Override public boolean mayPickup(Player player){return isActive();}
         });
         addDataSlots(data); addFurnaceInventory(inventory,8,140); syncHeat(be);
+        if (be != null && inventory.player instanceof ServerPlayer player) be.watch(player);
         extraResults=slots.size();
         for(int i=0;i<9;i++)if(i!=4)addResult(inventory,contents,i,be);
+        if (be != null && !be.large()) positionSmallSlots();
+    }
+
+    // The client receives the station type after construction. Keep the small hearth's pot gauges clear.
+    @Override public void setData(int index, int value) {
+        super.setData(index, value);
+        if (index == 0 && value == Facilities.SMALL) positionSmallSlots();
+    }
+
+    private void positionSmallSlots() {
+        ((SlotPositionAccessor)getSlot(4)).primitive$setX(62);
+        ((SlotPositionAccessor)getSlot(9)).primitive$setX(143);
     }
     private void addResult(Inventory inventory,Container contents,int cell,FacilityBlockEntity be){
         // Small hearths have no physical extension. Their inactive cells never alias player slots.
         var storage=cell!=4&&be!=null&&!be.large()?new SimpleContainer(FacilityBlockEntity.LARGE_SIZE):contents;
-        addSlot(new Slot(storage,FacilityBlockEntity.outputSlot(cell),125+cell%3*18,18+cell/3*18){
+        addSlot(new Slot(storage,FacilityBlockEntity.outputSlot(cell),FUEL_LEFT+GRID_GAP+cell%3*18,18+cell/3*18){
             @Override public boolean isActive(){return cell==4||large();}
             @Override public boolean mayPlace(ItemStack stack){return false;}
             @Override public boolean mayPickup(Player player){return isActive();}

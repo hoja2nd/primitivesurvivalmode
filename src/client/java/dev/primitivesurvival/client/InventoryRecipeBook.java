@@ -27,7 +27,15 @@ public final class InventoryRecipeBook {
     private final List<Button> buttons = new ArrayList<>();
     private JsonArray recipes = new JsonArray();
     private String selected = "", status = "";
-    private String ghostRecipe="",previewChoice="";
+    private String ghostRecipe="",previewChoice="",previewVariant="";
+    private int missingCells, previewOption;
+    public void updatePreview(JsonObject message) {
+        if (previewChoice.equals(message.get("preview").getAsString()) && previewVariant.equals(message.get("variant").getAsString())) {
+            missingCells = message.get("missing").getAsInt();
+            previewOption = message.get("option").getAsInt();
+            if (missingCells != 0 && previewChoice.equals(selected)) ghostRecipe = previewChoice;
+        }
+    }
     private String browseRevision="";
     private record View(String id,String query,String category,boolean craftableOnly){}
     private final Deque<View> history=new ArrayDeque<>();
@@ -74,9 +82,9 @@ public final class InventoryRecipeBook {
         recipes = message.getAsJsonArray("recipes");
         selected = message.get("selected").getAsString();
         status = message.get("status").getAsString();
-        if(status.equals("return_space"))ghostRecipe="";
+        if(status.equals("return_space"))ghostRecipe=previewChoice="";
         else if(ghostRecipe.isEmpty()&&(status.equals("missing_tools")||status.equals("missing_materials_tools_or_space")))ghostRecipe=previewChoice.isEmpty()?selected:previewChoice;
-        if(status.startsWith("crafted:"))ghostRecipe="";
+        if(status.startsWith("crafted:"))ghostRecipe=previewChoice="";
         rebuild();
     }
     public void updateNavigation(JsonObject message){browseRevision=message.get("browse_revision").getAsString();}
@@ -91,11 +99,14 @@ public final class InventoryRecipeBook {
     }
     /** Ingredient links use the ordinary grid/selection path, including server validation. */
     private void open(String id) {
-        selected=id;previewChoice=id;status = "";
+        selected=id;previewChoice=id;previewVariant=id;missingCells=previewOption=0;status = "";
         ghostRecipe=java.util.stream.StreamSupport.stream(recipes.spliterator(),false).map(JsonElement::getAsJsonObject).anyMatch(row->row.get("id").getAsString().equals(id)&&!row.get("available").getAsBoolean())?id:"";
         JsonObject json = new JsonObject(); json.addProperty("select", id);
         displayed().map(row->RecipeBookPresentation.displayVariant(row,ticks))
-            .filter(option->option.has("book_id")).ifPresent(option->json.add("variant",option.get("book_id")));
+            .filter(option->option.has("book_id")).ifPresent(option->{
+                previewVariant=option.get("book_id").getAsString();
+                json.addProperty("variant",previewVariant);
+            });
         send(json);reveal(id);
     }
     private void setCraftableOnly(boolean value){
@@ -162,7 +173,7 @@ public final class InventoryRecipeBook {
     private String panelDetails(JsonObject row){
         var variant=RecipeBookPresentation.displayVariant(row,ticks);
         if(!variant.has("book_id"))return details(row);
-        var shown=ghostRecipe.isEmpty()?row:variant;
+        var shown=ghostRecipe.isEmpty()?row:previewRow(row);
         return details(row)+"\n"+variantName(shown);
     }
     private String variantName(JsonObject variant){
@@ -202,35 +213,60 @@ public final class InventoryRecipeBook {
                 ((ContainerScreenAccessor)screen).primitive$getLeft() + 6, ((ContainerScreenAccessor)screen).primitive$getTop() + 74, 0xFFAA3030, false);
         }
     }
-    private record Ghost(int x,int y,int cell,int count,Set<String> items,String item,boolean craftable) { boolean contains(double px,double py){return px>=x&&px<x+16&&py>=y&&py<y+16;} }
+    private JsonObject previewRow(JsonObject row) {
+        if (row.has("book_requirements")) {
+            for (var option : row.getAsJsonArray("book_requirements")) {
+                var variant = option.getAsJsonObject();
+                if (variant.has("book_id") && previewVariant.equals(variant.get("book_id").getAsString())) return variant;
+            }
+        }
+        return row;
+    }
+
+    private record Ghost(int x,int y,int cell,int count,Set<String> items,String item,boolean craftable,boolean missing,boolean occupied) { boolean contains(double px,double py){return px>=x&&px<x+16&&py>=y&&py<y+16;} }
     private List<Ghost> ghostCells(JsonObject row){
         if(!row.get("id").getAsString().equals(ghostRecipe))return List.of();
-        String recipeId=row.get("id").getAsString();row=RecipeBookPresentation.displayVariant(row,ticks);
+        String recipeId=row.get("id").getAsString();row=previewRow(row);
         var recipe=RecipeCatalog.resolve(recipeId,row,true);var result=new ArrayList<Ghost>();
         int x=((ContainerScreenAccessor)screen).primitive$getLeft(),y=((ContainerScreenAccessor)screen).primitive$getTop();
-        var cells=dev.primitivesurvival.crafting.RecipeLayout.cells(row,0,recipe.materials());
+        int option = Math.min(previewOption, recipe.materialOptions().size()-1);
+        var materials=recipe.materialOptions().get(option);
+        var cells=dev.primitivesurvival.crafting.RecipeLayout.cells(row,option,materials);
         for(var cell:cells){
-            var ingredient=recipe.materials().get(cell.ingredient());int px,py;
+            var ingredient=materials.get(cell.ingredient());int px,py;
             var slots=screen instanceof InventoryScreen?client.player.inventoryMenu.getInputGridSlots():screen.getMenu().slots;
             int index=screen instanceof PrimitiveFurnaceScreen?0:cell.slot();var slot=slots.get(index);
-            if(!slot.getItem().isEmpty())continue;px=x+slot.x;py=y+slot.y;
-            String item=RecipeBookPresentation.ingredientItem(row,cell.slot(),ticks);
-            result.add(new Ghost(px,py,cell.slot(),cell.count(),ingredient.items(),item,RecipeBookPresentation.canCraftIngredient(recipes,row,cell.slot(),item)));
+            boolean missing=(missingCells & 1 << cell.slot())!=0;
+            boolean occupied=!slot.getItem().isEmpty();
+            if(occupied&&!missing)continue;
+            px=x+slot.x;py=y+slot.y;
+            String item;
+            if(option==0) item=RecipeBookPresentation.ingredientItem(row,cell.slot(),ticks);
+            else {
+                var choices=ingredient.items().stream().sorted().toList();
+                item=choices.get(Math.floorMod(ticks/20,choices.size()));
+            }
+            result.add(new Ghost(px,py,cell.slot(),cell.count(),ingredient.items(),item,RecipeBookPresentation.canCraftIngredient(recipes,row,cell.slot(),item),missing,occupied));
         }
         return result;
     }
     private void ghosts(GuiGraphicsExtractor g,JsonObject row,int mx,int my){
         for(var ghost:ghostCells(row)){
-            var stack=RecipeBookPresentation.ingredientStack(RecipeBookPresentation.displayVariant(row,ticks),ghost.cell,ghost.item,ghost.count);g.item(stack,ghost.x,ghost.y);g.fill(ghost.x,ghost.y,ghost.x+16,ghost.y+16,0xA0C6C6C6);
+            var stack=RecipeBookPresentation.ingredientStack(previewRow(row),ghost.cell,ghost.item,ghost.count);
+            if(!ghost.occupied){
+                g.item(stack,ghost.x,ghost.y);
+                g.fill(ghost.x,ghost.y,ghost.x+16,ghost.y+16,0xA0C6C6C6);
+            }
+            if(ghost.missing)g.fill(ghost.x,ghost.y+1,ghost.x+3,ghost.y+4,0xFFE33737);
             if(ghost.craftable)g.fill(ghost.x+13,ghost.y+1,ghost.x+16,ghost.y+4,0xFF47D54A);
-            if(ghost.contains(mx,my))g.setTooltipForNextFrame(stack.getHoverName(),mx,my);
+            if(!ghost.occupied&&ghost.contains(mx,my))g.setTooltipForNextFrame(stack.getHoverName(),mx,my);
         }
     }
     public boolean clickIngredient(MouseButtonEvent event){
         if(event.button()!=1)return false;
         if(!screen.getMenu().getCarried().isEmpty())return false;
         var source=displayed();if(source.isEmpty())return false;
-        for(var ghost:ghostCells(source.get()))if(ghost.contains(event.x(),event.y())){
+        for(var ghost:ghostCells(source.get()))if(!ghost.occupied&&ghost.contains(event.x(),event.y())){
             var next=RecipeBookPresentation.producer(recipes,source.get(),ghost.cell,Set.of(ghost.item));
             if(next.isPresent()){
                 if(history.size()==64)history.removeFirst();history.addLast(new View(displayedId(),search.getValue(),category,craftableOnly));

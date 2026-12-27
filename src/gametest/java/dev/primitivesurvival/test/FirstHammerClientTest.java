@@ -125,6 +125,7 @@ public final class FirstHammerClientTest implements FabricClientGameTest {
             }
         }
         check(count(p,ModItems.IRON_SAND)==sand,"Actual pan drops");
+        p.containerMenu=new FacilityMenu(1,p.getInventory(),large);
         int smelt=0;
         if(blooms==2){
             for(int i=0;i<9;i++)large.setItem(i,take(p,ModItems.IRON_SAND,2));
@@ -136,6 +137,7 @@ public final class FirstHammerClientTest implements FabricClientGameTest {
         int forge=forge(p,large,"refine_iron_pieces",blooms,ModItems.IRON_BLOOM);
         forge+=forge(p,large,"refine_bloom",2,Items.IRON_INGOT);
         forge+=forge(p,large,"iron_hammer_head",1,ModItems.IRON_HAMMER_HEAD);
+        p.containerMenu=p.inventoryMenu;
         craft(p,"iron_hammer",1);
         check(count(p,ModItems.IRON_HAMMER)==1,"First iron hammer");
         System.out.println("FIRST_HAMMER controlled="+controlled+" attempts="+attempts+" water="+water+" pans="+pans+" sand="+sand+" blooms="+blooms+" prep="+prep

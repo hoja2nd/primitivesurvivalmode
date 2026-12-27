@@ -85,8 +85,8 @@
   },
   "minecraft:iron_helmet": {
     "minecraft:iron_nugget": {
-      "numerator": 45,
-      "denominator": 4
+      "numerator": 27,
+      "denominator": 2
     }
   },
   "minecraft:iron_ingot": {
@@ -470,7 +470,7 @@
   "primitive_survival:iron_plate": {
     "minecraft:iron_nugget": {
       "numerator": 9,
-      "denominator": 4
+      "denominator": 2
     }
   },
   "primitive_survival:iron_shovel_head": {

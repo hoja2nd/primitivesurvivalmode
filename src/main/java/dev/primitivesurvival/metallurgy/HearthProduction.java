@@ -104,7 +104,7 @@ final class HearthProduction {
         return false;
     }
 
-    boolean process(FacilityBlockEntity be,ServerLevel world,boolean hot,int speed){
+    boolean process(FacilityBlockEntity be,ServerLevel world,boolean hot,int speed,boolean watching){
         String tutorial=TutorialRooms.smithRecipe(world,be.getBlockPos());
         if(legacy&&!tutorial.isEmpty())dev.primitivesurvival.tutorial.TutorialHearthRepair.removeOldBlooms(be);
         int first=0;
@@ -158,6 +158,7 @@ final class HearthProduction {
                 ticks[i]=Math.min(previous,duration[i]-1);
                 previous=0;
             }
+            if(!watching && FacilityBlockEntity.requiresViewer(entry.row))continue;
             if(!hot||RecipeLessons.required(entry.id)==RecipeLessons.NETHERITE&&!be.blazeHeat()){
                 ticks[i]=Math.max(0,ticks[i]-2);
                 continue;

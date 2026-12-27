@@ -66,9 +66,9 @@ public final class Advanced282ClientTest implements FabricClientGameTest {
                 check(hearth.getItem(4).is(Items.IRON_INGOT)&&hearth.getItem(9).isEmpty()&&hearth.selected.equals(P+"iron_plates")&&hearth.progress>0,
                     "Manual click starts the plate recipe: material="+hearth.getItem(4)+" output="+hearth.getItem(9)+" recipe="+hearth.selected+" progress="+hearth.progress+" burn="+hearth.burn);
             });
-            world.getServer().waitFor(s->{var output=be(world.getConnection().getServerPlayer(),HEAD).getItem(9);return output.is(plate)&&output.getCount()==4;},400);
-            c.waitFor(mc->{var output=mc.player.containerMenu.getSlot(9).getItem();return output.is(plate)&&output.getCount()==4;});
-            c.takeScreenshot("2866-loose-ingot-makes-four-plates");take(c,9);close(c);
+            world.getServer().waitFor(s->{var output=be(world.getConnection().getServerPlayer(),HEAD).getItem(9);return output.is(plate)&&output.getCount()==2;},400);
+            c.waitFor(mc->{var output=mc.player.containerMenu.getSlot(9).getItem();return output.is(plate)&&output.getCount()==2;});
+            c.takeScreenshot("2866-loose-ingot-makes-two-plates");take(c,9);close(c);
             world.getServer().waitFor(s->be(world.getConnection().getServerPlayer(),GLASS).getItem(9).is(Items.GLASS));hearth(c,server,GLASS);server.accept(p->check(be(p,GLASS).getItem(9).getCount()==1,"Nine batch units make exactly one glass block"));c.takeScreenshot("282-nine-batch-one-glass-block-result");take(c,9);close(c);
             world.getServer().waitFor(s->retort(world.getConnection().getServerPlayer()).getItem(DistillerBlockEntity.OUTPUT).is(Minerals.MERCURY_BOTTLE));server.accept(p->{check(p.getInventory().add(retort(p).removeItemNoUpdate(DistillerBlockEntity.OUTPUT)),"Working clay retort output is collected");p.getInventory().add(new ItemStack(RecipeCatalog.item(P+"cooked_pufferfish")));p.getInventory().add(new ItemStack(RecipeCatalog.item(P+"roasted_pumpkin")));p.inventoryMenu.broadcastChanges();});inv(c);c.waitTicks(4);c.takeScreenshot("282-spearhead-glass-cooked-eyes-and-seed-colors");close(c);
         }

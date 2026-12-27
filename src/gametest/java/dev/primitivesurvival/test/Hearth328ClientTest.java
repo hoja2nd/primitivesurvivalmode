@@ -69,7 +69,7 @@ public final class Hearth328ClientTest implements FabricClientGameTest {
                 for(int i=0;i<9;i++){
                     var slot=menu.getSlot(menu.resultIndex(i));
                     int n=i==0?64:i==5?2:1;
-                    check(slot.getContainerSlot()==outputSlot(i)&&slot.x==125+i%3*18&&slot.y==18+i/3*18
+                    check(slot.getContainerSlot()==outputSlot(i)&&slot.x==107+i%3*18&&menu.getSlot(i).x==menu.getSlot(EMBER).x+i%3*18&&slot.x-menu.getSlot(i).x==81&&slot.y==18+i/3*18
                         &&slot.getItem().is(i==1?Items.BRICK:ModItems.IRON_PIECE)&&slot.getItem().getCount()==n,"Client output "+i);
                 }
             });

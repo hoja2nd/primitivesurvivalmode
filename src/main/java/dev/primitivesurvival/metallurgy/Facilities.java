@@ -57,14 +57,17 @@ public final class Facilities {
             return super.useItemOn(stack,state,world,pos,player,hand,hit);
         }
         @Override protected InteractionResult useWithoutItem(BlockState state,Level world,BlockPos pos,Player player,BlockHitResult hit) {
-            if (!world.isClientSide() && world.getBlockEntity(pos) instanceof FacilityBlockEntity facility) {
-                // The main-hand interaction opens this menu before vanilla can try the off hand.
-                if ((station == SMALL || station == LARGE) && !state.getValue(BlockStateProperties.LIT)
-                        && dev.primitivesurvival.fire.Torches.is(player.getOffhandItem())
-                        && dev.primitivesurvival.fire.FireTransfer.use(player, world, InteractionHand.OFF_HAND, hit).consumesAction())
-                    return InteractionResult.SUCCESS;
-                player.openMenu(facility);
+            // Vanilla would swing the hand that opened the block, even when the other hand lit it.
+            if ((station == SMALL || station == LARGE) && !state.getValue(BlockStateProperties.LIT)
+                    && dev.primitivesurvival.fire.Torches.ignition(player.getOffhandItem(), dev.primitivesurvival.fire.LightingClock.now())) {
+                if (world.isClientSide()) return InteractionResult.CONSUME;
+                if (dev.primitivesurvival.fire.FireTransfer.use(player, world, InteractionHand.OFF_HAND, hit).consumesAction()) {
+                    player.swing(InteractionHand.OFF_HAND, player.getOffhandItem().getInteractAnimation(), true);
+                    return InteractionResult.CONSUME;
+                }
             }
+            if (!world.isClientSide() && world.getBlockEntity(pos) instanceof FacilityBlockEntity facility)
+                player.openMenu(facility);
             return InteractionResult.SUCCESS;
         }
         @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world,BlockState state,BlockEntityType<T> type) {

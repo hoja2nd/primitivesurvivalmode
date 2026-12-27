@@ -29,6 +29,44 @@ public final class RecipeLayout {
         for(int i=0;i<amounts.length;i++)if(amounts[i]!=ingredients.get(i).count())throw new IllegalArgumentException("Layout amounts differ from ingredients");
         return List.copyOf(result);
     }
+    record Preview(int option, int missing) {}
+    static Preview preview(JsonObject row, CraftingEngine.Recipe recipe, List<ItemStack> supplies) {
+        var stacks = supplies.stream().map(stack -> new CraftingEngine.Stack(
+            BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), 0, 0,
+            stack.getMaxStackSize(), Set.of(), false, false)).toList();
+        int best = Integer.MAX_VALUE;
+        int missing = 0, selectedOption = 0;
+        for (int option = 0; option < recipe.materialOptions().size(); option++) {
+            var ingredients = recipe.materialOptions().get(option);
+            var cells = cells(row, option, ingredients);
+            var requirements = new ArrayList<CraftingEngine.Ingredient>();
+            for (var cell : cells) {
+                var items = ingredients.get(cell.ingredient()).items();
+                var sources = new HashSet<Integer>();
+                for (int i = 0; i < stacks.size(); i++) {
+                    if (items.contains(stacks.get(i).item()) && RecipeInputs.validInput(row, cell.slot(), supplies.get(i)))
+                        sources.add(i);
+                }
+                requirements.add(new CraftingEngine.Ingredient(items, cell.count(), sources));
+            }
+            int[] filled = CraftingEngine.filledAmounts(stacks, requirements);
+            int deficit = 0, mask = 0;
+            for (int i = 0; i < cells.size(); i++) {
+                var cell = cells.get(i);
+                if (filled[i] < cell.count()) {
+                    deficit += cell.count() - filled[i];
+                    mask |= 1 << cell.slot();
+                }
+            }
+            if (deficit < best) {
+                best = deficit;
+                missing = mask;
+                selectedOption = option;
+            }
+        }
+        return new Preview(selectedOption, missing);
+    }
+
     public static List<ItemStack> place(JsonObject data,CraftingEngine.Recipe recipe,List<ItemStack> materials,int batch){
         for(int option=0;option<recipe.materialOptions().size();option++){
             var ingredients=recipe.materialOptions().get(option);var cells=cells(data,option,ingredients);
@@ -37,6 +75,7 @@ public final class RecipeLayout {
                 int wanted=RecipeCatalysts.amount(data,cell.ingredient,cell.count,batch);ItemStack assembled=ItemStack.EMPTY;
                 for(var stack:pool){
                     if(stack.isEmpty()||!ingredients.get(cell.ingredient).items().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()))continue;
+                    if(!RecipeInputs.validInput(data,cell.slot(),stack))continue;
                     if(!assembled.isEmpty()&&!ItemStack.isSameItemSameComponents(assembled,stack))continue;
                     if(wanted>stack.getMaxStackSize()){okay=false;break;}
                     int take=Math.min(wanted-assembled.getCount(),stack.getCount());

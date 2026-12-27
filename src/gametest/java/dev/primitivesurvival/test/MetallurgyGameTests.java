@@ -51,6 +51,7 @@ public final class MetallurgyGameTests {
         var large=facility(h,Facilities.LARGE);heat(h,large);large.selected="";
         for(int i=0;i<8;i++)large.setItem(i,new ItemStack(ModItems.IRON_PIECE));
         ticks(h,large,300);check(h,large.getItem(9).isEmpty(),"Eight fragments cannot produce bloom");
+        p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(large.getBlockPos()));p.containerMenu=new FacilityMenu(1,p.getInventory(),large);
         large.setItem(8,new ItemStack(ModItems.IRON_PIECE));large.setItem(20,new ItemStack(ModItems.BELLOWS));
         ticks(h,large,149);check(h,large.getItem(9).isEmpty(),"Bellows doubles the 300 tick process");ticks(h,large,1);
         check(h,large.getItem(9).is(ModItems.IRON_BLOOM),"Nine fragments in large hearth produce one bloom");
@@ -104,7 +105,7 @@ public final class MetallurgyGameTests {
         h.succeed();
     }
     @GameTest public void hammerHeadRequiresTwoHorizontalIngotsAndLiveOwnedHammer(GameTestHelper h){
-        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);be.selected="primitive_survival:iron_hammer_head";
+        var p=player(h);var be=facility(h,Facilities.LARGE);p.setPos(net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()));be.bind(p);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);be.selected="primitive_survival:iron_hammer_head";
         be.setItem(1,new ItemStack(Items.IRON_INGOT));be.setItem(4,new ItemStack(Items.IRON_INGOT));p.getInventory().setItem(0,new ItemStack(ModItems.GRANITE_PEBBLE));
         check(h,be.plan()==null,"Vertical ingots cannot forge a hammer head");be.setItem(1,ItemStack.EMPTY);be.setItem(3,new ItemStack(Items.IRON_INGOT));
         check(h,be.plan()!=null&&be.plan().crafted()==1,"Exactly two horizontal ingots match");
@@ -115,7 +116,7 @@ public final class MetallurgyGameTests {
         dev.primitivesurvival.storage.MaterialPouch.get(p).setItem(0,new ItemStack(ModItems.GRANITE_PEBBLE));
         var nearby=p.position();p.setPos(nearby.add(10,0,0));ticks(h,be,210);
         check(h,be.getItem(9).isEmpty()&&ToolWear.damage(dev.primitivesurvival.storage.MaterialPouch.get(p).getItem(0))==0,"A distant owner cannot supply or wear a pouch hammer");
-        p.setPos(nearby);ticks(h,be,200);
+        p.setPos(nearby);p.containerMenu=new FacilityMenu(1,p.getInventory(),be);ticks(h,be,200);
         check(h,be.getItem(9).is(ModItems.IRON_HAMMER_HEAD)&&ToolWear.damage(dev.primitivesurvival.storage.MaterialPouch.get(p).getItem(0))==2,"Returning nearby resumes with the pouch hammer and applies server wear");h.succeed();
     }
 }

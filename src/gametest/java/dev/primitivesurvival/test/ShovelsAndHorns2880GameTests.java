@@ -348,6 +348,7 @@ public final class ShovelsAndHorns2880GameTests {
         var hearth = (FacilityBlockEntity)level.getBlockEntity(pos);
         player.setPos(Vec3.atCenterOf(pos));
         hearth.bind(player);
+        player.containerMenu=new dev.primitivesurvival.metallurgy.FacilityMenu(1,player.getInventory(),hearth);
         var ores = List.of(Minerals.BRONZE_NUGGET, Items.IRON_NUGGET);
         var hooks = List.of(ModItems.BONE_FISHING_HOOK, ModItems.BRONZE_FISHING_HOOK, ModItems.IRON_FISHING_HOOK);
         for (int metal=0; metal<ores.size(); metal++) {
@@ -364,6 +365,7 @@ public final class ShovelsAndHorns2880GameTests {
                 && player.getInventory().getItem(0).getDamageValue()==1, "Both metal hooks use one nugget and one hammer wear");
         }
 
+        player.containerMenu=player.inventoryMenu;
         for (Item hook : hooks) {
             player.getInventory().clearContent();
             grid.setItem(6, new ItemStack(ModItems.THICK_BRANCH));
@@ -470,6 +472,7 @@ public final class ShovelsAndHorns2880GameTests {
         var hearth = (FacilityBlockEntity)world.getBlockEntity(pos);
         player.setPos(Vec3.atCenterOf(pos));
         hearth.bind(player);
+        player.containerMenu=new dev.primitivesurvival.metallurgy.FacilityMenu(1,player.getInventory(),hearth);
         for (String metal : List.of("iron","bronze")) {
             String headId = P+metal+"_shovel_head";
             var head = RecipeCatalog.item(headId);
@@ -493,6 +496,7 @@ public final class ShovelsAndHorns2880GameTests {
             check(h, !new FacilityBlockEntity(pos, Facilities.BLOCKS[Facilities.SMALL].defaultBlockState()).supports(row),
                 "The small hearth cannot forge shovel heads");
 
+            player.containerMenu=new dev.primitivesurvival.metallurgy.FacilityMenu(1,player.getInventory(),hearth);
             for (int top = 0; top < 6; top++) {
                 hearth.clearContent();
                 hearth.selected = "";
@@ -512,6 +516,7 @@ public final class ShovelsAndHorns2880GameTests {
                     "Forging consumes one ingot from each cell and two hammer durability");
             }
 
+            player.containerMenu=player.inventoryMenu;
             player.inventoryMenu.getCraftSlots().setItem(2,new ItemStack(head));
             player.inventoryMenu.getCraftSlots().setItem(6,new ItemStack(ModItems.BRANCH));
             HandCrafting.refresh(player);

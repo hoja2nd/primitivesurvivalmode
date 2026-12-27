@@ -98,6 +98,10 @@ public final class PrimitiveSurvivalClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(HandPayloads.Sync.TYPE, (payload, context) -> {
             if (context.client().gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen && InventoryRecipeBook.get(screen) != null) {
                 var message = JsonParser.parseString(payload.json()).getAsJsonObject();
+                if(message.has("preview")){
+                    if(message.get("menu").getAsInt()==screen.getMenu().containerId)InventoryRecipeBook.get(screen).updatePreview(message);
+                    return;
+                }
                 if(message.has("browse_recipes")){
                     if(message.get("menu").getAsInt()==screen.getMenu().containerId)InventoryRecipeBook.get(screen).updateNavigation(message);
                     return;

@@ -7,10 +7,29 @@ import java.util.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
 public final class Cigar2820GameTests {
     private static void check(GameTestHelper h,boolean v,String why){h.assertTrue(v,Component.literal(why));}
+    @GameTest public void legacyUnusedCigarsMergeButKeepRealState(GameTestHelper h){
+        var stack=new ItemStack(Tobacco.CIGAR,3);
+        stack.set(Tobacco.FUEL,new PipeFuel(0,false,1234));
+        var ops=h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        var loaded=ItemStack.CODEC.parse(ops,ItemStack.CODEC.encodeStart(ops,stack).getOrThrow()).getOrThrow();
+        Tobacco.update(loaded,0);
+        var fresh=new ItemStack(Tobacco.CIGAR);
+        check(h,ItemStack.isSameItemSameComponents(loaded,fresh)&&loaded.getCount()==3,"Legacy unused stack");
+        var named=loaded.copy();
+        named.set(DataComponents.CUSTOM_NAME,Component.literal("Kept"));
+        Tobacco.update(named,0);
+        check(h,!ItemStack.isSameItemSameComponents(named,fresh),"Custom name");
+        var used=Tobacco.ignite(loaded);
+        Tobacco.extinguish(used);
+        check(h,Cigars.active(used)&&!ItemStack.isSameItemSameComponents(used,loaded),"Partly used cigar");
+        h.succeed();
+    }
+
     @GameTest public void cigarUsesExactSixSeparateCellsAndHasDoubleTotalFuelWithTheSameInhaleCap(GameTestHelper h){
         var row=RecipeCatalog.all().get("primitive_survival:cigar");var recipe=RecipeCatalog.resolve("primitive_survival:cigar",row,true);var grid=new SimpleContainer(9);for(int i=3;i<6;i++)grid.setItem(i,new ItemStack(Tobacco.POWDER));for(int i=6;i<9;i++)grid.setItem(i,new ItemStack(Tobacco.DRIED));check(h,RecipeLayout.forGrid(row,recipe,grid)!=null&&RecipeCatalog.output(row,grid).is(Tobacco.CIGAR),"Three powder above three dried leaves makes one cigar");grid.clearContent();grid.setItem(4,new ItemStack(Tobacco.POWDER,3));grid.setItem(7,new ItemStack(Tobacco.DRIED,3));check(h,RecipeLayout.forGrid(row,recipe,grid)==null,"The six required cells cannot be replaced by two stacks");var p=Molar2812GameTests.player(h);var cigar=Tobacco.ignite(new ItemStack(Tobacco.CIGAR,4));check(h,cigar.getCount()==4&&cigar.getMaxStackSize()==64&&Tobacco.fuel(cigar).units()==24000&&cigar.getUseDuration(p)==200&&cigar.getItem().getBarWidth(cigar)==13,"One active cigar in a stack has double total fuel and the same ten-second inhale cap");h.succeed();
     }

@@ -21,7 +21,7 @@ public final class FacilityScreen extends AbstractContainerScreen<FacilityMenu> 
             g.fill(leftPos+103,topPos+29,leftPos+151,topPos+33,0xFF888888);g.fill(leftPos+103,topPos+29,leftPos+103+menu.mashProgress(),topPos+33,0xFFD39B45);
             g.fill(leftPos+103,topPos+65,leftPos+151,topPos+69,0xFF888888);g.fill(leftPos+103,topPos+65,leftPos+103+(menu.vinegarStage()?menu.vinegarProgress():menu.fermentProgress()),topPos+69,menu.vinegarStage()?0xFFD9B26C:0xFF87A952);
         }else{
-            int x=leftPos+(menu.large()?99:103),y=topPos+43;
+            int x=leftPos+menu.getSlot(4).x+(menu.large()?37:41),y=topPos+43;
             boolean parallel=menu.large()&&menu.cellGauge(4)>=0;
             int fill=parallel?18:menu.progress()*18/24;
             g.fill(x,y-2,x+18,y+2,0xFF888888);

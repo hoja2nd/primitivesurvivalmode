@@ -86,17 +86,22 @@ public final class FurnaceInventoryClientTest implements FabricClientGameTest {
                 int firstInventory = furnace ? 12 : 22;
                 int firstPouch = firstInventory + 36;
                 int fuel = furnace ? 2 : 10;
+                context.runOnClient(mc->{
+                    if(mc.player.containerMenu instanceof FacilityMenu m && !m.large())
+                        check(m.getSlot(4).x==62&&m.getSlot(9).x==143,"Small hearth positions");
+                });
                 int input = context.computeOnClient(mc -> mc.player.containerMenu instanceof FacilityMenu facility && !facility.large() ? 4 : 0);
                 context.waitFor(mc -> mc.player.containerMenu.getSlot(firstInventory).getItem().is(Items.COPPER_INGOT));
                 click(context, firstInventory, ContainerInput.PICKUP);
                 tab(context, "primitive.pouch");
+                context.waitFor(mc -> mc.player.containerMenu.getCarried().isEmpty() && mc.player.containerMenu.getSlot(firstPouch + 1).getItem().is(Items.COPPER_INGOT));
+                tab(context, "primitive.pouch");
                 view(context, menuId, 1);
                 context.runOnClient(mc -> {
                     var menu = mc.player.containerMenu;
-                    check(menu.getCarried().is(Items.COPPER_INGOT) && !menu.getSlot(firstInventory).isActive()
+                    check(menu.getCarried().isEmpty() && !menu.getSlot(firstInventory).isActive()
                         && menu.getSlot(firstPouch).isActive() && menu.getSlot(fuel).getItem().isEmpty(), "Only the lower slots switch and the cursor and furnace stay in place");
                 });
-                click(context, firstPouch + 1, ContainerInput.PICKUP);
                 click(context, firstPouch, ContainerInput.PICKUP);
                 click(context, fuel, ContainerInput.PICKUP);
                 context.takeScreenshot("2873-" + block.getDescriptionId() + "-pouch-first-page");

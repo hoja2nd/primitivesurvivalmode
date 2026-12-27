@@ -163,8 +163,20 @@ public final class CraftingEngine {
         return remaining == 0 ? List.copyOf(next) : null;
     }
 
+    /** A preview keeps the maximum partial allocation, including shortages in repeated cells. */
+    static int[] filledAmounts(List<Stack> inventory, List<Ingredient> cells) {
+        int[] filled = new int[cells.size()];
+        allocate(inventory, cells, Set.of(), Scope.all(inventory.size()).materials(), filled);
+        return filled;
+    }
+
     /** Bipartite max flow avoids consuming an ingredient needed by a stricter requirement. */
     private int[] allocate(List<Stack> inventory, List<Ingredient> ingredients, Set<Integer> reserved, Set<Integer> allowed) {
+        return allocate(inventory, ingredients, reserved, allowed, null);
+    }
+
+    private static int[] allocate(List<Stack> inventory, List<Ingredient> ingredients, Set<Integer> reserved,
+                                  Set<Integer> allowed, int[] filled) {
         int slots = inventory.size(), n = slots + ingredients.size() + 2, sink = n - 1;
         int[][] capacity = new int[n][n];
         int required = 0;
@@ -174,7 +186,7 @@ public final class CraftingEngine {
             int node = slots + 1 + i;
             capacity[node][sink] = ingredient.count;
             required += ingredient.count;
-            for (int s = 0; s < slots; s++) if (ingredient.items.contains(inventory.get(s).item)&&(ingredient.slots.isEmpty()||ingredient.slots.contains(s))) capacity[s + 1][node] = 4096;
+            for (int s = 0; s < slots; s++) if (ingredient.items.contains(inventory.get(s).item)&&(filled == null && ingredient.slots.isEmpty() || ingredient.slots.contains(s))) capacity[s + 1][node] = 4096;
         }
         int total = 0;
         while (total < required) {
@@ -184,11 +196,17 @@ public final class CraftingEngine {
                 int node = queue.remove();
                 for (int to = 1; to < n; to++) if (parent[to] < 0 && capacity[node][to] > 0) { parent[to] = node; queue.add(to); }
             }
-            if (parent[sink] < 0) return null;
+            if (parent[sink] < 0) {
+                if (filled == null) return null;
+                break;
+            }
             int flow = required - total;
             for (int to = sink; to != 0; to = parent[to]) flow = Math.min(flow, capacity[parent[to]][to]);
             for (int to = sink; to != 0; to = parent[to]) { int from = parent[to]; capacity[from][to] -= flow; capacity[to][from] += flow; }
             total += flow;
+        }
+        if (filled != null) {
+            for (int i = 0; i < filled.length; i++) filled[i] = capacity[sink][slots + 1 + i];
         }
         int[] consumed = new int[slots];
         for (int s = 0; s < slots; s++) consumed[s] = capacity[s + 1][0];

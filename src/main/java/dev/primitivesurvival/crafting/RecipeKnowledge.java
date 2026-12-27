@@ -72,7 +72,10 @@ public final class RecipeKnowledge {
         dev.primitivesurvival.ModComponents.TORCH_DEADLINE,dev.primitivesurvival.ModComponents.RESIN_WEAR);
     private static final java.util.function.Predicate<DataComponentType<?>> VOLATILE_COMPONENT=VOLATILE::contains;
     public static void initialize() {
-        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(RecipeKnowledge::discover));
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(player -> {
+            discover(player);
+            RecipePreview.refresh(player);
+        }));
     }
     private record Visibility(Set<String> discovered,Set<String> learned,Object catalog,int room,int stage,Set<String> visible) {}
     private static final Map<ServerPlayer,Visibility> VISIBLE=new WeakHashMap<>();
