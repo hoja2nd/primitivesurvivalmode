@@ -23,7 +23,7 @@ for name in ['beef','porkchop','mutton','chicken','rabbit','cod','salmon','tropi
 for name in ['beef','porkchop','mutton','chicken','rabbit','cod','salmon']:FIXED[M+'cooked_'+name]=.25
 for name in ['sword','shovel','pickaxe','axe','hoe','spear']:FIXED[M+'stone_'+name]=.2
 for name in ['torch','soul_torch']:FIXED[M+name]=.2
-for name in ['pine_log','tea_log','coca_log','willow_log','yew_log','pine_planks','willow_planks','yew_planks']:FIXED[P+name]=.1
+for name in ['pine_log','tea_log','coca_log','willow_log','yew_log','pine_planks','willow_planks','yew_planks','tea_planks','coca_planks']:FIXED[P+name]=.1
 for name in ['glass','tinted_glass','glass_pane','glass_bottle']:FIXED[M+name]=.1
 for color in ['white','orange','magenta','light_blue','yellow','lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black']:
  for suffix in ['_stained_glass','_stained_glass_pane']:FIXED[M+color+suffix]=.1

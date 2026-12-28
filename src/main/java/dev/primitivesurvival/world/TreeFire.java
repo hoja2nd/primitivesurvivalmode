@@ -31,7 +31,7 @@ public final class TreeFire {
         for (var stripped : WoodStripping.STRIPPED.values()) {
             fire.add(stripped, 5, 5);
         }
-        for (var planks : List.of(Yews.PLANKS, Pines.PLANKS, Yews.WILLOW_PLANKS)) {
+        for (var planks : List.of(Yews.PLANKS, Pines.PLANKS, Yews.WILLOW_PLANKS, HerbTrees.TEA_PLANKS, HerbTrees.COCA_PLANKS)) {
             fire.add(planks, 5, 20);
         }
         for (var shelf : RecordShelves.BLOCKS.values()) fire.add(shelf, 30, 20);

@@ -566,6 +566,8 @@
   "block.primitive_survival.yew_leaves": "Yew Leaves",
   "block.primitive_survival.yew_sapling": "Yew Sapling",
   "block.primitive_survival.yew_planks": "Yew Planks",
+  "block.primitive_survival.tea_planks": "Tea Planks",
+  "block.primitive_survival.coca_planks": "Coca Planks",
   "block.primitive_survival.willow_planks": "Willow Planks",
   "block.primitive_survival.yew_branches": "Fallen Yew Branch",
   "item.primitive_survival.yew_branch": "Yew Branch",
@@ -855,5 +857,7 @@
   "item.primitive_survival.gold_greaves": "Gold Greaves",
   "item.primitive_survival.meteoric_iron_greaves": "Meteoric Iron Greaves",
   "item.primitive_survival.meteoric_iron_greaves_etched": "Etched Meteoric Iron Greaves",
-  "primitive.recipe.greaves": "Greaves"
+  "primitive.recipe.greaves": "Greaves",
+  "block.primitive_survival.tea_record_shelf": "Tea Record Shelf",
+  "block.primitive_survival.coca_record_shelf": "Coca Record Shelf"
 }

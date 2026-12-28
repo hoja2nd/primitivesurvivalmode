@@ -19,6 +19,7 @@ import net.minecraft.tags.BlockTags;
 /** One transactional woody structure for both native sapling growth and natural decoration. */
 public final class HerbTrees {
     public static Block TEA_LOG,TEA_LEAVES,COCA_LOG,COCA_LEAVES;
+    public static Block TEA_PLANKS,COCA_PLANKS;
     private static Block register(String name,Block block){
         var id=Identifier.parse("primitive_survival:"+name);
         Registry.register(BuiltInRegistries.BLOCK,id,block);
@@ -28,6 +29,8 @@ public final class HerbTrees {
     private static BlockBehaviour.Properties properties(String name,Block base){return BlockBehaviour.Properties.ofFullCopy(base).setId(ResourceKey.create(Registries.BLOCK,Identifier.parse("primitive_survival:"+name)));}
     public static void initialize(){
         TEA_LOG=register("tea_log",new RotatedPillarBlock(properties("tea_log",Blocks.OAK_LOG)));COCA_LOG=register("coca_log",new RotatedPillarBlock(properties("coca_log",Blocks.OAK_LOG)));
+        TEA_PLANKS=register("tea_planks",new Block(properties("tea_planks",Blocks.BIRCH_PLANKS)));
+        COCA_PLANKS=register("coca_planks",new Block(properties("coca_planks",Blocks.JUNGLE_PLANKS)));
         TEA_LEAVES=register("tea_leaf_block",new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(),properties("tea_leaf_block",Blocks.OAK_LEAVES)));
         COCA_LEAVES=register("coca_leaf_block",new LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(),properties("coca_leaf_block",Blocks.OAK_LEAVES)));
         Registry.register(BuiltInRegistries.FEATURE_TYPE,Identifier.parse("primitive_survival:herbal_tree"),TreeFeature.CODEC);

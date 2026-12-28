@@ -4,7 +4,9 @@
     "primitive_survival:fiber_bed",
     "primitive_survival:willow_log",
     "primitive_survival:tea_log",
+    "primitive_survival:tea_planks",
     "primitive_survival:coca_log",
+    "primitive_survival:coca_planks",
     "primitive_survival:stripped_pine_log",
     "primitive_survival:stripped_coca_log",
     "primitive_survival:stripped_tea_log",
@@ -81,6 +83,8 @@
     "primitive_survival:warped_record_shelf",
     "primitive_survival:pine_record_shelf",
     "primitive_survival:willow_record_shelf",
-    "primitive_survival:yew_record_shelf"
+    "primitive_survival:yew_record_shelf",
+    "primitive_survival:tea_record_shelf",
+    "primitive_survival:coca_record_shelf"
   ]
 }

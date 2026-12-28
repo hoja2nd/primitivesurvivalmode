@@ -4,15 +4,15 @@ import json,sys
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/primitive_survival'
 DATA=ROOT/'src/main/resources/data/primitive_survival'
-WOODS=['oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','pale_oak','poplar','bamboo','crimson','warped','pine','willow','yew']
+WOODS=['oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','pale_oak','poplar','bamboo','crimson','warped','pine','willow','yew','tea','coca']
 AVAILABLE=[w for w in WOODS if w not in ['pale_oak','crimson','warped','bamboo']]
-KO=['참나무','가문비나무','자작나무','정글나무','아카시아나무','짙은 참나무','맹그로브나무','벚나무','창백한 참나무','포플러나무','대나무','진홍빛','뒤틀린','소나무','버드나무','주목나무']
+KO=['참나무','가문비나무','자작나무','정글나무','아카시아나무','짙은 참나무','맹그로브나무','벚나무','창백한 참나무','포플러나무','대나무','진홍빛','뒤틀린','소나무','버드나무','주목나무','차나무','코카나무']
 def write(p,j):
     expected=json.dumps(j,ensure_ascii=False,indent=2)+'\n'
     if '--check' in sys.argv:assert p.read_text(encoding='utf-8')==expected,p
     else:p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(expected.encode('utf-8'))
 for wood in WOODS:
-    ns='primitive_survival' if wood in ['pine','willow','yew'] else 'minecraft'
+    ns='primitive_survival' if wood in ['pine','willow','yew','tea','coca'] else 'minecraft'
     name=wood+'_record_shelf';plank=ns+':'+wood+'_planks'
     write(ASSETS/'models/block'/f'{name}.json',{'parent':'minecraft:block/orientable','textures':{'front':'primitive_survival:block/'+name+'_front','side':ns+':block/'+wood+'_planks','top':ns+':block/'+wood+'_planks'}})
     write(ASSETS/'blockstates'/f'{name}.json',{'variants':{'facing='+f:{'model':'primitive_survival:block/'+name,**({'y':y} if y else {})} for f,y in [('north',0),('east',90),('south',180),('west',270)]}})

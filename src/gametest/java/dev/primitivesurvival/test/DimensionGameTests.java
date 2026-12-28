@@ -243,12 +243,12 @@ public final class DimensionGameTests {
         var fire=net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance();
         var logs=List.of(Yews.LOG,Pines.LOG,HerbPlants.WILLOW_LOG,HerbTrees.COCA_LOG,HerbTrees.TEA_LOG);
         var leaves=List.of(Yews.LEAVES,Pines.LEAVES,HerbPlants.WILLOW_LEAVES,HerbTrees.COCA_LEAVES,HerbTrees.TEA_LEAVES);
-        var planks=List.of(Yews.PLANKS,Pines.PLANKS,Yews.WILLOW_PLANKS);
+        var planks=List.of(Yews.PLANKS,Pines.PLANKS,Yews.WILLOW_PLANKS,HerbTrees.TEA_PLANKS,HerbTrees.COCA_PLANKS);
         var materials=new ArrayList<Block>(logs);
         materials.addAll(WoodStripping.STRIPPED.values());
         materials.addAll(planks);
         materials.addAll(leaves);
-        check(h,materials.size()==17,"Five logs, four stripped logs, three planks and five leaves");
+        check(h,materials.size()==19,"Five logs, four stripped logs, five planks and five leaves");
         for(var block:materials){
             var nativeBlock=leaves.contains(block)?Blocks.OAK_LEAVES:planks.contains(block)?Blocks.OAK_PLANKS:Blocks.OAK_LOG;
             var odds=fire.get(block);

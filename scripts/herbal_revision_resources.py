@@ -37,7 +37,7 @@ def build(root):
         if kind!='willow':cube(kind+'_log',kind+'_top');cube(leaf)
         loot(leaf,([pool(p+kind+'_leaves')] if kind!='willow' else [])+[pool(p+sapling,chance=.05 if kind!='willow' else .025)])
         if kind!='willow':
-            loot(kind+'_log',[pool(p+kind+'_log')]);row=read(data/'hand_recipes/oak_planks.json');row['materials'][0]['item']=p+kind+'_log';write(data/f'hand_recipes/{kind}_planks.json',row)
+            loot(kind+'_log',[pool(p+kind+'_log')]);row=read(data/'hand_recipes/oak_planks.json');row['materials'][0]['item']=p+kind+'_log';row['result']['item']=p+kind+'_planks';write(data/f'hand_recipes/{kind}_planks.json',row)
     # Never harvest the root by cutting foliage. The soil carries the persistent crop age.
     loot('wild_ginseng',[])
     immature=dict(type='minecraft:match_block',blocks=p+'ginseng_soil',state=dict(age='3'))

@@ -30,10 +30,13 @@ public final class InventoryRecipeBook {
     private String ghostRecipe="",previewChoice="",previewVariant="";
     private int missingCells, previewOption;
     public void updatePreview(JsonObject message) {
-        if (previewChoice.equals(message.get("preview").getAsString()) && previewVariant.equals(message.get("variant").getAsString())) {
+        if (previewChoice.equals(message.get("preview").getAsString())) {
+            previewVariant = message.get("variant").getAsString();
             missingCells = message.get("missing").getAsInt();
             previewOption = message.get("option").getAsInt();
             if (missingCells != 0 && previewChoice.equals(selected)) ghostRecipe = previewChoice;
+            else if (missingCells == 0 && screen instanceof InventoryScreen && !client.player.inventoryMenu.getResultSlot().getItem().isEmpty())
+                ghostRecipe = "";
         }
     }
     private String browseRevision="";

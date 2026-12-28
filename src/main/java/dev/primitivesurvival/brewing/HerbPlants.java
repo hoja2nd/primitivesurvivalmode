@@ -39,7 +39,7 @@ public final class HerbPlants {
         var id=Identifier.parse("primitive_survival:"+name);
         var props=new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id));
         if(!name.equals("emmer_seeds"))props.useBlockDescriptionPrefix();
-        if(b instanceof RotatedPillarBlock)props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+        if(b instanceof RotatedPillarBlock || name.endsWith("_planks"))props.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
         return Registry.register(BuiltInRegistries.ITEM,id,new BlockItem(b,props));
     }
     private static Block plant(String name){return register(name,new VegetationBlock(props(name).noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)){});}

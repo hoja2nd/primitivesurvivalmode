@@ -122,6 +122,27 @@ public final class Recipe283GameTests {
         Recipe282Cases.reset(p);grid.setItem(8,new ItemStack(ModItems.ROPE,2));for(int slot:new int[]{0,3,5})grid.setItem(slot,new ItemStack(ModItems.STONE_PEBBLE,4));HandCrafting.refresh(p);check(h,HandCrafting.craft(p,id,2,Map.of(),false).equals("crafted:2")&&p.inventoryMenu.getCarried().is(Mounts.BOLA)&&p.inventoryMenu.getCarried().getCount()==2,"Shift/batch crafting remains possible");for(int slot:new int[]{0,3,5})check(h,grid.getItem(slot).getCount()==2,"Every craft consumes one pebble from each occupied stone cell");
         Recipe282Cases.reset(p);p.getInventory().add(new ItemStack(ModItems.ROPE));p.getInventory().add(new ItemStack(ModItems.STONE_PEBBLE,3));check(h,HandCrafting.select(p,id).isEmpty(),"Book accepts a normal inventory stack");for(int slot:new int[]{6,7,8})check(h,grid.getItem(slot).is(ModItems.STONE_PEBBLE)&&grid.getItem(slot).getCount()==1,"Book separates the stack into three cells");h.succeed();
     }
+    @GameTest public void teaAndCocaUseTheirOwnPlanksWithOrWithoutBark(GameTestHelper h){
+        for(String wood:List.of("tea","coca")){
+            var planks=RecipeCatalog.item(P+wood+"_planks");
+            for(String prefix:List.of("","stripped_")){
+                var p=player(h);
+                var log=RecipeCatalog.item(P+prefix+wood+"_log");
+                p.getInventory().setItem(0,new ItemStack(ModItems.STONE_AXE));
+                p.getInventory().setItem(1,new ItemStack(ModItems.STONE_HAMMER));
+                p.inventoryMenu.getCraftSlots().setItem(8,new ItemStack(log));
+                HandCrafting.refresh(p);
+                check(h,p.inventoryMenu.getResultSlot().getItem().is(planks),"Manual preview "+log);
+                check(h,HandCrafting.craft(p,P+wood+"_planks",1,Map.of(),false).equals("crafted:1")
+                    &&p.inventoryMenu.getCarried().is(planks)&&p.inventoryMenu.getCarried().getCount()==4
+                    &&p.inventoryMenu.getCraftSlots().isEmpty(),"One log becomes four matching planks "+log);
+                check(h,p.getInventory().getItem(0).getDamageValue()==1&&p.getInventory().getItem(1).getDamageValue()==1,"Tool wear");
+                check(h,new ItemStack(planks).is(net.minecraft.tags.ItemTags.PLANKS),"Generic recipes accept "+wood);
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest public void groupedPlanksStillChooseCorrectWoodAndDoorsRejectMixedWood(GameTestHelper h){
         for(String variant:RecipeCatalog.bookVariants(P+"oak_planks")){var p=player(h);var row=RecipeCatalog.all().get(variant);if(variant.endsWith("crimson_planks")||variant.endsWith("warped_planks"))check(h,!RecipeKnowledge.bookVisible(p,variant),"Nether planks stay hidden until the matching stem is acquired");var recipe=RecipeCatalog.resolve(variant,row,true);p.getInventory().add(new ItemStack(RecipeCatalog.item(recipe.materials().getFirst().items().iterator().next())));p.getInventory().add(new ItemStack(ModItems.STONE_AXE));p.getInventory().add(new ItemStack(ModItems.STONE_HAMMER));check(h,HandCrafting.select(p,P+"oak_planks").isEmpty()&&HandCrafting.craft(p,HandCrafting.selected(p),1,Map.of(),false).equals("crafted:1")&&p.inventoryMenu.getCarried().is(RecipeCatalog.item(recipe.result().item())),"A single plank card preserves the input wood's original result");}
         var p=player(h);var row=RecipeCatalog.all().get(P+"oak_door");var recipe=RecipeCatalog.resolve(P+"oak_door",row,true);for(var cell:RecipeLayout.cells(row,0,recipe.materials()))p.inventoryMenu.getCraftSlots().setItem(cell.slot(),new ItemStack(Items.OAK_PLANKS,cell.count()));var slot=RecipeLayout.cells(row,0,recipe.materials()).getFirst().slot();p.inventoryMenu.getCraftSlots().setItem(slot,new ItemStack(Items.BIRCH_PLANKS));check(h,RecipeLayout.forGrid(row,recipe,p.inventoryMenu.getCraftSlots())==null,"Mixed oak/birch cannot satisfy the oak door");h.succeed();

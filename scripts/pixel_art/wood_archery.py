@@ -12,7 +12,11 @@ def rgb(s):return tuple(bytes.fromhex(s[1:7]))
 def midpoint(a,b):return '#'+''.join(f'{(x+y)//2:02x}' for x,y in zip(rgb(a),rgb(b)))
 def planks(kind):
     p=Pixel('Exact vanilla oak board joints, nails and shade positions; only the palette changes: '+kind,16)
-    pal=PINE if kind=='pine' else YEW if kind=='yew' else [midpoint(a,b) for a,b in zip(NATIVE['birch_planks']['palette'],NATIVE['pale_oak_planks']['palette'])]
+    if kind in ('tea','coca'):
+        from pixel_art.records_2838 import WOOD_PALETTES
+        pal=WOOD_PALETTES[kind]
+    else:
+        pal=PINE if kind=='pine' else YEW if kind=='yew' else [midpoint(a,b) for a,b in zip(NATIVE['birch_planks']['palette'],NATIVE['pale_oak_planks']['palette'])]
     for y,row in enumerate(NATIVE['oak_planks']['rows']):
         for x,n in enumerate(row):p.dot(x,y,pal[int(n)])
     return p
@@ -66,7 +70,7 @@ def horn():
     for x,y in [(8,21),(13,19),(18,16),(23,12)]:p.line([(x,y),(x+2,y+3)],'#5b5244')
     p.line([(25,8),(27,2)],'#181a18',2);return p
 def block_designs():
-    out={n+'_planks':planks(n) for n in ['pine','willow','yew']}
+    out={n+'_planks':planks(n) for n in ['pine','willow','yew','tea','coca']}
     bark=Pixel('Yew reddish-grey peeling bark, vertical plates and deep irregular fissures.',16)
     bark.rect((0,0,15,15),'#694a3b')
     for x,width,col in [(0,2,'#49382f'),(3,3,'#88634d'),(7,2,'#ad8162'),(10,3,'#765340'),(14,2,'#43362e')]:

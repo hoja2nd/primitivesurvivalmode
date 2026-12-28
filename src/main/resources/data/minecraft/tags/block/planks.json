@@ -1,6 +1,8 @@
 {
   "values": [
     "primitive_survival:willow_planks",
-    "primitive_survival:yew_planks"
+    "primitive_survival:yew_planks",
+    "primitive_survival:tea_planks",
+    "primitive_survival:coca_planks"
   ]
 }

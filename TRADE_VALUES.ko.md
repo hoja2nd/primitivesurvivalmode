@@ -1,4 +1,4 @@
-# 거래 가치 기준표 — 0.31.30
+# 거래 가치 기준표 — 0.31.31
 
 금화1개=가치1. 아래는 개당 기본값이며 부족민·창백한 부족민·떠돌이 상인이 함께 사용한다. 게임 화면에는 물품별 가격을 표시하지 않는다. 일반 부족민과 창백한 부족민의 가격은 귀속 어금니 수에 비례해 정가에 가까워지며 128개부터 매입·판매 모두 100%다.
 
@@ -118,7 +118,7 @@
 
 ## 전체 명시 항목
 
-아이템/태그 266항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
+아이템/태그 270항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
 
 | 물품/범위 | 개당 기본값 | 아이템/태그 ID |
 |---|---:|---|
@@ -271,6 +271,8 @@
 | 벚나무 기록 보관대 | 0.222222 | `primitive_survival:cherry_record_shelf` |
 | 처트 돌멩이 | 0.005 | `primitive_survival:chert_pebble` |
 | 코카나무 원목 | 0.1 | `primitive_survival:coca_log` |
+| 코카나무 판자 | 0.1 | `primitive_survival:coca_planks` |
+| 코카나무 기록 보관대 | 0.222222 | `primitive_survival:coca_record_shelf` |
 | 구운 야생 고기 | 0.25 | `primitive_survival:cooked_game_meat` |
 | 구운 해산물 고기 | 0.25 | `primitive_survival:cooked_seafood_meat` |
 | 구리 판 | 0.5 | `primitive_survival:copper_plate` |
@@ -370,6 +372,8 @@
 | 돌 창 | 0.2 | `primitive_survival:stone_spear` |
 | 해바라기 씨 | 0.1 | `primitive_survival:sunflower_seeds` |
 | 차나무 원목 | 0.1 | `primitive_survival:tea_log` |
+| 차나무 판자 | 0.1 | `primitive_survival:tea_planks` |
+| 차나무 기록 보관대 | 0.222222 | `primitive_survival:tea_record_shelf` |
 | 큰 나뭇가지 | 0.005 | `primitive_survival:thick_branch` |
 | 주석 주괴 | 2 | `primitive_survival:tin_ingot` |
 | 주석 조각 | 0.222222 | `primitive_survival:tin_nugget` |

@@ -22,7 +22,9 @@ for wood,p in block_designs().items():
     js(f'assets/primitive_survival/blockstates/{wood}.json',{'variants':{'axis=y':{'model':'primitive_survival:block/'+wood},'axis=z':{'model':'primitive_survival:block/'+wood,'x':90},'axis=x':{'model':'primitive_survival:block/'+wood,'x':90,'y':90}}})
     js(f'assets/primitive_survival/items/{wood}.json',{'model':{'type':'minecraft:model','model':'primitive_survival:block/'+wood}})
     js(f'data/primitive_survival/loot_table/blocks/{wood}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':ident}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
-    n=RES/f'data/primitive_survival/hand_recipes/{kind}_planks.json';row=json.loads(n.read_text());row['materials'][0]={'items':['primitive_survival:'+base,ident],'count':1};write(n,row)
+    n=RES/f'data/primitive_survival/hand_recipes/{kind}_planks.json';row=json.loads(n.read_text());row['materials'][0]={'items':['primitive_survival:'+base,ident],'count':1}
+    row['result']['item']='primitive_survival:'+kind+'_planks'
+    write(n,row)
 for registry in ['block','item']:
     for tag in ['logs','logs_that_burn']:
         p=RES/f'data/minecraft/tags/{registry}/{tag}.json';d=json.loads(p.read_text())

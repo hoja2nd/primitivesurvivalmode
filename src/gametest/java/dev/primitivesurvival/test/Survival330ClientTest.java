@@ -79,7 +79,7 @@ public final class Survival330ClientTest implements FabricClientGameTest {
                 System.out.println("SURVIVAL tea "+menu.getCraftSlots().getItem(4)+" -> "+menu.getResultSlot().getItem());
             });
             click(c,0,ContainerInput.QUICK_MOVE);
-            w.getServer().runOnServer(s->check(w.getConnection().getServerPlayer().getInventory().countItem(Items.OAK_PLANKS)==4,"Tea conversion"));
+            w.getServer().runOnServer(s->check(w.getConnection().getServerPlayer().getInventory().countItem(dev.primitivesurvival.brewing.HerbTrees.TEA_PLANKS.asItem())==4,"Tea conversion"));
             select(c,"cigar");
             c.takeScreenshot("330-cigar");
             w.getServer().runOnServer(s->{
@@ -193,6 +193,72 @@ public final class Survival330ClientTest implements FabricClientGameTest {
                 System.out.println("SURVIVAL reload OK");
             });
             c.runOnClient(mc->mc.player.closeContainer());
+            c.waitTicks(5);
+            checkWood(c,w);
         }
+        try(var w=save.open()){
+            w.getConnection().waitForChunksRender();
+            w.getServer().runOnServer(s->{
+                var p=w.getConnection().getServerPlayer();
+                for(String wood:java.util.List.of("tea","coca")){
+                    check(p.getInventory().countItem(RecipeCatalog.item("primitive_survival:"+wood+"_planks"))==2,"Saved wood "+wood);
+                    var at=POS.offset(wood.equals("tea")?-1:1,0,0);
+                    check(s.overworld().getBlockState(at).is(dev.primitivesurvival.records.RecordShelves.BLOCKS.get(wood)),"Saved shelf "+wood);
+                    check(s.overworld().getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity,"Saved shelf entity");
+                }
+                System.out.println("WOOD331_OK");
+            });
+        }
+    }
+
+    private static void checkWood(ClientGameTestContext c,TestSingleplayerContext w){
+        w.getServer().runOnServer(s->{
+            var p=w.getConnection().getServerPlayer();
+            p.getInventory().clearContent();
+            p.getInventory().setItem(0,new ItemStack(ModItems.STONE_AXE));
+            p.getInventory().setItem(1,new ItemStack(ModItems.IRON_HAMMER));
+            p.getInventory().setItem(2,new ItemStack(ModItems.METAL_NAIL,4));
+            p.inventoryMenu.broadcastChanges();
+        });
+        c.setScreen(()->new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+        c.waitFor(mc->InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).hasCatalog());
+        for(String wood:java.util.List.of("tea","coca")){
+            var planks=RecipeCatalog.item("primitive_survival:"+wood+"_planks");
+            for(String prefix:java.util.List.of("","stripped_")){
+                var log=RecipeCatalog.item("primitive_survival:"+prefix+wood+"_log");
+                w.getServer().runOnServer(s->{
+                    var p=w.getConnection().getServerPlayer();
+                    p.getInventory().setItem(9,new ItemStack(log));
+                    p.inventoryMenu.broadcastChanges();
+                });
+                c.waitFor(mc->mc.player.getInventory().getItem(9).is(log));
+                select(c,"oak_planks");
+                c.waitFor(mc->mc.player.inventoryMenu.getResultSlot().getItem().is(planks),100);
+                c.runOnClient(mc->check(!InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).hasGhostPreview(),
+                    "An available wood must not retain the red dot for a different species"));
+                c.takeScreenshot("331-"+prefix+wood);
+                click(c,0,ContainerInput.QUICK_MOVE);
+            }
+            w.getServer().runOnServer(s->{
+                var p=w.getConnection().getServerPlayer();
+                check(p.getInventory().countItem(planks)==8&&p.getInventory().countItem(Items.OAK_PLANKS)==0,"Two matching batches");
+            });
+            select(c,"records/oak_record_shelf");
+            var shelf=dev.primitivesurvival.records.RecordShelves.BLOCKS.get(wood);
+            c.waitFor(mc->mc.player.inventoryMenu.getResultSlot().getItem().is(shelf.asItem()),100);
+            c.takeScreenshot("331-"+wood+"-shelf");
+            click(c,0,ContainerInput.QUICK_MOVE);
+            w.getServer().runOnServer(s->{
+                var p=w.getConnection().getServerPlayer();
+                check(p.getInventory().countItem(planks)==2,"Six planks spent");
+                var at=POS.offset(wood.equals("tea")?-1:1,0,0);
+                p.level().setBlockAndUpdate(at,shelf.defaultBlockState());
+                for(int i=0;i<36;i++)if(p.getInventory().getItem(i).is(shelf.asItem()))p.getInventory().getItem(i).shrink(1);
+            });
+        }
+        c.runOnClient(mc->mc.player.closeContainer());
+        c.waitTicks(5);
+        Revision2838ClientTest.aim(c,Vec3.atCenterOf(POS));
+        c.takeScreenshot("331-shelves");
     }
 }

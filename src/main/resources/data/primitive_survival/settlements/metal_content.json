@@ -323,6 +323,12 @@
       "denominator": 2
     }
   },
+  "primitive_survival:coca_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 2
+    }
+  },
   "primitive_survival:copper_plate": {
     "minecraft:copper_nugget": {
       "numerator": 9,
@@ -606,6 +612,12 @@
     }
   },
   "primitive_survival:spruce_record_shelf": {
+    "minecraft:iron_nugget": {
+      "numerator": 1,
+      "denominator": 2
+    }
+  },
+  "primitive_survival:tea_record_shelf": {
     "minecraft:iron_nugget": {
       "numerator": 1,
       "denominator": 2

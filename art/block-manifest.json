@@ -1995,6 +1995,50 @@
     "sha256": "3880A9ABB16C1B740BAD82285B0D7B29C6F402538D8E320B2D84D07A865A9F74"
   },
   {
+    "item": "coca_planks",
+    "texture": "assets/primitive_survival/textures/block/coca_planks.png",
+    "source": "art/block-source/coca_planks.png",
+    "pixel_source": "scripts/pixel_art/wood_archery.py",
+    "pixel_grid": "art/pixels/catalog.json#block/coca_planks",
+    "method": "direct-pixel-realistic-v2",
+    "width": 16,
+    "height": 16,
+    "palette": {
+      ".": "#75452eff",
+      "0": "#8d5338ff",
+      "1": "#a46c4cff",
+      "2": "#b47a55ff",
+      "3": "#c78e66ff",
+      "4": "#d49e76ff",
+      "5": "#e5b689ff"
+    },
+    "sha256": "EE69A3CDE3E710F84E3581E3367803D25E9F42F9519CD708BD016DCC4CAFDD1C"
+  },
+  {
+    "item": "coca_record_shelf_front",
+    "texture": "assets/primitive_survival/textures/block/coca_record_shelf_front.png",
+    "source": "art/block-source/coca_record_shelf_front.png",
+    "pixel_source": "scripts/pixel_art/records_2838.py",
+    "pixel_grid": "art/pixels/catalog.json#block/coca_record_shelf_front",
+    "method": "direct-pixel-realistic-v2",
+    "width": 16,
+    "height": 16,
+    "palette": {
+      ".": "#19130aff",
+      "0": "#1d170dff",
+      "1": "#271e11ff",
+      "2": "#41311aff",
+      "3": "#75452eff",
+      "4": "#8d5338ff",
+      "5": "#a46c4cff",
+      "6": "#b47a55ff",
+      "7": "#c78e66ff",
+      "8": "#d49e76ff",
+      "9": "#e5b689ff"
+    },
+    "sha256": "9E159DA4F57CD0FD55A4B7F73A3280462C31B2FFB88E96A0354FA7F7A27858CD"
+  },
+  {
     "item": "coca_top",
     "texture": "assets/primitive_survival/textures/block/coca_top.png",
     "source": "art/block-source/coca_top.png",
@@ -10566,6 +10610,50 @@
       "K": "#c6c7acff"
     },
     "sha256": "A5A056EBC678680B3D64353CDF6E41DB2A899C72F04513BF82B499B5CCA82F34"
+  },
+  {
+    "item": "tea_planks",
+    "texture": "assets/primitive_survival/textures/block/tea_planks.png",
+    "source": "art/block-source/tea_planks.png",
+    "pixel_source": "scripts/pixel_art/wood_archery.py",
+    "pixel_grid": "art/pixels/catalog.json#block/tea_planks",
+    "method": "direct-pixel-realistic-v2",
+    "width": 16,
+    "height": 16,
+    "palette": {
+      ".": "#827451ff",
+      "0": "#93825dff",
+      "1": "#a2906eff",
+      "2": "#b09d76ff",
+      "3": "#c2b08aff",
+      "4": "#d3c59eff",
+      "5": "#e2d6b4ff"
+    },
+    "sha256": "1A660F09DF3CFB70710745E5106EDD3EAA8425A43A97361604BF6A46CB62B770"
+  },
+  {
+    "item": "tea_record_shelf_front",
+    "texture": "assets/primitive_survival/textures/block/tea_record_shelf_front.png",
+    "source": "art/block-source/tea_record_shelf_front.png",
+    "pixel_source": "scripts/pixel_art/records_2838.py",
+    "pixel_grid": "art/pixels/catalog.json#block/tea_record_shelf_front",
+    "method": "direct-pixel-realistic-v2",
+    "width": 16,
+    "height": 16,
+    "palette": {
+      ".": "#19130aff",
+      "0": "#1d170dff",
+      "1": "#271e11ff",
+      "2": "#41311aff",
+      "3": "#827451ff",
+      "4": "#93825dff",
+      "5": "#a2906eff",
+      "6": "#b09d76ff",
+      "7": "#c2b08aff",
+      "8": "#d3c59eff",
+      "9": "#e2d6b4ff"
+    },
+    "sha256": "ADC17A03F2300CA3E9C93E7CBAB6C0DB09603367DA0C6F457E46F5E04B9E2A8F"
   },
   {
     "item": "tea_top",

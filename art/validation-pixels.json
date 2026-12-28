@@ -6064,6 +6064,38 @@
     "sha256": "3880A9ABB16C1B740BAD82285B0D7B29C6F402538D8E320B2D84D07A865A9F74"
   },
   {
+    "id": "coca_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "EE69A3CDE3E710F84E3581E3367803D25E9F42F9519CD708BD016DCC4CAFDD1C"
+  },
+  {
+    "id": "coca_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "9E159DA4F57CD0FD55A4B7F73A3280462C31B2FFB88E96A0354FA7F7A27858CD"
+  },
+  {
     "id": "coca_top",
     "category": "block",
     "width": 16,
@@ -7598,6 +7630,38 @@
     ],
     "seamless_edges": true,
     "sha256": "A5A056EBC678680B3D64353CDF6E41DB2A899C72F04513BF82B499B5CCA82F34"
+  },
+  {
+    "id": "tea_planks",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 7,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "1A660F09DF3CFB70710745E5106EDD3EAA8425A43A97361604BF6A46CB62B770"
+  },
+  {
+    "id": "tea_record_shelf_front",
+    "category": "block",
+    "width": 16,
+    "height": 16,
+    "colors": 11,
+    "semiTransparent": 0,
+    "occupiedBounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "seamless_edges": false,
+    "sha256": "ADC17A03F2300CA3E9C93E7CBAB6C0DB09603367DA0C6F457E46F5E04B9E2A8F"
   },
   {
     "id": "tea_top",

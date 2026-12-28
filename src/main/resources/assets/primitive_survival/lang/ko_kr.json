@@ -566,6 +566,8 @@
   "block.primitive_survival.yew_leaves": "주목나무 잎",
   "block.primitive_survival.yew_sapling": "주목나무 묘목",
   "block.primitive_survival.yew_planks": "주목나무 판자",
+  "block.primitive_survival.tea_planks": "차나무 판자",
+  "block.primitive_survival.coca_planks": "코카나무 판자",
   "block.primitive_survival.willow_planks": "버드나무 판자",
   "block.primitive_survival.yew_branches": "주목나뭇가지",
   "item.primitive_survival.yew_branch": "주목나뭇가지",
@@ -855,5 +857,7 @@
   "item.primitive_survival.gold_greaves": "금 각반",
   "item.primitive_survival.meteoric_iron_greaves": "운철 각반",
   "item.primitive_survival.meteoric_iron_greaves_etched": "무늬 처리 운철 각반",
-  "primitive.recipe.greaves": "각반"
+  "primitive.recipe.greaves": "각반",
+  "block.primitive_survival.tea_record_shelf": "차나무 기록 보관대",
+  "block.primitive_survival.coca_record_shelf": "코카나무 기록 보관대"
 }

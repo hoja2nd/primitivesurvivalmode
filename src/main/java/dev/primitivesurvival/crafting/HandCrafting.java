@@ -39,12 +39,17 @@ public final class HandCrafting {
                 }
                 if (request.has("open_pouch")) { MaterialPouch.open(player); return; }
                 RecipeBookNavigation.sync(player,request);
-                RecipePreview.select(player,request);
+                if (player.containerMenu != player.inventoryMenu) RecipePreview.select(player,request);
                 if (request.has("facility")) { dev.primitivesurvival.metallurgy.FacilityCrafting.request(player,request); return; }
                 if (request.has("brewing")) { dev.primitivesurvival.brewing.BrewingCrafting.request(player,request); return; }
                 if (request.has("furnace")) { dev.primitivesurvival.furnace.PrimitiveFurnaces.request(player, request); return; }
                 String status = "";
                 if (request.has("select")) status = select(player, request.get("select").getAsString(),request.has("variant")?request.get("variant").getAsString():"");
+                if (player.containerMenu == player.inventoryMenu) {
+                    // A rotating card may select a different available variant than the suggested one.
+                    if (request.has("select") && status.isEmpty()) request.addProperty("variant",selected(player));
+                    RecipePreview.select(player,request);
+                }
                 if (request.has("craft")) {
                     int tick = player.tickCount;
                     if (tick - LAST_CRAFT.getOrDefault(player.getUUID(), tick - 4) < 4) return;
