@@ -4,7 +4,7 @@
   "materials": [
     {
       "item": "primitive_survival:iron_plate",
-      "count": 3
+      "count": 5
     }
   ],
   "tools": [
@@ -33,6 +33,16 @@
       },
       {
         "slot": 2,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
+        "slot": 5,
         "ingredient": 0,
         "count": 1
       }

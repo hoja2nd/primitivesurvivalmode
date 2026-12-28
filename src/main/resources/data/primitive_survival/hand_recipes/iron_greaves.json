@@ -4,7 +4,7 @@
   "materials": [
     {
       "item": "primitive_survival:iron_plate",
-      "count": 2
+      "count": 4
     },
     {
       "item": "minecraft:lead",
@@ -41,8 +41,18 @@
         "count": 1
       },
       {
+        "slot": 3,
+        "ingredient": 0,
+        "count": 1
+      },
+      {
         "slot": 4,
         "ingredient": 1,
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "ingredient": 0,
         "count": 1
       }
     ]

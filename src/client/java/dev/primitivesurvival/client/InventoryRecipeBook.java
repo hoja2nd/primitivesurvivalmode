@@ -35,7 +35,8 @@ public final class InventoryRecipeBook {
             missingCells = message.get("missing").getAsInt();
             previewOption = message.get("option").getAsInt();
             if (missingCells != 0 && previewChoice.equals(selected)) ghostRecipe = previewChoice;
-            else if (missingCells == 0 && screen instanceof InventoryScreen && !client.player.inventoryMenu.getResultSlot().getItem().isEmpty())
+            else if (missingCells == 0 && (screen instanceof FacilityScreen && status.isEmpty()
+                    || screen instanceof InventoryScreen && !client.player.inventoryMenu.getResultSlot().getItem().isEmpty()))
                 ghostRecipe = "";
         }
     }
@@ -309,11 +310,17 @@ public final class InventoryRecipeBook {
             setTooltip(Tooltip.create(Component.literal(details(row))));
         }
         @Override protected void extractContents(GuiGraphicsExtractor graphics, int mx, int my, float delta) {
-            if(displayStep!=ticks/20){
-                displayStep=ticks/20;
-                displayedItem=row.has("book_interchangeable")?RecipeBookPresentation.resultStack(row,ticks):item;
-                var variant=RecipeBookPresentation.displayVariant(row,ticks);
-                if(variant.has("book_id"))setTooltip(Tooltip.create(Component.literal(details(row)+"\n"+variantName(variant))));
+            boolean active = screen instanceof FacilityScreen && row.get("id").getAsString().equals(selected)
+                && ghostRecipe.isEmpty() && row.has("book_cycle_layout") && row.get("book_cycle_layout").getAsBoolean();
+            int step = active ? -2 : ticks / 20;
+            if (displayStep != step) {
+                displayStep = step;
+                var variant = RecipeBookPresentation.displayVariant(row, ticks);
+                displayedItem = active || !row.has("book_interchangeable") ? item : RecipeBookPresentation.resultStack(row, ticks);
+                if (variant.has("book_id")) {
+                    var shown = active ? row : variant;
+                    setTooltip(Tooltip.create(Component.literal(details(row) + "\n" + variantName(shown))));
+                }
             }
             extractDefaultSprite(graphics);
             if (row.get("id").getAsString().equals(selected)) graphics.fill(getX() + 1, getY() + 1, getX() + 21, getY() + 21, 0xFF8EBE62);

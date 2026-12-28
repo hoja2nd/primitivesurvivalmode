@@ -251,7 +251,7 @@ public final class PlateArmorGameTests {
                 RecipeKnowledge.learn(p,RecipeLessons.METEORIC_IRON);
             }
             p.getInventory().clearContent();
-            for(int slot:metal.equals("iron")?new int[]{0,2}:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
+            for(int slot:new int[]{0,2,3,5})be.setItem(slot,new ItemStack(item(P+metal+(meteor?"_chunk":"_plate"))));
             check(h,be.plan()==null,"Old all-metal pattern rejected "+metal);
             be.setItem(1,new ItemStack(Items.LEAD,2));
             check(h,be.plan()==null,"Each lace needs its own cell "+metal);

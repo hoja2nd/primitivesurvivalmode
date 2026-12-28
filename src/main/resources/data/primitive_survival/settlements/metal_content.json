@@ -79,13 +79,13 @@
   },
   "minecraft:iron_chestplate": {
     "minecraft:iron_nugget": {
-      "numerator": 18,
+      "numerator": 36,
       "denominator": 1
     }
   },
   "minecraft:iron_helmet": {
     "minecraft:iron_nugget": {
-      "numerator": 27,
+      "numerator": 45,
       "denominator": 2
     }
   },
@@ -421,7 +421,7 @@
   },
   "primitive_survival:iron_greaves": {
     "minecraft:iron_nugget": {
-      "numerator": 9,
+      "numerator": 18,
       "denominator": 1
     }
   },

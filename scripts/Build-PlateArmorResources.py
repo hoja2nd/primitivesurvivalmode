@@ -43,8 +43,6 @@ def main():
     for m in ['bronze','brass','iron','gold']:
         write(DATA/f"hand_recipes/{m}_greaves.json",greaves_recipe(m))
         for kind,slots,duration in [('helmet',[0,1,2,3,5],320),('chestplate',[0,2,3,4,5,6,7,8],480)]:
-            if m=='iron':
-                slots=[0,1,2] if kind=='helmet' else [0,2,4,7]
             result=('minecraft:' if m in ['iron','gold'] else 'primitive_survival:')+('golden' if m=='gold' else m)+'_'+kind
             recipe(m+'_'+kind,m,'large_hearth',len(slots),result,{'iron_hammer':1},duration=duration,allow_translation=kind=='helmet',completion_sound='minecraft:block.anvil.use',layouts=[[{'slot':s,'ingredient':0,'count':1} for s in slots]])
             if m in ['bronze','brass']:custom.append(m+'_'+kind)
