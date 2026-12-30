@@ -33,7 +33,7 @@ final class RecipePreview {
     }
 
     static void select(ServerPlayer player, JsonObject request) {
-        if (!request.has("menu") || request.get("menu").getAsInt() != player.containerMenu.containerId) return;
+        if (!RecipeBookPackets.validRequest(player, request)) return;
         if (!request.has("select") && request.has("browse_revision") && request.get("browse_revision").getAsString().isEmpty())
             OPEN.remove(player);
         if (!request.has("select")) return;
@@ -85,8 +85,7 @@ final class RecipePreview {
         var current = RecipeLayout.preview(row, recipe, supplies);
         if (current.equals(last)) return;
         last = current;
-        var message = new JsonObject();
-        message.addProperty("menu", menu.containerId);
+        var message = RecipeBookPackets.message(menu);
         message.addProperty("preview", group);
         message.addProperty("variant", id);
         message.addProperty("option", current.option());

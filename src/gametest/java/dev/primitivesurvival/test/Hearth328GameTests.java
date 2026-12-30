@@ -1,6 +1,15 @@
 package dev.primitivesurvival.test;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import dev.primitivesurvival.*;
+import dev.primitivesurvival.network.HandPayloads;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import dev.primitivesurvival.crafting.*;
 import dev.primitivesurvival.metallurgy.*;
 import dev.primitivesurvival.storage.MaterialPouch;
@@ -37,6 +46,69 @@ public final class Hearth328GameTests {
         var copy=(FacilityBlockEntity)BlockEntity.loadStatic(be.getBlockPos(),be.getBlockState(),saved,h.getLevel().registryAccess());
         copy.setLevel(h.getLevel());return copy;
     }
+    private static JsonObject bookRequest(FacilityMenu menu) {
+        var request = RecipeBookPackets.message(menu);
+        request.addProperty("facility", true);
+        request.addProperty("browse_revision", "");
+        request.addProperty("select", "primitive_survival:iron_plates");
+        return request;
+    }
+
+    @GameTest public void delayedHearthRequestsCannotChangeAnotherMenu(GameTestHelper h) {
+        var a = hearth(h);
+        var pos = a.getBlockPos().east();
+        h.getLevel().setBlockAndUpdate(pos, Facilities.BLOCKS[Facilities.LARGE].defaultBlockState());
+        var b = (FacilityBlockEntity)h.getLevel().getBlockEntity(pos);
+        var player = owner(h, a);
+        var replies = new ArrayList<JsonObject>();
+        new ServerGamePacketListenerImpl(h.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND),
+            player, CommonListenerCookie.createInitial(player.getGameProfile(), false)) {
+            @Override public void send(Packet<?> packet) {
+                if (packet instanceof ClientboundCustomPayloadPacket custom && custom.payload() instanceof HandPayloads.Sync sync)
+                    replies.add(JsonParser.parseString(sync.json()).getAsJsonObject());
+            }
+        };
+        player.getInventory().setItem(0, new ItemStack(ModItems.IRON_HAMMER));
+        player.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 3));
+        var old = bookRequest((FacilityMenu)player.containerMenu);
+        var menu = new FacilityMenu(2, player.getInventory(), b);
+        player.containerMenu = menu;
+        var current = bookRequest(menu);
+        HandCrafting.receive(player, current);
+        check(replies.size() == 3 && replies.stream().allMatch(reply -> RecipeBookPackets.matches(menu, reply))
+            && replies.stream().anyMatch(reply -> reply.has("recipes"))
+            && replies.stream().anyMatch(reply -> reply.has("browse_recipes"))
+            && replies.stream().anyMatch(reply -> reply.has("preview")), "B receives its own catalog, navigation and preview");
+        check(b.selected.equals("primitive_survival:iron_plates") && b.batch == 1
+            && b.getItem(4).getCount() == 1 && player.getInventory().countItem(Items.IRON_INGOT) == 2,
+            "A normal request prepares one batch");
+        replies.clear();
+        var list = old.deepCopy();
+        list.remove("select");
+        var missing = current.deepCopy();
+        missing.remove("menu");
+        var fraction = current.deepCopy();
+        fraction.addProperty("menu", 2.5);
+        var wrongStation = current.deepCopy();
+        wrongStation.addProperty("station", "small_hearth");
+        var wrongType = current.deepCopy();
+        wrongType.addProperty("furnace", true);
+        var disabled = current.deepCopy();
+        disabled.addProperty("facility", false);
+        FacilityCrafting.request(player, old);
+        for (var request : List.of(old, list, missing, fraction, wrongStation, wrongType, disabled))
+            HandCrafting.receive(player, request);
+        check(replies.isEmpty() && b.batch == 1 && b.getItem(4).getCount() == 1
+            && player.getInventory().countItem(Items.IRON_INGOT) == 2, "Rejected requests leave B and supplies intact");
+        player.setPos(Vec3.atCenterOf(pos).add(20, 0, 0));
+        HandCrafting.receive(player, current);
+        player.containerMenu = player.inventoryMenu;
+        HandCrafting.receive(player, current);
+        check(replies.isEmpty() && b.batch == 1 && a.selected.isEmpty() && a.getItem(4).isEmpty(),
+            "Out-of-range and closed menus cannot select or reply");
+        h.succeed();
+    }
+
     @GameTest public void tutorialMigrationOnlyRemovesUntouchedKit(GameTestHelper h){
         var at=dev.primitivesurvival.tutorial.TutorialFinale.HEARTHS.get(2);
         for(int scenario=0;scenario<11;scenario++){

@@ -160,12 +160,12 @@ public final class PrimitiveFurnaces {
         return "";
     }
     public static void request(ServerPlayer player, JsonObject request) {
-        if(!player.isAlive() || player.isSpectator() || !(player.containerMenu instanceof PrimitiveFurnaceMenu menu) || !menu.stillValid(player)) return;
+        if (!(player.containerMenu instanceof PrimitiveFurnaceMenu menu) || !RecipeBookPackets.validRequest(player, request)) return;
         String status = "";
         if(request.has("select")) status = select(player, menu, request.get("select").getAsString());
         RecipeKnowledge.discover(player);
-        var message = new JsonObject(); message.addProperty("status", status);
-        message.addProperty("station", "furnace");
+        var message = RecipeBookPackets.message(menu);
+        message.addProperty("status", status);
         message.addProperty("selected", RecipeCatalog.bookGroup(((FurnaceAccess)menu.furnace()).primitive$recipe()));
         var recipes = new JsonArray();
         RecipeCatalog.bookEntries().forEach(e -> {

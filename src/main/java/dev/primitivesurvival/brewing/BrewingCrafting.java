@@ -40,9 +40,11 @@ public final class BrewingCrafting {
         be.selected=id;be.setChanged();player.getInventory().setChanged();menu.broadcastChanges();return "";
     }
     public static void request(ServerPlayer player,JsonObject request){
-        if(!player.isAlive()||player.isSpectator()||!(player.containerMenu instanceof BrewingMenu menu)||!menu.stillValid(player)||!(menu.contents instanceof BrewingBlockEntity be))return;
-        var message=new JsonObject();message.addProperty("status",request.has("select")?select(player,menu,request.get("select").getAsString()):"");
-        message.addProperty("station",be.station());message.addProperty("selected",be.selected);var rows=new JsonArray();
+        if (!(player.containerMenu instanceof BrewingMenu menu) || !RecipeBookPackets.validRequest(player, request)
+            || !(menu.contents instanceof BrewingBlockEntity be)) return;
+        var message = RecipeBookPackets.message(menu);
+        message.addProperty("status",request.has("select")?select(player,menu,request.get("select").getAsString()):"");
+        message.addProperty("selected",be.selected);var rows=new JsonArray();
         RecipeCatalog.all().entrySet().stream().filter(e->dev.primitivesurvival.crafting.RecipeKnowledge.known(player).contains(e.getKey())&&be.supports(e.getValue())&&!(e.getValue().has("legacy")&&e.getValue().get("legacy").getAsBoolean())).sorted(Map.Entry.comparingByKey()).forEach(e->{
             var row=e.getValue().deepCopy();row.addProperty("id",e.getKey());row.addProperty("available",HandCrafting.canPrepare(player,RecipeCatalog.resolve(e.getKey(),row,true),be,Set.of(0,1,2,3,4,5,6,7,8),Set.of()));row.addProperty("tools_available",true);rows.add(row);
         });message.add("recipes",rows);ServerPlayNetworking.send(player,new HandPayloads.Sync(message.toString()));

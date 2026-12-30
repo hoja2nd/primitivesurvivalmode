@@ -38,36 +38,46 @@ public final class HandCrafting {
                     return;
                 }
                 if (request.has("open_pouch")) { MaterialPouch.open(player); return; }
-                RecipeBookNavigation.sync(player,request);
-                if (request.has("facility")) {
-                    dev.primitivesurvival.metallurgy.FacilityCrafting.request(player,request);
-                    RecipePreview.select(player,request);
-                    return;
-                }
-                if (player.containerMenu != player.inventoryMenu) RecipePreview.select(player,request);
-                if (request.has("brewing")) { dev.primitivesurvival.brewing.BrewingCrafting.request(player,request); return; }
-                if (request.has("furnace")) { dev.primitivesurvival.furnace.PrimitiveFurnaces.request(player, request); return; }
+                receive(player, request);
+            } catch (RuntimeException e) {
+                dev.primitivesurvival.PrimitiveSurvival.LOGGER.warn("Rejected crafting request: {}", e.getMessage());
+            }
+        });
+    }
+    public static void receive(ServerPlayer player, JsonObject request) {
+        if (!RecipeBookPackets.validRequest(player, request)) return;
+        RecipeBookNavigation.sync(player, request);
+        switch (player.containerMenu) {
+            case dev.primitivesurvival.metallurgy.FacilityMenu menu ->
+                dev.primitivesurvival.metallurgy.FacilityCrafting.request(player, request);
+            case dev.primitivesurvival.brewing.BrewingMenu menu ->
+                dev.primitivesurvival.brewing.BrewingCrafting.request(player, request);
+            case dev.primitivesurvival.furnace.PrimitiveFurnaceMenu menu ->
+                dev.primitivesurvival.furnace.PrimitiveFurnaces.request(player, request);
+            default -> {
                 String status = "";
-                if (request.has("select")) status = select(player, request.get("select").getAsString(),request.has("variant")?request.get("variant").getAsString():"");
-                if (player.containerMenu == player.inventoryMenu) {
+                if (request.has("select")) {
+                    status = select(player, request.get("select").getAsString(),
+                        request.has("variant") ? request.get("variant").getAsString() : "");
                     // A rotating card may select a different available variant than the suggested one.
-                    if (request.has("select") && status.isEmpty()) request.addProperty("variant",selected(player));
-                    RecipePreview.select(player,request);
+                    if (status.isEmpty()) request.addProperty("variant", selected(player));
                 }
+                RecipePreview.select(player, request);
                 if (request.has("craft")) {
                     int tick = player.tickCount;
                     if (tick - LAST_CRAFT.getOrDefault(player.getUUID(), tick - 4) < 4) return;
                     LAST_CRAFT.put(player.getUUID(), tick);
                     // Manual input can change the server preview before the next book sync.
                     refresh(player);
-                    status = craft(player, request.has("recipe") ? request.get("recipe").getAsString() : selected(player), request.get("count").getAsInt(), Map.of(),
+                    status = craft(player, request.has("recipe") ? request.get("recipe").getAsString() : selected(player),
+                        request.get("count").getAsInt(), Map.of(),
                         request.has("quick_move") && request.get("quick_move").getAsBoolean());
                 }
                 sync(player, status);
-            } catch (RuntimeException e) {
-                dev.primitivesurvival.PrimitiveSurvival.LOGGER.warn("Rejected crafting request: {}", e.getMessage());
+                return;
             }
-        });
+        }
+        RecipePreview.select(player, request);
     }
     public static String selected(ServerPlayer player) { return ((SelectedRecipe)player.inventoryMenu).primitive$selected(); }
     public static String select(ServerPlayer player, String id) {
@@ -402,8 +412,7 @@ public final class HandCrafting {
         player.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket(
             player.inventoryMenu.containerId, player.inventoryMenu.incrementStateId(), 0,
             player.inventoryMenu.getResultSlot().getItem().copy()));
-        JsonObject message = new JsonObject();
-        message.addProperty("station", "hand");
+        var message = RecipeBookPackets.message(player.inventoryMenu);
         message.addProperty("status", status); message.addProperty("selected", RecipeKnowledge.bookVisible(player,selected(player))?RecipeCatalog.bookGroup(selected(player)):"");
         JsonArray rows = new JsonArray();
         RecipeCatalog.bookEntries().forEach(entry -> {

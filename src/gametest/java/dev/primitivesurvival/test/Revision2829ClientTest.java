@@ -38,7 +38,7 @@ public final class Revision2829ClientTest implements FabricClientGameTest {
     private static void craft(ClientGameTestContext c,TestSingleplayerContext world,String id,Item output){
         int before=world.getServer().computeOnServer(s->world.getConnection().getServerPlayer().getInventory().countItem(output));
         c.runOnClient(mc->InventoryRecipeBook.get((InventoryScreen)mc.gui.screen()).select(id));c.waitTicks(6);
-        c.runOnClient(mc->{var request=new JsonObject();request.addProperty("craft",true);request.addProperty("count",1);request.addProperty("quick_move",true);InventoryRecipeBook.request(request);});
+        c.runOnClient(mc->{var request=RecipeBookPackets.message(mc.player.inventoryMenu);request.addProperty("craft",true);request.addProperty("count",1);request.addProperty("quick_move",true);InventoryRecipeBook.request(request);});
         world.getServer().waitFor(s->world.getConnection().getServerPlayer().getInventory().countItem(output)>before);c.waitTicks(4);
     }
     private static void collect(ClientGameTestContext c,TestSingleplayerContext world,int room,int slots){

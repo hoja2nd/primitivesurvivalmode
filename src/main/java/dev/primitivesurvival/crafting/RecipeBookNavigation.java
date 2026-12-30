@@ -12,7 +12,7 @@ public final class RecipeBookNavigation {
     private static final Map<ServerPlayer,Snapshot> CACHE=new WeakHashMap<>();
     private static long sequence;
     public static void sync(ServerPlayer player,JsonObject request){
-        if(!request.has("browse_revision")||!request.has("menu")||request.get("menu").getAsInt()!=player.containerMenu.containerId)return;
+        if (!request.has("browse_revision") || !RecipeBookPackets.validRequest(player, request)) return;
         RecipeKnowledge.discover(player);
         var catalog=RecipeCatalog.forLevel(player.level());var known=RecipeKnowledge.known(player);var cached=CACHE.get(player);
         if(cached==null||cached.catalog!=catalog||cached.known!=known){
@@ -27,7 +27,7 @@ public final class RecipeBookNavigation {
             cached=new Snapshot(catalog,known,Long.toString(++sequence),rows);CACHE.put(player,cached);
         }
         if(cached.revision.equals(request.get("browse_revision").getAsString()))return;
-        var message=new JsonObject();message.addProperty("menu",player.containerMenu.containerId);
+        var message = RecipeBookPackets.message(player.containerMenu);
         message.addProperty("browse_revision",cached.revision);message.add("browse_recipes",cached.rows);
         String json=message.toString();if(json.length()>1048576)throw new IllegalStateException("Navigation catalog sync limit exceeded");
         ServerPlayNetworking.send(player,new HandPayloads.Sync(json));

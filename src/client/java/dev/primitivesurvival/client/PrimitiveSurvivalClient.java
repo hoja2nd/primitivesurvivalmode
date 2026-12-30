@@ -95,21 +95,8 @@ public final class PrimitiveSurvivalClient implements ClientModInitializer {
         net.minecraft.client.gui.screens.MenuScreens.register(dev.primitivesurvival.ModMenus.COPPER_STILL,CopperStillScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(dev.primitivesurvival.ModMenus.POUCH, MaterialPouchScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(dev.primitivesurvival.ModMenus.FURNACE, PrimitiveFurnaceScreen::new);
-        ClientPlayNetworking.registerGlobalReceiver(HandPayloads.Sync.TYPE, (payload, context) -> {
-            if (context.client().gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen && InventoryRecipeBook.get(screen) != null) {
-                var message = JsonParser.parseString(payload.json()).getAsJsonObject();
-                if(message.has("preview")){
-                    if(message.get("menu").getAsInt()==screen.getMenu().containerId)InventoryRecipeBook.get(screen).updatePreview(message);
-                    return;
-                }
-                if(message.has("browse_recipes")){
-                    if(message.get("menu").getAsInt()==screen.getMenu().containerId)InventoryRecipeBook.get(screen).updateNavigation(message);
-                    return;
-                }
-                if(message.get("station").getAsString().equals(screen instanceof BrewingScreen brewing ? brewing.getMenu().station() : screen instanceof FacilityScreen facility ? facility.getMenu().stationName() : screen instanceof PrimitiveFurnaceScreen ? "furnace" : "hand"))
-                    InventoryRecipeBook.get(screen).update(message);
-            }
-        });
+        ClientPlayNetworking.registerGlobalReceiver(HandPayloads.Sync.TYPE, (payload, context) ->
+            InventoryRecipeBook.receive(context.client(), JsonParser.parseString(payload.json()).getAsJsonObject()));
         ScreenEvents.BEFORE_INIT.register((client, screen, w, h) -> {
             if (screen instanceof InventoryScreen) {
                 ((ContainerScreenAccessor)screen).primitive$setWidth(190);

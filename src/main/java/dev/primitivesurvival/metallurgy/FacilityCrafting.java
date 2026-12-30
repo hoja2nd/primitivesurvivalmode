@@ -73,11 +73,12 @@ public final class FacilityCrafting {
         be.selectBookRecipe(id,wanted); be.setChanged(); player.getInventory().setChanged(); menu.broadcastChanges(); return "";
     }
     public static void request(ServerPlayer player,JsonObject request) {
-        if(!player.isAlive() || player.isSpectator() || !(player.containerMenu instanceof FacilityMenu menu) || !menu.stillValid(player)) return;
+        if (!(player.containerMenu instanceof FacilityMenu menu) || !RecipeBookPackets.validRequest(player, request)) return;
         String status=request.has("select") ? select(player,menu,request.get("select").getAsString(),request.has("variant")?request.get("variant").getAsString():"") : "";
         // A rotating card can suggest a metal other than the one placed in the grid.
         if (request.has("select") && status.isEmpty()) request.addProperty("variant", menu.facility.selected);
-        RecipeKnowledge.discover(player); var message=new JsonObject(); message.addProperty("station",menu.stationName());
+        RecipeKnowledge.discover(player);
+        var message = RecipeBookPackets.message(menu);
         message.addProperty("selected",RecipeKnowledge.permits(player,menu.facility.selected)?RecipeCatalog.bookGroup(menu.facility.selected):""); message.addProperty("status",status); var rows=new JsonArray();
         RecipeCatalog.bookEntries().forEach(e -> {
             if(!menu.facility.supports(e.getValue()) || RecipeCatalog.bookVariants(e.getKey()).stream().noneMatch(RecipeKnowledge.known(player)::contains)) return;

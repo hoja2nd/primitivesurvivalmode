@@ -3,6 +3,7 @@ package dev.primitivesurvival.client;
 import com.google.gson.*;
 import java.util.*;
 import dev.primitivesurvival.crafting.RecipeCatalog;
+import dev.primitivesurvival.crafting.RecipeBookPackets;
 import dev.primitivesurvival.crafting.RecipeBookPresentation;
 import dev.primitivesurvival.network.HandPayloads;
 import dev.primitivesurvival.client.mixin.ContainerScreenAccessor;
@@ -29,7 +30,7 @@ public final class InventoryRecipeBook {
     private String selected = "", status = "";
     private String ghostRecipe="",previewChoice="",previewVariant="";
     private int missingCells, previewOption;
-    public void updatePreview(JsonObject message) {
+    private void updatePreview(JsonObject message) {
         if (previewChoice.equals(message.get("preview").getAsString())) {
             previewVariant = message.get("variant").getAsString();
             missingCells = message.get("missing").getAsInt();
@@ -40,7 +41,7 @@ public final class InventoryRecipeBook {
                 ghostRecipe = "";
         }
     }
-    private String browseRevision="";
+    private String browseRevision="", requestedStation="";
     private record View(String id,String query,String category,boolean craftableOnly){}
     private final Deque<View> history=new ArrayDeque<>();
     private EditBox search;
@@ -78,10 +79,42 @@ public final class InventoryRecipeBook {
     public boolean hasCatalog() { return received; }
     public String selected() { return selected; }
     public boolean hasGhostPreview(){return !ghostRecipe.isEmpty();}
-    public void tick() { if (++ticks % 20 == 0) send(new JsonObject()); }
-    private void send(JsonObject json) { json.addProperty("menu",screen.getMenu().containerId);json.addProperty("browse_revision",browseRevision);if(screen instanceof BrewingScreen) json.addProperty("brewing",true); else if(screen instanceof PrimitiveFurnaceScreen) json.addProperty("furnace", true); else if(screen instanceof FacilityScreen) json.addProperty("facility",true); request(json); }
-    public static void request(JsonObject json) { if (ClientPlayNetworking.canSend(HandPayloads.Request.TYPE)) ClientPlayNetworking.send(new HandPayloads.Request(json.toString())); }
-    public void update(JsonObject message) {
+    public void tick() {
+        // The initial hearth data slot can arrive after the screen is initialized.
+        if (++ticks % 20 == 0 || !requestedStation.equals(RecipeBookPackets.station(screen.getMenu())))
+            send(new JsonObject());
+    }
+
+    private void send(JsonObject json) {
+        var menu = screen.getMenu();
+        String station = RecipeBookPackets.station(menu);
+        if (station.isEmpty()) return;
+        requestedStation = station;
+        json.addProperty("menu", menu.containerId);
+        json.addProperty("station", station);
+        json.addProperty("browse_revision", browseRevision);
+        if (screen instanceof BrewingScreen) json.addProperty("brewing", true);
+        else if (screen instanceof PrimitiveFurnaceScreen) json.addProperty("furnace", true);
+        else if (screen instanceof FacilityScreen) json.addProperty("facility", true);
+        request(json);
+    }
+
+    public static void request(JsonObject json) {
+        if (ClientPlayNetworking.canSend(HandPayloads.Request.TYPE))
+            ClientPlayNetworking.send(new HandPayloads.Request(json.toString()));
+    }
+
+    public static void receive(Minecraft client, JsonObject message) {
+        if (client.player == null || !(client.gui.screen() instanceof AbstractContainerScreen<?> screen)
+            || screen.getMenu() != client.player.containerMenu || !RecipeBookPackets.matches(screen.getMenu(), message)) return;
+        var book = get(screen);
+        if (book == null) return;
+        if (message.has("preview")) book.updatePreview(message);
+        else if (message.has("browse_recipes")) book.updateNavigation(message);
+        else if (message.has("recipes")) book.update(message);
+    }
+
+    private void update(JsonObject message) {
         received = true;
         recipes = message.getAsJsonArray("recipes");
         selected = message.get("selected").getAsString();
@@ -91,7 +124,7 @@ public final class InventoryRecipeBook {
         if(status.startsWith("crafted:"))ghostRecipe=previewChoice="";
         rebuild();
     }
-    public void updateNavigation(JsonObject message){browseRevision=message.get("browse_revision").getAsString();}
+    private void updateNavigation(JsonObject message){browseRevision=message.get("browse_revision").getAsString();}
     private String displayedId(){return ghostRecipe.isEmpty()?selected:ghostRecipe;}
     private Optional<JsonObject> displayed(){return recipes.asList().stream().map(JsonElement::getAsJsonObject).filter(row->row.get("id").getAsString().equals(displayedId())).findFirst();}
     private void back(){
@@ -195,7 +228,7 @@ public final class InventoryRecipeBook {
         if (screen instanceof InventoryScreen || !selected.isEmpty()) {
             JsonObject json = new JsonObject(); json.addProperty("craft", true);
             if(!(screen instanceof InventoryScreen))json.addProperty("recipe", selected);
-            json.addProperty("count", event.hasShiftDown() ? 64 : 1); json.addProperty("quick_move", event.hasShiftDown()); request(json);
+            json.addProperty("count", event.hasShiftDown() ? 64 : 1); json.addProperty("quick_move", event.hasShiftDown()); send(json);
         }
         return true;
     }

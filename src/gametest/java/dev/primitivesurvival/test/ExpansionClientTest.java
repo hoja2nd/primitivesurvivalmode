@@ -54,7 +54,7 @@ public final class ExpansionClientTest implements FabricClientGameTest {
                 var p = world.getConnection().getServerPlayer(); p.setGameMode(GameType.SURVIVAL); p.getInventory().clearContent();
                 var bag = MaterialPouch.get(p); bag.clearContent();
                 bag.setItem(0, new ItemStack(ModItems.BRANCH, 4)); bag.setItem(1, new ItemStack(ModItems.ROPE, 2));
-                bag.setItem(2, new ItemStack(Items.OAK_PLANKS, 4)); bag.setItem(3, new ItemStack(ModItems.GRANITE_PEBBLE, 16));
+                bag.setItem(2, new ItemStack(Items.OAK_PLANKS, 6)); bag.setItem(3, new ItemStack(ModItems.GRANITE_PEBBLE, 16));
                 p.inventoryMenu.broadcastChanges();
             });
             context.setScreen(() -> new InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));

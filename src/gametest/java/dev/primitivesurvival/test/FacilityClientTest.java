@@ -21,7 +21,8 @@ public final class FacilityClientTest implements FabricClientGameTest {
             world.getConnection().waitForChunksRender();var pos=new java.util.concurrent.atomic.AtomicReference<BlockPos>();
             world.getServer().runOnServer(server -> {
                 var p=world.getConnection().getServerPlayer();p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();
-                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_BLOOM,2));p.getInventory().setItem(1,new ItemStack(ModItems.GRANITE_PEBBLE));
+                // Keep one bloom for the live preview after the two selected batches finish.
+                p.getInventory().setItem(0,new ItemStack(ModItems.IRON_BLOOM,3));p.getInventory().setItem(1,new ItemStack(ModItems.GRANITE_PEBBLE));
                 var at=p.blockPosition().offset(2,0,0);pos.set(at);p.level().setBlock(at,Facilities.BLOCKS[4].defaultBlockState(),3);
                 var be=(FacilityBlockEntity)p.level().getBlockEntity(at);be.setItem(10,new ItemStack(ModItems.EMBER));be.setItem(11,new ItemStack(Items.CHARCOAL,2));
                 p.level().getBlockState(at).useWithoutItem(p.level(),p,new BlockHitResult(Vec3.atCenterOf(at),Direction.UP,at,false));
@@ -42,7 +43,8 @@ public final class FacilityClientTest implements FabricClientGameTest {
             world.getServer().runOnServer(server -> {
                 var be=(FacilityBlockEntity)world.getConnection().getServerPlayer().level().getBlockEntity(pos.get());
                 var p=world.getConnection().getServerPlayer();
-                if(ToolWear.damage(p.getInventory().getItem(1))!=4 || !be.getItem(0).isEmpty()||!be.getItem(21).isEmpty())throw new AssertionError("Actual facility book must consume bloom and wear the hammer in the inventory");
+                if(p.getInventory().countItem(ModItems.IRON_BLOOM)!=1 || ToolWear.damage(p.getInventory().getItem(1))!=4
+                    || !be.getItem(0).isEmpty()||!be.getItem(21).isEmpty())throw new AssertionError("Actual facility book must consume bloom and wear the hammer in the inventory");
             });
             context.takeScreenshot("forge-completed-iron");
             context.runOnClient(c->{var screen=(FacilityScreen)c.gui.screen();if(screen.getMenu().getSlot(21).isActive()||InventoryRecipeBook.get(screen).hasGhostPreview())throw new AssertionError("No hammer slot or stale ghost ingredients after a successful craft");
