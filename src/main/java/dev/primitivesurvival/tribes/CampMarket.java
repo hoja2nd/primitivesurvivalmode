@@ -132,12 +132,12 @@ public final class CampMarket {
         if(item.isEmpty())return 0;
         var lesson=RecipeLessons.onTablet(item);
         if(lesson!=null)return lesson.price;
-        var prices=values();if(dev.primitivesurvival.brewing.PotBrews.alcohol(item))return listedValue(new ItemStack(dev.primitivesurvival.brewing.PotBrews.content(item).stage().equals("beer")?dev.primitivesurvival.brewing.BrewingItems.BEER:dev.primitivesurvival.brewing.BrewingItems.MEAD),prices);
+        var prices=values();if(dev.primitivesurvival.brewing.PotBrews.alcohol(item))return listedValue(new ItemStack(dev.primitivesurvival.brewing.PotBrews.content(item).stage().equals("mead")?dev.primitivesurvival.brewing.BrewingItems.MEAD:dev.primitivesurvival.brewing.BrewingItems.BEER),prices);
         if (item.is(Items.FISHING_ROD)) return fishingRodValue(item, prices);
         double result=infusion(item)?listedValue(new ItemStack(dev.primitivesurvival.brewing.BrewingItems.SPIRIT),prices)+herbValue(item,prices):listedValue(item,prices);
         if(dev.primitivesurvival.metallurgy.MeteoricFinish.gear(item)&&dev.primitivesurvival.metallurgy.MeteoricFinish.etched(item))result+=50;return result;
     }
-    private static double listedValue(ItemStack stack,Map<String,Double> prices){Double base=prices.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());if(base==null)for(var e:tagValues.entrySet())if(stack.is(e.getKey())){base=e.getValue();break;}return base==null?.05:base;}
+    private static double listedValue(ItemStack stack,Map<String,Double> prices){Double base=prices.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());if(base==null)for(var e:tagValues.entrySet())if(stack.is(e.getKey())){base=e.getValue();break;}return base==null?.01:base;}
     private static double fishingRodValue(ItemStack rod, Map<String,Double> prices) {
         // Existing rods already store hook strength in the native max-damage component.
         Item hook = switch (rod.getMaxDamage()) {
@@ -146,11 +146,10 @@ public final class CampMarket {
             case 96 -> ModItems.IRON_FISHING_HOOK;
             default -> null;
         };
-        double value = hook == null ? listedValue(rod, prices)
+        double value = hook == null ? .01
             : listedValue(ModItems.THICK_BRANCH.getDefaultInstance(), prices)
                 + listedValue(ModItems.ROPE.getDefaultInstance(), prices)
                 + listedValue(hook.getDefaultInstance(), prices);
-        if (hook == ModItems.IRON_FISHING_HOOK) value += .05;
 
         int tackle = FishingTackle.on(rod);
         if (FishingTackle.has(tackle, FishingTackle.FLOAT)) {
@@ -177,7 +176,12 @@ public final class CampMarket {
         // Show face value in the offer. Authentication happens when the buyer confirms.
         if(piglin && item.is(Minerals.COUNTERFEIT_GOLD_COIN)) return 1;
         double base=piglin?PiglinMarket.price(item):baseValue(item);
-        if(item.isDamageableItem())base*=Math.max(.02,1-item.getDamageValue()/(double)Math.max(1,item.getMaxDamage()));
+        if (!piglin && item.is(ModItems.POISON_BOWL)) {
+            // The fired bowl comes back after the last dose. Only the poison wears away.
+            double bowl = baseValue(new ItemStack(ModItems.FIRED_BOWL));
+            base = bowl + (base - bowl) * dev.primitivesurvival.combat.PoisonArrows.remaining(item)
+                / dev.primitivesurvival.combat.PoisonArrows.DOSES;
+        } else if(item.isDamageableItem())base*=Math.max(.02,1-item.getDamageValue()/(double)Math.max(1,item.getMaxDamage()));
         if(item.has(dev.primitivesurvival.ModComponents.TORCH_DEADLINE)&&item.get(dev.primitivesurvival.ModComponents.TORCH_DEADLINE)<=dev.primitivesurvival.fire.LightingClock.now())return 0;
         return base;
     }

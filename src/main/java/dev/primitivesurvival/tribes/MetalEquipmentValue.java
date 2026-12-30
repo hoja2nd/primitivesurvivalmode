@@ -9,6 +9,17 @@ import net.minecraft.world.item.ItemStack;
 
 /** Recipe-derived fragment counts, independent of display names and old finished-item prices. */
 public final class MetalEquipmentValue {
+    // Hiring uses the pre-rebalance price per fragment, independent of barter prices.
+    private static final Map<Identifier,Double> HIRE_RATES = Map.of(
+        Identifier.parse("minecraft:iron_nugget"), 4D/9,
+        Identifier.parse("minecraft:copper_nugget"), 2D/9,
+        Identifier.parse("minecraft:gold_nugget"), 1D,
+        Identifier.parse("primitive_survival:tin_nugget"), 2D/9,
+        Identifier.parse("primitive_survival:zinc_nugget"), 2D/9,
+        Identifier.parse("primitive_survival:lead_nugget"), 2D/9,
+        Identifier.parse("primitive_survival:bronze_nugget"), 4D/9,
+        Identifier.parse("primitive_survival:brass_nugget"), 3D/9,
+        Identifier.parse("primitive_survival:meteoric_iron_chunk"), 100D);
     private static final Map<String,Map<Identifier,Double>> CONTENTS=read();
     private static Map<String,Map<Identifier,Double>> read(){
         try(var input=MetalEquipmentValue.class.getResourceAsStream("/data/primitive_survival/settlements/metal_content.json");var reader=new java.io.InputStreamReader(Objects.requireNonNull(input),java.nio.charset.StandardCharsets.UTF_8)){
@@ -22,7 +33,8 @@ public final class MetalEquipmentValue {
     public static boolean gear(ItemStack stack){var equip=stack.get(DataComponents.EQUIPPABLE);return weapon(stack)||equip!=null&&Set.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET).contains(equip.slot());}
     public static double value(ItemStack stack){
         if(stack.isEmpty()||!gear(stack))return 0;var parts=CONTENTS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());if(parts==null)return 0;
-        double result=0;for(var e:parts.entrySet())result+=CampMarket.baseValue(new ItemStack(BuiltInRegistries.ITEM.getValue(e.getKey())))*e.getValue();
+        double result=0;
+        for (var e : parts.entrySet()) result += HIRE_RATES.get(e.getKey()) * e.getValue();
         if(dev.primitivesurvival.metallurgy.MeteoricFinish.gear(stack)&&dev.primitivesurvival.metallurgy.MeteoricFinish.etched(stack))result+=50;
         return result*(stack.isDamageableItem()?Math.max(.02,1-stack.getDamageValue()/(double)stack.getMaxDamage()):1);
     }

@@ -33,7 +33,7 @@ public final class PoisonArrows {
         });
     }
 
-    private static int remaining(ItemStack bowl) {
+    public static int remaining(ItemStack bowl) {
         return Math.max(0, DOSES - bowl.getDamageValue());
     }
 

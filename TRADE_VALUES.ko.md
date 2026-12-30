@@ -1,291 +1,387 @@
 # 거래 가치 기준표 — 0.31.32
 
-금화1개=가치1. 아래는 개당 기본값이며 부족민·창백한 부족민·떠돌이 상인이 함께 사용한다. 게임 화면에는 물품별 가격을 표시하지 않는다. 일반 부족민과 창백한 부족민의 가격은 귀속 어금니 수에 비례해 정가에 가까워지며 128개부터 매입·판매 모두 100%다.
+금화 1개는 1골드다. 아래는 새 물품 1개당 기본가다. 분수가 있는 항목은 분수로 계산하며 옆의 소수는 아래로 잘라 표시했다.
 
-## 현재 채집물·술·흑요석 가격
+## 주요 변경
 
-| 개당 값 | 물품 |
-|---:|---|
-| 0 | 대량 채집되는 장식용 꽃과 이끼 바닥, 낙엽, 불씨 |
-| 0.005 | 모든 돌멩이11종, 작은/중간/큰 나뭇가지, 대나무 |
-| 1 | 사금(금 조각과 동일), 숫돌 |
-| 0.444444 | 사철(철 조각과 동일) |
-| 2 | 에머밀 맥주, 벌꿀주, 수은 병 |
-| 3 | 주정 |
-| 3 + 함유 약재 값 합계 | 각성주·회복주·궁극의 물약 |
-| 0.3 | 흑요석 단검·도끼·창·투창(같은 돌 도구의1.5배) |
-| 0.075 | 흑요석 박편(일반 박편0.05의1.5배) |
+| 품목 | 개정 전 | 개정 후 |
+|---|---:|---:|
+| 돌멩이·일반 나뭇가지 | 0.005 | 0.002 |
+| 주목 나뭇가지 | 1 | 0.002 |
+| 원목 | 0.1 | 0.04 |
+| 판자 | 0.1 | 0.01 |
+| 밀·당근 | 0.15 | 0.025 |
+| 생고기·생선 | 0.2 | 0.05 |
+| 구운 고기·생선 | 0.25 | 0.05 |
+| 가죽 | 0.2 | 0.05 |
+| 깃털 | 0.15 | 0.03 |
+| 돌 도구 | 0.2 | 0.03 |
+| 숫돌 | 1 | 0.15 |
+| 맥주·사탕수수주 | 2 | 0.2 |
+| 벌꿀주 | 2 | 0.13 |
+| 주정 | 3 | 23/750 (약 0.030666666) |
+| 구리·주석·아연·납 주괴 | 2 | 0.5 |
+| 청동 주괴 | 4 | 0.55 |
+| 황동 주괴 | 3 | 0.7 |
+| 철 주괴 | 4 | 1.2 |
+| 철판 | 2 | 0.6 |
+| 철 단검 | 8 | 1.2 |
+| 철 망치 | 8 | 2.4 |
+| 철 도끼·곡괭이 | 12 | 3.6 |
+| 철 장검 | 16 | 3.6 |
+| 철 투구 | 10 | 3 |
+| 철 흉갑 | 16 | 4.8 |
+| 철 각반 | 8 | 2.4 |
+| 금화·금 조각·사금 | 1 | 1 |
+| 금 주괴 | 9 | 9 |
+| 철 방어구 세트 | 34 | 10.2 |
+| 미지정 일반 물품 | 0.05 | 0.01 |
 
-토기에 담긴 완성 에머밀 맥주·벌꿀주·사탕수수주는 각각 2골드다. 물·발효 중·식초 단계는 이 가격을 적용하지 않는다.
-주목 나뭇가지는 기존1골드를 유지한다. 담금주는 실제 HERBAL_DOSE의 함유 약재마다 현재 약재 단가를 한 번씩 더한다. 약재당 0.05골드를 더해 궁극의 물약은 원시에서 3.30골드(6종), 고대에서 3.35골드(7종)다. 약재 없는 병은 주정 기본값3이다. 미지정 물건의 기본값0.05와 기존 매입/판매·명성 보정은 유지한다.
+## 제작비와 예외
 
-## 지정한 기본 가격
+제작법마다 실제 재료 가격을 더한 뒤 반환품과 부산물 가격을 빼고 완성 수량으로 나눴다. 여러 경로 중 가장 낮은 값을 상한으로 쓴다. 반복 사용되는 거푸집, 연료와 도구 마모는 계산에서 제외했다. 장비는 금속 함량을 기준으로 계산했다.
 
-| 개당 값 | 물품 |
-|---:|---|
-| 0.1 | 모든 판자·모든 원목(벗긴 원목/목재 포함), 유리·색유리·유리판, 유리병, 밧줄 |
-| 0.2 | 송진, 돌 단검·도끼·창·망치·돌 투창과 바닐라 돌 도구, 횃불, 가죽, 구운 토기, 모든 생고기·생선 |
-| 0.25 | 모든 구운 고기·구운 생선 |
-| 0.5 | 바닐라 활, 안장 |
-| 1.2 | 주목 나뭇가지로 만든 활 |
-| 4.5 | 각궁 |
-| 0.7 | 독화살 |
-| 0.1 | 뼈 낚시바늘 |
-| 0.15 | 부표 |
+- 원목 1개와 판자 4개는 0.04골드, 돌멩이 1개와 박편 2개는 0.002골드다. 섬유 9개와 건초 1개는 0.09골드다. 금속 주괴 1개와 조각 9개는 같은 값이다.
+- 벌꿀주 한 독은 토기 0.05와 벌집 조각 8개 × 0.02에서 반환 밀랍 8개 × 0.01을 뺀 0.13골드다. 주정은 빈 토기를 반환하고 유리병 8개를 소비해 8병을 만든다. 가장 싼 벌꿀주 경로에서 병당 0.01 + 31/1500 = 23/750골드다.
+- 위조 금화는 황동 주괴 1개로 9개를 만들지만 액면가 1을 유지한다. 발각 확률도 유지한다. 운철 에칭과 제작법 점토판의 특수 가치도 기존대로다.
+- 일반 시장의 네더라이트와 고대 잔해는 이전 미지정값인 0.05를 보존한다. 피글린의 파편 20, 조각 12.88, 판 29, 주괴 116, 고대 잔해 18과 차이가 크다. 이 차이는 기존 문제다.
+- 자동 검사 대상은 재료 대안별 402개 경로다. 손 제작법의 예외 31개는 구형 호환 전용 7개, 위조 금화 액면가 1개, 네더라이트 기존 단가 보존 18개, 운철 에칭 +50 5개다. 실제 서버에서는 등록된 바닐라 가열법도 검사한다.
 
-원목·판자는 실제 아이템 태그로 종류 전체에 적용한다. 구운 토기는 `primitive_survival:fired_pot`이다. 생고기에는 사냥고기·소·돼지·양·닭·토끼, 생선에는 대구·연어·열대어·복어를 포함한다. 썩은 살점은 생고기로 분류하지 않는다.
+## 피글린
 
-## 낚싯대
+피글린의 거래 가능 품목과 희귀 자원 가격은 기존 설정을 따른다. 일반 상품은 두 시장의 단가를 맞췄다. 표는 성향과 내구도 보정 전 가격이다.
 
-새 낚싯대의 기본값은 뼈 바늘(내구도 32) 0.205, 청동 바늘(64) 0.549444, 철 바늘(96) 0.599444골드다. 큰 나뭇가지·밧줄·바늘의 값을 합하며 내구도가 더 높은 철 바늘형에는 0.05골드를 더한다. 개정 전 낚싯대도 저장된 최대 내구도로 판정한다.
-장착한 부표는 0.15, 봉돌은 0.222222골드를 더한다. 두 부착물을 달면 두 값을 합한다. 마지막에 기존 남은 내구도 비율을 적용한다.
+| 품목 | 일반 시장 | 피글린 |
+|---|---:|---:|
+| `primitive_survival:obsidian` | 0.01 | 2 |
+| `minecraft:fire_charge` | 0.2 | 0.2 |
+| `minecraft:leather` | 0.05 | 0.05 |
+| `minecraft:soul_sand` | 0.01 | 0.01 |
+| `minecraft:nether_brick` | 0.01 | 0.01 |
+| `minecraft:gravel` | 0.01 | 0.01 |
+| `minecraft:blackstone` | 0.01 | 0.01 |
+| `minecraft:quartz` | 0.5 | 0.5 |
+| `minecraft:ancient_debris` | 0.05 | 18 |
+| `minecraft:netherite_scrap` | 0.05 | 20 |
+| `minecraft:porkchop` | 0.05 | 0.05 |
+| `minecraft:crimson_fungus` | 0.01 | 0.01 |
+| `minecraft:warped_fungus` | 0.01 | 0.01 |
+| `minecraft:glowstone_dust` | 0.1 | 0.1 |
+| `minecraft:magma_cream` | 0.2 | 0.2 |
+| `minecraft:blaze_rod` | 3 | 3 |
+| `minecraft:ghast_tear` | 4 | 4 |
+| `minecraft:nether_wart` | 0.01 | 0.01 |
 
-## 보석 — 생성 희귀도를 반영한 책정
+## 물품 상태와 실제 거래
 
-광맥 시도 수·노출 빈도·지하 제한을 기준으로 정한 게임 내 가격이다. 동일한 생성 규칙의 루비·사파이어·오팔은 같은 값이다. 루비·사파이어·석류석·오팔은 원석만 남기고 세공본은 제거했다. 기존 세공본은 같은 종류의 원석으로 전환된다.
-
-| 종류 | 현재 기본값 | 근거 |
-|---|---:|---|
-| 석영 | 0.5 | 비교적 흔한 광맥 |
-| 청금석 | 0.75 | 비교적 흔한 광맥 |
-| 자수정 조각 | 4 | 정동에서 얻는 보석 조각 |
-| 석류석 원석 | 8 | 추가 보석 중 노출이 상대적으로 흔함 |
-| 루비·사파이어·오팔 원석 | 12 | 석류석보다 드문 표면 노출 |
-| 에메랄드 | 20 | 더 적은 광맥 시도 |
-| 다이아몬드 | 40 | 적은 지하 시도·표면 노출 없음·피복 제한 |
-
-## 운철
-
-| 물품 | 필요한 운철 덩어리 | 일반 | 무늬 처리 후 |
-|---|---:|---:|---:|
-| 운철 덩어리 | 1 | 100 | — |
-| 운철 단검 | 1 | 100 | 150 |
-| 운철 장검 | 2 | 200 | 250 |
-| 운철 투구 | 5 | 500 | 550 |
-| 운철 흉갑 | 8 | 800 | 850 |
-
-무늬 처리는 실제 `METEORIC_ETCHED` 컴포넌트가 있는 운철 장비에만 +50이다. 이름·광택만 바꾼 물품에는 가산하지 않는다. 정제 전 운철1개는 덩어리16개가 나오므로1600이다.
-
-## 금속 재료와 새로 책정한 제품
-
-목록에 없던 금속 제품은 실제 소비한 금속값의 합÷완성 수량으로 계산했다. 도구 마모·연료·비금속 부재료·별도 공임은 가산하지 않는다. 기존에 가격이 있던 철 단검8·청동 장검10·철 장검16은 이번에 따로 변경하지 않았다.
-
-| 금속 | 주괴 | 조각/너깃(1/9) | 판 | 투구 | 흉갑 |
-|---|---:|---:|---:|---:|---:|
-| 구리 | 2 | 0.222222 | 0.5 | — | — |
-| 주석 | 2 | 0.222222 | 0.5 | — | — |
-| 아연 | 2 | 0.222222 | 0.5 | — | — |
-| 납 | 2 | 0.222222 | 0.5 | — | — |
-| 황동 | 3 | 0.333333 | 0.75 | 3.75 | 6 |
-| 청동 | 4 | 0.444444 | 1 | 5 | 8 |
-| 철 | 4 | 0.444444 | 2 | 10 | 16 |
-| 금 | 9 | 1 | 2.25 | 11.25 | 18 |
-
-| 제품 | 새 기본값 | 금속 계산 |
-|---|---:|---|
-| 청동 단검 | 8 | 청동 주괴2 |
-| 청동 랜턴 | 2.666667 | 청동 너깃6=주괴2/3 |
-| 술 증류기 | 3 | 구리 판6 |
-| 철 도끼·곡괭이/각 머리 | 12 | 철 주괴3 |
-| 철 망치/망치 머리 | 8 | 철 주괴2 |
-| 철 단검 날 | 4 | 철 주괴1 |
-| 철 창·철 투창 | 4 | 철 주괴1 |
-| 금속 못 | 0.111111 | 철조각1에서4개·망치1마모 |
-| 나무 문10종 | 0.444444 | 금속 못4 |
-| 나무 방패 | 0.222222 | 금속 못2 |
-| 괴련철 | 4 | 괴련철 1개에서 철 주괴 1개 |
-| 작은 철 조각 | 0.444444 | 조각 9개에서 괴련철 1개 |
-
-주석·아연·납 주괴는 구리와 같은2로 새 책정했다. 분수값은 표에서 소수6자리로 표시하지만 실제 판정은 반올림하지 않은 값으로 계산한다.
-
-## 거래 판정
-
-- 개체 성향 `t=floorMod(UUID.hashCode,13)/100`: 0~0.12, 같은 개체는 재접속해도 동일.
-- 플레이어 물품: `기본값 × 수량 × 내구도비율 × (0.92−t/2)` → 기본값의86~92%.
-- 상대 물품: `기본값 × 수량 × 내구도비율 × (1.05+t)` → 기본값의105~117%.
-- 고대 세계의 성체 피글린이 네더라이트 주조법 금판을 별도로 보유할 확률은 5%이며 기준가는 30골드다. 보루 상자에서는 10% 확률로 발견된다.
-- 창백한 부족민 중 약 5%가 네더 화염병 제작법 점토판을 판다. 기준가는 30골드다.
-- 제작법 점토판의 플레이어 재판매 가치와 재고 현금화 가치는 0골드다.
-- 일반 부족민과 창백한 부족민은 금화를 최대 64개 보유한다. 재고를 현금화할 때 기존 금화의 25%를 올림해 소비한다.
-- 금화·위조 금화는 개당1, 성향 보정 없음. 위조가 든 거래는 몇 개든 거래당35%로 한 번만 발각 판정.
-- 내구도 비율은 `max(0.02,1−손상/최대내구도)`. 무늬 처리 +50을 더한 장비 기본값 전체에 이 비율을 적용한다. 수명이 끝난 횃불은0.
-- 플레이어 제안값>0이면서 상대 요구값 이상이고 공간·거리·거래 상태가 유효하면 실제 물품을 동시에 교환한다. 제안하지 않은 금화 자동 사용/차액 자동 반환은 없다.
-- 마법부여·연마 강화·남은 조명 연료에는 추가 값이 없다. 위 규칙/목록에 없는 비금속 물품은 기존 기본값0.05.
-
-## 용병 금속 장비 추가금
-
-고용료는 기본50골드+흑요석 무기25골드+장착 금속 장비 함량 값이다. `metal_content.json`은 실제 제작법의 금속 조각 함량을 유리수로 보존한다. 주괴1=조각9이다. 철판1장은 조각9/2개분이며 철 투구5판은 조각45/2개분, 철 흉갑8판은 조각36개분, 철 각반4판은 조각18개분이다. 청동·황동·금은 판1장에 조각9/4개분, 투구5판에 조각45/4개분, 흉갑8판에 조각18개분이다. 운철은 운철 조각 자체를 기준으로 투구5/흉갑8개다. 각 조각의 위 기본 가격을 곱하고 기존 내구 비율/에칭+50을 반영한 금속 합계만 올림한다. 거래 성향·옛 완성품 고정 가격을 고용 금속 함량 값에 사용하지 않는다.
+- 일반 부족민·창백한 부족민·떠돌이 상인은 아래 공통 단가를 사용한다. 물품명이 없는 경우 기본값은 0.01골드다. 금화와 위조 금화는 개당 1골드다.
+- 어금니가 없을 때 개체 성향에 따라 플레이어 판매가는 86~92%, 구매가는 105~117%다. 일반·창백한 부족민은 어금니 128개부터 양쪽 모두 정가다. 금화에는 이 보정을 적용하지 않는다.
+- 금화와 위조 금화는 성향 보정이 없다. 일반 시장에서는 거래당 한 번 35% 확률로 위조를 적발한다. 피글린은 위조 금화를 항상 적발한다.
+- 장비는 남은 내구도 비율을 곱한다. 최소 2%다. 운철 에칭은 50골드를 더한 뒤 내구도를 적용한다. 수명이 끝난 횃불은 0이다.
+- 낚싯대는 큰 나뭇가지·밧줄·바늘 가격의 합이다. 뼈·청동·철 바늘형은 각각 0.062, 419/4500 (약 0.093111111), 62/375 (약 0.165333333)골드다. 부표와 봉돌은 실제 부품 가격을 더한 뒤 내구도를 적용한다.
+- 독 그릇은 빈 그릇의 가치와 남은 독의 가치를 합한다. 독 한 회분은 0.05/8골드다. 마지막 사용 후에는 빈 그릇이 돌아온다.
+- 담금주와 궁극의 물약은 주정에 실제 약재의 단가를 한 번씩 더한다. 토기의 술은 토기를 포함한 한 독의 단가다. 물·발효 중·식초는 토기 가격이다.
+- 제작법 점토판은 판매자가 제시하는 가격을 따르며 플레이어 판매와 재고 현금화는 0이다. 일반·창백한 부족민의 재고 금화 상한은 64개다.
+- 용병 고용료는 기본 50골드와 흑요석 무기 25골드, 금속 장비 추가금으로 계산한다. 고용 전용 단가는 철·청동 조각 4/9, 구리·주석·아연·납 조각 2/9, 황동 1/3, 금 1, 운철 덩어리 100골드다. 장비별 함량과 내구도, 운철 에칭을 반영해 금속 합계만 올림한다.
 
 ## 전체 명시 항목
 
-아이템/태그 270항목. 태그 두 항목은 해당 종류 전체를 포함하며, 무늬 처리 +50은 별도 컴포넌트 판정이다.
+아이템과 태그 464개 항목이다. 태그보다 개별 단가가 우선한다.
 
-| 물품/범위 | 개당 기본값 | 아이템/태그 ID |
+| 물품 | 개당 기본값 | 아이템/태그 ID |
 |---|---:|---|
-| 모든 원목·목재 | 0.1 | `#minecraft:logs` |
-| 모든 판자 | 0.1 | `#minecraft:planks` |
-| 아카시아 문 | 0.444444 | `minecraft:acacia_door` |
+| 모든 원목·목재 | 0.04 | `#minecraft:logs` |
+| 모든 판자 | 0.01 | `#minecraft:planks` |
+| 아카시아 문 | 29/150 (약 0.193333333) | `minecraft:acacia_door` |
+| 아카시아 판자 | 0.01 | `minecraft:acacia_planks` |
 | 자수정 조각 | 4 | `minecraft:amethyst_shard` |
-| 사과 | 0.25 | `minecraft:apple` |
+| 고대 잔해 | 0.05 | `minecraft:ancient_debris` |
+| 사과 | 0.075 | `minecraft:apple` |
 | 선애기별꽃 | 0 | `minecraft:azure_bluet` |
-| 대나무 | 0.005 | `minecraft:bamboo` |
-| 소고기 | 0.2 | `minecraft:beef` |
-| 자작나무 문 | 0.444444 | `minecraft:birch_door` |
-| 검은색 색유리 | 0.1 | `minecraft:black_stained_glass` |
-| 검은색 색유리판 | 0.1 | `minecraft:black_stained_glass_pane` |
-| 파란색 색유리 | 0.1 | `minecraft:blue_stained_glass` |
-| 파란색 색유리판 | 0.1 | `minecraft:blue_stained_glass_pane` |
-| 뼈 | 0.1 | `minecraft:bone` |
-| 활 | 0.5 | `minecraft:bow` |
-| 갈색 색유리 | 0.1 | `minecraft:brown_stained_glass` |
-| 갈색 색유리판 | 0.1 | `minecraft:brown_stained_glass_pane` |
-| 당근 | 0.15 | `minecraft:carrot` |
-| 벚나무 문 | 0.444444 | `minecraft:cherry_door` |
-| 닭고기 | 0.2 | `minecraft:chicken` |
-| 대구 | 0.2 | `minecraft:cod` |
-| 구운 소고기 | 0.25 | `minecraft:cooked_beef` |
-| 구운 닭고기 | 0.25 | `minecraft:cooked_chicken` |
-| 구운 대구 | 0.25 | `minecraft:cooked_cod` |
-| 구운 양고기 | 0.25 | `minecraft:cooked_mutton` |
-| 구운 돼지고기 | 0.25 | `minecraft:cooked_porkchop` |
-| 구운 토끼고기 | 0.25 | `minecraft:cooked_rabbit` |
-| 구운 연어 | 0.25 | `minecraft:cooked_salmon` |
-| 구리 주괴 | 2 | `minecraft:copper_ingot` |
-| 구리 조각 | 0.222222 | `minecraft:copper_nugget` |
+| 대나무 | 0.002 | `minecraft:bamboo` |
+| 소고기 | 0.05 | `minecraft:beef` |
+| 자작나무 문 | 29/150 (약 0.193333333) | `minecraft:birch_door` |
+| 자작나무 판자 | 0.01 | `minecraft:birch_planks` |
+| 검은색 색유리 | 0.03 | `minecraft:black_stained_glass` |
+| 검은색 색유리판 | 0.03 | `minecraft:black_stained_glass_pane` |
+| 블레이즈 가루 | 1.5 | `minecraft:blaze_powder` |
+| 블레이즈 막대 | 3 | `minecraft:blaze_rod` |
+| 파란색 색유리 | 0.03 | `minecraft:blue_stained_glass` |
+| 파란색 색유리판 | 0.03 | `minecraft:blue_stained_glass_pane` |
+| 뼈 | 0.03 | `minecraft:bone` |
+| 활 | 0.15 | `minecraft:bow` |
+| 빵 | 0.025 | `minecraft:bread` |
+| 갈색 색유리 | 0.03 | `minecraft:brown_stained_glass` |
+| 갈색 색유리판 | 0.03 | `minecraft:brown_stained_glass_pane` |
+| 당근 | 0.025 | `minecraft:carrot` |
+| 사슬 부츠 | 2/15 (약 0.133333333) | `minecraft:chainmail_boots` |
+| 사슬 흉갑 | 2/15 (약 0.133333333) | `minecraft:chainmail_chestplate` |
+| 사슬 투구 | 2/15 (약 0.133333333) | `minecraft:chainmail_helmet` |
+| 사슬 레깅스 | 2/15 (약 0.133333333) | `minecraft:chainmail_leggings` |
+| 숯 | 0.001 | `minecraft:charcoal` |
+| 벚나무 문 | 29/150 (약 0.193333333) | `minecraft:cherry_door` |
+| 벚나무 판자 | 0.01 | `minecraft:cherry_planks` |
+| 상자 | 0.08 | `minecraft:chest` |
+| 닭고기 | 0.05 | `minecraft:chicken` |
+| 대구 | 0.05 | `minecraft:cod` |
+| 구운 소고기 | 0.05 | `minecraft:cooked_beef` |
+| 구운 닭고기 | 0.05 | `minecraft:cooked_chicken` |
+| 구운 대구 | 0.05 | `minecraft:cooked_cod` |
+| 구운 양고기 | 0.05 | `minecraft:cooked_mutton` |
+| 구운 돼지고기 | 0.05 | `minecraft:cooked_porkchop` |
+| 구운 토끼고기 | 0.05 | `minecraft:cooked_rabbit` |
+| 구운 연어 | 0.05 | `minecraft:cooked_salmon` |
+| 구리 도끼 | 1/18 (약 0.055555555) | `minecraft:copper_axe` |
+| 구리 부츠 | 1/18 (약 0.055555555) | `minecraft:copper_boots` |
+| 구리 흉갑 | 1/18 (약 0.055555555) | `minecraft:copper_chestplate` |
+| 구리 투구 | 1/18 (약 0.055555555) | `minecraft:copper_helmet` |
+| 구리 괭이 | 1/18 (약 0.055555555) | `minecraft:copper_hoe` |
+| 구리 말 갑옷 | 1/18 (약 0.055555555) | `minecraft:copper_horse_armor` |
+| 구리 주괴 | 0.5 | `minecraft:copper_ingot` |
+| 구리 레깅스 | 1/18 (약 0.055555555) | `minecraft:copper_leggings` |
+| 구리 앵무조개 갑옷 | 1/18 (약 0.055555555) | `minecraft:copper_nautilus_armor` |
+| 구리 조각 | 1/18 (약 0.055555555) | `minecraft:copper_nugget` |
+| 구리 광석 | 0.5 | `minecraft:copper_ore` |
+| 구리 곡괭이 | 1/18 (약 0.055555555) | `minecraft:copper_pickaxe` |
+| 구리 삽 | 1/18 (약 0.055555555) | `minecraft:copper_shovel` |
+| 구리 창 | 1/18 (약 0.055555555) | `minecraft:copper_spear` |
+| 구리 검 | 1/18 (약 0.055555555) | `minecraft:copper_sword` |
 | 수레국화 | 0 | `minecraft:cornflower` |
-| crimson_door | 0.444444 | `minecraft:crimson_door` |
-| 청록색 색유리 | 0.1 | `minecraft:cyan_stained_glass` |
-| 청록색 색유리판 | 0.1 | `minecraft:cyan_stained_glass_pane` |
+| 진홍빛 문 | 29/150 (약 0.193333333) | `minecraft:crimson_door` |
+| 진홍빛 판자 | 0.01 | `minecraft:crimson_planks` |
+| 청록색 색유리 | 0.03 | `minecraft:cyan_stained_glass` |
+| 청록색 색유리판 | 0.03 | `minecraft:cyan_stained_glass_pane` |
 | 민들레 | 0 | `minecraft:dandelion` |
-| 짙은 참나무 문 | 0.444444 | `minecraft:dark_oak_door` |
+| 짙은 참나무 문 | 29/150 (약 0.193333333) | `minecraft:dark_oak_door` |
+| 짙은 참나무 판자 | 0.01 | `minecraft:dark_oak_planks` |
+| 큰 토기 | 0.07 | `minecraft:decorated_pot` |
+| 심층암 구리 광석 | 0.5 | `minecraft:deepslate_copper_ore` |
+| 심층암 다이아몬드 광석 | 40 | `minecraft:deepslate_diamond_ore` |
+| 심층암 에메랄드 광석 | 20 | `minecraft:deepslate_emerald_ore` |
+| 심층암 금 광석 | 9 | `minecraft:deepslate_gold_ore` |
+| 심층암 철 광석 | 1.2 | `minecraft:deepslate_iron_ore` |
+| 심층암 청금석 광석 | 0.75 | `minecraft:deepslate_lapis_ore` |
 | 다이아몬드 | 40 | `minecraft:diamond` |
+| 다이아몬드 함유 킴벌라이트 | 40 | `minecraft:diamond_ore` |
 | 에메랄드 | 20 | `minecraft:emerald` |
-| 깃털 | 0.15 | `minecraft:feather` |
-| 유리 | 0.1 | `minecraft:glass` |
-| 유리병 | 0.1 | `minecraft:glass_bottle` |
-| 유리판 | 0.1 | `minecraft:glass_pane` |
-| gold_block | 81 | `minecraft:gold_block` |
+| 에메랄드 광석 | 20 | `minecraft:emerald_ore` |
+| 엔더의 눈 | 1.51 | `minecraft:ender_eye` |
+| 깃털 | 0.03 | `minecraft:feather` |
+| 화염구 | 0.2 | `minecraft:fire_charge` |
+| 낚싯대 (기본 청동 바늘) | 419/4500 (약 0.093111111) | `minecraft:fishing_rod` |
+| 가스트 눈물 | 4 | `minecraft:ghast_tear` |
+| 유리 | 0.01 | `minecraft:glass` |
+| 유리병 | 31/1500 (약 0.020666666) | `minecraft:glass_bottle` |
+| 유리판 | 0.03 | `minecraft:glass_pane` |
+| 발광석 가루 | 0.1 | `minecraft:glowstone_dust` |
+| 금 블록 | 81 | `minecraft:gold_block` |
 | 금 주괴 | 9 | `minecraft:gold_ingot` |
 | 금 조각 | 1 | `minecraft:gold_nugget` |
+| 금 광석 | 9 | `minecraft:gold_ore` |
+| 금 도끼 | 9 | `minecraft:golden_axe` |
+| 금 부츠 | 9 | `minecraft:golden_boots` |
 | 금 흉갑 | 18 | `minecraft:golden_chestplate` |
 | 금 투구 | 11.25 | `minecraft:golden_helmet` |
-| 회색 색유리 | 0.1 | `minecraft:gray_stained_glass` |
-| 회색 색유리판 | 0.1 | `minecraft:gray_stained_glass_pane` |
-| 초록색 색유리 | 0.1 | `minecraft:green_stained_glass` |
-| 초록색 색유리판 | 0.1 | `minecraft:green_stained_glass_pane` |
-| 철 도끼 | 12 | `minecraft:iron_axe` |
-| 철 흉갑 | 16 | `minecraft:iron_chestplate` |
-| 철 투구 | 10 | `minecraft:iron_helmet` |
-| 철 주괴 | 4 | `minecraft:iron_ingot` |
-| 철 조각 | 0.444444 | `minecraft:iron_nugget` |
-| 철 곡괭이 | 12 | `minecraft:iron_pickaxe` |
-| 철 삽 | 8 | `minecraft:iron_shovel` |
-| 철 창 | 4 | `minecraft:iron_spear` |
-| 정글나무 문 | 0.444444 | `minecraft:jungle_door` |
+| 금 괭이 | 9 | `minecraft:golden_hoe` |
+| 금 말 갑옷 | 9 | `minecraft:golden_horse_armor` |
+| 금 레깅스 | 9 | `minecraft:golden_leggings` |
+| 금 앵무조개 갑옷 | 9 | `minecraft:golden_nautilus_armor` |
+| 금 곡괭이 | 9 | `minecraft:golden_pickaxe` |
+| 금 삽 | 9 | `minecraft:golden_shovel` |
+| 금 창 | 9 | `minecraft:golden_spear` |
+| 금 검 | 9 | `minecraft:golden_sword` |
+| 회색 색유리 | 0.03 | `minecraft:gray_stained_glass` |
+| 회색 색유리판 | 0.03 | `minecraft:gray_stained_glass_pane` |
+| 초록색 색유리 | 0.03 | `minecraft:green_stained_glass` |
+| 초록색 색유리판 | 0.03 | `minecraft:green_stained_glass_pane` |
+| 건초 더미 | 0.09 | `minecraft:hay_block` |
+| 철 도끼 | 3.6 | `minecraft:iron_axe` |
+| 철 부츠 | 2/15 (약 0.133333333) | `minecraft:iron_boots` |
+| 철 흉갑 | 4.8 | `minecraft:iron_chestplate` |
+| 철 투구 | 3 | `minecraft:iron_helmet` |
+| 철 괭이 | 2/15 (약 0.133333333) | `minecraft:iron_hoe` |
+| 철 말 갑옷 | 2/15 (약 0.133333333) | `minecraft:iron_horse_armor` |
+| 철 주괴 | 1.2 | `minecraft:iron_ingot` |
+| 철 레깅스 | 2/15 (약 0.133333333) | `minecraft:iron_leggings` |
+| 철 앵무조개 갑옷 | 2/15 (약 0.133333333) | `minecraft:iron_nautilus_armor` |
+| 철 조각 | 2/15 (약 0.133333333) | `minecraft:iron_nugget` |
+| 철 광석 | 1.2 | `minecraft:iron_ore` |
+| 철 곡괭이 | 3.6 | `minecraft:iron_pickaxe` |
+| 철 삽 | 2.4 | `minecraft:iron_shovel` |
+| 철 창 | 1.2 | `minecraft:iron_spear` |
+| 철 검 | 2/15 (약 0.133333333) | `minecraft:iron_sword` |
+| 정글나무 문 | 29/150 (약 0.193333333) | `minecraft:jungle_door` |
+| 정글나무 판자 | 0.01 | `minecraft:jungle_planks` |
 | 청금석 | 0.75 | `minecraft:lapis_lazuli` |
+| 청금석 광석 | 0.75 | `minecraft:lapis_ore` |
+| 끈 | 0.05 | `minecraft:lead` |
 | 낙엽 | 0 | `minecraft:leaf_litter` |
-| 가죽 | 0.2 | `minecraft:leather` |
-| 하늘색 색유리 | 0.1 | `minecraft:light_blue_stained_glass` |
-| 하늘색 색유리판 | 0.1 | `minecraft:light_blue_stained_glass_pane` |
-| 연회색 색유리 | 0.1 | `minecraft:light_gray_stained_glass` |
-| 연회색 색유리판 | 0.1 | `minecraft:light_gray_stained_glass_pane` |
+| 가죽 | 0.05 | `minecraft:leather` |
+| 하늘색 색유리 | 0.03 | `minecraft:light_blue_stained_glass` |
+| 하늘색 색유리판 | 0.03 | `minecraft:light_blue_stained_glass_pane` |
+| 연회색 색유리 | 0.03 | `minecraft:light_gray_stained_glass` |
+| 연회색 색유리판 | 0.03 | `minecraft:light_gray_stained_glass_pane` |
 | 라일락 | 0 | `minecraft:lilac` |
-| 연두색 색유리 | 0.1 | `minecraft:lime_stained_glass` |
-| 연두색 색유리판 | 0.1 | `minecraft:lime_stained_glass_pane` |
-| 자홍색 색유리 | 0.1 | `minecraft:magenta_stained_glass` |
-| 자홍색 색유리판 | 0.1 | `minecraft:magenta_stained_glass_pane` |
-| 맹그로브 문 | 0.444444 | `minecraft:mangrove_door` |
+| 연두색 색유리 | 0.03 | `minecraft:lime_stained_glass` |
+| 연두색 색유리판 | 0.03 | `minecraft:lime_stained_glass_pane` |
+| 자홍색 색유리 | 0.03 | `minecraft:magenta_stained_glass` |
+| 자홍색 색유리판 | 0.03 | `minecraft:magenta_stained_glass_pane` |
+| 마그마 크림 | 0.2 | `minecraft:magma_cream` |
+| 맹그로브 문 | 29/150 (약 0.193333333) | `minecraft:mangrove_door` |
+| 맹그로브 판자 | 0.01 | `minecraft:mangrove_planks` |
 | 이끼 바닥 | 0 | `minecraft:moss_carpet` |
-| 양고기 | 0.2 | `minecraft:mutton` |
-| 참나무 문 | 0.444444 | `minecraft:oak_door` |
-| 주황색 색유리 | 0.1 | `minecraft:orange_stained_glass` |
-| 주황색 색유리판 | 0.1 | `minecraft:orange_stained_glass_pane` |
+| 양고기 | 0.05 | `minecraft:mutton` |
+| 네더 금 광석 | 9 | `minecraft:nether_gold_ore` |
+| 네더 석영 광석 | 0.5 | `minecraft:nether_quartz_ore` |
+| 네더라이트 도끼 | 0.05 | `minecraft:netherite_axe` |
+| 네더라이트 블록 | 0.05 | `minecraft:netherite_block` |
+| 네더라이트 부츠 | 0.05 | `minecraft:netherite_boots` |
+| 네더라이트 흉갑 | 0.05 | `minecraft:netherite_chestplate` |
+| 네더라이트 투구 | 0.05 | `minecraft:netherite_helmet` |
+| 네더라이트 괭이 | 0.05 | `minecraft:netherite_hoe` |
+| 네더라이트 주괴 | 0.05 | `minecraft:netherite_ingot` |
+| 네더라이트 각반 | 0.05 | `minecraft:netherite_leggings` |
+| 네더라이트 곡괭이 | 0.05 | `minecraft:netherite_pickaxe` |
+| 네더라이트 파편 | 0.05 | `minecraft:netherite_scrap` |
+| 네더라이트 삽 | 0.05 | `minecraft:netherite_shovel` |
+| 네더라이트 창 | 0.05 | `minecraft:netherite_spear` |
+| 네더라이트 검 | 0.05 | `minecraft:netherite_sword` |
+| 참나무 문 | 29/150 (약 0.193333333) | `minecraft:oak_door` |
+| 참나무 판자 | 0.01 | `minecraft:oak_planks` |
+| 주황색 색유리 | 0.03 | `minecraft:orange_stained_glass` |
+| 주황색 색유리판 | 0.03 | `minecraft:orange_stained_glass_pane` |
 | 데이지 | 0 | `minecraft:oxeye_daisy` |
-| 창백한 참나무 문 | 0.444444 | `minecraft:pale_oak_door` |
+| 창백한 참나무 문 | 2/15 (약 0.133333333) | `minecraft:pale_oak_door` |
 | 모란 | 0 | `minecraft:peony` |
 | 분홍 꽃잎 | 0 | `minecraft:pink_petals` |
-| 분홍색 색유리 | 0.1 | `minecraft:pink_stained_glass` |
-| 분홍색 색유리판 | 0.1 | `minecraft:pink_stained_glass_pane` |
-| 포플러 문 | 0.444444 | `minecraft:poplar_door` |
+| 분홍색 색유리 | 0.03 | `minecraft:pink_stained_glass` |
+| 분홍색 색유리판 | 0.03 | `minecraft:pink_stained_glass_pane` |
+| 포플러 문 | 29/150 (약 0.193333333) | `minecraft:poplar_door` |
+| 포플러 판자 | 0.01 | `minecraft:poplar_planks` |
 | 양귀비 | 0 | `minecraft:poppy` |
-| 돼지고기 | 0.2 | `minecraft:porkchop` |
-| 복어 | 0.2 | `minecraft:pufferfish` |
-| 보라색 색유리 | 0.1 | `minecraft:purple_stained_glass` |
-| 보라색 색유리판 | 0.1 | `minecraft:purple_stained_glass_pane` |
+| 돼지고기 | 0.05 | `minecraft:porkchop` |
+| 복어 | 0.05 | `minecraft:pufferfish` |
+| 보라색 색유리 | 0.03 | `minecraft:purple_stained_glass` |
+| 보라색 색유리판 | 0.03 | `minecraft:purple_stained_glass_pane` |
 | 석영 | 0.5 | `minecraft:quartz` |
-| 토끼고기 | 0.2 | `minecraft:rabbit` |
-| 빨간색 색유리 | 0.1 | `minecraft:red_stained_glass` |
-| 빨간색 색유리판 | 0.1 | `minecraft:red_stained_glass_pane` |
+| 토끼고기 | 0.05 | `minecraft:rabbit` |
+| 구리 원석 | 0.5 | `minecraft:raw_copper` |
+| 금 원석 | 9 | `minecraft:raw_gold` |
+| 금 원석 블록 | 81 | `minecraft:raw_gold_block` |
+| 철 원석 | 1.2 | `minecraft:raw_iron` |
+| 빨간색 색유리 | 0.03 | `minecraft:red_stained_glass` |
+| 빨간색 색유리판 | 0.03 | `minecraft:red_stained_glass_pane` |
 | 장미 덤불 | 0 | `minecraft:rose_bush` |
-| 안장 | 0.5 | `minecraft:saddle` |
-| 연어 | 0.2 | `minecraft:salmon` |
-| 영혼 횃불 | 0.2 | `minecraft:soul_torch` |
-| 가문비나무 문 | 0.444444 | `minecraft:spruce_door` |
-| 돌 도끼 | 0.2 | `minecraft:stone_axe` |
-| 돌 괭이 | 0.2 | `minecraft:stone_hoe` |
-| 돌 곡괭이 | 0.2 | `minecraft:stone_pickaxe` |
-| 돌 삽 | 0.2 | `minecraft:stone_shovel` |
-| 돌 창 | 0.2 | `minecraft:stone_spear` |
-| 돌 검 | 0.2 | `minecraft:stone_sword` |
-| 차광 유리 | 0.1 | `minecraft:tinted_glass` |
-| 횃불 | 0.2 | `minecraft:torch` |
-| 열대어 | 0.2 | `minecraft:tropical_fish` |
-| warped_door | 0.444444 | `minecraft:warped_door` |
-| 밀 | 0.15 | `minecraft:wheat` |
-| 흰색 색유리 | 0.1 | `minecraft:white_stained_glass` |
-| 흰색 색유리판 | 0.1 | `minecraft:white_stained_glass_pane` |
+| 안장 | 0.15 | `minecraft:saddle` |
+| 연어 | 0.05 | `minecraft:salmon` |
+| 영혼 횃불 | 0.06 | `minecraft:soul_torch` |
+| 가문비나무 문 | 29/150 (약 0.193333333) | `minecraft:spruce_door` |
+| 가문비나무 판자 | 0.01 | `minecraft:spruce_planks` |
+| 돌 도끼 | 0.03 | `minecraft:stone_axe` |
+| 돌 괭이 | 0.03 | `minecraft:stone_hoe` |
+| 돌 곡괭이 | 0.03 | `minecraft:stone_pickaxe` |
+| 돌 삽 | 0.03 | `minecraft:stone_shovel` |
+| 돌 창 | 0.03 | `minecraft:stone_spear` |
+| 돌 검 | 0.03 | `minecraft:stone_sword` |
+| 설탕 | 0.08 | `minecraft:sugar` |
+| 차광 유리 | 0.03 | `minecraft:tinted_glass` |
+| 횃불 | 0.06 | `minecraft:torch` |
+| 열대어 | 0.05 | `minecraft:tropical_fish` |
+| 뒤틀린 문 | 29/150 (약 0.193333333) | `minecraft:warped_door` |
+| 뒤틀린 판자 | 0.01 | `minecraft:warped_planks` |
+| 밀 | 0.025 | `minecraft:wheat` |
+| 흰색 색유리 | 0.03 | `minecraft:white_stained_glass` |
+| 흰색 색유리판 | 0.03 | `minecraft:white_stained_glass_pane` |
 | 들꽃 | 0 | `minecraft:wildflowers` |
-| 노란색 색유리 | 0.1 | `minecraft:yellow_stained_glass` |
-| 노란색 색유리판 | 0.1 | `minecraft:yellow_stained_glass_pane` |
-| 아카시아나무 기록 보관대 | 0.222222 | `primitive_survival:acacia_record_shelf` |
-| 잿가루 | 0.1 | `primitive_survival:ash` |
-| 오록스 뿔 | 2 | `primitive_survival:aurochs_horn` |
-| 대나무 기록 보관대 | 0.222222 | `primitive_survival:bamboo_record_shelf` |
-| 현무암 돌멩이 | 0.005 | `primitive_survival:basalt_pebble` |
-| 자작나무 기록 보관대 | 0.222222 | `primitive_survival:birch_record_shelf` |
-| 뼈 낚시바늘 | 0.1 | `primitive_survival:bone_fishing_hook` |
-| 중간 나뭇가지 | 0.005 | `primitive_survival:branch` |
-| 황동 흉갑 | 6 | `primitive_survival:brass_chestplate` |
-| 황동 각반 | 3 | `primitive_survival:brass_greaves` |
-| 황동 투구 | 3.75 | `primitive_survival:brass_helmet` |
-| 황동 주괴 | 3 | `primitive_survival:brass_ingot` |
-| 황동 조각 | 0.333333 | `primitive_survival:brass_nugget` |
-| 황동 판 | 0.75 | `primitive_survival:brass_plate` |
-| 청동 도끼 | 12 | `primitive_survival:bronze_axe` |
-| 청동 도끼 머리 | 12 | `primitive_survival:bronze_axe_head` |
-| 청동 흉갑 | 8 | `primitive_survival:bronze_chestplate` |
-| 청동 낚시바늘 | 0.444444 | `primitive_survival:bronze_fishing_hook` |
-| 청동 각반 | 4 | `primitive_survival:bronze_greaves` |
-| 청동 투구 | 5 | `primitive_survival:bronze_helmet` |
-| 청동 주괴 | 4 | `primitive_survival:bronze_ingot` |
-| 투창 (청동 창) | 4 | `primitive_survival:bronze_javelin` |
-| 청동 단검 | 8 | `primitive_survival:bronze_knife` |
-| 청동 랜턴 | 2.666667 | `primitive_survival:bronze_lantern` |
-| 청동 장검 | 10 | `primitive_survival:bronze_longsword` |
-| 청동 조각 | 0.444444 | `primitive_survival:bronze_nugget` |
-| 청동 판 | 1 | `primitive_survival:bronze_plate` |
-| 청동 삽 | 8 | `primitive_survival:bronze_shovel` |
-| 청동 삽 머리 | 8 | `primitive_survival:bronze_shovel_head` |
-| 청동 창 | 4 | `primitive_survival:bronze_spear` |
-| 청동 창촉 | 4 | `primitive_survival:bronze_spear_head` |
-| 벚나무 기록 보관대 | 0.222222 | `primitive_survival:cherry_record_shelf` |
-| 처트 돌멩이 | 0.005 | `primitive_survival:chert_pebble` |
-| 코카나무 원목 | 0.1 | `primitive_survival:coca_log` |
-| 코카나무 판자 | 0.1 | `primitive_survival:coca_planks` |
-| 코카나무 기록 보관대 | 0.222222 | `primitive_survival:coca_record_shelf` |
-| 구운 야생 고기 | 0.25 | `primitive_survival:cooked_game_meat` |
-| 구운 해산물 고기 | 0.25 | `primitive_survival:cooked_seafood_meat` |
-| 구리 판 | 0.5 | `primitive_survival:copper_plate` |
-| 술 증류기 | 3 | `primitive_survival:copper_still` |
+| 나무 창 | 0.002 | `minecraft:wooden_spear` |
+| 노란색 색유리 | 0.03 | `minecraft:yellow_stained_glass` |
+| 노란색 색유리판 | 0.03 | `minecraft:yellow_stained_glass_pane` |
+| 아카시아나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:acacia_record_shelf` |
+| 잿가루 | 0.03 | `primitive_survival:ash` |
+| 아틀라틀 | 0.002 | `primitive_survival:atlatl` |
+| 오록스 뿔 | 0.6 | `primitive_survival:aurochs_horn` |
+| 대나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:bamboo_record_shelf` |
+| 현무암 돌멩이 | 0.002 | `primitive_survival:basalt_pebble` |
+| 밀랍 조각 | 0.01 | `primitive_survival:beeswax_piece` |
+| 풀무 | 0.3 | `primitive_survival:bellows` |
+| 자작나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:birch_record_shelf` |
+| 볼라 | 0.036 | `primitive_survival:bola` |
+| 뼈 낚시바늘 | 0.03 | `primitive_survival:bone_fishing_hook` |
+| 보우드릴 | 0.064 | `primitive_survival:bow_drill` |
+| 중간 나뭇가지 | 0.002 | `primitive_survival:branch` |
+| 황동 흉갑 | 1.4 | `primitive_survival:brass_chestplate` |
+| 황동 각반 | 0.7 | `primitive_survival:brass_greaves` |
+| 황동 투구 | 0.875 | `primitive_survival:brass_helmet` |
+| 황동 주괴 | 0.7 | `primitive_survival:brass_ingot` |
+| 황동 조각 | 7/90 (약 0.077777777) | `primitive_survival:brass_nugget` |
+| 황동 판 | 0.175 | `primitive_survival:brass_plate` |
+| 빵 반죽 | 0.025 | `primitive_survival:bread_dough` |
+| 청동 도끼 | 1.65 | `primitive_survival:bronze_axe` |
+| 청동 도끼 머리 | 1.65 | `primitive_survival:bronze_axe_head` |
+| 청동 흉갑 | 1.1 | `primitive_survival:bronze_chestplate` |
+| 청동 낚시바늘 | 11/180 (약 0.061111111) | `primitive_survival:bronze_fishing_hook` |
+| 청동 각반 | 0.55 | `primitive_survival:bronze_greaves` |
+| 청동 투구 | 0.6875 | `primitive_survival:bronze_helmet` |
+| 청동 주괴 | 0.55 | `primitive_survival:bronze_ingot` |
+| 투창 (청동 창) | 0.55 | `primitive_survival:bronze_javelin` |
+| 청동 단검 | 1.1 | `primitive_survival:bronze_knife` |
+| 청동 랜턴 | 313/750 (약 0.417333333) | `primitive_survival:bronze_lantern` |
+| 청동 장검 | 1.65 | `primitive_survival:bronze_longsword` |
+| 청동 조각 | 11/180 (약 0.061111111) | `primitive_survival:bronze_nugget` |
+| 청동 판 | 0.1375 | `primitive_survival:bronze_plate` |
+| 청동 삽 | 1.1 | `primitive_survival:bronze_shovel` |
+| 청동 삽 머리 | 1.1 | `primitive_survival:bronze_shovel_head` |
+| 청동 창 | 0.55 | `primitive_survival:bronze_spear` |
+| 청동 창촉 | 0.55 | `primitive_survival:bronze_spear_head` |
+| 모닥불 | 0.016 | `primitive_survival:campfire` |
+| 주석석 | 1/18 (약 0.055555555) | `primitive_survival:cassiterite` |
+| 벚나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:cherry_record_shelf` |
+| 처트 박편 | 0.001 | `primitive_survival:chert_flake` |
+| 처트 돌멩이 | 0.002 | `primitive_survival:chert_pebble` |
+| 시가 | 0.06 | `primitive_survival:cigar` |
+| 굽지 않은 점토그릇 | 0.03 | `primitive_survival:clay_bowl` |
+| 점토 파이프 | 0.04 | `primitive_survival:clay_pipe` |
+| 굽지 않은 토기 | 0.05 | `primitive_survival:clay_pot` |
+| 점토판 | 0.04 | `primitive_survival:clay_tablet` |
+| 코카나무 원목 | 0.04 | `primitive_survival:coca_log` |
+| 코카나무 판자 | 0.01 | `primitive_survival:coca_planks` |
+| 코카나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:coca_record_shelf` |
+| 동전 주조틀 | 0.04 | `primitive_survival:coin_mold` |
+| 구운 갈색 버섯 | 0.01 | `primitive_survival:cooked_brown_mushroom` |
+| 구운 달걀 | 0.01 | `primitive_survival:cooked_egg` |
+| 구운 야생 고기 | 0.05 | `primitive_survival:cooked_game_meat` |
+| 구운 복어 | 0.05 | `primitive_survival:cooked_pufferfish` |
+| 구운 빨간 버섯 | 0.01 | `primitive_survival:cooked_red_mushroom` |
+| 구운 해삼 | 0.01 | `primitive_survival:cooked_sea_pickle` |
+| 구운 해산물 고기 | 0.05 | `primitive_survival:cooked_seafood_meat` |
+| 구운 열대어 | 0.05 | `primitive_survival:cooked_tropical_fish` |
+| 구운 사슴고기 | 0.05 | `primitive_survival:cooked_venison` |
+| 구리 판 | 0.125 | `primitive_survival:copper_plate` |
+| 술 증류기 | 0.75 | `primitive_survival:copper_still` |
 | 위조금화 | 1 | `primitive_survival:counterfeit_gold_coin` |
-| 진홍빛 기록 보관대 | 0.222222 | `primitive_survival:crimson_record_shelf` |
-| 짙은 참나무 기록 보관대 | 0.222222 | `primitive_survival:dark_oak_record_shelf` |
+| 진홍빛 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:crimson_record_shelf` |
+| 통나무 급수통 | 0.04 | `primitive_survival:crimson_stem_trough` |
+| 짙은 참나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:dark_oak_record_shelf` |
+| 말린 해초 | 0.01 | `primitive_survival:dried_seagrass` |
+| 말린 담뱃잎 | 0.01 | `primitive_survival:dried_tobacco_leaf` |
 | 불씨 | 0 | `primitive_survival:ember` |
-| 에머밀 맥주 | 2 | `primitive_survival:emmer_beer` |
-| 점토그릇 | 0.2 | `primitive_survival:fired_bowl` |
-| 구운 토기 | 0.2 | `primitive_survival:fired_pot` |
-| 부표 | 0.15 | `primitive_survival:fishing_float` |
-| 야생 고기 | 0.2 | `primitive_survival:game_meat` |
+| 에머밀 맥주 | 0.2 | `primitive_survival:emmer_beer` |
+| 에머밀 가루 | 0.025 | `primitive_survival:emmer_flour` |
+| 에머밀 | 0.025 | `primitive_survival:emmer_grain` |
+| 에머밀 맥아 | 0.025 | `primitive_survival:emmer_malt` |
+| 에머밀 맥즙 | 0.025 | `primitive_survival:emmer_wort` |
+| 식물 섬유 침대 | 0.11 | `primitive_survival:fiber_bed` |
+| 물을 담은 토기 | 0.05 | `primitive_survival:filled_pot` |
+| 고운 사암 | 0.15 | `primitive_survival:fine_sandstone` |
+| 화염병 | 91/1500 (약 0.060666666) | `primitive_survival:fire_bottle` |
+| 투창 (끝을 태운 나무 창) | 0.184 | `primitive_survival:fire_hardened_javelin` |
+| 끝을 태운 나무 창 | 0.002 | `primitive_survival:fire_hardened_spear` |
+| 점토그릇 | 0.03 | `primitive_survival:fired_bowl` |
+| 구운 토기 | 0.05 | `primitive_survival:fired_pot` |
+| 부표 | 0.023 | `primitive_survival:fishing_float` |
+| 방연석 | 1/18 (약 0.055555555) | `primitive_survival:galena` |
+| 야생 고기 | 0.05 | `primitive_survival:game_meat` |
+| 유리 원료 | 31/1500 (약 0.020666666) | `primitive_survival:glass_batch` |
 | 금 도끼 | 27 | `primitive_survival:gold_axe` |
 | 금 팔찌 | 8 | `primitive_survival:gold_bracelet` |
 | 금화 | 1 | `primitive_survival:gold_coin` |
@@ -293,36 +389,44 @@
 | 금 장검 | 27 | `primitive_survival:gold_longsword` |
 | 금 판 | 2.25 | `primitive_survival:gold_plate` |
 | 금 창 | 9 | `primitive_survival:gold_spear` |
-| 화강암 돌멩이 | 0.005 | `primitive_survival:granite_pebble` |
-| 암염 가루 | 0.25 | `primitive_survival:halite` |
-| 각궁 | 4.5 | `primitive_survival:horn_bow` |
-| 혼펠스 돌멩이 | 0.005 | `primitive_survival:hornfels_pebble` |
-| 철 도끼 머리 | 12 | `primitive_survival:iron_axe_head` |
-| 괴련철 | 4 | `primitive_survival:iron_bloom` |
-| 철 낚시바늘 | 0.444444 | `primitive_survival:iron_fishing_hook` |
-| 철 각반 | 8 | `primitive_survival:iron_greaves` |
-| 철망치 | 8 | `primitive_survival:iron_hammer` |
-| 철 망치 머리 | 8 | `primitive_survival:iron_hammer_head` |
-| 투창 (철 창) | 4 | `primitive_survival:iron_javelin` |
-| 철단검 | 8 | `primitive_survival:iron_knife` |
-| 철 단검날 | 4 | `primitive_survival:iron_knife_blade` |
-| 철 장검 | 16 | `primitive_survival:iron_longsword` |
-| 철 곡괭이 머리 | 12 | `primitive_survival:iron_pickaxe_head` |
-| 철조각 | 0.444444 | `primitive_survival:iron_piece` |
-| 철 판 | 2 | `primitive_survival:iron_plate` |
-| 사철 | 0.444444 | `primitive_survival:iron_sand` |
-| 철 삽 머리 | 8 | `primitive_survival:iron_shovel_head` |
-| 철 창촉 | 4 | `primitive_survival:iron_spear_head` |
-| 정글나무 기록 보관대 | 0.222222 | `primitive_survival:jungle_record_shelf` |
-| 납 주괴 | 2 | `primitive_survival:lead_ingot` |
-| 납 조각 | 0.222222 | `primitive_survival:lead_nugget` |
-| 납 판 | 0.5 | `primitive_survival:lead_plate` |
-| 석회암 돌멩이 | 0.005 | `primitive_survival:limestone_pebble` |
-| 활 (주목 나뭇가지로 제작) | 1.2 | `primitive_survival:longbow` |
-| 맹그로브나무 기록 보관대 | 0.222222 | `primitive_survival:mangrove_record_shelf` |
-| 벌꿀주 | 2 | `primitive_survival:mead` |
-| 수은 병 | 2 | `primitive_survival:mercury_bottle` |
-| 금속 못 | 0.111111 | `primitive_survival:metal_nail` |
+| 화강암 돌멩이 | 0.002 | `primitive_survival:granite_pebble` |
+| 그리즐리 모자 | 0.07 | `primitive_survival:grizzly_hat` |
+| 암염 가루 | 0.075 | `primitive_survival:halite` |
+| 적철석 | 2/15 (약 0.133333333) | `primitive_survival:hematite` |
+| 적철석 가루 | 2/15 (약 0.133333333) | `primitive_survival:hematite_powder` |
+| 꿀이 든 벌집 조각 | 0.02 | `primitive_survival:honeycomb_piece` |
+| 각궁 | 1.29 | `primitive_survival:horn_bow` |
+| 혼펠스 박편 | 0.001 | `primitive_survival:hornfels_flake` |
+| 혼펠스 돌멩이 | 0.002 | `primitive_survival:hornfels_pebble` |
+| 철 도끼 머리 | 3.6 | `primitive_survival:iron_axe_head` |
+| 괴련철 | 1.2 | `primitive_survival:iron_bloom` |
+| 철 낚시바늘 | 2/15 (약 0.133333333) | `primitive_survival:iron_fishing_hook` |
+| 철 각반 | 2.4 | `primitive_survival:iron_greaves` |
+| 철망치 | 2.4 | `primitive_survival:iron_hammer` |
+| 철 망치 머리 | 2.4 | `primitive_survival:iron_hammer_head` |
+| 투창 (철 창) | 1.2 | `primitive_survival:iron_javelin` |
+| 철단검 | 1.2 | `primitive_survival:iron_knife` |
+| 철 단검날 | 1.2 | `primitive_survival:iron_knife_blade` |
+| 철 장검 | 3.6 | `primitive_survival:iron_longsword` |
+| 철 곡괭이 머리 | 3.6 | `primitive_survival:iron_pickaxe_head` |
+| 철조각 | 2/15 (약 0.133333333) | `primitive_survival:iron_piece` |
+| 철 판 | 0.6 | `primitive_survival:iron_plate` |
+| 사철 | 2/15 (약 0.133333333) | `primitive_survival:iron_sand` |
+| 철 삽 머리 | 2.4 | `primitive_survival:iron_shovel_head` |
+| 철 창촉 | 1.2 | `primitive_survival:iron_spear_head` |
+| 정글나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:jungle_record_shelf` |
+| 큰 화덕 | 0.08 | `primitive_survival:large_hearth` |
+| 납 주괴 | 0.5 | `primitive_survival:lead_ingot` |
+| 납 조각 | 1/18 (약 0.055555555) | `primitive_survival:lead_nugget` |
+| 납 판 | 0.125 | `primitive_survival:lead_plate` |
+| 석회암 돌멩이 | 0.002 | `primitive_survival:limestone_pebble` |
+| 석회 가루 | 0.002 | `primitive_survival:limestone_powder` |
+| 활 (주목 나뭇가지) | 0.032 | `primitive_survival:longbow` |
+| 맹그로브나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:mangrove_record_shelf` |
+| 벌꿀주 | 0.13 | `primitive_survival:mead` |
+| 수은 병 | 23/750 (약 0.030666666) | `primitive_survival:mercury_bottle` |
+| 금속 증류기 | 0.11 | `primitive_survival:metal_distiller` |
+| 금속 못 | 1/30 (약 0.033333333) | `primitive_survival:metal_nail` |
 | 운철 | 1600 | `primitive_survival:meteoric_iron` |
 | 운철 흉갑 | 800 | `primitive_survival:meteoric_iron_chestplate` |
 | 운철 덩어리 | 100 | `primitive_survival:meteoric_iron_chunk` |
@@ -332,63 +436,121 @@
 | 운철 단검 날 | 100 | `primitive_survival:meteoric_iron_knife_blade` |
 | 운철 장검 | 200 | `primitive_survival:meteoric_iron_longsword` |
 | 운철 장검 날 | 200 | `primitive_survival:meteoric_iron_longsword_blade` |
-| 주정 | 3 | `primitive_survival:neutral_spirit` |
-| 참나무 기록 보관대 | 0.222222 | `primitive_survival:oak_record_shelf` |
-| 흑요석 도끼 | 0.3 | `primitive_survival:obsidian_axe` |
-| 흑요석 박편 | 0.075 | `primitive_survival:obsidian_flake` |
-| 투창 (흑요석 창) | 0.3 | `primitive_survival:obsidian_javelin` |
-| 흑요석 단검 | 0.3 | `primitive_survival:obsidian_knife` |
-| 흑요석 돌멩이 | 0.005 | `primitive_survival:obsidian_pebble` |
-| 흑요석 창 | 0.3 | `primitive_survival:obsidian_spear` |
-| 창백한 참나무 기록 보관대 | 0.222222 | `primitive_survival:pale_oak_record_shelf` |
-| 소나무 원목 | 0.1 | `primitive_survival:pine_log` |
-| 소나무 판자 | 0.1 | `primitive_survival:pine_planks` |
-| 소나무 기록 보관대 | 0.222222 | `primitive_survival:pine_record_shelf` |
+| 네더 화염병 | 60061/1500 (약 40.040666666) | `primitive_survival:nether_flask` |
+| 네더라이트 도끼 머리 | 0.05 | `primitive_survival:netherite_axe_head` |
+| 구형 네더라이트 바늘 | 0.05 | `primitive_survival:netherite_fishing_hook` |
+| 네더라이트 망치 | 0.05 | `primitive_survival:netherite_hammer` |
+| 네더라이트 망치 머리 | 0.05 | `primitive_survival:netherite_hammer_head` |
+| 투창 (네더라이트 창) | 0.05 | `primitive_survival:netherite_javelin` |
+| 네더라이트 단검 | 0.05 | `primitive_survival:netherite_knife` |
+| 네더라이트 단검날 | 0.05 | `primitive_survival:netherite_knife_blade` |
+| 네더라이트 장검 | 0.05 | `primitive_survival:netherite_longsword` |
+| 네더라이트 조각 | 0.05 | `primitive_survival:netherite_nugget` |
+| 네더라이트 곡괭이 머리 | 0.05 | `primitive_survival:netherite_pickaxe_head` |
+| 네더라이트 판 | 0.05 | `primitive_survival:netherite_plate` |
+| 네더라이트 삽 머리 | 0.05 | `primitive_survival:netherite_shovel_head` |
+| 네더라이트 창촉 | 0.05 | `primitive_survival:netherite_spear_head` |
+| 주정 | 23/750 (약 0.030666666) | `primitive_survival:neutral_spirit` |
+| 참나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:oak_record_shelf` |
+| 흑요석 도끼 | 0.03 | `primitive_survival:obsidian_axe` |
+| 흑요석 박편 | 0.001 | `primitive_survival:obsidian_flake` |
+| 투창 (흑요석 창) | 0.03 | `primitive_survival:obsidian_javelin` |
+| 흑요석 단검 | 0.03 | `primitive_survival:obsidian_knife` |
+| 흑요석 돌멩이 | 0.002 | `primitive_survival:obsidian_pebble` |
+| 흑요석 창 | 0.03 | `primitive_survival:obsidian_spear` |
+| 물감 | 0.011 | `primitive_survival:paint` |
+| 물감판 | 0.08 | `primitive_survival:paint_box` |
+| 붓 | 0.072 | `primitive_survival:paintbrush` |
+| 창백한 참나무 기록 보관대 | 1/15 (약 0.066666666) | `primitive_survival:pale_oak_record_shelf` |
+| 판다 모자 | 0.07 | `primitive_survival:panda_hat` |
+| 소나무 원목 | 0.04 | `primitive_survival:pine_log` |
+| 소나무 판자 | 0.01 | `primitive_survival:pine_planks` |
+| 소나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:pine_record_shelf` |
 | 사금 | 1 | `primitive_survival:placer_gold` |
-| 독화살 | 0.7 | `primitive_survival:poison_arrow` |
-| 포플러나무 기록 보관대 | 0.222222 | `primitive_survival:poplar_record_shelf` |
-| 판자 방패 | 0.222222 | `primitive_survival:primitive_shield` |
-| 규암 돌멩이 | 0.005 | `primitive_survival:quartzite_pebble` |
-| 붉은 사암 돌멩이 | 0.005 | `primitive_survival:red_sandstone_pebble` |
-| 송진 | 0.2 | `primitive_survival:resin` |
-| 담금주 (약재 가격 별도) | 3 | `primitive_survival:restorative_liquor` |
-| 밧줄 | 0.1 | `primitive_survival:rope` |
+| 식물 섬유 | 0.01 | `primitive_survival:plant_fiber` |
+| 독화살 | 0.01625 | `primitive_survival:poison_arrow` |
+| 독이 담긴 점토 그릇 | 0.08 | `primitive_survival:poison_bowl` |
+| 북극곰 모자 | 0.07 | `primitive_survival:polar_bear_hat` |
+| 포플러나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:poplar_record_shelf` |
+| 판자 방패 | 29/300 (약 0.096666666) | `primitive_survival:primitive_shield` |
+| 규암 박편 | 0.001 | `primitive_survival:quartzite_flake` |
+| 규암 돌멩이 | 0.002 | `primitive_survival:quartzite_pebble` |
+| 붉은여우 모피 모자 | 0.07 | `primitive_survival:red_fox_hat` |
+| 붉은 사암 돌멩이 | 0.002 | `primitive_survival:red_sandstone_pebble` |
+| 정제 밀랍 조각 | 0.01 | `primitive_survival:refined_beeswax_piece` |
+| 송진 | 0.06 | `primitive_survival:resin` |
+| 담금주 (약재 별도) | 23/750 (약 0.030666666) | `primitive_survival:restorative_liquor` |
+| 구운 고추 | 0.01 | `primitive_survival:roasted_chili` |
+| 구운 코코아 콩 | 0.01 | `primitive_survival:roasted_cocoa_beans` |
+| 구운 에머밀 | 0.025 | `primitive_survival:roasted_emmer` |
+| 구운 호박 | 1/900 (약 0.001111111) | `primitive_survival:roasted_pumpkin` |
+| 구운 해바라기 씨 | 0.03 | `primitive_survival:roasted_sunflower_seeds` |
+| 밧줄 | 0.03 | `primitive_survival:rope` |
 | 석류석 원석 | 8 | `primitive_survival:rough_garnet` |
 | 오팔 원석 | 12 | `primitive_survival:rough_opal` |
 | 루비 원석 | 12 | `primitive_survival:rough_ruby` |
 | 사파이어 원석 | 12 | `primitive_survival:rough_sapphire` |
-| 사암 돌멩이 | 0.005 | `primitive_survival:sandstone_pebble` |
-| 해산물 고기 | 0.2 | `primitive_survival:seafood_meat` |
-| 셰일 돌멩이 | 0.005 | `primitive_survival:shale_pebble` |
-| 작은 나뭇가지 | 0.005 | `primitive_survival:small_branch` |
-| 가문비나무 기록 보관대 | 0.222222 | `primitive_survival:spruce_record_shelf` |
-| 담금주 (약재 가격 별도) | 3 | `primitive_survival:stimulant_liquor` |
-| 화살 | 0.65 | `primitive_survival:stone_arrow` |
-| 돌도끼 | 0.2 | `primitive_survival:stone_axe` |
-| 돌 망치 | 0.2 | `primitive_survival:stone_hammer` |
-| 투창 (돌 창) | 0.2 | `primitive_survival:stone_javelin` |
-| 돌단검 | 0.2 | `primitive_survival:stone_knife` |
-| 돌멩이 | 0.005 | `primitive_survival:stone_pebble` |
-| 돌 창 | 0.2 | `primitive_survival:stone_spear` |
-| 해바라기 씨 | 0.1 | `primitive_survival:sunflower_seeds` |
-| 차나무 원목 | 0.1 | `primitive_survival:tea_log` |
-| 차나무 판자 | 0.1 | `primitive_survival:tea_planks` |
-| 차나무 기록 보관대 | 0.222222 | `primitive_survival:tea_record_shelf` |
-| 큰 나뭇가지 | 0.005 | `primitive_survival:thick_branch` |
-| 주석 주괴 | 2 | `primitive_survival:tin_ingot` |
-| 주석 조각 | 0.222222 | `primitive_survival:tin_nugget` |
-| 주석 판 | 0.5 | `primitive_survival:tin_plate` |
-| 원시 횃불 | 0.2 | `primitive_survival:torch` |
-| 궁극의 물약 (약재 가격 별도) | 3 | `primitive_survival:ultimate_potion` |
-| 뒤틀린 기록 보관대 | 0.222222 | `primitive_survival:warped_record_shelf` |
-| 숫돌 | 1 | `primitive_survival:whetstone` |
-| 버드나무 원목 | 0.1 | `primitive_survival:willow_log` |
-| 버드나무 판자 | 0.1 | `primitive_survival:willow_planks` |
-| 버드나무 기록 보관대 | 0.222222 | `primitive_survival:willow_record_shelf` |
-| 주목나뭇가지 | 1 | `primitive_survival:yew_branch` |
-| 주목나무 원목 | 0.1 | `primitive_survival:yew_log` |
-| 주목나무 판자 | 0.1 | `primitive_survival:yew_planks` |
-| 주목나무 기록 보관대 | 0.222222 | `primitive_survival:yew_record_shelf` |
-| 아연 주괴 | 2 | `primitive_survival:zinc_ingot` |
-| 아연 조각 | 0.222222 | `primitive_survival:zinc_nugget` |
-| 아연 판 | 0.5 | `primitive_survival:zinc_plate` |
+| 사철 분리기 | 0.03 | `primitive_survival:sand_separator` |
+| 사암 돌멩이 | 0.002 | `primitive_survival:sandstone_pebble` |
+| 냄새 차단제 | 0.0055 | `primitive_survival:scent_masking` |
+| 해산물 고기 | 0.05 | `primitive_survival:seafood_meat` |
+| 셰일 돌멩이 | 0.002 | `primitive_survival:shale_pebble` |
+| 은여우 모피 모자 | 0.07 | `primitive_survival:silver_fox_hat` |
+| 작은 나뭇가지 | 0.002 | `primitive_survival:small_branch` |
+| 작은 화덕 | 0.08 | `primitive_survival:small_hearth` |
+| 북극여우 모피 모자 | 0.07 | `primitive_survival:snow_fox_hat` |
+| 섬아연석 | 1/18 (약 0.055555555) | `primitive_survival:sphalerite` |
+| 발아 에머밀 | 0.025 | `primitive_survival:sprouted_emmer` |
+| 가문비나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:spruce_record_shelf` |
+| 스튜 | 0.01 | `primitive_survival:stew` |
+| 담금주 (약재 별도) | 23/750 (약 0.030666666) | `primitive_survival:stimulant_liquor` |
+| 화살 | 0.093 | `primitive_survival:stone_arrow` |
+| 돌도끼 | 0.03 | `primitive_survival:stone_axe` |
+| 돌 망치 | 0.03 | `primitive_survival:stone_hammer` |
+| 투창 (돌 창) | 0.03 | `primitive_survival:stone_javelin` |
+| 돌단검 | 0.03 | `primitive_survival:stone_knife` |
+| 등잔 | 0.032 | `primitive_survival:stone_lamp` |
+| 돌멩이 | 0.002 | `primitive_survival:stone_pebble` |
+| 돌 창 | 0.03 | `primitive_survival:stone_spear` |
+| 껍질 벗긴 코카나무 원목 | 0.04 | `primitive_survival:stripped_coca_log` |
+| 껍질 벗긴 소나무 원목 | 0.04 | `primitive_survival:stripped_pine_log` |
+| 껍질 벗긴 차나무 원목 | 0.04 | `primitive_survival:stripped_tea_log` |
+| 껍질 벗긴 주목나무 원목 | 0.04 | `primitive_survival:stripped_yew_log` |
+| 사탕수수즙이 담긴 점토 그릇 | 0.11 | `primitive_survival:sugar_cane_juice_bowl` |
+| 유황 | 0.0025 | `primitive_survival:sulfur` |
+| 해바라기 씨 | 0.03 | `primitive_survival:sunflower_seeds` |
+| 차나무 원목 | 0.04 | `primitive_survival:tea_log` |
+| 차나무 판자 | 0.01 | `primitive_survival:tea_planks` |
+| 차나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:tea_record_shelf` |
+| 큰 나뭇가지 | 0.002 | `primitive_survival:thick_branch` |
+| 호랑이 모자 | 0.07 | `primitive_survival:tiger_hat` |
+| 주석 주괴 | 0.5 | `primitive_survival:tin_ingot` |
+| 주석 조각 | 1/18 (약 0.055555555) | `primitive_survival:tin_nugget` |
+| 주석 판 | 0.125 | `primitive_survival:tin_plate` |
+| 담뱃잎 가루 | 0.01 | `primitive_survival:tobacco_powder` |
+| 원시 횃불 | 0.042 | `primitive_survival:torch` |
+| 궁극의 물약 (약재 별도) | 23/750 (약 0.030666666) | `primitive_survival:ultimate_potion` |
+| 굽지 않은 점토 파이프 | 0.04 | `primitive_survival:unfired_clay_pipe` |
+| 굽지 않은 동전 주조틀 | 0.04 | `primitive_survival:unfired_coin_mold` |
+| 굽지 않은 큰 토기 | 0.07 | `primitive_survival:unfired_large_pot` |
+| 굽지 않은 물감판 | 0.08 | `primitive_survival:unfired_paint_palette` |
+| 굽지 않은 사철 분리기 | 0.03 | `primitive_survival:unfired_sand_separator` |
+| 불 붙이지 않은 횃불 | 0.042 | `primitive_survival:unlit_torch` |
+| 사슴고기 | 0.05 | `primitive_survival:venison` |
+| 구리 녹청 | 0.25 | `primitive_survival:verdigris` |
+| 뒤틀린 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:warped_record_shelf` |
+| 통나무 급수통 | 0.04 | `primitive_survival:warped_stem_trough` |
+| 물이 담긴 점토그릇 | 0.03 | `primitive_survival:water_clay_bowl` |
+| 숫돌 | 0.15 | `primitive_survival:whetstone` |
+| 백호 모자 | 0.07 | `primitive_survival:white_tiger_hat` |
+| 버드나무 원목 | 0.04 | `primitive_survival:willow_log` |
+| 버드나무 판자 | 0.01 | `primitive_survival:willow_planks` |
+| 버드나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:willow_record_shelf` |
+| 투창 (나무 창) | 0.184 | `primitive_survival:wooden_javelin` |
+| 주목나뭇가지 | 0.002 | `primitive_survival:yew_branch` |
+| 주목나무 원목 | 0.04 | `primitive_survival:yew_log` |
+| 주목나무 판자 | 0.01 | `primitive_survival:yew_planks` |
+| 주목나무 기록 보관대 | 19/150 (약 0.126666666) | `primitive_survival:yew_record_shelf` |
+| 아연 주괴 | 0.5 | `primitive_survival:zinc_ingot` |
+| 아연 조각 | 1/18 (약 0.055555555) | `primitive_survival:zinc_nugget` |
+| 아연 판 | 0.125 | `primitive_survival:zinc_plate` |

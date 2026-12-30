@@ -3,6 +3,7 @@ import dev.primitivesurvival.*;
 import dev.primitivesurvival.brewing.*;
 import dev.primitivesurvival.crafting.RecipeCatalog;
 import dev.primitivesurvival.equipment.FishingTackle;
+import dev.primitivesurvival.dimensions.PiglinMarket;
 import dev.primitivesurvival.tribes.*;
 import dev.primitivesurvival.metallurgy.Minerals;
 import java.util.*;
@@ -21,32 +22,32 @@ public final class Prices2825GameTests {
     private static void price(GameTestHelper h,ItemStack stack,double expected){check(h,Math.abs(CampMarket.baseValue(stack)-expected)<1e-9,"Price "+BuiltInRegistries.ITEM.getKey(stack.getItem())+" expected="+expected+" actual="+CampMarket.baseValue(stack));}
     public static TribeNpc merchant(ServerLevel w,Vec3 at){var n=Tribes.TYPES.get("tribesman").create(w,EntitySpawnReason.COMMAND);n.configure(UUID.randomUUID(),"woodland",net.minecraft.core.BlockPos.containing(at),false);n.job("merchant");n.setNoAi(true);n.setPos(at);w.addFreshEntity(n);n.stock().clearContent();return n;}
     public static ItemStack infusion(Item type,String... herbs){var s=new ItemStack(type);s.set(ModComponents.HERBAL_DOSE,BrewingData.dose(List.of(herbs)));return s;}
-    @GameTest public void allElevenPebblesBranchesAndBambooAreCheapButYewAndOtherMaterialsKeepTheirPrices(GameTestHelper h){
-        int pebbles=0;for(var item:BuiltInRegistries.ITEM)if(BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("primitive_survival")&&BuiltInRegistries.ITEM.getKey(item).getPath().endsWith("_pebble")){price(h,new ItemStack(item),.005);pebbles++;}check(h,pebbles==11,"Every registered pebble is covered");for(var item:List.of(ModItems.SMALL_BRANCH,ModItems.BRANCH,ModItems.THICK_BRANCH,Items.BAMBOO))price(h,new ItemStack(item),.005);
-        price(h,new ItemStack(dev.primitivesurvival.world.Yews.BRANCH),1);price(h,new ItemStack(Items.STONE),.05);price(h,new ItemStack(Items.OAK_PLANKS),.1);price(h,new ItemStack(Items.OAK_LOG),.1);price(h,new ItemStack(BrewingItems.GINSENG),.05);h.succeed();
+    @GameTest public void pebblesBranchesAndWoodUseNewUnitPrices(GameTestHelper h){
+        int pebbles=0;for(var item:BuiltInRegistries.ITEM)if(BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("primitive_survival")&&BuiltInRegistries.ITEM.getKey(item).getPath().endsWith("_pebble")){price(h,new ItemStack(item),.002);pebbles++;}check(h,pebbles==11,"Every registered pebble is covered");for(var item:List.of(ModItems.SMALL_BRANCH,ModItems.BRANCH,ModItems.THICK_BRANCH,Items.BAMBOO))price(h,new ItemStack(item),.002);
+        price(h,new ItemStack(dev.primitivesurvival.world.Yews.BRANCH),.002);price(h,new ItemStack(Items.STONE),.01);price(h,new ItemStack(Items.OAK_PLANKS),.01);price(h,new ItemStack(Items.OAK_LOG),.04);price(h,new ItemStack(BrewingItems.GINSENG),.01);h.succeed();
     }
     @GameTest public void oresDrinksAndFiveObsidianImplementsUseTheRequestedReferenceValues(GameTestHelper h){
-        price(h,new ItemStack(ModItems.PLACER_GOLD),CampMarket.baseValue(new ItemStack(Items.GOLD_NUGGET)));price(h,new ItemStack(ModItems.IRON_SAND),CampMarket.baseValue(new ItemStack(Items.IRON_NUGGET)));price(h,new ItemStack(Minerals.MERCURY_BOTTLE),2);price(h,new ItemStack(Minerals.WHETSTONE),1);price(h,new ItemStack(BrewingItems.BEER),2);price(h,new ItemStack(BrewingItems.MEAD),2);price(h,new ItemStack(BrewingItems.SPIRIT),3);
+        price(h,new ItemStack(ModItems.PLACER_GOLD),CampMarket.baseValue(new ItemStack(Items.GOLD_NUGGET)));price(h,new ItemStack(ModItems.IRON_SAND),CampMarket.baseValue(new ItemStack(Items.IRON_NUGGET)));price(h,new ItemStack(Minerals.MERCURY_BOTTLE),23D/750);price(h,new ItemStack(Minerals.WHETSTONE),.15);price(h,new ItemStack(BrewingItems.BEER),.2);price(h,new ItemStack(BrewingItems.MEAD),.13);price(h,new ItemStack(BrewingItems.SPIRIT),23D/750);
         price(h,new ItemStack(Items.QUARTZ),.5);
         price(h,new ItemStack(Items.LAPIS_LAZULI),.75);
         price(h,new ItemStack(Items.GOLD_NUGGET),1);
         price(h,new ItemStack(Items.GOLD_INGOT),9);
-        for(String kind:List.of("knife","axe","spear","javelin")){var obsidian=BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("primitive_survival:obsidian_"+kind));var stone=BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("primitive_survival:stone_"+kind));price(h,new ItemStack(obsidian),CampMarket.baseValue(new ItemStack(stone))*1.5);}price(h,new ItemStack(ModItems.OBSIDIAN_FLAKE),.075);h.succeed();
+        for(String kind:List.of("knife","axe","spear","javelin")){var obsidian=BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("primitive_survival:obsidian_"+kind));var stone=BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("primitive_survival:stone_"+kind));price(h,new ItemStack(obsidian),CampMarket.baseValue(new ItemStack(stone)));}price(h,new ItemStack(ModItems.OBSIDIAN_FLAKE),.001);h.succeed();
     }
     @GameTest public void everyHerbalCombinationHasOneSpiritPlusItsDistinctKnownIngredientsAndKeepsNativeSaveData(GameTestHelper h){
-        var all=List.of("chili","tea","coca","ginseng","willow","reishi");for(int mask=0;mask<64;mask++){var herbs=new ArrayList<String>();for(int i=0;i<6;i++)if((mask&(1<<i))!=0)herbs.add(all.get(i));for(var type:List.of(BrewingItems.STIMULANT,BrewingItems.RESTORATIVE,BrewingItems.ULTIMATE)){var s=infusion(type,herbs.toArray(String[]::new));double expected=3+herbs.size()*.05;price(h,s,expected);var saved=ItemStack.CODEC.encodeStart(h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),s).getOrThrow();var restored=ItemStack.CODEC.parse(h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),saved).getOrThrow();price(h,restored,expected);check(h,ItemStack.matches(s,restored),"Valuation never rewrites the original dose or item");}}
-        var malformed=new ItemStack(BrewingItems.STIMULANT);malformed.set(ModComponents.HERBAL_DOSE,new HerbalDose(List.of("chili","chili","unknown"),List.of()));price(h,malformed,3.05);price(h,new ItemStack(BrewingItems.STIMULANT),3);h.succeed();
+        var all=List.of("chili","tea","coca","ginseng","willow","reishi");for(int mask=0;mask<64;mask++){var herbs=new ArrayList<String>();for(int i=0;i<6;i++)if((mask&(1<<i))!=0)herbs.add(all.get(i));for(var type:List.of(BrewingItems.STIMULANT,BrewingItems.RESTORATIVE,BrewingItems.ULTIMATE)){var s=infusion(type,herbs.toArray(String[]::new));double expected=23D/750+herbs.size()*.01;price(h,s,expected);var saved=ItemStack.CODEC.encodeStart(h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),s).getOrThrow();var restored=ItemStack.CODEC.parse(h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),saved).getOrThrow();price(h,restored,expected);check(h,ItemStack.matches(s,restored),"Valuation never rewrites the original dose or item");}}
+        var malformed=new ItemStack(BrewingItems.STIMULANT);malformed.set(ModComponents.HERBAL_DOSE,new HerbalDose(List.of("chili","chili","unknown"),List.of()));price(h,malformed,23D/750+.01);price(h,new ItemStack(BrewingItems.STIMULANT),23D/750);h.succeed();
     }
     @GameTest public void onlyFinishedAlcoholInTheSharedPotGetsTheAlcoholPrice(GameTestHelper h){
-        for(String stage:List.of("beer","mead",PotBrews.CANE_WINE))price(h,PotBrews.create(stage),2);for(String stage:List.of("water","mash","ferment_beer","ferment_mead","ferment_cane_wine","vinegar"))price(h,PotBrews.create(stage),.05);var pot=PotBrews.create("beer");var before=pot.copy();CampMarket.baseValue(pot);check(h,ItemStack.matches(before,pot),"A quote cannot advance fermentation, souring or change the pot");h.succeed();
+        for(String stage:List.of("beer","mead",PotBrews.CANE_WINE))price(h,PotBrews.create(stage),stage.equals("mead")?.13:.2);for(String stage:List.of("water","mash","ferment_beer","ferment_mead","ferment_cane_wine","vinegar"))price(h,PotBrews.create(stage),.05);var pot=PotBrews.create("beer");var before=pot.copy();CampMarket.baseValue(pot);check(h,ItemStack.matches(before,pot),"A quote cannot advance fermentation, souring or change the pot");h.succeed();
     }
     @GameTest public void craftedArcheryAndFishingItemsUseRevisedPrices(GameTestHelper h) {
-        var expected = Map.of("longbow",1.2,"horn_bow",4.5,"poison_arrow",.7,"bone_fishing_hook",.1,"fishing_float",.15);
+        var expected = Map.of("longbow",.032,"horn_bow",1.29,"poison_arrow",.01625,"bone_fishing_hook",.03,"fishing_float",.023);
         for (var entry : expected.entrySet()) {
             var id = net.minecraft.resources.Identifier.parse("primitive_survival:" + entry.getKey());
             price(h, new ItemStack(BuiltInRegistries.ITEM.getValue(id)), entry.getValue());
         }
-        price(h, new ItemStack(Items.BOW), .5);
+        price(h, new ItemStack(Items.BOW), .15);
         h.succeed();
     }
     @GameTest public void bulkDecorationsAndEmbersAddZeroToBothSidesOfTrade(GameTestHelper h) {
@@ -64,8 +65,8 @@ public final class Prices2825GameTests {
             give.setItem(0, stack);
             check(h, CampMarket.judgement(merchant, give, take, player) == 2, "Zero-value goods cannot buy a coin");
         }
-        price(h, new ItemStack(Items.CACTUS_FLOWER), .05);
-        price(h, new ItemStack(ModItems.PLANT_FIBER), .05);
+        price(h, new ItemStack(Items.CACTUS_FLOWER), .01);
+        price(h, new ItemStack(ModItems.PLANT_FIBER), .01);
         merchant.discard();
         h.succeed();
     }
@@ -77,8 +78,8 @@ public final class Prices2825GameTests {
         var grid = new SimpleContainer(9);
         grid.setItem(6, new ItemStack(ModItems.THICK_BRANCH));
         grid.setItem(4, new ItemStack(ModItems.ROPE));
-        var rods = Map.of(ModItems.BONE_FISHING_HOOK, .205, ModItems.BRONZE_FISHING_HOOK, .105 + 4D/9,
-            ModItems.IRON_FISHING_HOOK, .155 + 4D/9);
+        var rods = Map.of(ModItems.BONE_FISHING_HOOK, .062, ModItems.BRONZE_FISHING_HOOK, .032 + .55/9,
+            ModItems.IRON_FISHING_HOOK, .032 + 1.2/9);
         var nbt = h.getLevel().registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
         for (var entry : rods.entrySet()) {
             grid.setItem(8, new ItemStack(entry.getKey()));
@@ -91,18 +92,18 @@ public final class Prices2825GameTests {
                 var saved = ItemStack.CODEC.encodeStart(nbt, equipped).getOrThrow();
                 var restored = ItemStack.CODEC.parse(nbt, saved).getOrThrow();
                 double expected = entry.getValue();
-                if (FishingTackle.has(tackle, FishingTackle.FLOAT)) expected += .15;
-                if (FishingTackle.has(tackle, FishingTackle.SINKER)) expected += 2D/9;
+                if (FishingTackle.has(tackle, FishingTackle.FLOAT)) expected += .023;
+                if (FishingTackle.has(tackle, FishingTackle.SINKER)) expected += .5/9;
                 price(h, restored, expected);
                 check(h, Math.abs(CampMarket.value(merchant, restored, false, player) - expected / 2) < 1e-9
                     && Math.abs(CampMarket.value(merchant, restored, true, player) - expected / 2) < 1e-9,
                     "Both trade directions apply half wear to the saved rod and its attachments");
             }
         }
-        price(h, new ItemStack(Items.FISHING_ROD), .105 + 4D/9);
+        price(h, new ItemStack(Items.FISHING_ROD), .032 + .55/9);
         var customRod = new ItemStack(Items.FISHING_ROD);
         customRod.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE, 120);
-        price(h, customRod, .05);
+        price(h, customRod, .01);
         merchant.discard();
         h.succeed();
     }
@@ -124,8 +125,177 @@ public final class Prices2825GameTests {
         check(h, categorizedWithEmmer > 0 && legacyWithEmmer > 0, "Both supply pools produce the registered emmer grain");
         h.succeed();
     }
-    @GameTest public void twoHundredPebblesBuyOneGoldAndOneHerbAddsExactlyItsCurrentPriceWithoutChangingMarkup(GameTestHelper h){
-        var p=Molar2812GameTests.player(h);var n=merchant(h.getLevel(),p.position().add(0,0,1));p.setAttached(MolarReputation.TYPE,128L);var give=new SimpleContainer(10);var take=new SimpleContainer(10);give.setItem(0,new ItemStack(ModItems.CHERT_PEBBLE,20));take.setItem(0,new ItemStack(Minerals.GOLD_COIN));check(h,CampMarket.judgement(n,give,take,p)==2,"Twenty cheap pebbles no longer buy a gold coin");give.setItem(0,new ItemStack(ModItems.CHERT_PEBBLE,64));give.setItem(1,new ItemStack(ModItems.CHERT_PEBBLE,64));give.setItem(2,new ItemStack(ModItems.CHERT_PEBBLE,64));give.setItem(3,new ItemStack(ModItems.CHERT_PEBBLE,8));check(h,CampMarket.judgement(n,give,take,p)==1,"Exact200x0.005 is one gold, without integer rounding");
-        var drink=infusion(BrewingItems.STIMULANT,"chili");give.clearContent();take.setItem(0,drink);give.setItem(0,new ItemStack(Minerals.GOLD_COIN,3));check(h,CampMarket.judgement(n,give,take,p)==8,"Spirit price alone cannot buy the additional herb");give.setItem(1,new ItemStack(ModItems.SMALL_BRANCH,10));check(h,CampMarket.judgement(n,give,take,p)==1,"Three gold and ten tiny branches equal3.05");p.setAttached(MolarReputation.TYPE,0L);check(h,CampMarket.value(n,drink,true,p)>3.05&&CampMarket.value(n,drink,false,p)<3.05,"Original reputation and merchant buy/sell factors remain");n.discard();h.succeed();
+    @GameTest public void fiveHundredPebblesBuyOneGoldAndHerbsAddTheirActualCost(GameTestHelper h) {
+        var p = Molar2812GameTests.player(h);
+        var n = merchant(h.getLevel(),p.position().add(0,0,1));
+        p.setAttached(MolarReputation.TYPE,128L);
+        var give = new SimpleContainer(10);
+        var take = new SimpleContainer(new ItemStack(Minerals.GOLD_COIN));
+        for (int slot = 0; slot < 7; slot++) give.setItem(slot, new ItemStack(ModItems.CHERT_PEBBLE,64));
+        give.setItem(7, new ItemStack(ModItems.CHERT_PEBBLE,51));
+        check(h,CampMarket.judgement(n,give,take,p)==8,"499 pebbles are short of one coin");
+        give.getItem(7).grow(1);
+        check(h,CampMarket.judgement(n,give,take,p)==1,"500 pebbles buy one coin at full reputation");
+        var drink = infusion(BrewingItems.STIMULANT,"chili");
+        give.clearContent();
+        take.setItem(0,drink);
+        give.setItem(0,new ItemStack(BrewingItems.SPIRIT));
+        check(h,CampMarket.judgement(n,give,take,p)==2,"Spirit alone cannot buy the contained herb");
+        give.setItem(1,new ItemStack(ModItems.SMALL_BRANCH,5));
+        check(h,CampMarket.judgement(n,give,take,p)==1,"Five branches cover one herb");
+        p.setAttached(MolarReputation.TYPE,0L);
+        double price = 23D/750+.01;
+        check(h,CampMarket.value(n,drink,true,p)>price && CampMarket.value(n,drink,false,p)<price,
+            "Original reputation and merchant buy/sell factors remain");
+        n.discard();
+        h.succeed();
+    }
+
+    @GameTest public void oneCoinBuysLeatherAtAllFourMarkets(GameTestHelper h) {
+        var p = Molar2812GameTests.player(h);
+        var w = h.getLevel();
+        var pos = p.position().add(1,0,0);
+        p.setAttached(MolarReputation.TYPE,128L);
+        p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.GOLDEN_HELMET));
+        var pale = Tribes.TYPES.get("pale_tribesman").create(w,EntitySpawnReason.COMMAND);
+        pale.configure(UUID.randomUUID(),"pale",net.minecraft.core.BlockPos.containing(pos),false);
+        pale.setPos(pos);
+        pale.setNoAi(true);
+        w.addFreshEntity(pale);
+        var pig = EntityTypes.PIGLIN.create(w,EntitySpawnReason.COMMAND);
+        pig.setNoAi(true);
+        pig.setPos(pos);
+        w.addFreshEntity(pig);
+        var wanderer = Trader2815GameTests.fixture(w,pos);
+        for (var npc : List.of(merchant(w,pos),pale,(TradePartner)wanderer,(PiglinMarket.Partner)pig)) {
+            var coin = new SimpleContainer(new ItemStack(Minerals.GOLD_COIN));
+            var leather = new SimpleContainer(new ItemStack(Items.LEATHER));
+            int units = npc instanceof TribeNpc ? 20
+                : (int)Math.floor(20 / (1.05 + Math.floorMod(npc.entity().getUUID().hashCode(),13)/100D) + 1e-9);
+            leather.getItem(0).setCount(units+1);
+            check(h,CampMarket.judgement(npc,coin,leather,p)==8,"Extra leather exceeds the offer");
+            leather.getItem(0).shrink(1);
+            check(h,CampMarket.judgement(npc,coin,leather,p)==1,"One coin covers "+units+" leather");
+            check(h,CampMarket.value(npc,new ItemStack(Items.LEATHER),false,p)<=.05
+                && CampMarket.value(npc,new ItemStack(Items.LEATHER),true,p)>=.05,"No cross-market profit on leather");
+            npc.entity().discard();
+        }
+        for (var item : PiglinMarket.candidates()) {
+            var stack = new ItemStack(item);
+            if (stack.is(Items.ANCIENT_DEBRIS) || stack.is(Items.NETHERITE_SCRAP)
+                || stack.is(dev.primitivesurvival.world.Geology.ROCKS.get("obsidian").asItem())) continue;
+            check(h,PiglinMarket.price(stack)==CampMarket.baseValue(stack),"Common piglin goods use shared rates: "+item);
+        }
+        check(h,PiglinMarket.price(new ItemStack(Items.IRON_INGOT))==0
+            && PiglinMarket.price(new ItemStack(Items.NETHERITE_INGOT))==116
+            && CampMarket.baseValue(new ItemStack(Items.NETHERITE_INGOT))==.05,"Restricted and legacy rare values");
+        h.succeed();
+    }
+
+    @GameTest public void processingAndReturnsCannotMultiplyOrdinaryValue(GameTestHelper h) {
+        double ingot = CampMarket.baseValue(new ItemStack(Items.IRON_INGOT));
+        price(h,new ItemStack(Items.IRON_NUGGET),ingot/9);
+        price(h,new ItemStack(ModItems.IRON_PIECE),ingot/9);
+        price(h,new ItemStack(RecipeCatalog.item("primitive_survival:iron_plate")),ingot/2);
+        price(h,new ItemStack(ModItems.IRON_KNIFE),1.2);
+        price(h,new ItemStack(ModItems.IRON_HAMMER),2.4);
+        price(h,new ItemStack(Items.IRON_AXE),3.6);
+        price(h,new ItemStack(Items.IRON_PICKAXE),3.6);
+        price(h,new ItemStack(RecipeCatalog.item("primitive_survival:iron_longsword")),3.6);
+        price(h,new ItemStack(Items.HAY_BLOCK),9*CampMarket.baseValue(new ItemStack(ModItems.PLANT_FIBER)));
+        price(h,new ItemStack(ModItems.CHERT_FLAKE),CampMarket.baseValue(new ItemStack(ModItems.CHERT_PEBBLE))/2);
+        for (var drink : List.of("beer","mead",PotBrews.CANE_WINE)) {
+            double inputs = CampMarket.baseValue(PotBrews.create(drink)) + 8*CampMarket.baseValue(new ItemStack(Items.GLASS_BOTTLE));
+            double outputs = 8*CampMarket.baseValue(new ItemStack(BrewingItems.SPIRIT)) + CampMarket.baseValue(new ItemStack(ModItems.FIRED_POT));
+            check(h,outputs<=inputs+1e-12,"Eight bottles and the returned pot fit "+drink);
+        }
+        var p = Molar2812GameTests.player(h);
+        p.setAttached(MolarReputation.TYPE,128L);
+        var n = merchant(h.getLevel(),p.position().add(0,0,1));
+        var bowl = new ItemStack(ModItems.POISON_BOWL);
+        for (int damage=0;damage<8;damage++) {
+            bowl.setDamageValue(damage);
+            double before=CampMarket.value(n,bowl,true,p);
+            bowl.setDamageValue(damage+1);
+            double after=damage==7 ? CampMarket.baseValue(new ItemStack(ModItems.FIRED_BOWL))
+                : CampMarket.value(n,bowl,true,p);
+            check(h,after+CampMarket.baseValue(new ItemStack(RecipeCatalog.item("primitive_survival:poison_arrow")))
+                <=before+CampMarket.baseValue(new ItemStack(Items.ARROW))+1e-12,"Poison dose "+damage);
+        }
+        n.discard();
+        h.succeed();
+    }
+
+    @GameTest public void generatedPricesMatchTheLiveRegistryAndRecipeCosts(GameTestHelper h) {
+        var market = CampMarket.class.getResourceAsStream("/data/primitive_survival/settlements/values.json");
+        var prices = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(market,
+            java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        for (var entry : prices.entrySet()) {
+            if (entry.getKey().startsWith("#")) continue;
+            var item = RecipeCatalog.item(entry.getKey());
+            price(h, new ItemStack(item), entry.getValue().getAsDouble());
+        }
+        int paths = 0;
+        var excess = new ArrayList<String>();
+        for (var entry : RecipeCatalog.all().entrySet()) {
+            String id = entry.getKey();
+            var row = entry.getValue();
+            if (row.has("legacy") || row.has("operation") || row.has("herbs") || row.has("pot_stage")
+                || id.contains("netherite") || id.endsWith(":counterfeit_gold_coin") || id.endsWith(":fishing_rod")) continue;
+            var recipe = RecipeCatalog.resolve(id,row,true);
+            double output = CampMarket.baseValue(new ItemStack(RecipeCatalog.item(recipe.result().item())))
+                * recipe.result().count();
+            for (var option : recipe.materialOptions()) {
+                double inputs = 0;
+                var reusable = dev.primitivesurvival.crafting.RecipeCatalysts.indices(row);
+                for (int i = 0; i < option.size(); i++) {
+                    if (reusable.contains(i)) continue;
+                    var ingredient = option.get(i);
+                    double cheapest = ingredient.items().stream().mapToDouble(key ->
+                        CampMarket.baseValue(new ItemStack(RecipeCatalog.item(key)))).min().orElseThrow();
+                    inputs += cheapest * ingredient.count();
+                }
+                if (row.has("distillation") && row.get("distillation").getAsString().equals("mercury"))
+                    inputs += CampMarket.baseValue(new ItemStack(Items.GLASS_BOTTLE));
+                if (id.endsWith("/boil_sugar_cane_juice")) output += CampMarket.baseValue(new ItemStack(ModItems.FIRED_BOWL));
+                if (output > inputs + 1e-10) excess.add(id+" "+inputs+" -> "+output);
+                paths++;
+            }
+        }
+        System.out.println("TRADE_AUDIT items="+prices.size()+" paths="+paths+" excess="+excess);
+        check(h,excess.isEmpty() && paths>300,"Every ordinary loaded recipe is capped by the cheapest inputs: "+excess);
+        h.succeed();
+    }
+
+    @GameTest public void allMetalHiringRatesRemainAtTheOldSchedule(GameTestHelper h) {
+        var rates = Map.of("minecraft:iron_nugget",4D/9, "minecraft:copper_nugget",2D/9,
+            "minecraft:gold_nugget",1D, "primitive_survival:bronze_nugget",4D/9,
+            "primitive_survival:brass_nugget",3D/9, "primitive_survival:tin_nugget",2D/9,
+            "primitive_survival:zinc_nugget",2D/9, "primitive_survival:lead_nugget",2D/9,
+            "primitive_survival:meteoric_iron_chunk",100D);
+        var input = CampMarket.class.getResourceAsStream("/data/primitive_survival/settlements/metal_content.json");
+        var contents = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(input,
+            java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        int equipment = 0;
+        for (var entry : contents.entrySet()) {
+            var stack = new ItemStack(RecipeCatalog.item(entry.getKey()));
+            if (!MetalEquipmentValue.gear(stack)) continue;
+            double expected = 0;
+            for (var part : entry.getValue().getAsJsonObject().entrySet()) {
+                var fraction = part.getValue().getAsJsonObject();
+                expected += rates.get(part.getKey()) * (fraction.get("numerator").getAsDouble()
+                    / fraction.get("denominator").getAsDouble());
+            }
+            for (int damage : new int[]{0,stack.getMaxDamage()/2,Math.max(0,stack.getMaxDamage()-1)}) {
+                stack.setDamageValue(damage);
+                double remaining = stack.isDamageableItem()?Math.max(.02,1-damage/(double)stack.getMaxDamage()):1;
+                check(h,Math.abs(expected*remaining-MetalEquipmentValue.value(stack))<1e-9,
+                    "Frozen recruitment value for "+entry.getKey()+" wear "+damage);
+            }
+            equipment++;
+        }
+        System.out.println("HIRE_AUDIT equipment="+equipment+" wearLevels=3");
+        check(h,equipment>20,"All armors and weapons checked");
+        h.succeed();
     }
 }
