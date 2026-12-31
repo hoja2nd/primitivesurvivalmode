@@ -311,6 +311,7 @@ tasks.named('processGametestResources') {
             if(project.findProperty('beta1Test')=='recipeTabletPeer') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.RecipeTabletPeerClientTest']
             if(project.findProperty('beta1Test')=='molar2812') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Molar2812ClientTest']
             if(project.findProperty('beta1Test')=='pen2814') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Revision2814ClientTest']
+            if(project.findProperty('beta1Test')=='retortPrices') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Prices2825ClientTest','dev.primitivesurvival.test.DistillationBookClientTest']
             if(project.findProperty('beta1Test')=='prices2825') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Prices2825ClientTest']
             if(project.findProperty('beta1Test')=='distill2826') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Distillation2826ClientTest']
             if(project.findProperty('beta1Test')=='distill2827') data.entrypoints['fabric-client-gametest']=['dev.primitivesurvival.test.Distillation2827ClientTest']

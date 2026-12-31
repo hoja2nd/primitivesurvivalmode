@@ -48,10 +48,24 @@ public final class FacilityBlockEntity extends BaseContainerBlockEntity implemen
     private boolean blazeHeat;
     public DistillerBlockEntity distiller(){return large()&&level!=null&&level.getBlockEntity(worldPosition.above()) instanceof DistillerBlockEntity be?be:null;}
     private boolean distillation(com.google.gson.JsonObject row){return row!=null&&row.has("distillation");}
-    public boolean apparatusReady(com.google.gson.JsonObject row){
-        if(!distillation(row))return true;
-        var retort=distiller();return retort!=null&&(!row.get("distillation").getAsString().equals("mercury")||retort.getItem(0).is(Items.GLASS_BOTTLE));
+    /** The book, selection and processing use the same live retort slots. */
+    public String apparatusProblem(JsonObject row) {
+        if (!distillation(row)) return "";
+        var retort = distiller();
+        if (retort == null) return "distiller_required";
+        if (row.get("distillation").getAsString().equals("mercury")
+            && !retort.getItem(DistillerBlockEntity.BOTTLE).is(Items.GLASS_BOTTLE)) return "distiller_bottle_required";
+        var output = retort.getItem(DistillerBlockEntity.OUTPUT);
+        if (!output.isEmpty()) {
+            var result = row.getAsJsonObject("result");
+            var expected = RecipeCatalog.item(result.get("item").getAsString()).getDefaultInstance();
+            if (!ItemStack.isSameItemSameComponents(output, expected)
+                || output.getCount() + result.get("count").getAsInt() > output.getMaxStackSize())
+                return "distiller_output_full";
+        }
+        return "";
     }
+    public boolean apparatusReady(JsonObject row) { return apparatusProblem(row).isEmpty(); }
     public int pendingAsh(){return pendingAsh;}
     private void collectAsh(ServerLevel world){
         if(pendingAsh==0)return;

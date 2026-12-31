@@ -33,11 +33,9 @@ SPIRIT = P+'neutral_spirit'
 GLASS = M+'glass_bottle'
 POISON = P+'poison_bowl'
 DOSES = 8
-RARE_DEFAULTS = {M+'ancient_debris', M+'netherite_scrap', M+'netherite_ingot', M+'netherite_block',
-                 P+'netherite_fishing_hook', P+'netherite_longsword', P+'netherite_javelin',
-                 P+'netherite_hammer', P+'netherite_knife', P+'netherite_nugget', P+'netherite_plate'}
-RARE_DEFAULTS.update(M+'netherite_'+name for name in 'helmet chestplate leggings boots axe pickaxe hoe shovel sword spear'.split())
-RARE_DEFAULTS.update(P+'netherite_'+name for name in 'axe_head pickaxe_head shovel_head hammer_head knife_blade spear_head'.split())
+# Only fermentation and distillation have a time and facility premium.
+ALCOHOL = {P+'emmer_beer': F('0.8'), P+'mead': F('0.8'), SPIRIT: F('0.12')}
+NETHERITE = M+'netherite_ingot'
 
 ROOTS=['iron','copper','gold','tin','zinc','lead','bronze','brass']
 # Preserve the metal in previously crafted blocks after their recipes are withdrawn.
@@ -94,7 +92,10 @@ def seed_prices(composition):
 
     set_price(' '.join(P+n+'_pebble' for n in PEBBLES), '0.002')
     set_price('primitive_survival:small_branch primitive_survival:branch primitive_survival:thick_branch '
-              'primitive_survival:yew_branch minecraft:bamboo', '0.002')
+              'minecraft:bamboo', '0.002')
+    prices[P+'yew_branch'] = F(1)
+    prices[M+'arrow'] = F('0.093')
+    prices[P+'obsidian'] = prices[M+'obsidian'] = DEFAULT
     set_price('#minecraft:logs', '0.04')
     set_price('#minecraft:planks', '0.01')
     for wood in WOODS:
@@ -123,8 +124,9 @@ def seed_prices(composition):
     set_price('primitive_survival:aurochs_horn', '0.6')
     set_price('primitive_survival:honeycomb_piece', '0.02')
     set_price('primitive_survival:fine_sandstone primitive_survival:whetstone', '0.15')
-    set_price('primitive_survival:emmer_beer primitive_survival:mead', '0.2')
-    set_price('primitive_survival:neutral_spirit', '0.5')
+    prices.update(ALCOHOL)
+    # A downstream recipe must not inherit the premium on spirits.
+    prices[P+'fire_bottle'] = F(91, 1500)
     set_price('primitive_survival:gold_coin primitive_survival:counterfeit_gold_coin primitive_survival:placer_gold', 1)
     set_price('minecraft:diamond_ore minecraft:deepslate_diamond_ore minecraft:diamond', 40)
     set_price('minecraft:emerald minecraft:emerald_ore minecraft:deepslate_emerald_ore', 20)
@@ -136,7 +138,14 @@ def seed_prices(composition):
     set_price('minecraft:raw_iron minecraft:iron_ore minecraft:deepslate_iron_ore', '1.2')
     set_price('minecraft:raw_copper minecraft:copper_ore minecraft:deepslate_copper_ore', '0.5')
     prices.update({P+k:F(v) for k,v in GEMS.items()})
-    prices.update({k:F('0.05') for k in RARE_DEFAULTS})
+    prices[M+'ancient_debris'] = prices[M+'netherite_scrap'] = F(21)
+    prices[NETHERITE] = F(120)
+    prices[M+'netherite_block'] = prices[NETHERITE] * 9
+    prices[P+'netherite_fishing_hook'] = prices[NETHERITE] / 9
+    # These legacy IDs have no active custom recipe. The sword shares the
+    # longsword's metal weight; boots and hoes retain the one-ingot basis.
+    prices[M+'netherite_sword'] = prices[NETHERITE] * 3
+    prices[M+'netherite_hoe'] = prices[M+'netherite_boots'] = prices[NETHERITE]
     prices.update({M+n:F(0) for n in FREE_DECORATIONS})
     set_price('minecraft:leaf_litter primitive_survival:ember', 0)
     for name in 'sword shovel pickaxe axe hoe spear'.split():
@@ -147,7 +156,8 @@ def seed_prices(composition):
         prices[P+'obsidian_'+name] = F('0.03')
     for name in 'torch soul_torch'.split():
         prices[M+name] = F('0.06')
-    for name in 'glass tinted_glass glass_pane glass_bottle'.split():
+    prices[M+'glass'] = DEFAULT
+    for name in 'tinted_glass glass_pane glass_bottle'.split():
         prices[M+name] = F('0.03')
     for color in 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split():
         for suffix in ('_stained_glass', '_stained_glass_pane'):
@@ -172,6 +182,8 @@ def seed_prices(composition):
             prices.setdefault(M+metal+'_'+name, prices[M+'gold_ingot'] if metal == 'golden' else prices[fragment])
     for name in 'helmet chestplate leggings boots'.split():
         prices[M+'chainmail_'+name] = prices[M+'iron_nugget']
+    for slot, counterpart in [('helmet', 'helmet'), ('chestplate', 'chestplate'), ('leggings', 'greaves')]:
+        prices[M+'netherite_'+slot] = prices[P+'meteoric_iron_'+counterpart] * F(6, 5)
     return prices
 
 @dataclass(frozen=True)
@@ -228,9 +240,6 @@ def hand_routes():
         op = row.get('operation')
         if row.get('legacy') or row['station'] == 'retired':
             excluded['구형 호환 전용'] += 1
-            continue
-        if out in RARE_DEFAULTS or 'netherite' in name:
-            excluded['네더라이트 기존 단가 보존'] += 1
             continue
         if out == P+'counterfeit_gold_coin':
             excluded['위조 금화 액면가'] += 1
@@ -348,12 +357,12 @@ def native_routes():
             raise ValueError(f'Unknown native recipe {path}')
         returns = ((BOWL, 1),) if row.get('ingredient') == P+'sugar_cane_juice_bowl' else ()
         routes.append(Route(path.stem, inputs, result['id'], result.get('count', 1), returns))
-    # The vanilla glass recipe is another active route alongside the mod's nine glass batches.
-    routes.append(Route('minecraft:glass', [((M+'sand', M+'red_sand'), 1)], M+'glass'))
     # The still gives back the pot, and consumes an empty glass bottle per unit.
     bottles = read(D/'brewing/herbalism.json')['pot_brewing']['bottles_per_pot']
-    for drink in ('emmer_beer','mead'):
-        routes.append(Route(f'distill/{drink}', [((P+drink,), 1), ((GLASS,), bottles)],
+    for drink in ('emmer_beer','mead','cane_wine'):
+        # Cane wine shares the beer lookup on the live filled-pot item.
+        source = P+('emmer_beer' if drink == 'cane_wine' else drink)
+        routes.append(Route(f'distill/{drink}', [((source,), 1), ((GLASS,), bottles)],
                             SPIRIT, bottles, ((POT, 1),)))
     return routes
 
@@ -379,9 +388,16 @@ def build():
     for _ in range(len(routes)):
         limits = {}
         for route in routes:
-            if route.output in RARE_DEFAULTS:
+            if route.output in ALCOHOL:
                 continue
             unit = route.cost(prices) / route.count
+            if 'netherite' in route.output and route.output not in (NETHERITE, M+'netherite_scrap'):
+                # For finished tools count only the netherite head or weapon;
+                # handles, shafts and launchers add no metal.
+                metal = [(items, count) for items, count in route.inputs if 'netherite' in items[0]]
+                assert len(metal) == 1, route.name
+                items, count = metal[0]
+                unit = prices.get(items[0], DEFAULT) * count / route.count
             limits[route.output] = min(limits.get(route.output, unit), unit)
         updates = {item:min(ceilings.get(item, value), value) for item, value in limits.items()}
         if all(prices.get(item) == value for item,value in updates.items()):
@@ -393,15 +409,26 @@ def build():
     prices[M+'fishing_rod'] = prices[P+'thick_branch'] + prices[P+'rope'] + prices[P+'bronze_fishing_hook']
     for name in INFUSIONS:
         prices[P+name] = prices[SPIRIT]
+    assert {route.name for route in routes if route.output in ALCOHOL} == {
+        'brewing/'+name+'[0]' for name in POT_STAGES
+    } | {'distill/'+name for name in POT_STAGES.values()}
     for route in routes:
-        if route.output in RARE_DEFAULTS:
-            continue
         cost = route.cost(prices)
+        if route.output in ALCOHOL:
+            # Audit every return and batch even though the price may exceed inputs.
+            if route.output == SPIRIT:
+                assert route.returns == ((POT, 1),) and route.inputs[-1] == ((GLASS,), route.count)
+                assert cost == ALCOHOL[route.inputs[0][0][0]] + prices[GLASS]*route.count - prices[POT]
+            continue
         total = prices[route.output] * route.count
         if not 0 <= total <= cost:
             raise ValueError(f'{route.name}: {total} > {cost} or negative')
-    for item in RARE_DEFAULTS:
-        assert prices[item] == F('0.05')
+    assert prices[SPIRIT] * 8 + prices[POT] - (prices[P+'mead'] + 8*prices[GLASS]) == F(67,1500)
+    assert prices[NETHERITE] == 4 * (prices[M+'netherite_scrap'] + prices[M+'gold_ingot'])
+    assert prices[P+'netherite_nugget'] * 9 == prices[P+'netherite_plate'] * 4 == prices[NETHERITE]
+    assert prices[P+'longbow'] == prices[P+'yew_branch'] + prices[P+'rope'] == F('1.03')
+    assert prices[P+'stone_arrow'] == prices[M+'arrow'] == F('0.093')
+    assert prices[P+'poison_arrow'] == prices[M+'arrow'] + (prices[POISON] - prices[BOWL]) / DOSES == F('0.09925')
     assert prices[P+'counterfeit_gold_coin'] == prices[P+'gold_coin'] == 1
     assert prices[P+'iron_plate'] == F('0.6')
     assert sum(prices[item] for item in (M+'iron_helmet', M+'iron_chestplate', P+'iron_greaves')) == F('10.2')
@@ -436,7 +463,7 @@ def labels(values):
      native[name+'_ingot']=ko+' 주괴';native[name+'_nugget']=ko+' 조각'
     for name,ko in [('oak','참나무'),('spruce','가문비나무'),('birch','자작나무'),('jungle','정글나무'),('acacia','아카시아'),('dark_oak','짙은 참나무'),('mangrove','맹그로브'),('cherry','벚나무'),('pale_oak','창백한 참나무'),('poplar','포플러')]:native[name+'_door']=ko+' 문'
     native.update({
-        'ancient_debris':'고대 잔해','netherite_scrap':'네더라이트 파편','netherite_ingot':'네더라이트 주괴',
+        'arrow':'구형 바닐라 화살','obsidian':'흑요석','ancient_debris':'고대 잔해','netherite_scrap':'네더라이트 파편','netherite_ingot':'네더라이트 주괴',
         'netherite_block':'네더라이트 블록','blaze_powder':'블레이즈 가루','blaze_rod':'블레이즈 막대',
         'bread':'빵','charcoal':'숯','chest':'상자','decorated_pot':'장식된 도자기','ender_eye':'엔더의 눈',
         'fire_charge':'화염구','fishing_rod':'낚싯대','ghast_tear':'가스트 눈물','glowstone_dust':'발광석 가루',
@@ -486,7 +513,7 @@ def common_notes(values):
         '- 장비는 남은 내구도 비율을 곱한다. 최소 2%다. 운철 에칭은 50골드를 더한 뒤 내구도를 적용한다. 수명이 끝난 횃불은 0이다.',
         '- 낚싯대는 큰 나뭇가지·밧줄·바늘 가격의 합이다. 뼈·청동·철 바늘형은 각각 '+', '.join(rods)+'골드다. 부표와 봉돌은 실제 부품 가격을 더한 뒤 내구도를 적용한다.',
         '- 독 그릇은 빈 그릇의 가치와 남은 독의 가치를 합한다. 독 한 회분은 0.05/8골드다. 마지막 사용 후에는 빈 그릇이 돌아온다.',
-        '- 담금주와 궁극의 물약은 주정에 실제 약재의 단가를 한 번씩 더한다. 토기의 술은 토기를 포함한 한 독의 단가다. 물·발효 중·식초는 토기 가격이다.',
+        '- 담금주와 궁극의 물약은 주정 0.12골드에 실제 약재의 단가를 한 번씩 더한다. 완성된 술은 토기째 0.8골드다. 물·발효 중·식초는 토기 가격이다. 발효와 증류에는 재료비 상한 예외를 적용한다.',
         '- 제작법 점토판은 판매자가 제시하는 가격을 따르며 플레이어 판매와 재고 현금화는 0이다. 일반·창백한 부족민의 재고 금화 상한은 64개다.',
         '- 용병 고용료는 기본 50골드와 흑요석 무기 25골드, 금속 장비 추가금으로 계산한다. 고용 전용 단가는 철·청동 조각 4/9, 구리·주석·아연·납 조각 2/9, 황동 1/3, 금 1, 운철 덩어리 100골드다. 장비별 함량과 내구도, 운철 에칭을 반영해 금속 합계만 올림한다.',
         '',
@@ -500,12 +527,20 @@ def guide(values, names, routes, excluded):
         '', '## 주요 변경', '', '| 품목 | 개정 전 | 개정 후 |', '|---|---:|---:|',
     ]
     for name, item, before in [
-        ('돌멩이·일반 나뭇가지',P+'stone_pebble','0.005'),('주목 나뭇가지',P+'yew_branch','1'),
+        ('돌멩이·일반 나뭇가지',P+'stone_pebble','0.005'),('주목 나뭇가지',P+'yew_branch','0.002'),('주목 활',P+'longbow','0.032'),
         ('원목', '#minecraft:logs','0.1'),('판자','#minecraft:planks','0.1'),
         ('밀·당근',M+'wheat','0.15'),('생고기·생선',M+'beef','0.2'),('구운 고기·생선',M+'cooked_beef','0.25'),
         ('가죽',M+'leather','0.2'),('깃털',M+'feather','0.15'),('돌 도구',P+'stone_knife','0.2'),
-        ('숫돌',P+'whetstone','1'),('맥주·사탕수수주',P+'emmer_beer','2'),('벌꿀주',P+'mead','2'),
-        ('주정',SPIRIT,'3'),('구리·주석·아연·납 주괴',M+'copper_ingot','2'),
+        ('숫돌',P+'whetstone','1'),('맥주·사탕수수주',P+'emmer_beer','0.2'),('벌꿀주',P+'mead','0.13'),
+        ('주정',SPIRIT,'23/750'),('바닐라 화살',M+'arrow','0.01'),('일반 화살',P+'stone_arrow','0.093'),
+        ('독화살',P+'poison_arrow','0.01625'),('흑요석 블록',P+'obsidian','0.01'),
+        ('고대 잔해·네더라이트 파편',M+'ancient_debris','0.05'),('네더라이트 조각',P+'netherite_nugget','0.05'),
+        ('네더라이트 판',P+'netherite_plate','0.05'),('네더라이트 주괴',NETHERITE,'0.05'),
+        ('네더라이트 블록',M+'netherite_block','0.05'),('네더라이트 단검',P+'netherite_knife','0.05'),
+        ('네더라이트 망치',P+'netherite_hammer','0.05'),('네더라이트 도끼·곡괭이·장검',P+'netherite_longsword','0.05'),
+        ('네더라이트 투구',M+'netherite_helmet','0.05'),('네더라이트 흉갑',M+'netherite_chestplate','0.05'),
+        ('네더라이트 각반',M+'netherite_leggings','0.05'),
+        ('구리·주석·아연·납 주괴',M+'copper_ingot','2'),
         ('청동 주괴',P+'bronze_ingot','4'),('황동 주괴',P+'brass_ingot','3'),('철 주괴',M+'iron_ingot','4'),
         ('철판',P+'iron_plate','2'),('철 단검',P+'iron_knife','8'),('철 망치',P+'iron_hammer','8'),
         ('철 도끼·곡괭이',M+'iron_axe','12'),('철 장검',P+'iron_longsword','16'),
@@ -518,20 +553,27 @@ def guide(values, names, routes, excluded):
         '## 제작비와 예외', '',
         '제작법마다 실제 재료 가격을 더한 뒤 반환품과 부산물 가격을 빼고 완성 수량으로 나눴다. 여러 경로 중 가장 낮은 값을 상한으로 쓴다. 반복 사용되는 거푸집, 연료와 도구 마모는 계산에서 제외했다. 장비는 금속 함량을 기준으로 계산했다.',
         '', '- 원목 1개와 판자 4개는 0.04골드, 돌멩이 1개와 박편 2개는 0.002골드다. 섬유 9개와 건초 1개는 0.09골드다. 금속 주괴 1개와 조각 9개는 같은 값이다.',
-        '- 벌꿀주 한 독은 토기 0.05와 벌집 조각 8개 × 0.02에서 반환 밀랍 8개 × 0.01을 뺀 0.13골드다. 주정은 빈 토기를 반환하고 유리병 8개를 소비해 8병을 만든다. 가장 싼 벌꿀주 경로에서 병당 0.01 + 31/1500 = 23/750골드다.',
+        '- 발효와 증류는 시간과 시설 투자를 반영한 의도적인 재료비 상한 예외다. 완성된 맥주·벌꿀주·사탕수주는 토기째 0.8골드다. 토기를 포함한 재료비는 각각 0.25, 0.13, 0.69골드다. 벌꿀주는 반환 밀랍을 뺐다. 발효 차익은 각각 0.55, 0.67, 0.11골드다.',
+        '- 주정 한 병은 0.12골드다. 술 한 독 0.8골드와 빈 병 8개 × 31/1500골드를 소비하고 빈 토기 0.05골드를 돌려받는다. 주정 8병과 반환 토기의 합은 1.01골드로, 투입액보다 67/1500골드 높다.',
+        '- 주목 활은 주목 나뭇가지 1골드와 밧줄 0.03골드를 합산한다. 두 종류의 일반 화살은 각각 0.093골드이고 독화살은 독 한 회분 0.00625골드를 더한다.',
         '- 위조 금화는 황동 주괴 1개로 9개를 만들지만 액면가 1을 유지한다. 발각 확률도 유지한다. 운철 에칭과 제작법 점토판의 특수 가치도 기존대로다.',
-        '- 일반 시장의 네더라이트와 고대 잔해는 이전 미지정값인 0.05를 보존한다. 피글린의 파편 20, 조각 12.88, 판 29, 주괴 116, 고대 잔해 18과 차이가 크다. 이 차이는 기존 문제다.',
-        f'- 자동 검사 대상은 재료 대안별 {routes}개 경로다. 손 제작법의 예외 {sum(excluded.values())}개는 '+', '.join(f'{reason} {count}개' for reason,count in excluded.items())+'다. 실제 서버에서는 등록된 바닐라 가열법도 검사한다.',
+        '- 네더라이트 주괴는 파편 4개 × 21과 금 주괴 4개 × 9를 합친 120골드다. 장비는 사용한 주괴 수량을 따른다. 투구·흉갑·각반은 운철 동급 장비의 1.2배다. 구형 바닐라 검은 장검과 같은 값이며 대응하는 운철 장비가 없는 부츠·괭이는 주괴 한 개분이다.',
+        '- 네더라이트 방어구의 바닐라 대장장이 조합은 등록돼 있다. 방어구 단가는 해당 조합의 재료비와 별개로 부위별 지정값을 적용한다.',
+        f'- 자동 검사 대상은 재료 대안별 {routes}개 경로다. 이 중 발효 3개와 증류 3개는 투입·반환·산출량을 별도로 확인한다. 손 제작법의 예외 {sum(excluded.values())}개는 '+', '.join(f'{reason} {count}개' for reason,count in excluded.items())+'다. 실제 서버에서는 등록된 바닐라 가열법도 검사한다.',
         '', '## 피글린', '',
-        '피글린의 거래 가능 품목과 희귀 자원 가격은 기존 설정을 따른다. 일반 상품은 두 시장의 단가를 맞췄다. 표는 성향과 내구도 보정 전 가격이다.',
+        '피글린의 거래 가능 품목과 희귀 자원 가격은 기존 제한을 따르며 양쪽에서 거래 가능한 네더라이트와 흑요석의 기본가를 맞췄다. 표는 성향과 내구도 보정 전 가격이다.',
         '', '| 품목 | 일반 시장 | 피글린 |', '|---|---:|---:|',
     ]
     piglin = read(D/'settlements/piglins.json')
     for key, price in piglin['goods'].items():
         base = values.get(key, DEFAULT)
-        if key not in (P+'obsidian', M+'ancient_debris', M+'netherite_scrap'):
-            assert base == F(str(price)), f'Regional difference for {key}'
+        assert abs(base - F(str(price))) < F(1, 10**12), f'Regional difference for {key}'
         lines.append(f'| `{key}` | {number(base)} | {price} |')
+    for key, price in piglin['payments'].items():
+        if 'netherite' not in key:
+            continue
+        assert abs(values[key] - F(str(price))) < F(1, 10**12), f'Regional difference for {key}'
+        lines.append(f'| `{key}` | {number(values[key])} | {number(values[key])} |')
     lines += ['', *common_notes(values), '## 전체 명시 항목', '',
               f'아이템과 태그 {len(values)}개 항목이다. 태그보다 개별 단가가 우선한다.', '',
               '| 물품 | 개당 기본값 | 아이템/태그 ID |', '|---|---:|---|']

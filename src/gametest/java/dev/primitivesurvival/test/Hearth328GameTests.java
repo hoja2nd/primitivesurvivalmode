@@ -54,12 +54,7 @@ public final class Hearth328GameTests {
         return request;
     }
 
-    @GameTest public void delayedHearthRequestsCannotChangeAnotherMenu(GameTestHelper h) {
-        var a = hearth(h);
-        var pos = a.getBlockPos().east();
-        h.getLevel().setBlockAndUpdate(pos, Facilities.BLOCKS[Facilities.LARGE].defaultBlockState());
-        var b = (FacilityBlockEntity)h.getLevel().getBlockEntity(pos);
-        var player = owner(h, a);
+    private static List<JsonObject> recordReplies(GameTestHelper h, ServerPlayer player) {
         var replies = new ArrayList<JsonObject>();
         new ServerGamePacketListenerImpl(h.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND),
             player, CommonListenerCookie.createInitial(player.getGameProfile(), false)) {
@@ -68,6 +63,71 @@ public final class Hearth328GameTests {
                     replies.add(JsonParser.parseString(sync.json()).getAsJsonObject());
             }
         };
+        return replies;
+    }
+
+    private static void checkDistillation(ServerPlayer player, List<JsonObject> replies, String recipe, String problem) {
+        replies.clear();
+        var request = bookRequest((FacilityMenu)player.containerMenu);
+        request.remove("select");
+        HandCrafting.receive(player, request);
+        var list = replies.stream().filter(msg -> msg.has("recipes")).findFirst().orElseThrow();
+        var row = list.getAsJsonArray("recipes").asList().stream().map(e -> e.getAsJsonObject())
+            .filter(e -> e.get("id").getAsString().equals(recipe)).findFirst().orElseThrow();
+        check(row.get("available").getAsBoolean() == problem.isEmpty(), "Availability for " + recipe);
+        check(problem.isEmpty() ? !row.has("apparatus_problem") : problem.equals(row.get("apparatus_problem").getAsString()),
+            "Missing condition for " + recipe + " " + problem);
+        if (!problem.isEmpty()) {
+            request.addProperty("select", recipe);
+            replies.clear();
+            HandCrafting.receive(player,request);
+            var result = replies.stream().filter(msg -> msg.has("recipes")).findFirst().orElseThrow();
+            check(result.get("status").getAsString().equals(problem), "Selection and list agree for " + recipe);
+        }
+    }
+
+    @GameTest public void distillationBookUsesLiveRetortSlots(GameTestHelper h) {
+        var be = hearth(h);
+        var player = owner(h, be);
+        var replies = recordReplies(h, player);
+        String mercury = "primitive_survival:distill_mercury", zinc = "primitive_survival:distill_zinc";
+        player.getInventory().setItem(0, new ItemStack(Minerals.CINNABAR));
+        player.getInventory().setItem(1, new ItemStack(Minerals.SPHALERITE));
+        player.getInventory().setItem(2, new ItemStack(Items.GLASS_BOTTLE));
+        checkDistillation(player,replies,mercury,"distiller_required");
+        checkDistillation(player,replies,zinc,"distiller_required");
+        h.getLevel().setBlockAndUpdate(be.getBlockPos().above(),Distiller.BLOCK.defaultBlockState());
+        var retort = be.distiller();
+        checkDistillation(player,replies,mercury,"distiller_bottle_required");
+        checkDistillation(player,replies,zinc,"");
+        retort.setItem(DistillerBlockEntity.BOTTLE,new ItemStack(Items.GLASS_BOTTLE));
+        retort.setItem(DistillerBlockEntity.OUTPUT,new ItemStack(Minerals.ZINC_NUGGET,63));
+        checkDistillation(player,replies,mercury,"distiller_output_full");
+        checkDistillation(player,replies,zinc,"");
+        retort.getItem(DistillerBlockEntity.OUTPUT).grow(1);
+        checkDistillation(player,replies,zinc,"distiller_output_full");
+        check(be.getItem(4).isEmpty() && player.getInventory().countItem(Minerals.CINNABAR)==1
+            && player.getInventory().countItem(Minerals.SPHALERITE)==1,"Blocked requests move no materials");
+        retort.setItem(DistillerBlockEntity.OUTPUT,ItemStack.EMPTY);
+        checkDistillation(player,replies,mercury,"");
+        check(FacilityCrafting.select(player,(FacilityMenu)player.containerMenu,mercury).isEmpty()
+            && be.plan().crafted()==1,"Ready mercury has a valid production plan");
+        tick(h,be,240);
+        check(retort.getItem(0).isEmpty() && retort.getItem(1).is(Minerals.MERCURY_BOTTLE)
+            && player.getInventory().countItem(Items.GLASS_BOTTLE)==1,"Only the retort bottle is consumed");
+        checkDistillation(player,replies,mercury,"distiller_bottle_required");
+        h.getLevel().removeBlock(be.getBlockPos().above(),false);
+        checkDistillation(player,replies,zinc,"distiller_required");
+        h.succeed();
+    }
+
+    @GameTest public void delayedHearthRequestsCannotChangeAnotherMenu(GameTestHelper h) {
+        var a = hearth(h);
+        var pos = a.getBlockPos().east();
+        h.getLevel().setBlockAndUpdate(pos, Facilities.BLOCKS[Facilities.LARGE].defaultBlockState());
+        var b = (FacilityBlockEntity)h.getLevel().getBlockEntity(pos);
+        var player = owner(h, a);
+        var replies = recordReplies(h, player);
         player.getInventory().setItem(0, new ItemStack(ModItems.IRON_HAMMER));
         player.getInventory().setItem(1, new ItemStack(Items.IRON_INGOT, 3));
         var old = bookRequest((FacilityMenu)player.containerMenu);

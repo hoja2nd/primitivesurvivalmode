@@ -119,6 +119,7 @@ public final class InventoryRecipeBook {
         recipes = message.getAsJsonArray("recipes");
         selected = message.get("selected").getAsString();
         status = message.get("status").getAsString();
+        if (status.startsWith("distiller_")) ghostRecipe = previewChoice;
         if(status.equals("return_space"))ghostRecipe=previewChoice="";
         else if(ghostRecipe.isEmpty()&&(status.equals("missing_tools")||status.equals("missing_materials_tools_or_space")))ghostRecipe=previewChoice.isEmpty()?selected:previewChoice;
         if(status.startsWith("crafted:"))ghostRecipe=previewChoice="";
@@ -198,6 +199,8 @@ public final class InventoryRecipeBook {
     }
     private String details(JsonObject row) {
         String text=name(row);
+        if (row.has("apparatus_problem"))
+            text += "\n" + Component.translatable("primitive.status." + row.get("apparatus_problem").getAsString()).getString();
         if(row.has("blaze_fuel"))text+="\n"+Component.translatable("primitive.casting.fuel").getString();
         if(row.has("tools_available")&&!row.get("tools_available").getAsBoolean()){
             var tools=new ArrayList<String>();
@@ -243,9 +246,15 @@ public final class InventoryRecipeBook {
         int y = top + 156;
         for (String line : text.split("\n")) {
             if (y > top + 216) break;
-            g.text(client.font, client.font.plainSubstrByWidth(line, width - 12), left + 6, y, line.startsWith(Component.translatable("primitive.missing_tools_prefix").getString())?0xFFAA3030:0xFF404040, false); y += 10;
+            boolean missingApparatus = chosen.isPresent() && chosen.get().has("apparatus_problem")
+                && line.equals(Component.translatable("primitive.status." + chosen.get().get("apparatus_problem").getAsString()).getString());
+            boolean missing = missingApparatus || line.startsWith(Component.translatable("primitive.missing_tools_prefix").getString());
+            g.text(client.font, client.font.plainSubstrByWidth(line, width - 12), left + 6, y,
+                missing ? 0xFFAA3030 : 0xFF404040, false);
+            y += 10;
         }
-        if (!status.isEmpty() && !status.startsWith("crafted:") && !status.equals("missing_materials_tools_or_space")) {
+        if (!status.isEmpty() && !status.startsWith("crafted:") && !status.startsWith("distiller_")
+            && !status.equals("missing_materials_tools_or_space")) {
             g.text(client.font, client.font.plainSubstrByWidth(Component.translatable("primitive.status." + status).getString(), 180),
                 ((ContainerScreenAccessor)screen).primitive$getLeft() + 6, ((ContainerScreenAccessor)screen).primitive$getTop() + 74, 0xFFAA3030, false);
         }

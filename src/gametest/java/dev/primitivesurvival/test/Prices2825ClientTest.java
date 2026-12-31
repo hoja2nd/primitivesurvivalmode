@@ -164,7 +164,7 @@ public final class Prices2825ClientTest implements FabricClientGameTest {
             c.waitFor(mc -> mc.player.containerMenu instanceof TradeMenu);
             move(c,0);
             move(c,TradeMenu.NPC_START);
-            c.waitFor(mc -> ((TradeMenu)mc.player.containerMenu).status()==2);
+            c.waitFor(mc -> ((TradeMenu)mc.player.containerMenu).status()==8);
             move(c,1);
             c.waitFor(mc -> ((TradeMenu)mc.player.containerMenu).status()==1);
             exchange(c);
@@ -176,7 +176,7 @@ public final class Prices2825ClientTest implements FabricClientGameTest {
             });
             c.waitFor(mc -> mc.gui.screen()==null);
         }
-        try(var world=saved.open()){world.getConnection().waitForChunksRender();c.waitTicks(10);world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();var found=p.getInventory().getNonEquipmentItems().stream().filter(i->i.is(BrewingItems.STIMULANT)).findFirst().orElseThrow();check(ItemStack.matches(found,drink.get())&&Math.abs(CampMarket.baseValue(found)-(23D/750+.01))<1e-9&&MolarReputation.count(p)==128,"Native player.dat reopen retains dose-aware pricing and reputation");});c.takeScreenshot("2825-native-disk-reopen-keeps-dose-aware-price");}
+        try(var world=saved.open()){world.getConnection().waitForChunksRender();c.waitTicks(10);world.getServer().runOnServer(s->{var p=world.getConnection().getServerPlayer();var found=p.getInventory().getNonEquipmentItems().stream().filter(i->i.is(BrewingItems.STIMULANT)).findFirst().orElseThrow();check(ItemStack.matches(found,drink.get())&&Math.abs(CampMarket.baseValue(found)-(.12+.01))<1e-9&&MolarReputation.count(p)==128,"Native player.dat reopen retains dose-aware pricing and reputation");});c.takeScreenshot("2825-native-disk-reopen-keeps-dose-aware-price");}
         dev.primitivesurvival.PrimitiveSurvival.LOGGER.info("PRICES2825_CLIENT_OK actualTradeC2S=true rejectUnderpayment=true pebbles200ToGold1=true spirit3PlusHerb005=true finiteGoodsConserved=true doseAndNamePreserved=true diskReopen=true");
     }
 }
